@@ -1,0 +1,22 @@
+{
+	"id": "first-town",
+	"name": "First Town",
+	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
+	"tileSize": 32,
+	"width": 20,
+	"height": 12,
+	"tiles": [
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", true], ["stone-wall", true], ["grass", false], ["grass", false], ["dirt", false], ["dirt", false], ["dirt", false], ["grass", false], ["stone-wall", true], ["door", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["dirt", false], ["dirt", false], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
+	]
+}

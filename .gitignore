@@ -17,6 +17,9 @@ TestResults/
 # Local agent/environment notes (machine-specific, not committed)
 AGENTS.local.md
 
+# Generated texture atlases (regenerate with Tools/generate-atlases.bat)
+PathfinderQuest/Assets/Binary/Atlases/
+
 # OS
 .DS_Store
 Thumbs.db

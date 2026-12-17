@@ -4,6 +4,19 @@
 
 - .NET 10 SDK
 - MonoGame 3.8.6 packages (restored via NuGet)
+- **myratexpack** — required to generate texture atlases. Install it as a global dotnet tool:
+
+  ```
+  dotnet tool install --global myratexpack
+  ```
+
+- **Generate atlases before building** (required; the build fails if they are missing). From the repository root, run:
+
+  ```
+  Tools\generate-atlases.bat
+  ```
+
+  The script writes generated atlases into `PathfinderQuest/Assets/Binary/Atlases/`, which is gitignored. Re-run it after clone and whenever source images under `PathfinderQuest/Assets/Source/` change.
 
 ## Build
 
@@ -36,7 +49,7 @@ dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 - Window: 1900×1200, VSync enabled, resizable default off.
 - Fixed timestep: `Update` runs at 60 Hz (`IsFixedTimeStep = true`, `TargetElapsedTime = 1/60 s`), with `MaxElapsedTime` capped at 250 ms to avoid spiraling after stalls.
 - `Camera2D` (`PathfinderQuest/Rendering/`) provides world-space camera position, zoom, rotation, view matrix, and `WorldToScreen`/`ScreenToWorld` conversions.
-- `Game1.Draw` renders a small placeholder tile grid with `SpriteBatch` using the camera's view matrix (nearest-neighbor sampling) behind the Myra UI.
+- `Game1.LoadContent` runs two phases: (1) `GameDataLoader` loads all JSON data (`GameSettings`, `GameMap` data with rectangular `MapTile[,]` tiles), then (2) `MapResolver` resolves each tile's `RegionId` to a `TextureRegion` in `MapTile.Region` via `assetManager.LoadTextureRegion("<atlas>:<regionId>")`. `Game1.Draw` renders the map with `SpriteBatch` through the camera's view matrix (nearest-neighbor sampling) behind the Myra UI.
 
 ## Assets & UI
 

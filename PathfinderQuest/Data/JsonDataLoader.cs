@@ -91,7 +91,11 @@ public sealed class JsonDataLoader
 
 		try
 		{
-			return JsonSchema.FromFile(schemaPath);
+			var options = new BuildOptions
+			{
+				SchemaRegistry = new SchemaRegistry()
+			};
+			return JsonSchema.FromFile(schemaPath, options);
 		}
 		catch (JsonException ex)
 		{

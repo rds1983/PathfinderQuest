@@ -29,6 +29,14 @@ Behavior:
 ## Categories
 
 - `Config/` — game-wide settings (`GameSettings`: `title`, `maxPartySize`).
+- `Maps/` — tile maps for towns, the overworld, and dungeons (`GameMap`): `id`, `name`, `tileset` (path relative to `Assets/Binary` to a Myra `.xmat` texture atlas), `tileSize`, `width`, `height`, and `tiles` — a rectangular `MapTile[,]` (height × width; ragged JSON rows are rejected by `MapTileGridJsonConverter`). Each JSON cell is a `[regionId, solid]` pair; `MapTile` holds `RegionId` (string from JSON), `Solid` (bool from JSON), and `Region` (`TextureRegion`, populated by phase 2). `GameMap.EnsureValid()` checks dimensions and region ids.
+
+## Two-Phase Loading
+
+Loading is split into two phases so JSON data stays pure, serializable, and testable without a graphics device:
+
+1. **Load data** — `GameDataLoader.Load(JsonDataLoader)` loads and validates all JSON categories at once into data models (`GameData`: `Settings`, `Maps`). No runtime/graphics references are resolved yet; `MapTile` holds `RegionId` (string) and `Solid` (bool).
+2. **Resolve references** — `MapResolver.Resolve(GameMap, AssetManager)` resolves every tile in place: `mapTile.Region = assetManager.LoadTextureRegion("<tileset-atlas>:<mapTile.RegionId>")` (e.g. `Atlases/Tiles/placeholder-tiles.xmat:grass`). `TileMapRenderer` draws the map's resolved `Region`s directly and throws if any tile is unresolved. Missing atlas regions fail during resolution.
 
 ## Adding a Category
 

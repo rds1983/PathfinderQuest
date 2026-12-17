@@ -7,6 +7,7 @@ using Myra.Graphics2D.UI;
 using NLog;
 using PathfinderQuest.Data;
 using PathfinderQuest.Rendering;
+using PathfinderQuest.World;
 
 namespace PathfinderQuest;
 
@@ -15,9 +16,7 @@ public class Game1 : Game
 	private const int WindowWidth = 1900;
 	private const int WindowHeight = 1200;
 	private const int TargetUpdatesPerSecond = 60;
-	private const int TileSize = 32;
-	private const int DemoTileColumns = 10;
-	private const int DemoTileRows = 6;
+	private const string FirstTownMapId = "first-town";
 
 	private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
@@ -26,7 +25,7 @@ public class Game1 : Game
 	private AssetManager _assetManager;
 	private Desktop _desktop;
 	private Camera2D _camera;
-	private Texture2D _tileTexture;
+	private TileMapRenderer _mapRenderer;
 
 	public Game1()
 	{
@@ -50,8 +49,10 @@ public class Game1 : Game
 	{
 		_spriteBatch = new SpriteBatch(GraphicsDevice);
 
+		// Phase 1: load all JSON game data.
 		var jsonLoader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
-		var settings = jsonLoader.LoadCategory<GameSettings>("Config").Single();
+		var gameData = GameDataLoader.Load(jsonLoader);
+		var settings = gameData.Settings;
 		Window.Title = settings.Title;
 		Logger.Info("Loaded game settings: title='{0}', maxPartySize={1}", settings.Title, settings.MaxPartySize);
 
@@ -60,15 +61,20 @@ public class Game1 : Game
 		_assetManager = AssetManager.CreateFileAssetManager(assetsRoot);
 		Logger.Info("XNAssets asset manager root: {0}", assetsRoot);
 
-		_tileTexture = _assetManager.LoadTexture2D(GraphicsDevice, "Images/Tiles/placeholder-tiles.png");
-		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
-		{
-			Position = new Vector2(DemoTileColumns * TileSize / 2f, DemoTileRows * TileSize / 2f),
-			Zoom = 2f
-		};
-
 		MyraEnvironment.Game = this;
 		MyraAssets.DefaultAssetManager = _assetManager;
+
+		// Phase 2: resolve references to runtime assets.
+		var townMap = gameData.Maps.Single(map => map.Id == FirstTownMapId);
+		MapResolver.Resolve(townMap, _assetManager);
+		Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", townMap.Name, townMap.Width, townMap.Height, townMap.TileSize);
+
+		_mapRenderer = new TileMapRenderer(townMap);
+		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
+		{
+			Position = new Vector2(townMap.Width * townMap.TileSize / 2f, townMap.Height * townMap.TileSize / 2f),
+			Zoom = 2f
+		};
 
 		_desktop = new Desktop
 		{
@@ -95,15 +101,7 @@ public class Game1 : Game
 		GraphicsDevice.Clear(Color.Black);
 
 		_spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
-		for (var y = 0; y < DemoTileRows; y++)
-		{
-			for (var x = 0; x < DemoTileColumns; x++)
-			{
-				var tileIndex = (x + y) % 2 == 0 ? 0 : 1;
-				var source = new Rectangle(tileIndex * TileSize, 0, TileSize, TileSize);
-				_spriteBatch.Draw(_tileTexture, new Vector2(x * TileSize, y * TileSize), source, Color.White);
-			}
-		}
+		_mapRenderer.Draw(_spriteBatch);
 		_spriteBatch.End();
 
 		_desktop.Render();

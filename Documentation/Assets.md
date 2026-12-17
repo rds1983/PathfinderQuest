@@ -4,23 +4,29 @@ Asset conventions for Pathfinder Quest. The project does not use the MonoGame Co
 
 ## Folder Layout
 
-### Binary Assets — `PathfinderQuest/Assets/Binary/`
-
 ```
-PathfinderQuest/Assets/Binary/
-├── Images/                      # PNG sprites, tilesets, portraits, UI images
-│   ├── Characters/              # hero and companion sprites
-│   ├── Monsters/                # enemy sprites
-│   ├── Tiles/                   # town, overworld, and dungeon tilesets
-│   ├── Items/                   # item and equipment icons
-│   └── UI/                      # UI imagery not embedded in Myra
-└── Audio/
-    ├── Sfx/                     # short WAV sound effects
-    └── Music/                   # OGG Vorbis music tracks
+PathfinderQuest/Assets/
+├── Binary/                      # runtime binary assets (copied to output)
+│   ├── Atlases/                 # generated texture atlases (.png + .xmat), gitignored
+│   │   └── Tiles/               # e.g. placeholder-tiles.png + placeholder-tiles.xmat
+│   ├── Images/                  # standalone images not packed into atlases
+│   │   ├── Characters/          # hero and companion sprites
+│   │   ├── Monsters/            # enemy sprites
+│   │   ├── Items/               # item and equipment icons
+│   │   └── UI/                  # UI imagery not embedded in Myra
+│   └── Audio/
+│       ├── Sfx/                 # short WAV sound effects
+│       └── Music/               # OGG Vorbis music tracks
+├── Json/                        # runtime data (see Data.md)
+│   └── <Category>/
+└── Source/                      # source images packed into atlases (NOT copied to output)
+    └── Images/
+        └── Tiles/
+            └── placeholder-tiles/   # one PNG per atlas region
 ```
 
-- Create dedicated subfolders per domain as new asset types appear (e.g., `Images/Effects/`, `Images/Portraits/`).
-- At runtime the XNAssets `AssetManager` is rooted at `<app>/Assets/Binary`, so asset keys are relative to that folder, e.g. `Images/Tiles/town.png` or `Audio/Sfx/confirm.wav`.
+- At runtime the XNAssets `AssetManager` is rooted at `<app>/Assets/Binary`, so asset keys are relative to that folder, e.g. `Atlases/Tiles/placeholder-tiles.xmat` or `Audio/Sfx/confirm.wav`.
+- Only `Assets/Binary/**` and `Assets/Json/**` are copied to the output directory; `Assets/Source/**` stays in the repository for atlas generation.
 
 ### JSON Data — `PathfinderQuest/Assets/Json/`
 
@@ -29,27 +35,43 @@ PathfinderQuest/Assets/Binary/
 
 ## Texture Atlases (Myra / MyraTexturePacker)
 
-Sprites and UI images are packed into Myra texture-region atlases rather than loaded as scattered standalone textures.
+Sprites and UI images are packed into Myra texture-region atlases rather than loaded as scattered standalone textures. **Installing `myratexpack` and running the atlas batch script is required before building the project**; the game project checks for generated atlases and fails the build with instructions if they are missing.
 
-- Generate an atlas with the local `myratexpack` tool (MyraTexturePacker):
+1. Install the global tool (one-time):
 
-  ```
-  myratexpack <input_folder> <output_file.png> [width] [height] [padding]
-  ```
+   ```
+   dotnet tool install --global myratexpack
+   ```
 
-  - `width`/`height` default to 256, `padding` defaults to 2 (the atlas doubles in size as needed to fit all images).
-  - Produces two files: the atlas image (`<output_file>.png`) and the region definition XML (`<output_file>.xmat`).
-  - Each input image becomes a region whose id is its filename without extension. Append `.9` to the filename for a nine-patch image, and optionally `.Nearest` / `.Linear` / `.Anisotropic` before the extension to set a per-region texture filter.
-- Store the generated `.png` and `.xmat` together (e.g., `Images/Characters/hero.xmat` + `Images/Characters/hero.png`) and keep the source images used to build them (e.g., under the atlas's source folder) so the atlas can be regenerated.
+2. Regenerate all atlases from the repository root (required after clone and whenever `Assets/Source` changes):
+
+   ```
+   Tools\generate-atlases.bat
+   ```
+
+3. The script runs `myratexpack` for each atlas source folder:
+
+   ```
+   myratexpack <input_folder> <output_file.png> [width] [height] [padding]
+   ```
+
+   - `width`/`height` default to 256, `padding` defaults to 2 (the atlas doubles in size as needed to fit all images).
+   - Produces two files: the atlas image (`<output_file>.png`) and the region definition XML (`<output_file>.xmat`).
+   - Each input image becomes a region whose id is its filename without extension. Append `.9` to the filename for a nine-patch image, and optionally `.Nearest` / `.Linear` / `.Anisotropic` before the extension to set a per-region texture filter.
+
+### Atlas conventions
+
+- Source images: `PathfinderQuest/Assets/Source/<Category>/<atlas-name>/` (e.g. `Source/Images/Tiles/placeholder-tiles/`), tracked in git and licensed in `Licenses/Assets.md`.
+- Generated output: `PathfinderQuest/Assets/Binary/Atlases/<Category>/<atlas-name>.png` plus `.xmat`. This output directory is **gitignored** and regenerated by `Tools/generate-atlases.bat`.
+- Add new atlases to `Tools/generate-atlases.bat` with a line like `call :pack "Images\<Category>\<atlas-name>" "Atlases\<Category>\<atlas-name>" [width] [height] [padding]`.
 - Load an atlas through Myra's `AssetManager` extension method `LoadTextureRegionAtlas` (in `AssetManagementBase.MyraAssetManagerExtensions`, so `using AssetManagementBase;`):
 
   ```csharp
-  var atlas = assetManager.LoadTextureRegionAtlas("Images/Characters/hero.xmat");
-  var region = atlas["hero"];
+  var atlas = assetManager.LoadTextureRegionAtlas("Atlases/Tiles/placeholder-tiles.xmat");
+  var region = atlas["grass"];
   ```
 
-- Individual regions can also be addressed by Myra with the `"<atlas>.xmat:<region-id>"` syntax (e.g., `MyraAssets.LoadTextureRegion("Images/Characters/hero.xmat:hero")`).
-- Build-time copying still applies to both `.png` and `.xmat` files under `Assets/Binary`.
+- Individual regions can also be addressed by Myra with the `"<atlas>.xmat:<region-id>"` syntax (e.g., `MyraAssets.LoadTextureRegion("Atlases/Tiles/placeholder-tiles.xmat:grass")`).
 
 ## Formats
 
@@ -65,10 +87,11 @@ Sprites and UI images are packed into Myra texture-region atlases rather than lo
 
 ## Licensing & Attribution
 
-- Every binary asset, whether generated or downloaded, must be recorded in [Licenses/Assets.md](../Licenses/Assets.md) before it is committed. Downloaded assets also need their license text saved under `Licenses/Texts/` when the license requires it.
+- Every asset (including atlas source images), whether generated or downloaded, must be recorded in [Licenses/Assets.md](../Licenses/Assets.md) before it is committed. Downloaded assets also need their license text saved under `Licenses/Texts/` when the license requires it.
 - Never commit an asset whose license does not allow distribution with the project (MIT-compatible or permissive; avoid non-commercial/unknown licenses).
 
 ## Runtime Loading
 
 - `Game1.LoadContent` creates the XNAssets `AssetManager` rooted at `<app>/Assets/Binary` and assigns it as `MyraAssets.DefaultAssetManager` for Myra UI assets.
+- Map tile regions are resolved in the second loading phase by `MapResolver`, which sets `MapTile.Region` via `assetManager.LoadTextureRegion("<atlas>.xmat:<region-id>")` (see `Data.md`).
 - JSON data is loaded through `JsonDataLoader` rooted at `<app>/Assets/Json` (see [Data.md](Data.md)).

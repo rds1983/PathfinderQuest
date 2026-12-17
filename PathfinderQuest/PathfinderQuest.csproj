@@ -33,8 +33,15 @@
     <None Update="NLog.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\**\*">
+    <None Update="Assets\Binary\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Json\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <Target Name="CheckGeneratedAtlases" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('Assets\Binary\Atlases\Tiles\placeholder-tiles.png') Or !Exists('Assets\Binary\Atlases\Tiles\placeholder-tiles.xmat')"
+      Text="Generated texture atlases are missing. Install myratexpack (dotnet tool install --global myratexpack) and run Tools\generate-atlases.bat from the repository root before building." />
+  </Target>
 </Project>
