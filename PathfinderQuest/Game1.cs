@@ -30,6 +30,7 @@ public class Game1 : Game
 	private Camera2D _camera;
 	private TileMapRenderer _mapRenderer;
 	private HeroSprite _heroSprite;
+	private HeroMovement _heroMovement;
 
 	public Game1()
 	{
@@ -76,10 +77,8 @@ public class Game1 : Game
 		_mapRenderer = new TileMapRenderer(townMap);
 
 		var heroAtlas = _assetManager.LoadTextureRegionAtlas(HeroAtlasPath);
-		_heroSprite = new HeroSprite(
-			heroAtlas,
-			new Vector2(HeroStartTileX * townMap.TileSize, HeroStartTileY * townMap.TileSize),
-			townMap.TileSize);
+		_heroSprite = new HeroSprite(heroAtlas, townMap.TileSize);
+		_heroMovement = new HeroMovement(townMap, HeroStartTileX, HeroStartTileY);
 
 		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
 		{
@@ -107,17 +106,8 @@ public class Game1 : Game
 		if (gamePad.Buttons.Back == ButtonState.Pressed || keyboard.IsKeyDown(Keys.Escape))
 			Exit();
 
-		if (TryGetRequestedFacing(keyboard, gamePad, out var facing))
-		{
-			_heroSprite.Animation.SetFacing(facing);
-			_heroSprite.Animation.SetMoving(true);
-		}
-		else
-		{
-			_heroSprite.Animation.SetMoving(false);
-		}
-
-		_heroSprite.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+		var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
+		_heroMovement.Update(hasInput, facing, (float)gameTime.ElapsedGameTime.TotalSeconds);
 
 		base.Update(gameTime);
 	}
@@ -158,7 +148,7 @@ public class Game1 : Game
 
 		_spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
 		_mapRenderer.Draw(_spriteBatch);
-		_heroSprite.Draw(_spriteBatch);
+		_heroSprite.Draw(_spriteBatch, _heroMovement.Position, _heroMovement.Animation);
 		_spriteBatch.End();
 
 		_desktop.Render();

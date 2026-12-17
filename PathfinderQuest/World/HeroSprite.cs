@@ -11,10 +11,7 @@ public sealed class HeroSprite
 	private readonly TextureRegionAtlas _atlas;
 	private readonly int _spriteSize;
 
-	public HeroAnimation Animation { get; } = new();
-	public Vector2 Position { get; set; }
-
-	public HeroSprite(TextureRegionAtlas atlas, Vector2 position, int spriteSize = DefaultSpriteSize)
+	public HeroSprite(TextureRegionAtlas atlas, int spriteSize = DefaultSpriteSize)
 	{
 		ArgumentNullException.ThrowIfNull(atlas);
 		if (spriteSize <= 0)
@@ -22,7 +19,6 @@ public sealed class HeroSprite
 
 		_atlas = atlas;
 		_spriteSize = spriteSize;
-		Position = position;
 
 		foreach (var facing in Enum.GetValues<FacingDirection>())
 		{
@@ -35,17 +31,13 @@ public sealed class HeroSprite
 		}
 	}
 
-	public void Update(float deltaSeconds)
-	{
-		Animation.Update(deltaSeconds);
-	}
-
-	public void Draw(SpriteBatch spriteBatch)
+	public void Draw(SpriteBatch spriteBatch, Vector2 position, HeroAnimation animation)
 	{
 		ArgumentNullException.ThrowIfNull(spriteBatch);
+		ArgumentNullException.ThrowIfNull(animation);
 
-		var region = _atlas[Animation.GetRegionId()];
-		var destination = new Rectangle((int)Position.X, (int)Position.Y, _spriteSize, _spriteSize);
+		var region = _atlas[animation.GetRegionId()];
+		var destination = new Rectangle((int)position.X, (int)position.Y, _spriteSize, _spriteSize);
 		spriteBatch.Draw(region.Texture, destination, region.Bounds, Color.White);
 	}
 }
