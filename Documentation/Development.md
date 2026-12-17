@@ -37,7 +37,7 @@ dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 - At startup `Game1` creates an XNAssets `AssetManager` rooted at `<app>/Assets/Binary`, wires its logger to NLog, and assigns it as Myra's default asset manager (`MyraEnvironment.Game`, `MyraAssets.DefaultAssetManager`).
 - The UI is a Myra `Desktop` rendered in `Game1.Draw`.
 
-See [Data.md](Data.md) for JSON data conventions and loading.
+See [Data.md](Data.md) for JSON data conventions and loading, [Assets.md](Assets.md) for asset folder conventions, and [../Licenses/README.md](../Licenses/README.md) for license tracking.
 
 ## Logging
 
