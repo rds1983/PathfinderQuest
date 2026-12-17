@@ -11,6 +11,45 @@ public sealed class GameMapTests
 		PropertyNameCaseInsensitive = true
 	};
 
+	private static readonly (int Dx, int Dy)[] Directions =
+	{
+		(0, 1),
+		(0, -1),
+		(1, 0),
+		(-1, 0)
+	};
+
+	private static GameMap LoadFirstTown()
+	{
+		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		return Assert.Single(loader.LoadCategory<GameMap>("Maps"));
+	}
+
+	private static HashSet<(int X, int Y)> FindReachable(GameMap map, int startX, int startY)
+	{
+		var visited = new HashSet<(int X, int Y)>();
+		if (map.IsSolid(startX, startY))
+			return visited;
+
+		var queue = new Queue<(int X, int Y)>();
+		queue.Enqueue((startX, startY));
+		visited.Add((startX, startY));
+
+		while (queue.Count > 0)
+		{
+			var (x, y) = queue.Dequeue();
+			foreach (var (dx, dy) in Directions)
+			{
+				var nextX = x + dx;
+				var nextY = y + dy;
+				if (!map.IsSolid(nextX, nextY) && visited.Add((nextX, nextY)))
+					queue.Enqueue((nextX, nextY));
+			}
+		}
+
+		return visited;
+	}
+
 	[Fact]
 	public void ShippedFirstTownMap_LoadsAndValidates()
 	{
@@ -61,6 +100,26 @@ public sealed class GameMapTests
 		Assert.Null(town.GetNpcAt(0, 0));
 
 		town.EnsureValid();
+	}
+
+	[Fact]
+	public void ShippedFirstTownMap_HeroCanReachExitAndEveryNpc()
+	{
+		var town = LoadFirstTown();
+		const int heroStartX = 9;
+		const int heroStartY = 5;
+
+		Assert.False(town.IsSolid(heroStartX, heroStartY));
+		var reachable = FindReachable(town, heroStartX, heroStartY);
+		var exit = Assert.Single(town.Exits);
+		Assert.Contains((exit.TileX, exit.TileY), reachable);
+
+		foreach (var npc in town.Npcs)
+		{
+			var hasReachableAdjacentTile = Directions.Any(delta =>
+				reachable.Contains((npc.TileX + delta.Dx, npc.TileY + delta.Dy)));
+			Assert.True(hasReachableAdjacentTile, $"NPC '{npc.Id}' has no reachable adjacent tile.");
+		}
 	}
 
 	[Fact]

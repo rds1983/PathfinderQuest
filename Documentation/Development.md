@@ -24,11 +24,18 @@
 dotnet build PathfinderQuest.slnx
 ```
 
+If the build reports generated texture atlases missing, install `myratexpack` and run `Tools\generate-atlases.bat` (see Prerequisites).
+
 ## Run
 
 ```
 dotnet run --project PathfinderQuest
 ```
+
+## Controls
+
+- **Move / face direction:** Arrow keys or WASD, or gamepad D-pad / left stick
+- **Exit game:** Esc or gamepad Back
 
 ## Test
 
