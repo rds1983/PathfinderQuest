@@ -1,0 +1,30 @@
+# Agent Workflow
+
+This file defines how an AI agent works on Pathfinder Quest.
+
+## Task Loop
+
+1. **Get the next task** from `TASKS.md` (top to bottom unless priorities changed).
+2. **Do it** — implement the change following project conventions.
+3. **Test thoroughly** — run `dotnet build` and `dotnet test`, verify behavior end-to-end where possible, fix any failures, and stop any dev servers/processes you started.
+4. **Update docs** — update `Documentation/`, `Licenses/` (for new assets), and `TASKS.md` notes as needed. Keep `README.md` brief.
+5. **Ask the developer** whether the task is finished. Do not mark it done yet.
+6. **Only after explicit confirmation**:
+   - Mark the task as finished in `TASKS.md` (`[x]`).
+   - Review `TASKS.md` and reorganize (add/remove/reorder) remaining tasks as appropriate.
+   - Commit and push the changes.
+
+Never mark a task complete or commit/push without explicit developer confirmation.
+
+## Project Rules
+
+- Stack: C#/.NET 10, MonoGame, Myra, XNAssets, NLog, xUnit.
+- Game code and `.csproj` files live in `PathfinderQuest/`.
+- JSON game data lives under `PathfinderQuest/Assets/Json/<category>/`.
+- Binary assets (images, audio, etc.) live under `PathfinderQuest/Assets/Binary/<category>/`.
+- Every asset — generated or downloaded — must have its license and attribution recorded in `Licenses/`.
+- The player creates their main hero (full Pathfinder character creation). Companions are authored by us and found during the game.
+- Maximum party size is 4.
+- Monster diversity is a core pillar: prefer data-driven content, templates, and variants, and keep expanding the bestiary.
+- Documentation belongs in `Documentation/` (Markdown). Keep `README.md` minimal.
+- Unit-test game rules and data loading in `PathfinderQuest.Tests/`.
