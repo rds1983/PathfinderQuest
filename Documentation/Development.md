@@ -37,6 +37,8 @@ dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 - At startup `Game1` creates an XNAssets `AssetManager` rooted at `<app>/Assets/Binary`, wires its logger to NLog, and assigns it as Myra's default asset manager (`MyraEnvironment.Game`, `MyraAssets.DefaultAssetManager`).
 - The UI is a Myra `Desktop` rendered in `Game1.Draw`.
 
+See [Data.md](Data.md) for JSON data conventions and loading.
+
 ## Logging
 
 NLog is configured in `PathfinderQuest/NLog.config` (copied to the output directory at build time). Logs go to the console (`Info` and above) and to `logs/PathfinderQuest.log` next to the executable (`Trace` and above), with size-based archiving.

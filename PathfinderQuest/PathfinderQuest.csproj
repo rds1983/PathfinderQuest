@@ -24,6 +24,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" Version="9.7.3" />
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
     <PackageReference Include="Myra" Version="1.6.8" />
     <PackageReference Include="NLog" Version="6.2.2" />

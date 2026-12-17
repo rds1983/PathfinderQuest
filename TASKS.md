@@ -9,8 +9,8 @@ Work top to bottom unless priorities change. After a task is confirmed finished,
 - [x] Create `PathfinderQuest.slnx` with `PathfinderQuest` (MonoGame, .NET 10, C#) and `PathfinderQuest.Tests` (xUnit)
 - [x] Configure NLog (console + file targets) and wire it into the game startup
 - [x] Integrate Myra UI and XNAssets binary asset manager pointed at `PathfinderQuest/Assets/Binary`
-- [ ] Implement JSON data loading from `PathfinderQuest/Assets/Json` with schema validation and unit tests
-- [ ] Create `Documentation/`, `Licenses/`, and asset folder conventions; record dependency licenses
+- [x] Implement JSON data loading from `PathfinderQuest/Assets/Json` with schema validation and unit tests
+- [ ] Create `Licenses/` conventions and record dependency licenses (MonoGame, Myra, XNAssets, NLog, JsonSchema.Net); document asset folder conventions in `Documentation/`
 - [ ] Produce first placeholder/generated art and audio assets and record their licenses/attribution in `Licenses/`
 
 ## Milestone 1 — First Playable: Hero Moves in the First Town (Early Priority)

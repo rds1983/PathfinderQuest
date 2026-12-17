@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using Myra;
 using Myra.Graphics2D.UI;
 using NLog;
+using PathfinderQuest.Data;
 
 namespace PathfinderQuest;
 
@@ -32,6 +33,11 @@ public class Game1 : Game
 	{
 		_spriteBatch = new SpriteBatch(GraphicsDevice);
 
+		var jsonLoader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		var settings = jsonLoader.LoadCategory<GameSettings>("Config").Single();
+		Window.Title = settings.Title;
+		Logger.Info("Loaded game settings: title='{0}', maxPartySize={1}", settings.Title, settings.MaxPartySize);
+
 		var assetsRoot = Path.Combine(AppContext.BaseDirectory, "Assets", "Binary");
 		AMBConfiguration.Logger = message => Logger.Debug(message);
 		_assetManager = AssetManager.CreateFileAssetManager(assetsRoot);
@@ -44,7 +50,7 @@ public class Game1 : Game
 		{
 			Root = new Label
 			{
-				Text = "Pathfinder Quest",
+				Text = settings.Title,
 				HorizontalAlignment = HorizontalAlignment.Center,
 				VerticalAlignment = VerticalAlignment.Center
 			}
