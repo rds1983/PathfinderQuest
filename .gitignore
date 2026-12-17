@@ -14,10 +14,6 @@ TestResults/
 *.DotSettings.user
 .vscode/
 
-# MonoGame Content Builder intermediate files
-Content/bin/
-Content/obj/
-
 # OS
 .DS_Store
 Thumbs.db
