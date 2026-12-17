@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PathfinderQuest.Tests/PathfinderQuest.Tests.csproj" />
+  <Project Path="PathfinderQuest/PathfinderQuest.csproj" />
+</Solution>

@@ -6,7 +6,7 @@ Work top to bottom unless priorities change. After a task is confirmed finished,
 
 ## Milestone 0 — Project Foundation
 
-- [ ] Create `PathfinderQuest.slnx` with `PathfinderQuest` (MonoGame, .NET 10, C#) and `PathfinderQuest.Tests` (xUnit)
+- [x] Create `PathfinderQuest.slnx` with `PathfinderQuest` (MonoGame, .NET 10, C#) and `PathfinderQuest.Tests` (xUnit)
 - [ ] Configure NLog (console + file targets) and wire it into the game startup
 - [ ] Integrate Myra UI and XNAssets binary asset manager pointed at `PathfinderQuest/Assets/Binary`
 - [ ] Implement JSON data loading from `PathfinderQuest/Assets/Json` with schema validation and unit tests

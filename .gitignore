@@ -1,0 +1,23 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+TestResults/
+*.nupkg
+*.snupkg
+
+# Rider / VS Code
+.idea/
+*.DotSettings.user
+.vscode/
+
+# MonoGame Content Builder intermediate files
+Content/bin/
+Content/obj/
+
+# OS
+.DS_Store
+Thumbs.db
