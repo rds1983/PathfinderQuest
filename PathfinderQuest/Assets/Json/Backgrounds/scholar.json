@@ -1,0 +1,11 @@
+{
+	"id": "scholar",
+	"name": "Scholar",
+	"description": "You spent years reading, researching, and debating ideas.",
+	"abilityBoosts": [
+		"intelligence",
+		"wisdom"
+	],
+	"trainedSkill": "society",
+	"skillFeatId": "dubious-knowledge"
+}

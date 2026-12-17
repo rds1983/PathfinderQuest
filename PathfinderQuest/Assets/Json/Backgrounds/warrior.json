@@ -1,0 +1,11 @@
+{
+	"id": "warrior",
+	"name": "Warrior",
+	"description": "You trained for battle and know how to move under pressure.",
+	"abilityBoosts": [
+		"strength",
+		"constitution"
+	],
+	"trainedSkill": "athletics",
+	"skillFeatId": "quick-jump"
+}

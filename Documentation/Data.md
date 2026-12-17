@@ -29,6 +29,7 @@ Behavior:
 ## Categories
 
 - `Config/` — game-wide settings (`GameSettings`: `title`, `maxPartySize`).
+- `Ancestries/`, `Heritages/`, `Backgrounds/`, `Feats/`, `Classes/` — Pathfinder-style character rules definitions (see [Rules.md](Rules.md)).
 - `Maps/` — tile maps for towns, the overworld, and dungeons (`GameMap`): `id`, `name`, `tileset` (path relative to `Assets/Binary` to a Myra `.xmat` texture atlas), `tileSize`, `width`, `height`, and `tiles` — a rectangular `MapTile[,]` (height × width; ragged JSON rows are rejected by `MapTileGridJsonConverter`). Each JSON cell is a `[regionId, solid]` pair; `MapTile` holds `RegionId` (string from JSON), `Solid` (bool from JSON), and `Region` (`TextureRegion`, populated by phase 2). Maps may also define:
   - `objects` — props placed on tiles (`regionId`, `tileX`, `tileY`, `solid`); solid objects block movement, non-solid ones don't (same atlas as tiles; `Region` populated by phase 2).
   - `npcs` — town NPCs (`id`, `name`, `regionId`, `tileX`, `tileY`, `dialogue`); NPC tiles always block movement (`Region` populated by phase 2).

@@ -1,0 +1,27 @@
+{
+	"id": "cleric",
+	"name": "Cleric",
+	"description": "A devoted servant of a deity who channels divine magic.",
+	"hitPointsPerLevel": 8,
+	"keyAbilities": [
+		"wisdom"
+	],
+	"saves": {
+		"fortitude": "trained",
+		"reflex": "trained",
+		"will": "expert"
+	},
+	"defenseRank": "trained",
+	"perceptionRank": "trained",
+	"trainedSkillCount": 3,
+	"classSkills": [
+		"diplomacy",
+		"intimidation",
+		"medicine",
+		"nature",
+		"performance",
+		"religion",
+		"society",
+		"survival"
+	]
+}

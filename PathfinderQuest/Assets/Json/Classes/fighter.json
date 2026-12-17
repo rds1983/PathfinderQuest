@@ -1,0 +1,30 @@
+{
+	"id": "fighter",
+	"name": "Fighter",
+	"description": "A master of weapons and armor who controls the battlefield.",
+	"hitPointsPerLevel": 10,
+	"keyAbilities": [
+		"strength",
+		"dexterity"
+	],
+	"saves": {
+		"fortitude": "expert",
+		"reflex": "expert",
+		"will": "trained"
+	},
+	"defenseRank": "trained",
+	"perceptionRank": "expert",
+	"trainedSkillCount": 3,
+	"classSkills": [
+		"acrobatics",
+		"athletics",
+		"crafting",
+		"deception",
+		"diplomacy",
+		"intimidation",
+		"medicine",
+		"society",
+		"stealth",
+		"survival"
+	]
+}

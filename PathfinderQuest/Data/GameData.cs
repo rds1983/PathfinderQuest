@@ -1,3 +1,4 @@
+using PathfinderQuest.Model;
 using PathfinderQuest.World;
 
 namespace PathfinderQuest.Data;
@@ -6,6 +7,11 @@ public sealed record GameData
 {
 	public required GameSettings Settings { get; init; }
 	public required IReadOnlyList<GameMap> Maps { get; init; }
+	public required IReadOnlyList<AncestryDefinition> Ancestries { get; init; }
+	public required IReadOnlyList<HeritageDefinition> Heritages { get; init; }
+	public required IReadOnlyList<BackgroundDefinition> Backgrounds { get; init; }
+	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
+	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
 }
 
 public static class GameDataLoader
@@ -22,10 +28,21 @@ public static class GameDataLoader
 		foreach (var map in maps)
 			map.EnsureValid();
 
+		var ancestries = loader.LoadCategory<AncestryDefinition>("Ancestries");
+		var heritages = loader.LoadCategory<HeritageDefinition>("Heritages");
+		var backgrounds = loader.LoadCategory<BackgroundDefinition>("Backgrounds");
+		var feats = loader.LoadCategory<FeatDefinition>("Feats");
+		var classes = loader.LoadCategory<ClassDefinition>("Classes");
+
 		return new GameData
 		{
 			Settings = settings[0],
-			Maps = maps
+			Maps = maps,
+			Ancestries = ancestries,
+			Heritages = heritages,
+			Backgrounds = backgrounds,
+			Feats = feats,
+			Classes = classes
 		};
 	}
 }

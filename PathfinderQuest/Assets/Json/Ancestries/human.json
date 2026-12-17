@@ -1,0 +1,15 @@
+{
+	"id": "human",
+	"name": "Human",
+	"description": "Adaptable and ambitious, humans can excel at almost anything they set their minds to.",
+	"hitPoints": 8,
+	"size": "medium",
+	"speed": 25,
+	"abilityBoosts": [],
+	"freeAbilityBoosts": 2,
+	"abilityFlaws": [],
+	"traits": [
+		"human",
+		"humanoid"
+	]
+}

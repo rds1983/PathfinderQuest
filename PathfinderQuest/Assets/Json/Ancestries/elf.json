@@ -1,0 +1,20 @@
+{
+	"id": "elf",
+	"name": "Elf",
+	"description": "Slender folk with keen senses and a long memory for magic and lore.",
+	"hitPoints": 6,
+	"size": "medium",
+	"speed": 30,
+	"abilityBoosts": [
+		"dexterity",
+		"intelligence"
+	],
+	"freeAbilityBoosts": 0,
+	"abilityFlaws": [
+		"constitution"
+	],
+	"traits": [
+		"elf",
+		"humanoid"
+	]
+}

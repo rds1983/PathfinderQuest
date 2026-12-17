@@ -1,0 +1,31 @@
+{
+	"id": "wizard",
+	"name": "Wizard",
+	"description": "A scholar of magic who prepares spells from a spellbook.",
+	"hitPointsPerLevel": 6,
+	"keyAbilities": [
+		"intelligence"
+	],
+	"saves": {
+		"fortitude": "trained",
+		"reflex": "trained",
+		"will": "expert"
+	},
+	"defenseRank": "untrained",
+	"perceptionRank": "trained",
+	"trainedSkillCount": 2,
+	"classSkills": [
+		"arcana",
+		"crafting",
+		"deception",
+		"diplomacy",
+		"intimidation",
+		"medicine",
+		"nature",
+		"occultism",
+		"performance",
+		"religion",
+		"society",
+		"stealth"
+	]
+}

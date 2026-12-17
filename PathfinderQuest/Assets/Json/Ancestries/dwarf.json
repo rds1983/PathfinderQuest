@@ -1,0 +1,20 @@
+{
+	"id": "dwarf",
+	"name": "Dwarf",
+	"description": "Short, sturdy folk of stone and forge, known for endurance and resolve.",
+	"hitPoints": 10,
+	"size": "medium",
+	"speed": 20,
+	"abilityBoosts": [
+		"constitution",
+		"wisdom"
+	],
+	"freeAbilityBoosts": 0,
+	"abilityFlaws": [
+		"charisma"
+	],
+	"traits": [
+		"dwarf",
+		"humanoid"
+	]
+}

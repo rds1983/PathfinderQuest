@@ -1,0 +1,11 @@
+{
+	"id": "acolyte",
+	"name": "Acolyte",
+	"description": "You served a temple and studied its rites and teachings.",
+	"abilityBoosts": [
+		"intelligence",
+		"wisdom"
+	],
+	"trainedSkill": "religion",
+	"skillFeatId": "student-of-the-canon"
+}

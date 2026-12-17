@@ -1,0 +1,20 @@
+{
+	"id": "halfling",
+	"name": "Halfling",
+	"description": "Small, cheerful folk blessed with luck and quick hands.",
+	"hitPoints": 6,
+	"size": "small",
+	"speed": 25,
+	"abilityBoosts": [
+		"dexterity",
+		"charisma"
+	],
+	"freeAbilityBoosts": 0,
+	"abilityFlaws": [
+		"strength"
+	],
+	"traits": [
+		"halfling",
+		"humanoid"
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"id": "rogue",
+	"name": "Rogue",
+	"description": "A nimble specialist who strikes from the shadows and handles traps.",
+	"hitPointsPerLevel": 8,
+	"keyAbilities": [
+		"dexterity"
+	],
+	"saves": {
+		"fortitude": "trained",
+		"reflex": "expert",
+		"will": "trained"
+	},
+	"defenseRank": "trained",
+	"perceptionRank": "expert",
+	"trainedSkillCount": 7,
+	"classSkills": [
+		"acrobatics",
+		"athletics",
+		"deception",
+		"diplomacy",
+		"intimidation",
+		"medicine",
+		"nature",
+		"occultism",
+		"performance",
+		"society",
+		"stealth",
+		"survival",
+		"thievery"
+	]
+}

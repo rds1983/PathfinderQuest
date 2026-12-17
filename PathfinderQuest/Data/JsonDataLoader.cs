@@ -16,7 +16,8 @@ public sealed class JsonDataLoader
 		PropertyNameCaseInsensitive = true,
 		ReadCommentHandling = JsonCommentHandling.Skip,
 		AllowTrailingCommas = true,
-		UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
+		UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+		Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false) }
 	};
 
 	private readonly string _rootDirectory;

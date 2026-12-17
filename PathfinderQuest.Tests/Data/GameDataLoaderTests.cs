@@ -1,11 +1,12 @@
 using PathfinderQuest.Data;
+using PathfinderQuest.Model;
 
 namespace PathfinderQuest.Tests.Data;
 
 public sealed class GameDataLoaderTests
 {
 	[Fact]
-	public void Load_ShippedData_LoadsSettingsAndValidatedMaps()
+	public void Load_ShippedData_LoadsSettingsMapsAndCharacterRules()
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 
@@ -15,6 +16,44 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(4, data.Settings.MaxPartySize);
 		var town = Assert.Single(data.Maps);
 		Assert.Equal("first-town", town.Id);
+
+		Assert.Equal(4, data.Ancestries.Count);
+		Assert.Equal(8, data.Heritages.Count);
+		Assert.Equal(4, data.Backgrounds.Count);
+		Assert.Equal(4, data.Feats.Count);
+		Assert.Equal(4, data.Classes.Count);
+
+		var dwarf = data.Ancestries.Single(a => a.Id == "dwarf");
+		Assert.Equal(10, dwarf.HitPoints);
+		Assert.Equal(CharacterSize.Medium, dwarf.Size);
+		Assert.Equal(20, dwarf.Speed);
+		Assert.Contains(Ability.Constitution, dwarf.AbilityBoosts);
+		Assert.Contains(Ability.Wisdom, dwarf.AbilityBoosts);
+		Assert.Contains(Ability.Charisma, dwarf.AbilityFlaws);
+		Assert.Contains("dwarf", dwarf.Traits);
+
+		var human = data.Ancestries.Single(a => a.Id == "human");
+		Assert.Equal(2, human.FreeAbilityBoosts);
+		Assert.Empty(human.AbilityBoosts);
+
+		Assert.All(data.Heritages, heritage => Assert.Contains(data.Ancestries, ancestry => ancestry.Id == heritage.AncestryId));
+		Assert.All(data.Backgrounds, background => Assert.Contains(data.Feats, feat => feat.Id == background.SkillFeatId));
+
+		var acolyte = data.Backgrounds.Single(b => b.Id == "acolyte");
+		Assert.Equal(Skill.Religion, acolyte.TrainedSkill);
+		Assert.Equal("student-of-the-canon", acolyte.SkillFeatId);
+
+		var studentFeat = data.Feats.Single(f => f.Id == "student-of-the-canon");
+		Assert.Equal(FeatCategory.Skill, studentFeat.Category);
+
+		var wizard = data.Classes.Single(c => c.Id == "wizard");
+		Assert.Equal(6, wizard.HitPointsPerLevel);
+		Assert.Contains(Ability.Intelligence, wizard.KeyAbilities);
+		Assert.Equal(ProficiencyRank.Expert, wizard.Saves.Will);
+		Assert.Equal(ProficiencyRank.Untrained, wizard.DefenseRank);
+		Assert.Equal(ProficiencyRank.Trained, wizard.PerceptionRank);
+		Assert.Equal(2, wizard.TrainedSkillCount);
+		Assert.Contains(Skill.Arcana, wizard.ClassSkills);
 	}
 
 	[Fact]

@@ -1,0 +1,11 @@
+{
+	"id": "artisan",
+	"name": "Artisan",
+	"description": "You trained in a workshop and learned to make things with your hands.",
+	"abilityBoosts": [
+		"strength",
+		"intelligence"
+	],
+	"trainedSkill": "crafting",
+	"skillFeatId": "specialty-crafting"
+}
