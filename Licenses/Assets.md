@@ -10,7 +10,8 @@ Every asset used in Pathfinder Quest (art, audio, fonts, etc.) must have an entr
 
 | Asset | Type | Source | Attribution | License | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `Binary/Images/Characters/hero.png` | Image | Generated | Pathfinder Quest contributors | MIT | Placeholder hero sprite sheet, 96×128 px. 32×32 frames: 3 columns (idle, walk A, walk B) × 4 rows (down, left, right, up). |
+| `Source/Images/Characters/hero/*.png` | Image (atlas source) | Generated | Pathfinder Quest contributors | MIT | Twelve 32×32 hero source frames (`hero-{down,left,right,up}-{idle,walk-a,walk-b}.png`) packed into the hero atlas. |
+| `Binary/Atlases/Characters/hero.png` + `.xmat` | Image (generated atlas) | Generated | Pathfinder Quest contributors | MIT | Build artifact generated from `Source/Images/Characters/hero/*.png` by `Tools/generate-atlases.bat` (gitignored, not committed): 256×128 atlas PNG plus Myra region XML. |
 | `Source/Images/Tiles/placeholder-tiles/*.png` | Image (atlas source) | Generated | Pathfinder Quest contributors | MIT | Eight 32×32 source tile images (`grass`, `dirt`, `water`, `stone-wall`, `wood-floor`, `roof`, `door`, `tree`) packed into the tiles atlas. |
 | `Binary/Atlases/Tiles/placeholder-tiles.png` + `.xmat` | Image (generated atlas) | Generated | Pathfinder Quest contributors | MIT | Build artifact generated from `Source/Images/Tiles/placeholder-tiles/*.png` by `Tools/generate-atlases.bat` (gitignored, not committed): 256×128 atlas PNG plus Myra region XML. |
 | `Binary/Images/UI/title-banner.png` | Image | Generated | Pathfinder Quest contributors | MIT | 480×120 px placeholder title banner. Text rendered with the system Segoe UI font (no font file redistributed). |

@@ -13,6 +13,8 @@ if not defined PACKER (
 
 call :pack "Images\Tiles\placeholder-tiles" "Atlases\Tiles\placeholder-tiles" 256 128 1
 if errorlevel 1 exit /b 1
+call :pack "Images\Characters\hero" "Atlases\Characters\hero" 256 128 1
+if errorlevel 1 exit /b 1
 
 echo [generate-atlases] Done.
 exit /b 0

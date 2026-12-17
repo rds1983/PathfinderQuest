@@ -17,6 +17,9 @@ public class Game1 : Game
 	private const int WindowHeight = 1200;
 	private const int TargetUpdatesPerSecond = 60;
 	private const string FirstTownMapId = "first-town";
+	private const string HeroAtlasPath = "Atlases/Characters/hero.xmat";
+	private const int HeroStartTileX = 9;
+	private const int HeroStartTileY = 5;
 
 	private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
@@ -26,6 +29,7 @@ public class Game1 : Game
 	private Desktop _desktop;
 	private Camera2D _camera;
 	private TileMapRenderer _mapRenderer;
+	private HeroSprite _heroSprite;
 
 	public Game1()
 	{
@@ -70,6 +74,13 @@ public class Game1 : Game
 		Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", townMap.Name, townMap.Width, townMap.Height, townMap.TileSize);
 
 		_mapRenderer = new TileMapRenderer(townMap);
+
+		var heroAtlas = _assetManager.LoadTextureRegionAtlas(HeroAtlasPath);
+		_heroSprite = new HeroSprite(
+			heroAtlas,
+			new Vector2(HeroStartTileX * townMap.TileSize, HeroStartTileY * townMap.TileSize),
+			townMap.TileSize);
+
 		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
 		{
 			Position = new Vector2(townMap.Width * townMap.TileSize / 2f, townMap.Height * townMap.TileSize / 2f),
@@ -81,8 +92,8 @@ public class Game1 : Game
 			Root = new Label
 			{
 				Text = settings.Title,
-				HorizontalAlignment = HorizontalAlignment.Center,
-				VerticalAlignment = VerticalAlignment.Center
+				HorizontalAlignment = HorizontalAlignment.Left,
+				VerticalAlignment = VerticalAlignment.Top
 			}
 		};
 		Logger.Info("Myra UI initialized");
@@ -90,10 +101,55 @@ public class Game1 : Game
 
 	protected override void Update(GameTime gameTime)
 	{
-		if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+		var keyboard = Keyboard.GetState();
+		var gamePad = GamePad.GetState(PlayerIndex.One);
+
+		if (gamePad.Buttons.Back == ButtonState.Pressed || keyboard.IsKeyDown(Keys.Escape))
 			Exit();
 
+		if (TryGetRequestedFacing(keyboard, gamePad, out var facing))
+		{
+			_heroSprite.Animation.SetFacing(facing);
+			_heroSprite.Animation.SetMoving(true);
+		}
+		else
+		{
+			_heroSprite.Animation.SetMoving(false);
+		}
+
+		_heroSprite.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+
 		base.Update(gameTime);
+	}
+
+	private static bool TryGetRequestedFacing(KeyboardState keyboard, GamePadState gamePad, out FacingDirection facing)
+	{
+		if (keyboard.IsKeyDown(Keys.Up) || keyboard.IsKeyDown(Keys.W) || gamePad.DPad.Up == ButtonState.Pressed || gamePad.ThumbSticks.Left.Y > 0.5f)
+		{
+			facing = FacingDirection.Up;
+			return true;
+		}
+
+		if (keyboard.IsKeyDown(Keys.Down) || keyboard.IsKeyDown(Keys.S) || gamePad.DPad.Down == ButtonState.Pressed || gamePad.ThumbSticks.Left.Y < -0.5f)
+		{
+			facing = FacingDirection.Down;
+			return true;
+		}
+
+		if (keyboard.IsKeyDown(Keys.Left) || keyboard.IsKeyDown(Keys.A) || gamePad.DPad.Left == ButtonState.Pressed || gamePad.ThumbSticks.Left.X < -0.5f)
+		{
+			facing = FacingDirection.Left;
+			return true;
+		}
+
+		if (keyboard.IsKeyDown(Keys.Right) || keyboard.IsKeyDown(Keys.D) || gamePad.DPad.Right == ButtonState.Pressed || gamePad.ThumbSticks.Left.X > 0.5f)
+		{
+			facing = FacingDirection.Right;
+			return true;
+		}
+
+		facing = FacingDirection.Down;
+		return false;
 	}
 
 	protected override void Draw(GameTime gameTime)
@@ -102,6 +158,7 @@ public class Game1 : Game
 
 		_spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
 		_mapRenderer.Draw(_spriteBatch);
+		_heroSprite.Draw(_spriteBatch);
 		_spriteBatch.End();
 
 		_desktop.Render();

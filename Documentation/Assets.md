@@ -21,6 +21,8 @@ PathfinderQuest/Assets/
 │   └── <Category>/
 └── Source/                      # source images packed into atlases (NOT copied to output)
     └── Images/
+        ├── Characters/
+        │   └── hero/            # 12 hero frame PNGs (4 directions × idle/walk-a/walk-b)
         └── Tiles/
             └── placeholder-tiles/   # one PNG per atlas region
 ```
@@ -82,7 +84,7 @@ Sprites and UI images are packed into Myra texture-region atlases rather than lo
 
 ## Naming
 
-- Use lowercase kebab-case with no spaces and a meaningful category prefix, e.g. `hero-idle-down.png`, `goblin-warrior.png`, `town-square.ogg`, `ui-button-click.wav`.
+- Use lowercase kebab-case with no spaces and a meaningful category prefix, e.g. `hero-down-idle.png`, `goblin-warrior.png`, `town-square.ogg`, `ui-button-click.wav`.
 - Keep names stable — JSON data references assets by their `Assets/Binary`-relative path.
 
 ## Licensing & Attribution

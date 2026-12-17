@@ -10,6 +10,7 @@ public sealed record GameMap
 	public required int TileSize { get; init; }
 	public required int Width { get; init; }
 	public required int Height { get; init; }
+
 	[JsonConverter(typeof(MapTileGridJsonConverter))]
 	public required MapTile[,] Tiles { get; init; }
 

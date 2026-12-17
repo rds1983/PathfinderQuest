@@ -30,3 +30,4 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - Unit-test game rules and data loading in `PathfinderQuest.Tests/`.
 - If some software is required for the job and it's not installed, ask the developer to install it. Use only freeware software for such purposes.
 - Check `AGENTS.local.md` (gitignored) for machine-specific tool paths before asking for installation.
+- Generated texture atlases are build artifacts and must stay gitignored (currently `PathfinderQuest/Assets/Binary/Atlases/`). Never commit them; regenerate them with `Tools/generate-atlases.bat` (requires `myratexpack`) before building.
