@@ -27,6 +27,30 @@ PathfinderQuest/Assets/Binary/
 - One folder per data category: `PathfinderQuest/Assets/Json/<Category>/`.
 - Each category contains `schema.json` plus `*.json` data files. See [Data.md](Data.md).
 
+## Texture Atlases (Myra / MyraTexturePacker)
+
+Sprites and UI images are packed into Myra texture-region atlases rather than loaded as scattered standalone textures.
+
+- Generate an atlas with the local `myratexpack` tool (MyraTexturePacker):
+
+  ```
+  myratexpack <input_folder> <output_file.png> [width] [height] [padding]
+  ```
+
+  - `width`/`height` default to 256, `padding` defaults to 2 (the atlas doubles in size as needed to fit all images).
+  - Produces two files: the atlas image (`<output_file>.png`) and the region definition XML (`<output_file>.xmat`).
+  - Each input image becomes a region whose id is its filename without extension. Append `.9` to the filename for a nine-patch image, and optionally `.Nearest` / `.Linear` / `.Anisotropic` before the extension to set a per-region texture filter.
+- Store the generated `.png` and `.xmat` together (e.g., `Images/Characters/hero.xmat` + `Images/Characters/hero.png`) and keep the source images used to build them (e.g., under the atlas's source folder) so the atlas can be regenerated.
+- Load an atlas through Myra's `AssetManager` extension method `LoadTextureRegionAtlas` (in `AssetManagementBase.MyraAssetManagerExtensions`, so `using AssetManagementBase;`):
+
+  ```csharp
+  var atlas = assetManager.LoadTextureRegionAtlas("Images/Characters/hero.xmat");
+  var region = atlas["hero"];
+  ```
+
+- Individual regions can also be addressed by Myra with the `"<atlas>.xmat:<region-id>"` syntax (e.g., `MyraAssets.LoadTextureRegion("Images/Characters/hero.xmat:hero")`).
+- Build-time copying still applies to both `.png` and `.xmat` files under `Assets/Binary`.
+
 ## Formats
 
 - **Images:** PNG with alpha transparency; pixel art should avoid scaling blur (nearest-neighbor filtering).
