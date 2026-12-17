@@ -55,4 +55,21 @@ Each category folder contains `schema.json` and one JSON file per definition (JS
 - `Feats/` — `FeatDefinition`: `id`, `name`, `description`, `category` (`skill`, `general`, `ancestry`, `class`).
 - `Classes/` — `ClassDefinition`: `id`, `name`, `description`, `hitPointsPerLevel`, `keyAbilities` (choose one), `saves` (`fortitude`/`reflex`/`will` ranks), `defenseRank`, `perceptionRank`, `trainedSkillCount`, `classSkills`.
 
-Character creation rules (applying boosts/flaws, choosing skills/feats, validation) are built on these definitions in a later task.
+## Character Creation
+
+`CharacterBuilder` builds a level-1 `PathfinderCharacter` from a `CharacterBuildRequest`:
+
+- `Name`, `AncestryId`, `HeritageId`, `BackgroundId`, `ClassId`
+- `KeyAbility` (must be one of the chosen class's `keyAbilities`)
+- `FreeAncestryBoosts` (count must equal the ancestry's `freeAbilityBoosts`; distinct abilities)
+- `FreeAbilityBoosts` (exactly 4 boosts; distinct abilities)
+- `TrainedSkills` (exactly `class.trainedSkillCount` choices; distinct; must be class skills and cannot duplicate the background's trained skill)
+
+`CharacterBuilder.Validate(gameData, request)` returns all validation errors as a list; `CharacterBuilder.Create(gameData, request)` throws `CharacterValidationException` (with `Errors`) if invalid. Validation checks:
+
+- Required non-empty name; all referenced ancestry/heritage/background/class exist; heritage belongs to the chosen ancestry; the background's `skillFeatId` exists.
+- Key ability is valid for the class; boost lists have the right counts, valid abilities, and no duplicates within a list.
+- Final ability scores are computed as: base 10, then ancestry fixed boosts, ancestry flaws, free ancestry boosts, background boosts, key ability boost, and the 4 free ability boosts. No score may exceed 18 during character creation.
+- Trained skill choices are valid class skills, distinct, correct count, and not the background's trained skill.
+
+The created character starts at level 1 with the background's trained skill and skill feat plus the chosen class-trained skills.
