@@ -31,6 +31,13 @@ Example for running a single test class:
 dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 ```
 
+## Game Loop & Rendering
+
+- Window: 1900×1200, VSync enabled, resizable default off.
+- Fixed timestep: `Update` runs at 60 Hz (`IsFixedTimeStep = true`, `TargetElapsedTime = 1/60 s`), with `MaxElapsedTime` capped at 250 ms to avoid spiraling after stalls.
+- `Camera2D` (`PathfinderQuest/Rendering/`) provides world-space camera position, zoom, rotation, view matrix, and `WorldToScreen`/`ScreenToWorld` conversions.
+- `Game1.Draw` renders a small placeholder tile grid with `SpriteBatch` using the camera's view matrix (nearest-neighbor sampling) behind the Myra UI.
+
 ## Assets & UI
 
 - Binary assets live under `PathfinderQuest/Assets/Binary/` and are copied to `Assets/Binary/` next to the executable at build time.

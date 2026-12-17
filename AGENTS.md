@@ -28,3 +28,5 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - Monster diversity is a core pillar: prefer data-driven content, templates, and variants, and keep expanding the bestiary.
 - Documentation belongs in `Documentation/` (Markdown). Keep `README.md` minimal.
 - Unit-test game rules and data loading in `PathfinderQuest.Tests/`.
+- If some software is required for the job and it's not installed, ask the developer to install it. Use only freeware software for such purposes.
+- Check `AGENTS.local.md` (gitignored) for machine-specific tool paths before asking for installation.

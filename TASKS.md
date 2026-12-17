@@ -17,7 +17,7 @@ Work top to bottom unless priorities change. After a task is confirmed finished,
 
 Goal: launch the game and walk the hero around the first town.
 
-- [ ] Game window, fixed-timestep loop, 2D camera
+- [x] Game window, fixed-timestep loop, 2D camera
 - [ ] Tile-based town map loaded from JSON data
 - [ ] Hero sprite with 4-direction idle/walk animation
 - [ ] Keyboard/gamepad movement with tile/object collision
