@@ -24,7 +24,7 @@ PathfinderQuest/Assets/
         ├── Characters/
         │   └── hero/            # 12 hero frame PNGs (4 directions × idle/walk-a/walk-b)
         └── Tiles/
-            └── placeholder-tiles/   # one PNG per atlas region
+            └── placeholder-tiles/   # tile, prop, and NPC source PNGs
 ```
 
 - At runtime the XNAssets `AssetManager` is rooted at `<app>/Assets/Binary`, so asset keys are relative to that folder, e.g. `Atlases/Tiles/placeholder-tiles.xmat` or `Audio/Sfx/confirm.wav`.

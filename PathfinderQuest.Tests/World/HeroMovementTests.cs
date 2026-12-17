@@ -193,6 +193,58 @@ public sealed class HeroMovementTests
 		Assert.Throws<ArgumentOutOfRangeException>(() => hero.Update(true, (FacingDirection)99, 0.1f));
 	}
 
+	[Fact]
+	public void Update_CollidesWithSolidObject_AndAllowsNonSolidObject()
+	{
+		var blockedMap = CreateMap("...") with
+		{
+			Objects = new[]
+			{
+				new MapObject { RegionId = "crate", TileX = 1, TileY = 0, Solid = true }
+			}
+		};
+		var blockedHero = new HeroMovement(blockedMap, 0, 0);
+
+		blockedHero.Update(true, FacingDirection.Right, 0.1f);
+
+		Assert.False(blockedHero.IsMoving);
+		Assert.Equal(0, blockedHero.TileX);
+		Assert.Equal(FacingDirection.Right, blockedHero.Animation.Facing);
+
+		var passableMap = CreateMap("...") with
+		{
+			Objects = new[]
+			{
+				new MapObject { RegionId = "flower", TileX = 1, TileY = 0, Solid = false }
+			}
+		};
+		var passableHero = new HeroMovement(passableMap, 0, 0);
+
+		passableHero.Update(true, FacingDirection.Right, 0.1f);
+
+		Assert.True(passableHero.IsMoving);
+		Assert.Equal(new Vector2(16, 0), passableHero.Position);
+	}
+
+	[Fact]
+	public void Update_CollidesWithNpc()
+	{
+		var map = CreateMap("...") with
+		{
+			Npcs = new[]
+			{
+				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 1, TileY = 0, Dialogue = "Halt." }
+			}
+		};
+		var hero = new HeroMovement(map, 0, 0);
+
+		hero.Update(true, FacingDirection.Right, 0.1f);
+
+		Assert.False(hero.IsMoving);
+		Assert.Equal(0, hero.TileX);
+		Assert.Equal(FacingDirection.Right, hero.Animation.Facing);
+	}
+
 	private static GameMap CreateMap(params string[] rows)
 	{
 		var height = rows.Length;

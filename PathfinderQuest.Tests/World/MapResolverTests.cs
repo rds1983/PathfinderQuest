@@ -34,6 +34,50 @@ public sealed class MapResolverTests
 	}
 
 	[Fact]
+	public void Resolve_ResolvesObjectAndNpcRegions()
+	{
+		var map = new GameMap
+		{
+			Id = "entity-map",
+			Name = "Entity Map",
+			Tileset = "Atlases/Tiles/test.xmat",
+			TileSize = 32,
+			Width = 2,
+			Height = 2,
+			Tiles = new MapTile[,]
+			{
+				{ new MapTile("grass", false), new MapTile("grass", false) },
+				{ new MapTile("grass", false), new MapTile("grass", false) }
+			},
+			Objects = new[]
+			{
+				new MapObject { RegionId = "well", TileX = 0, TileY = 0, Solid = true }
+			},
+			Npcs = new[]
+			{
+				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 1, TileY = 0, Dialogue = "Halt." }
+			},
+			Exits = new[]
+			{
+				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 1, TargetMapId = "next", TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+		var requestedReferences = new List<string>();
+		var region = (TextureRegion)RuntimeHelpers.GetUninitializedObject(typeof(TextureRegion));
+
+		MapResolver.Resolve(map, reference =>
+		{
+			requestedReferences.Add(reference);
+			return region;
+		});
+
+		Assert.Contains("Atlases/Tiles/test.xmat:well", requestedReferences);
+		Assert.Contains("Atlases/Tiles/test.xmat:npc-guard", requestedReferences);
+		Assert.Same(region, map.Objects[0].Region);
+		Assert.Same(region, map.Npcs[0].Region);
+	}
+
+	[Fact]
 	public void Resolve_InvalidMap_Throws()
 	{
 		var map = new GameMap

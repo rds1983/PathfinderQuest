@@ -29,14 +29,19 @@ Behavior:
 ## Categories
 
 - `Config/` — game-wide settings (`GameSettings`: `title`, `maxPartySize`).
-- `Maps/` — tile maps for towns, the overworld, and dungeons (`GameMap`): `id`, `name`, `tileset` (path relative to `Assets/Binary` to a Myra `.xmat` texture atlas), `tileSize`, `width`, `height`, and `tiles` — a rectangular `MapTile[,]` (height × width; ragged JSON rows are rejected by `MapTileGridJsonConverter`). Each JSON cell is a `[regionId, solid]` pair; `MapTile` holds `RegionId` (string from JSON), `Solid` (bool from JSON), and `Region` (`TextureRegion`, populated by phase 2). `GameMap.EnsureValid()` checks dimensions and region ids.
+- `Maps/` — tile maps for towns, the overworld, and dungeons (`GameMap`): `id`, `name`, `tileset` (path relative to `Assets/Binary` to a Myra `.xmat` texture atlas), `tileSize`, `width`, `height`, and `tiles` — a rectangular `MapTile[,]` (height × width; ragged JSON rows are rejected by `MapTileGridJsonConverter`). Each JSON cell is a `[regionId, solid]` pair; `MapTile` holds `RegionId` (string from JSON), `Solid` (bool from JSON), and `Region` (`TextureRegion`, populated by phase 2). Maps may also define:
+  - `objects` — props placed on tiles (`regionId`, `tileX`, `tileY`, `solid`); solid objects block movement, non-solid ones don't (same atlas as tiles; `Region` populated by phase 2).
+  - `npcs` — town NPCs (`id`, `name`, `regionId`, `tileX`, `tileY`, `dialogue`); NPC tiles always block movement (`Region` populated by phase 2).
+  - `exits` — map exits (`id`, `label`, `tileX`, `tileY`, `targetMapId`, `targetTileX`, `targetTileY`); the exit tile must be walkable and free of solid objects/NPCs.
+
+  `GameMap.EnsureValid()` checks dimensions, region ids, entity bounds, solid-tile placement, overlaps, and unique NPC/exit ids. `GameMap.IsSolid(x, y)` combines solid tiles, solid objects, and NPCs (out-of-bounds is solid).
 
 ## Two-Phase Loading
 
 Loading is split into two phases so JSON data stays pure, serializable, and testable without a graphics device:
 
 1. **Load data** — `GameDataLoader.Load(JsonDataLoader)` loads and validates all JSON categories at once into data models (`GameData`: `Settings`, `Maps`). No runtime/graphics references are resolved yet; `MapTile` holds `RegionId` (string) and `Solid` (bool).
-2. **Resolve references** — `MapResolver.Resolve(GameMap, AssetManager)` resolves every tile in place: `mapTile.Region = assetManager.LoadTextureRegion("<tileset-atlas>:<mapTile.RegionId>")` (e.g. `Atlases/Tiles/placeholder-tiles.xmat:grass`). `TileMapRenderer` draws the map's resolved `Region`s directly and throws if any tile is unresolved. Missing atlas regions fail during resolution.
+2. **Resolve references** — `MapResolver.Resolve(GameMap, AssetManager)` resolves every tile in place: `mapTile.Region = assetManager.LoadTextureRegion("<tileset-atlas>:<mapTile.RegionId>")` (e.g. `Atlases/Tiles/placeholder-tiles.xmat:grass`), and does the same for `objects` (`MapObject.Region`) and `npcs` (`MapNpc.Region`). `TileMapRenderer` draws tiles then objects/NPCs from their resolved `Region`s directly and throws if any are unresolved. Missing atlas regions fail during resolution.
 
 ## Adding a Category
 

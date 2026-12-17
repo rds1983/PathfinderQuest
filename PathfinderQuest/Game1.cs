@@ -31,6 +31,9 @@ public class Game1 : Game
 	private TileMapRenderer _mapRenderer;
 	private HeroSprite _heroSprite;
 	private HeroMovement _heroMovement;
+	private GameMap _map;
+	private Label _statusLabel;
+	private string _title;
 
 	public Game1()
 	{
@@ -74,6 +77,8 @@ public class Game1 : Game
 		MapResolver.Resolve(townMap, _assetManager);
 		Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", townMap.Name, townMap.Width, townMap.Height, townMap.TileSize);
 
+		_map = townMap;
+		_title = settings.Title;
 		_mapRenderer = new TileMapRenderer(townMap);
 
 		var heroAtlas = _assetManager.LoadTextureRegionAtlas(HeroAtlasPath);
@@ -83,17 +88,18 @@ public class Game1 : Game
 		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
 		{
 			Position = new Vector2(townMap.Width * townMap.TileSize / 2f, townMap.Height * townMap.TileSize / 2f),
-			Zoom = 2f
+			Zoom = 2.8f
 		};
 
+		_statusLabel = new Label
+		{
+			Text = settings.Title,
+			HorizontalAlignment = HorizontalAlignment.Left,
+			VerticalAlignment = VerticalAlignment.Top
+		};
 		_desktop = new Desktop
 		{
-			Root = new Label
-			{
-				Text = settings.Title,
-				HorizontalAlignment = HorizontalAlignment.Left,
-				VerticalAlignment = VerticalAlignment.Top
-			}
+			Root = _statusLabel
 		};
 		Logger.Info("Myra UI initialized");
 	}
@@ -108,6 +114,11 @@ public class Game1 : Game
 
 		var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
 		_heroMovement.Update(hasInput, facing, (float)gameTime.ElapsedGameTime.TotalSeconds);
+
+		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
+		_statusLabel.Text = exit is null
+			? _title
+			: $"{_title} — {exit.Label} ({exit.TargetMapId})";
 
 		base.Update(gameTime);
 	}

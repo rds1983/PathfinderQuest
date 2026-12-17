@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Myra.Graphics2D.TextureAtlases;
 
 namespace PathfinderQuest.World;
 
@@ -24,6 +25,20 @@ public sealed class TileMapRenderer
 			}
 		}
 
+		foreach (var mapObject in map.Objects)
+		{
+			if (mapObject.Region is null)
+				throw new InvalidOperationException(
+					$"Map '{map.Id}' object '{mapObject.RegionId}' at ({mapObject.TileX}, {mapObject.TileY}) has no resolved region. Call MapResolver.Resolve before rendering.");
+		}
+
+		foreach (var npc in map.Npcs)
+		{
+			if (npc.Region is null)
+				throw new InvalidOperationException(
+					$"Map '{map.Id}' npc '{npc.Id}' at ({npc.TileX}, {npc.TileY}) has no resolved region. Call MapResolver.Resolve before rendering.");
+		}
+
 		_map = map;
 	}
 
@@ -34,11 +49,19 @@ public sealed class TileMapRenderer
 		for (var y = 0; y < _map.Height; y++)
 		{
 			for (var x = 0; x < _map.Width; x++)
-			{
-				var region = _map.GetTile(x, y).Region;
-				var destination = new Rectangle(x * tileSize, y * tileSize, tileSize, tileSize);
-				spriteBatch.Draw(region.Texture, destination, region.Bounds, Color.White);
-			}
+				DrawRegion(spriteBatch, _map.GetTile(x, y).Region, x, y, tileSize);
 		}
+
+		foreach (var mapObject in _map.Objects)
+			DrawRegion(spriteBatch, mapObject.Region, mapObject.TileX, mapObject.TileY, tileSize);
+
+		foreach (var npc in _map.Npcs)
+			DrawRegion(spriteBatch, npc.Region, npc.TileX, npc.TileY, tileSize);
+	}
+
+	private static void DrawRegion(SpriteBatch spriteBatch, TextureRegion region, int tileX, int tileY, int tileSize)
+	{
+		var destination = new Rectangle(tileX * tileSize, tileY * tileSize, tileSize, tileSize);
+		spriteBatch.Draw(region.Texture, destination, region.Bounds, Color.White);
 	}
 }

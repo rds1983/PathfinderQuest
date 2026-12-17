@@ -21,7 +21,7 @@ Goal: launch the game and walk the hero around the first town.
 - [x] Tile-based town map loaded from JSON data
 - [x] Hero sprite with 4-direction idle/walk animation
 - [x] Keyboard/gamepad movement with tile/object collision
-- [ ] First town layout: buildings, props, NPCs, exits, boundaries
+- [x] First town layout: buildings, props, NPCs, exits, boundaries
 - [ ] Final Milestone 1 check: review movement/collision test coverage and build/run docs
 
 ## Milestone 2 — Pathfinder Character Creation & Party

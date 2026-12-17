@@ -45,6 +45,21 @@ public sealed class GameMapTests
 		Assert.True(town.IsSolid(0, 0));
 		Assert.False(town.IsSolid(1, 5));
 
+		Assert.Equal(5, town.Objects.Length);
+		Assert.Equal(4, town.Npcs.Length);
+		var exit = Assert.Single(town.Exits);
+		Assert.Equal("south-road", exit.Id);
+		Assert.Equal("South Road", exit.Label);
+		Assert.Equal(9, exit.TileX);
+		Assert.Equal(11, exit.TileY);
+		Assert.Equal("overworld", exit.TargetMapId);
+		Assert.Equal("well", town.GetObjectAt(8, 6).RegionId);
+		Assert.True(town.IsSolid(8, 6));
+		Assert.Equal("guard", town.GetNpcAt(8, 10).Id);
+		Assert.True(town.IsSolid(8, 10));
+		Assert.False(town.IsSolid(9, 11));
+		Assert.Null(town.GetNpcAt(0, 0));
+
 		town.EnsureValid();
 	}
 
@@ -187,6 +202,123 @@ public sealed class GameMapTests
 
 		var ex = Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<GameMap>(json, CaseInsensitiveJson));
 		Assert.Contains("column", ex.Message);
+	}
+
+	[Fact]
+	public void IsSolid_IncludesSolidObjectsAndNpcs_ButNotNonSolidObjects()
+	{
+		var map = CreateOpenMap() with
+		{
+			Objects = new[]
+			{
+				new MapObject { RegionId = "crate", TileX = 1, TileY = 0, Solid = true },
+				new MapObject { RegionId = "flower", TileX = 1, TileY = 1, Solid = false }
+			},
+			Npcs = new[]
+			{
+				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 2, TileY = 0, Dialogue = "Halt." }
+			},
+			Exits = new[]
+			{
+				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 2, TargetMapId = "next", TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+
+		map.EnsureValid();
+
+		Assert.True(map.IsSolid(1, 0));
+		Assert.False(map.IsSolid(1, 1));
+		Assert.True(map.IsSolid(2, 0));
+		Assert.False(map.IsSolid(0, 2));
+		Assert.Equal("crate", map.GetObjectAt(1, 0).RegionId);
+		Assert.Equal("guard", map.GetNpcAt(2, 0).Id);
+		Assert.Equal("gate", map.GetExitAt(0, 2).Id);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsEntityOutOfBounds()
+	{
+		var map = CreateOpenMap() with
+		{
+			Objects = new[]
+			{
+				new MapObject { RegionId = "crate", TileX = 3, TileY = 0, Solid = true }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("out of bounds", ex.Message);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsOverlappingEntities()
+	{
+		var map = CreateOpenMap() with
+		{
+			Objects = new[]
+			{
+				new MapObject { RegionId = "crate", TileX = 1, TileY = 1, Solid = true }
+			},
+			Npcs = new[]
+			{
+				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 1, TileY = 1, Dialogue = "Halt." }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("overlaps", ex.Message);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsExitOnSolidTile()
+	{
+		var map = CreateValidMap() with
+		{
+			Exits = new[]
+			{
+				new MapExit { Id = "bad", Label = "Bad", TileX = 1, TileY = 0, TargetMapId = "next", TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("placed on a solid tile", ex.Message);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsDuplicateNpcId()
+	{
+		var map = CreateOpenMap() with
+		{
+			Npcs = new[]
+			{
+				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 0, TileY = 0, Dialogue = "Halt." },
+				new MapNpc { Id = "guard", Name = "Guard Two", RegionId = "npc-guard", TileX = 1, TileY = 0, Dialogue = "Halt." }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("duplicate id", ex.Message);
+	}
+
+	private static GameMap CreateOpenMap()
+	{
+		var tiles = new MapTile[3, 3];
+		for (var y = 0; y < 3; y++)
+		{
+			for (var x = 0; x < 3; x++)
+				tiles[y, x] = new MapTile("grass", false);
+		}
+
+		return new GameMap
+		{
+			Id = "open-map",
+			Name = "Open Map",
+			Tileset = "Atlases/Tiles/test.xmat",
+			TileSize = 32,
+			Width = 3,
+			Height = 3,
+			Tiles = tiles
+		};
 	}
 
 	private static GameMap CreateValidMap()

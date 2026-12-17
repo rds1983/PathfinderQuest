@@ -29,5 +29,11 @@ public static class MapResolver
 				mapTile.Region = resolveRegion(reference);
 			}
 		}
+
+		foreach (var mapObject in map.Objects)
+			mapObject.Region = resolveRegion($"{map.Tileset}:{mapObject.RegionId}");
+
+		foreach (var npc in map.Npcs)
+			npc.Region = resolveRegion($"{map.Tileset}:{npc.RegionId}");
 	}
 }
