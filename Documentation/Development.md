@@ -31,6 +31,10 @@ Example for running a single test class:
 dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 ```
 
+## Logging
+
+NLog is configured in `PathfinderQuest/NLog.config` (copied to the output directory at build time). Logs go to the console (`Info` and above) and to `logs/PathfinderQuest.log` next to the executable (`Trace` and above), with size-based archiving.
+
 ## Projects
 
 - `PathfinderQuest/` — MonoGame desktop game (DesktopGL, `net10.0`)
