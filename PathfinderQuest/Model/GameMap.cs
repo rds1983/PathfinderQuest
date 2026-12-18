@@ -178,6 +178,10 @@ public sealed record GameMap
 				errors.Add($"npc '{npc.Id}' has an empty region id.");
 			if (string.IsNullOrWhiteSpace(npc.Dialogue))
 				errors.Add($"npc '{npc.Id}' has empty dialogue.");
+			if (npc.Service == NpcService.Shop && (npc.Shop is null || string.IsNullOrWhiteSpace(npc.Shop.Id)))
+				errors.Add($"npc '{npc.Id}' has shop service but no shop id.");
+			if (npc.Shop is not null && string.IsNullOrWhiteSpace(npc.Shop.Id))
+				errors.Add($"npc '{npc.Id}' has an empty shop id.");
 
 			if (!IsInside(npc.TileX, npc.TileY))
 			{

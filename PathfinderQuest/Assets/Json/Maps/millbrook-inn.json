@@ -20,7 +20,7 @@
 		{"regionId": "lamp", "tileX": 6, "tileY": 1, "solid": true}
 	],
 	"npcs": [
-		{"id": "millbrook-innkeeper", "name": "Innkeeper Tessa", "regionId": "npc-villager", "tileX": 4, "tileY": 2, "dialogue": "Pull up a chair! The Copper Kettle has warm beds and hotter stew."}
+		{"id": "millbrook-innkeeper", "name": "Innkeeper Tessa", "regionId": "npc-villager", "tileX": 4, "tileY": 2, "dialogue": "Pull up a chair! The Copper Kettle has warm beds and hotter stew.", "service": "inn"}
 	],
 	"exits": [
 		{"id": "exit", "label": "Exit to Millbrook", "tileX": 4, "tileY": 6, "targetMapId": "millbrook", "targetTileX": 4, "targetTileY": 4}

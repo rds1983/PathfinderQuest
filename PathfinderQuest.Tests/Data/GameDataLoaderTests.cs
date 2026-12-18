@@ -41,13 +41,21 @@ public sealed class GameDataLoaderTests
 		Assert.Empty(overworld.Exits);
 		Assert.Equal(5, overworld.Enemies.Length);
 		Assert.Equal(5, data.Encounters.Count);
+		Assert.Equal(2, data.Shops.Count);
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
 		Assert.Equal("Hungry Wolves", wolves.Name);
 		Assert.Equal(DangerLevel.Moderate, wolves.Danger);
 		Assert.Equal(Skill.Nature, wolves.LoreSkill);
 		Assert.Equal(2, wolves.Enemies.Length);
 
-		MapResolver.ResolveLinks(data.Maps, data.Encounters);
+		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops);
+		var breeShop = data.Shops.Single(s => s.Id == "bree-goods");
+		var breeNpc = town.GetNpcAt(12, 9);
+		Assert.NotNull(breeNpc);
+		Assert.Equal(NpcService.Shop, breeNpc.Service);
+		Assert.Same(breeShop, breeNpc.Shop);
+		var millbrookInn = data.Maps.Single(m => m.Id == "millbrook-inn");
+		Assert.Equal(NpcService.Inn, millbrookInn.Npcs[0].Service);
 		var shrineTrigger = overworld.GetTriggerAt(3, 5);
 		Assert.NotNull(shrineTrigger);
 		Assert.Same(data.Encounters.Single(e => e.Id == "shrine-sentinel"), shrineTrigger.Encounter);

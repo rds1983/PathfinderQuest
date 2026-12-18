@@ -55,6 +55,8 @@ public class Game1 : Game
 	private (int X, int Y) _lastProcessedTile;
 	private EncounterScreen _encounterScreen;
 	private bool _encounterDismissWasPressed;
+	private Widget _serviceScreen;
+	private bool _serviceDismissWasPressed;
 	private MapEnemyController _enemyController;
 	private MapEnemyActor _hoveredEnemy;
 	private Label _enemyTooltipAnchor;
@@ -102,7 +104,7 @@ public class Game1 : Game
 		Stylesheet.Current = _assetManager.LoadStylesheet("UI/styles.xmms");
 
 		// Phase 2: resolve references to runtime assets.
-		MapResolver.Resolve(gameData.Maps, gameData.Encounters, _assetManager);
+		MapResolver.Resolve(gameData.Maps, gameData.Encounters, gameData.Shops, _assetManager);
 		foreach (var map in gameData.Maps)
 			Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", map.Name, map.Width, map.Height, map.TileSize);
 
@@ -313,6 +315,24 @@ public class Game1 : Game
 
 		_encounterDismissWasPressed = encounterDismissPressed;
 
+		if (_serviceScreen is not null)
+		{
+			if (encounterDismissPressed && !_serviceDismissWasPressed)
+			{
+				if (escapePressed)
+					_suppressExitUntilEscapeReleased = true;
+				CloseServiceScreen();
+			}
+
+			_serviceDismissWasPressed = encounterDismissPressed;
+			_partyKeyWasPressed = partyKeyPressed;
+			_escapeWasPressed = escapePressed;
+			base.Update(gameTime);
+			return;
+		}
+
+		_serviceDismissWasPressed = encounterDismissPressed;
+
 		if (_partyScreen is not null)
 		{
 			var closePressed = (partyKeyPressed && !_partyKeyWasPressed) ||
@@ -377,7 +397,7 @@ public class Game1 : Game
 			_messageTimeRemaining = Math.Max(0f, _messageTimeRemaining - deltaSeconds);
 
 		UpdateStatusLabel();
-		if (_encounterScreen is null && _partyScreen is null)
+		if (_encounterScreen is null && _partyScreen is null && _serviceScreen is null)
 		{
 			_enemyController.Update(_heroMovement.TileX, _heroMovement.TileY, deltaSeconds);
 			var contactingEnemy = _enemyController.GetActorAt(_heroMovement.TileX, _heroMovement.TileY);
@@ -510,6 +530,18 @@ public class Game1 : Game
 
 		if (string.IsNullOrWhiteSpace(npc.CompanionId))
 		{
+			if (npc.Service == NpcService.Inn)
+			{
+				OpenInnScreen(npc);
+				return;
+			}
+
+			if (npc.Service == NpcService.Shop && npc.Shop is not null)
+			{
+				OpenShopScreen(npc);
+				return;
+			}
+
 			ShowMessage($"{npc.Name}: {npc.Dialogue}");
 			return;
 		}
@@ -546,6 +578,43 @@ public class Game1 : Game
 				_party.Members.Count,
 				_party.MaxSize);
 		}
+	}
+
+	private void OpenInnScreen(MapNpc npc)
+	{
+		ClearEnemyHover();
+		var screen = new InnScreen(npc.Name, npc.Dialogue);
+		screen.RestRequested += () =>
+		{
+			CloseServiceScreen();
+			ShowMessage($"You rest at {npc.Name}'s inn. The party wakes fully refreshed.");
+			Logger.Info("Rested at inn '{0}' on map '{1}'", npc.Name, _map.Id);
+		};
+		screen.LeaveRequested += CloseServiceScreen;
+		_serviceScreen = screen;
+		_serviceDismissWasPressed = true;
+		_desktop.Root = screen;
+	}
+
+	private void OpenShopScreen(MapNpc npc)
+	{
+		ClearEnemyHover();
+		var screen = new ShopScreen(npc.Shop);
+		screen.LeaveRequested += CloseServiceScreen;
+		_serviceScreen = screen;
+		_serviceDismissWasPressed = true;
+		_desktop.Root = screen;
+		Logger.Info("Opened shop '{0}' at npc '{1}' on map '{2}'", npc.Shop.Id, npc.Id, _map.Id);
+	}
+
+	private void CloseServiceScreen()
+	{
+		if (_serviceScreen is null)
+			return;
+
+		_serviceScreen = null;
+		_desktop.Root = _statusLabel;
+		UpdateStatusLabel();
 	}
 
 	private void OpenPartyScreen()

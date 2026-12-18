@@ -113,6 +113,14 @@
 					"companionId": {
 						"type": "string",
 						"minLength": 1
+					},
+					"service": {
+						"type": "string",
+						"enum": ["inn", "shop"]
+					},
+					"shopId": {
+						"type": "string",
+						"minLength": 1
 					}
 				},
 				"required": ["id", "name", "regionId", "tileX", "tileY", "dialogue"],

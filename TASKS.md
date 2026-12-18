@@ -49,7 +49,7 @@ Goal: launch the game and walk the hero around the first town.
 - [x] Overworld location icons: towns/locations entered by standing + E, leaving returns to the icon, HUD hint
 - [~] Multiple towns and cities with enterable interiors
   - [x] Additional town/city maps and building interiors (Millbrook with four interiors and town NPCs)
-  - [ ] Shops and inns with service UI
+  - [x] Shops and inns with service UI
   - [ ] Town-specific services and additional flavor
 - [ ] Dungeons
   - [ ] Dungeon map layouts (rooms, corridors, dead ends, doors)

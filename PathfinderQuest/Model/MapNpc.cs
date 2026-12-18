@@ -12,6 +12,11 @@ public sealed class MapNpc
 	public required int TileY { get; init; }
 	public required string Dialogue { get; init; }
 	public string CompanionId { get; init; } = string.Empty;
+	public NpcService Service { get; init; } = NpcService.None;
+
+	[JsonPropertyName("shopId")]
+	[JsonConverter(typeof(ShopReferenceJsonConverter))]
+	public ShopDefinition Shop { get; set; }
 
 	[JsonIgnore]
 	public TextureRegion Region { get; set; }

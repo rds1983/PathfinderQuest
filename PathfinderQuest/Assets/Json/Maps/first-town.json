@@ -30,7 +30,7 @@
 	"npcs": [
 		{"id": "villager", "name": "Mira the Villager", "regionId": "npc-villager", "tileX": 5, "tileY": 7, "dialogue": "Fresh air from the fields today, isn't it?"},
 		{"id": "guard", "name": "Gate Guard Tomas", "regionId": "npc-guard", "tileX": 8, "tileY": 10, "dialogue": "The south road leads out of town. Stay safe out there."},
-		{"id": "merchant", "name": "Merchant Bree", "regionId": "npc-merchant", "tileX": 12, "tileY": 9, "dialogue": "Welcome! My wares will be on display soon."},
+		{"id": "merchant", "name": "Merchant Bree", "regionId": "npc-merchant", "tileX": 12, "tileY": 9, "dialogue": "Welcome! My wares will be on display soon.", "service": "shop", "shopId": "bree-goods"},
 		{"id": "elder", "name": "Elder Marlow", "regionId": "npc-elder", "tileX": 10, "tileY": 6, "dialogue": "First Town has stood for a century. Rest at the inn if you need it."},
 		{"id": "brann", "name": "Brann Ironfoot", "regionId": "npc-guard", "tileX": 8, "tileY": 4, "dialogue": "A dwarf's axe is yours if you'll have me at your side.", "companionId": "brann-ironfoot"},
 		{"id": "pip", "name": "Pip Quickfingers", "regionId": "npc-merchant", "tileX": 12, "tileY": 8, "dialogue": "You look like you could use someone who knows their way around a locked door!", "companionId": "pip-quickfingers"},

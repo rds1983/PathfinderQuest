@@ -120,6 +120,40 @@ public sealed class MapResolverTests
 	}
 
 	[Fact]
+	public void ResolveLinks_ResolvesShopReferences()
+	{
+		var town = CreateMap() with
+		{
+			Id = "town",
+			Npcs = new[]
+			{
+				new MapNpc { Id = "merchant", Name = "Merchant", RegionId = "npc-merchant", TileX = 0, TileY = 0, Dialogue = "Wares!", Service = NpcService.Shop, Shop = new ShopDefinition { Id = "goods" } }
+			}
+		};
+		var shop = new ShopDefinition { Id = "goods" };
+
+		MapResolver.ResolveLinks(new[] { town }, Array.Empty<EncounterDefinition>(), new[] { shop });
+
+		Assert.Same(shop, town.Npcs[0].Shop);
+	}
+
+	[Fact]
+	public void ResolveLinks_UnknownShop_Throws()
+	{
+		var town = CreateMap() with
+		{
+			Id = "town",
+			Npcs = new[]
+			{
+				new MapNpc { Id = "merchant", Name = "Merchant", RegionId = "npc-merchant", TileX = 0, TileY = 0, Dialogue = "Wares!", Service = NpcService.Shop, Shop = new ShopDefinition { Id = "missing" } }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => MapResolver.ResolveLinks(new[] { town }, Array.Empty<EncounterDefinition>(), Array.Empty<ShopDefinition>()));
+		Assert.Contains("unknown shop 'missing'", ex.Message);
+	}
+
+	[Fact]
 	public void Resolve_ResolvesLocationRegionsAndLinks()
 	{
 		var map = CreateMap() with

@@ -361,7 +361,7 @@ public sealed class GameMapTests
 				starts[map.Id] = (4, 5);
 		}
 
-		MapResolver.ResolveLinks(maps, LoadEncounters());
+		MapResolver.ResolveLinks(maps, LoadEncounters(), LoadShops());
 		MapLinkValidator.Validate(maps);
 
 		foreach (var map in maps)
@@ -401,7 +401,7 @@ public sealed class GameMapTests
 	{
 		var maps = LoadMaps();
 		var encounters = LoadEncounters();
-		MapResolver.ResolveLinks(maps, encounters);
+		MapResolver.ResolveLinks(maps, encounters, LoadShops());
 
 		var overworld = maps.Single(map => map.Id == "overworld");
 		Assert.Equal(3, overworld.PointsOfInterest.Length);
@@ -510,6 +510,12 @@ public sealed class GameMapTests
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		return loader.LoadCategory<EncounterDefinition>("Encounters");
+	}
+
+	private static IReadOnlyList<ShopDefinition> LoadShops()
+	{
+		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		return loader.LoadCategory<ShopDefinition>("Shops");
 	}
 
 	[Fact]

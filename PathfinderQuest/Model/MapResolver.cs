@@ -15,16 +15,22 @@ public static class MapResolver
 
 	public static void Resolve(IReadOnlyList<GameMap> maps, AssetManager assetManager)
 	{
-		Resolve(maps, Array.Empty<EncounterDefinition>(), assetManager);
+		Resolve(maps, Array.Empty<EncounterDefinition>(), Array.Empty<ShopDefinition>(), assetManager);
 	}
 
 	public static void Resolve(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, AssetManager assetManager)
 	{
+		Resolve(maps, encounters, Array.Empty<ShopDefinition>(), assetManager);
+	}
+
+	public static void Resolve(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, IReadOnlyList<ShopDefinition> shops, AssetManager assetManager)
+	{
 		ArgumentNullException.ThrowIfNull(maps);
 		ArgumentNullException.ThrowIfNull(encounters);
+		ArgumentNullException.ThrowIfNull(shops);
 		ArgumentNullException.ThrowIfNull(assetManager);
 
-		ResolveLinks(maps, encounters);
+		ResolveLinks(maps, encounters, shops);
 		MapLinkValidator.Validate(maps);
 		foreach (var map in maps)
 			Resolve(map, assetManager);
@@ -32,13 +38,19 @@ public static class MapResolver
 
 	public static void ResolveLinks(IReadOnlyList<GameMap> maps)
 	{
-		ResolveLinks(maps, Array.Empty<EncounterDefinition>());
+		ResolveLinks(maps, Array.Empty<EncounterDefinition>(), Array.Empty<ShopDefinition>());
 	}
 
 	public static void ResolveLinks(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters)
 	{
+		ResolveLinks(maps, encounters, Array.Empty<ShopDefinition>());
+	}
+
+	public static void ResolveLinks(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, IReadOnlyList<ShopDefinition> shops)
+	{
 		ArgumentNullException.ThrowIfNull(maps);
 		ArgumentNullException.ThrowIfNull(encounters);
+		ArgumentNullException.ThrowIfNull(shops);
 
 		var mapsById = new Dictionary<string, GameMap>(StringComparer.Ordinal);
 		foreach (var map in maps)
@@ -47,6 +59,10 @@ public static class MapResolver
 		var encountersById = new Dictionary<string, EncounterDefinition>(StringComparer.Ordinal);
 		foreach (var encounter in encounters)
 			encountersById[encounter.Id] = encounter;
+
+		var shopsById = new Dictionary<string, ShopDefinition>(StringComparer.Ordinal);
+		foreach (var shop in shops)
+			shopsById[shop.Id] = shop;
 
 		foreach (var map in maps)
 		{
@@ -65,6 +81,12 @@ public static class MapResolver
 
 			foreach (var enemy in map.Enemies)
 				enemy.Encounter = ResolveEncounter(map, "enemy", enemy.Id, enemy.Encounter, encountersById);
+
+			foreach (var npc in map.Npcs)
+			{
+				if (npc.Shop is not null)
+					npc.Shop = ResolveShop(map, npc.Id, npc.Shop, shopsById);
+			}
 		}
 	}
 
@@ -88,6 +110,17 @@ public static class MapResolver
 			throw new InvalidDataException($"Map '{sourceMap.Id}' {linkKind} '{linkId}' references unknown encounter '{reference.Id}'.");
 
 		return encounter;
+	}
+
+	private static ShopDefinition ResolveShop(GameMap sourceMap, string npcId, ShopDefinition reference, IReadOnlyDictionary<string, ShopDefinition> byId)
+	{
+		if (reference is null || string.IsNullOrWhiteSpace(reference.Id))
+			throw new InvalidDataException($"Map '{sourceMap.Id}' npc '{npcId}' has an empty shop id.");
+
+		if (!byId.TryGetValue(reference.Id, out var shop))
+			throw new InvalidDataException($"Map '{sourceMap.Id}' npc '{npcId}' references unknown shop '{reference.Id}'.");
+
+		return shop;
 	}
 
 	public static void Resolve(GameMap map, Func<string, TextureRegion> resolveRegion)
