@@ -1,0 +1,12 @@
+{
+	"id": "skirmisher",
+	"name": "Skirmisher",
+	"description": "Presses the weakest foe and flees when badly wounded.",
+	"targeting": "lowestHitPoints",
+	"preferredRangeTiles": 1,
+	"retreatBelowHitPointPercent": 30,
+	"basicAttackWeight": 10,
+	"abilityWeights": [
+		{ "abilityId": "demoralize", "weight": 15 }
+	]
+}

@@ -65,7 +65,7 @@ Goal: launch the game and walk the hero around the first town.
 
 - [x] Combat engine core: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
 - [x] Combat abilities, spells, and consumables loaded from JSON data
-- [ ] Enemy AI profiles and action selection
+- [x] Enemy AI profiles and action selection
 - [ ] Combat UI (Myra): turn order, action bar, target selection, combat log
 - [ ] XP, leveling, and feat/spell selection
 - [ ] Victory/defeat, rewards, retreat, and party defeat handling

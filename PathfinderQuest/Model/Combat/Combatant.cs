@@ -31,6 +31,7 @@ public sealed class Combatant
 	public int SpellSaveDC { get; init; } = 10;
 	public IReadOnlyList<CombatAttack> Attacks { get; init; } = Array.Empty<CombatAttack>();
 	public IReadOnlyList<CombatAbilityDefinition> Abilities { get; init; } = Array.Empty<CombatAbilityDefinition>();
+	public EnemyAiProfileDefinition AiProfile { get; init; }
 	public int X { get; set; }
 	public int Y { get; set; }
 	public int Initiative { get; internal set; }

@@ -12,6 +12,7 @@ public sealed record GameData
 	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
 	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
 	public required IReadOnlyList<CombatAbilityDefinition> Abilities { get; init; }
+	public required IReadOnlyList<EnemyAiProfileDefinition> AiProfiles { get; init; }
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
 	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
@@ -41,6 +42,7 @@ public static class GameDataLoader
 		var feats = loader.LoadCategory<FeatDefinition>("Feats");
 		var classes = loader.LoadCategory<ClassDefinition>("Classes");
 		var abilities = loader.LoadCategory<CombatAbilityDefinition>("Abilities");
+		var aiProfiles = loader.LoadCategory<EnemyAiProfileDefinition>("AiProfiles");
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
 		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
@@ -65,6 +67,19 @@ public static class GameDataLoader
 			if (!abilityIds.Add(ability.Id))
 				throw new InvalidDataException($"Duplicate combat ability id '{ability.Id}'.");
 			abilitiesById[ability.Id] = ability;
+		}
+
+		var aiProfileIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var profile in aiProfiles)
+		{
+			profile.EnsureValid();
+			if (!aiProfileIds.Add(profile.Id))
+				throw new InvalidDataException($"Duplicate enemy AI profile id '{profile.Id}'.");
+			foreach (var abilityWeight in profile.AbilityWeights)
+			{
+				if (!abilitiesById.ContainsKey(abilityWeight.AbilityId))
+					throw new InvalidDataException($"Enemy AI profile '{profile.Id}' references unknown ability '{abilityWeight.AbilityId}'.");
+			}
 		}
 
 		foreach (var characterClass in classes)
@@ -128,6 +143,7 @@ public static class GameDataLoader
 			Feats = feats,
 			Classes = classes,
 			Abilities = abilities,
+			AiProfiles = aiProfiles,
 			Skills = skills,
 			Companions = companions,
 			Encounters = encounters,

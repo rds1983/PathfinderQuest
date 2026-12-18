@@ -135,3 +135,16 @@ Definitions live in `Assets/Json/Abilities/` (`CombatAbilityDefinition`, see [Da
 `CombatEngine.TryUseAbility(target, ability)` requires the active combatant to have the ability in its `Abilities` list, spends its action cost, and rejects invalid targets (wrong team/self, out of range, dead, or already in a finished combat). `Combatant.FromCharacter` copies the character's class abilities into the combatant.
 
 Consumables are items with `kind: "consumable"` and an `abilityId` pointing at a `CombatAbilityDefinition`. `CombatEngine.TryUseConsumable(target, item, inventory)` validates the action cost and target, removes one item from the shared `Inventory`, spends the ability's action cost, and resolves its effect (for example, a Healing Potion heals an adjacent ally for `1d8+2`).
+
+## Enemy AI Profiles and Action Selection
+
+Enemy combatants use data-driven `EnemyAiProfileDefinition`s from `Assets/Json/AiProfiles/` (see [Data.md](Data.md)), assigned via `Combatant.AiProfile`. `EnemyAi.TakeTurn(engine)` (also exposed as `CombatEngine.RunAiTurn()`) runs the active enemy's turn until it runs out of actions or has no useful action; `EnemyAi.TakeTurn(engine, combatant, profile)` can run a specific profile.
+
+A profile controls action selection:
+
+- `targeting` chooses the primary opposing target: `nearest`, `lowestHitPoints`, or `lowestArmorClass` (ties broken deterministically by distance, HP, and id).
+- `basicAttackWeight` scores basic strikes from the combatant's `Attacks`; `abilityWeights` scores known, non-consumable abilities by `abilityId`. The AI picks the highest weight action it can currently afford and reach; ties prefer lower action cost and then a stable key. After each action it reselects using remaining actions, so weighted abilities compete with follow-up basic attacks and the multi-attack penalty.
+- Enemy-targeted abilities use the profile's primary target. `ally` healing abilities target the most wounded living ally (including self, by HP percentage) only when someone is wounded; other ally/self abilities target the caster.
+- When no action is in range, the AI spends an action moving toward the primary target and tries to stop at `preferredRangeTiles` (capped by its maximum offensive range), choosing a reachable cell via `CombatEngine.GetReachableCells`.
+- If `retreatBelowHitPointPercent` is reached (current HP percentage at or below the threshold), the AI prioritizes moving away from all living enemies to the safest reachable cell before falling back to an in-range action or stopping instead of approaching.
+- Profiles are validated at load time for valid enums, ranges, weights, duplicate ability ids, at least one action source, and references to loaded `Abilities/` definitions.

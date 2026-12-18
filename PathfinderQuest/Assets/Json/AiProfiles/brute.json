@@ -1,0 +1,13 @@
+{
+	"id": "brute",
+	"name": "Brute",
+	"description": "Closes on the nearest foe and crushes it with heavy strikes.",
+	"targeting": "nearest",
+	"preferredRangeTiles": 1,
+	"retreatBelowHitPointPercent": 0,
+	"basicAttackWeight": 10,
+	"abilityWeights": [
+		{ "abilityId": "power-strike", "weight": 30 },
+		{ "abilityId": "demoralize", "weight": 5 }
+	]
+}

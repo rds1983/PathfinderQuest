@@ -1,0 +1,14 @@
+{
+	"id": "caster",
+	"name": "Caster",
+	"description": "Keeps a distance, targets lightly armored foes, and uses spells and healing.",
+	"targeting": "lowestArmorClass",
+	"preferredRangeTiles": 4,
+	"retreatBelowHitPointPercent": 25,
+	"basicAttackWeight": 2,
+	"abilityWeights": [
+		{ "abilityId": "fire-bolt", "weight": 20 },
+		{ "abilityId": "burning-hands", "weight": 15 },
+		{ "abilityId": "heal", "weight": 25 }
+	]
+}

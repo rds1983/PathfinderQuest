@@ -17,6 +17,7 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(150, data.Settings.StartingGold);
 		Assert.Equal(14, data.Items.Count);
 		Assert.Equal(6, data.Abilities.Count);
+		Assert.Equal(3, data.AiProfiles.Count);
 		Assert.Equal(12, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
@@ -162,6 +163,10 @@ public sealed class GameDataLoaderTests
 		var healingPotion = data.Items.Single(item => item.Id == "healing-potion");
 		Assert.Equal(ItemKind.Consumable, healingPotion.Kind);
 		Assert.Same(data.Abilities.Single(a => a.Id == "healing-potion"), healingPotion.Ability);
+		var casterProfile = data.AiProfiles.Single(profile => profile.Id == "caster");
+		Assert.Equal(EnemyAiTargeting.LowestArmorClass, casterProfile.Targeting);
+		Assert.Equal(4, casterProfile.PreferredRangeTiles);
+		Assert.Equal(3, casterProfile.AbilityWeights.Length);
 
 		var monk = data.Classes.Single(c => c.Id == "monk");
 		Assert.Equal("Monk", monk.Name);

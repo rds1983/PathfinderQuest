@@ -226,11 +226,51 @@ public sealed class CombatEngine
 		return baseModifier - statusPenalty;
 	}
 
+	public bool RunAiTurn()
+	{
+		return EnemyAi.TakeTurn(this);
+	}
+
+	public IReadOnlyList<(int X, int Y)> GetReachableCells(Combatant combatant)
+	{
+		ArgumentNullException.ThrowIfNull(combatant);
+		var results = new List<(int X, int Y)>();
+		if (!combatant.IsAlive)
+			return results;
+
+		var visited = new bool[GridWidth, GridHeight];
+		var queue = new Queue<(int X, int Y, int Distance)>();
+		queue.Enqueue((combatant.X, combatant.Y, 0));
+		visited[combatant.X, combatant.Y] = true;
+
+		while (queue.Count > 0)
+		{
+			var (x, y, distance) = queue.Dequeue();
+			if (distance >= combatant.StrideTiles)
+				continue;
+
+			foreach (var (dx, dy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+			{
+				var nextX = x + dx;
+				var nextY = y + dy;
+				if (nextX < 0 || nextY < 0 || nextX >= GridWidth || nextY >= GridHeight || visited[nextX, nextY])
+					continue;
+				if (IsOccupied(nextX, nextY, combatant))
+					continue;
+
+				visited[nextX, nextY] = true;
+				results.Add((nextX, nextY));
+				queue.Enqueue((nextX, nextY, distance + 1));
+			}
+		}
+
+		return results;
+	}
+
 	public bool EndTurn()
 	{
 		if (IsOver)
 			return false;
-
 		var active = ActiveCombatant;
 		if (active is not null)
 		{
