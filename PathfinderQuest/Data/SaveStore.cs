@@ -1,15 +1,14 @@
+using System.Globalization;
 using System.Text.Json;
 using PathfinderQuest.Model;
 
 namespace PathfinderQuest.Data;
 
-public sealed class SaveSlotStore
+public sealed class SaveStore
 {
-	public const int SlotCount = 10;
-
 	private readonly string _directory;
 
-	public SaveSlotStore(string directory)
+	public SaveStore(string directory)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(directory);
 		_directory = Path.GetFullPath(directory);
@@ -17,42 +16,55 @@ public sealed class SaveSlotStore
 
 	public string DirectoryPath => _directory;
 
-	public bool IsUsed(int slot)
+	public IReadOnlyList<string> ListSaveNames()
 	{
-		ValidateSlot(slot);
-		return File.Exists(GetSlotPath(slot));
+		if (!Directory.Exists(_directory))
+			return Array.Empty<string>();
+
+		return Directory.EnumerateFiles(_directory, "*.json")
+			.Select(path => Path.GetFileNameWithoutExtension(path))
+			.OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+			.ToArray();
 	}
 
-	public PathfinderCharacter Load(int slot, GameData data)
+	public bool Exists(string name)
 	{
-		return LoadData(slot, data).Character;
+		ValidateName(name);
+		return File.Exists(GetSavePath(name));
 	}
 
-	public SaveSlotData LoadData(int slot, GameData data)
+	public PathfinderCharacter Load(string name, GameData data)
+	{
+		return LoadData(name, data).Character;
+	}
+
+	public SaveData LoadData(string name, GameData data)
 	{
 		ArgumentNullException.ThrowIfNull(data);
-		ValidateSlot(slot);
-		var path = GetSlotPath(slot);
+		ValidateName(name);
+		var path = GetSavePath(name);
 		if (!File.Exists(path))
-			throw new FileNotFoundException($"Save slot {slot} is empty.", path);
+			throw new FileNotFoundException($"Save '{name}' does not exist.", path);
 
 		var json = File.ReadAllText(path);
 		using var document = JsonDocument.Parse(json);
 		var root = document.RootElement;
 		if (root.ValueKind != JsonValueKind.Object)
-			throw new JsonException("Save slot root must be an object.");
+			throw new JsonException("Save file root must be an object.");
 
 		if (!TryGetProperty(root, "character", out var wrappedCharacter))
 		{
 			var legacyCharacter = ReadCharacter(root, data);
-			return new SaveSlotData
+			return new SaveData
 			{
 				Character = legacyCharacter,
+				SavedAt = File.GetLastWriteTimeUtc(path),
 				Gold = data.Settings.StartingGold
 			};
 		}
 
 		var character = ReadCharacter(wrappedCharacter, data);
+		var savedAt = ReadSavedAt(root, path);
 		var companions = ReadStringArray(root, "companions");
 		var gold = ReadOptionalInt(root, "gold", data.Settings.StartingGold);
 		var items = ReadItems(root, data);
@@ -61,9 +73,10 @@ public sealed class SaveSlotStore
 		var equipment = ReadEquipment(root, data);
 		var quests = ReadQuests(root, data);
 
-		return new SaveSlotData
+		return new SaveData
 		{
 			Character = character,
+			SavedAt = savedAt,
 			Companions = companions,
 			Gold = gold,
 			Items = items,
@@ -77,27 +90,28 @@ public sealed class SaveSlotStore
 		};
 	}
 
-	public void Save(int slot, PathfinderCharacter character)
+	public void Save(string name, PathfinderCharacter character)
 	{
 		ArgumentNullException.ThrowIfNull(character);
-		Save(slot, new SaveSlotData { Character = character });
+		Save(name, new SaveData { Character = character });
 	}
 
-	public void Save(int slot, SaveSlotData data)
+	public void Save(string name, SaveData data)
 	{
 		ArgumentNullException.ThrowIfNull(data);
 		if (data.Character is null)
 			throw new ArgumentException("Save data must contain a character.", nameof(data));
 
-		ValidateSlot(slot);
+		ValidateName(name);
 		Directory.CreateDirectory(_directory);
-		using var stream = File.Create(GetSlotPath(slot));
+		using var stream = File.Create(GetSavePath(name));
 		using var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true });
 		writer.WriteStartObject();
 
 		writer.WritePropertyName("character");
 		WriteCharacter(writer, data.Character);
 
+		writer.WriteString("savedAt", DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture));
 		WriteStringArray(writer, "companions", data.Companions);
 		writer.WriteNumber("gold", data.Gold);
 
@@ -238,17 +252,17 @@ public sealed class SaveSlotStore
 		if (!TryGetProperty(root, "items", out var element) || element.ValueKind == JsonValueKind.Null)
 			return Array.Empty<ItemEntry>();
 		if (element.ValueKind != JsonValueKind.Array)
-			throw new JsonException("Save slot items must be an array.");
+			throw new JsonException("Save file items must be an array.");
 
 		var entries = new List<ItemEntry>();
 		foreach (var itemElement in element.EnumerateArray())
 		{
 			if (itemElement.ValueKind != JsonValueKind.Object)
-				throw new JsonException("Save slot item entries must be objects.");
+				throw new JsonException("Save file item entries must be objects.");
 			var itemId = GetRequiredString(itemElement, "itemId");
 			var count = ReadRequiredInt(itemElement, "count");
 			if (count <= 0)
-				throw new JsonException("Save slot item counts must be positive.");
+				throw new JsonException("Save file item counts must be positive.");
 			entries.Add(new ItemEntry(ResolveItem(data, itemId), count));
 		}
 
@@ -260,22 +274,22 @@ public sealed class SaveSlotStore
 		if (!TryGetProperty(root, "equipment", out var element) || element.ValueKind == JsonValueKind.Null)
 			return Array.Empty<EquipmentEntry>();
 		if (element.ValueKind != JsonValueKind.Array)
-			throw new JsonException("Save slot equipment must be an array.");
+			throw new JsonException("Save file equipment must be an array.");
 
 		var entries = new List<EquipmentEntry>();
 		foreach (var equipmentElement in element.EnumerateArray())
 		{
 			if (equipmentElement.ValueKind != JsonValueKind.Object)
-				throw new JsonException("Save slot equipment entries must be objects.");
+				throw new JsonException("Save file equipment entries must be objects.");
 			var ownerId = GetRequiredString(equipmentElement, "ownerId");
 			if (string.IsNullOrWhiteSpace(ownerId))
-				throw new JsonException("Save slot equipment ownerId must be non-empty.");
+				throw new JsonException("Save file equipment ownerId must be non-empty.");
 			var slot = ParseEnum<EquipmentSlot>(GetRequiredString(equipmentElement, "slot"), "equipment slot");
 			if (slot == EquipmentSlot.None)
-				throw new JsonException("Save slot equipment slot cannot be none.");
+				throw new JsonException("Save file equipment slot cannot be none.");
 			var item = ResolveItem(data, GetRequiredString(equipmentElement, "itemId"));
 			if (item.Slot != slot)
-				throw new JsonException($"Save slot equipment slot '{slot}' does not match item '{item.Id}' slot '{item.Slot}'.");
+				throw new JsonException($"Save file equipment slot '{slot}' does not match item '{item.Id}' slot '{item.Slot}'.");
 			entries.Add(new EquipmentEntry(ownerId, slot, item));
 		}
 
@@ -287,21 +301,21 @@ public sealed class SaveSlotStore
 		if (!TryGetProperty(root, "quests", out var element) || element.ValueKind == JsonValueKind.Null)
 			return Array.Empty<QuestEntry>();
 		if (element.ValueKind != JsonValueKind.Array)
-			throw new JsonException("Save slot quests must be an array.");
+			throw new JsonException("Save file quests must be an array.");
 
 		var entries = new List<QuestEntry>();
 		foreach (var questElement in element.EnumerateArray())
 		{
 			if (questElement.ValueKind != JsonValueKind.Object)
-				throw new JsonException("Save slot quest entries must be objects.");
+				throw new JsonException("Save file quest entries must be objects.");
 			var questId = GetRequiredString(questElement, "questId");
 			var quest = data.Quests.FirstOrDefault(q => q.Id == questId)
-				?? throw new InvalidDataException($"Save slot references unknown quest '{questId}'.");
+				?? throw new InvalidDataException($"Save file references unknown quest '{questId}'.");
 			var completedObjectives = ReadRequiredInt(questElement, "completedObjectives");
 			if (!TryGetProperty(questElement, "completed", out var completedElement)
 				|| (completedElement.ValueKind != JsonValueKind.True && completedElement.ValueKind != JsonValueKind.False))
 			{
-				throw new JsonException("Save slot quest completed value must be a boolean.");
+				throw new JsonException("Save file quest completed value must be a boolean.");
 			}
 			var isCompleted = completedElement.GetBoolean();
 			if (isCompleted && completedObjectives != quest.Objectives.Length)
@@ -319,17 +333,29 @@ public sealed class SaveSlotStore
 		if (!TryGetProperty(root, "world", out var element) || element.ValueKind == JsonValueKind.Null)
 			return ("first-town", 9, 5, FacingDirection.Down);
 		if (element.ValueKind != JsonValueKind.Object)
-			throw new JsonException("Save slot world position must be an object.");
+			throw new JsonException("Save file world position must be an object.");
 
 		var mapId = GetRequiredString(element, "mapId");
 		var map = data.Maps.FirstOrDefault(m => m.Id == mapId)
-			?? throw new InvalidDataException($"Save slot references unknown map '{mapId}'.");
+			?? throw new InvalidDataException($"Save file references unknown map '{mapId}'.");
 		var tileX = ReadRequiredInt(element, "tileX");
 		var tileY = ReadRequiredInt(element, "tileY");
 		if (tileX < 0 || tileY < 0 || tileX >= map.Width || tileY >= map.Height || map.IsSolid(tileX, tileY))
-			throw new InvalidDataException($"Save slot world position ({tileX},{tileY}) is invalid on map '{mapId}'.");
+			throw new InvalidDataException($"Save file world position ({tileX},{tileY}) is invalid on map '{mapId}'.");
 		var facing = ParseEnum<FacingDirection>(GetRequiredString(element, "facing"), "facing");
 		return (mapId, tileX, tileY, facing);
+	}
+
+	private static DateTime ReadSavedAt(JsonElement root, string path)
+	{
+		if (TryGetProperty(root, "savedAt", out var value)
+			&& value.ValueKind == JsonValueKind.String
+			&& DateTime.TryParse(value.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var savedAt))
+		{
+			return savedAt;
+		}
+
+		return File.GetLastWriteTimeUtc(path);
 	}
 
 	private static int ReadOptionalInt(JsonElement element, string propertyName, int defaultValue)
@@ -337,7 +363,7 @@ public sealed class SaveSlotStore
 		if (!TryGetProperty(element, propertyName, out var value))
 			return defaultValue;
 		if (!value.TryGetInt32(out var result))
-			throw new JsonException($"Save slot property '{propertyName}' must be an integer.");
+			throw new JsonException($"Save file property '{propertyName}' must be an integer.");
 		return result;
 	}
 
@@ -353,14 +379,14 @@ public sealed class SaveSlotStore
 		if (!TryGetProperty(element, propertyName, out var value) || value.ValueKind == JsonValueKind.Null)
 			return Array.Empty<string>();
 		if (value.ValueKind != JsonValueKind.Array)
-			throw new JsonException($"Save slot property '{propertyName}' must be an array.");
+			throw new JsonException($"Save file property '{propertyName}' must be an array.");
 		return value.EnumerateArray().Select(entry => entry.GetString() ?? string.Empty).ToArray();
 	}
 
 	private static ItemDefinition ResolveItem(GameData data, string itemId)
 	{
 		return data.Items.FirstOrDefault(item => item.Id == itemId)
-			?? throw new InvalidDataException($"Save slot references unknown item '{itemId}'.");
+			?? throw new InvalidDataException($"Save file references unknown item '{itemId}'.");
 	}
 
 	private static IEnumerable<KeyValuePair<Ability, int>> GetChosenAbilityBoosts(PathfinderCharacter character)
@@ -408,9 +434,55 @@ public sealed class SaveSlotStore
 		return value.GetString() ?? string.Empty;
 	}
 
-	private string GetSlotPath(int slot)
+	public void Delete(string name)
 	{
-		return Path.Combine(_directory, $"slot-{slot}.json");
+		ValidateName(name);
+		var path = GetSavePath(name);
+		if (File.Exists(path))
+			File.Delete(path);
+	}
+
+	public static bool TryValidateName(string name, out string error)
+	{
+		error = string.Empty;
+		var trimmed = name?.Trim() ?? string.Empty;
+		if (trimmed.Length == 0)
+		{
+			error = "Save name is required.";
+			return false;
+		}
+
+		if (trimmed.Length > 80)
+		{
+			error = "Save name must be 80 characters or fewer.";
+			return false;
+		}
+
+		if (trimmed == "." || trimmed == ".." || trimmed.EndsWith('.'))
+		{
+			error = "Save name is invalid.";
+			return false;
+		}
+
+		if (trimmed.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+		{
+			error = "Save name contains invalid characters.";
+			return false;
+		}
+
+		return true;
+	}
+
+	public static string NormalizeName(string name)
+	{
+		if (!TryValidateName(name, out var error))
+			throw new ArgumentException(error, nameof(name));
+		return name.Trim();
+	}
+
+	private string GetSavePath(string name)
+	{
+		return Path.Combine(_directory, NormalizeName(name) + ".json");
 	}
 
 	private static bool TryGetProperty(JsonElement element, string propertyName, out JsonElement value)
@@ -428,9 +500,8 @@ public sealed class SaveSlotStore
 		return false;
 	}
 
-	private static void ValidateSlot(int slot)
+	private static void ValidateName(string name)
 	{
-		if (slot < 1 || slot > SlotCount)
-			throw new ArgumentOutOfRangeException(nameof(slot), $"Slot must be between 1 and {SlotCount}.");
+		NormalizeName(name);
 	}
 }

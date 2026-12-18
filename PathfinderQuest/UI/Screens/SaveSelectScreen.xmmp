@@ -1,0 +1,26 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="SaveSelectScreen" OutputPath="PathfinderQuest/UI/Screens" FieldsVisibility="Private" />
+  <Panel Background="#1E2235">
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1300">
+      <Label Text="Load Game" HorizontalAlignment="Center" TextColor="Gold" />
+      <ScrollViewer Width="1220" Height="740" HorizontalAlignment="Center">
+        <VerticalStackPanel Id="_panelSaves" Spacing="8" Width="1180" />
+      </ScrollViewer>
+      <Label Id="_labelEmpty" HorizontalAlignment="Center" />
+      <HorizontalStackPanel HorizontalAlignment="Center" Spacing="14">
+        <Button Id="_buttonLoad">
+          <Label Text="Load" />
+        </Button>
+        <Button Id="_buttonDelete">
+          <Label Text="Delete" />
+        </Button>
+        <Button Id="_buttonNewGame">
+          <Label Text="New Game" />
+        </Button>
+        <Button Id="_buttonBack">
+          <Label Text="Back" />
+        </Button>
+      </HorizontalStackPanel>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

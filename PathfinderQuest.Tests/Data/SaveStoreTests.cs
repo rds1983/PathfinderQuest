@@ -4,11 +4,11 @@ using PathfinderQuest.Model;
 
 namespace PathfinderQuest.Tests.Data;
 
-public sealed class SaveSlotStoreTests : IDisposable
+public sealed class SaveStoreTests : IDisposable
 {
 	private readonly string _directory;
 
-	public SaveSlotStoreTests()
+	public SaveStoreTests()
 	{
 		_directory = Path.Combine(Path.GetTempPath(), "PathfinderQuestTests", Guid.NewGuid().ToString("N"), "Saves");
 	}
@@ -21,26 +21,36 @@ public sealed class SaveSlotStoreTests : IDisposable
 	}
 
 	[Fact]
-	public void IsUsed_ReturnsFalseForEmptySlots()
+	public void ListSaveNames_ReturnsSortedNames()
 	{
-		var store = new SaveSlotStore(_directory);
+		var data = LoadData();
+		var store = new SaveStore(_directory);
+		Assert.Empty(store.ListSaveNames());
 
-		for (var slot = 1; slot <= SaveSlotStore.SlotCount; slot++)
-			Assert.False(store.IsUsed(slot));
+		store.Save("Chapter Two", CreateCharacter(data, "Two"));
+		store.Save("alpha", CreateCharacter(data, "Alpha"));
+
+		Assert.Equal(new[] { "alpha", "Chapter Two" }, store.ListSaveNames());
+		Assert.True(store.Exists("Chapter Two"));
+		Assert.False(store.Exists("missing"));
 	}
 
 	[Fact]
 	public void SaveAndLoad_RoundTripsPathfinderCharacter()
 	{
 		var data = LoadData();
-		var store = new SaveSlotStore(_directory);
+		var store = new SaveStore(_directory);
 		var character = CreateCharacter(data, "Aria");
 
-		store.Save(3, character);
+		store.Save("Aria Save", character);
 
-		Assert.True(store.IsUsed(3));
-		Assert.False(store.IsUsed(4));
-		var loaded = store.Load(3, data);
+		Assert.True(store.Exists("Aria Save"));
+		Assert.False(store.Exists("Other Save"));
+		var before = DateTime.UtcNow.AddSeconds(-5);
+		var loadedData = store.LoadData("Aria Save", data);
+		Assert.True(loadedData.SavedAt >= before);
+		Assert.True(loadedData.SavedAt <= DateTime.UtcNow.AddSeconds(5));
+		var loaded = loadedData.Character;
 		Assert.Equal(character.Name, loaded.Name);
 		Assert.Equal(character.Ancestry.Id, loaded.Ancestry.Id);
 		Assert.Equal(character.Heritage.Id, loaded.Heritage.Id);
@@ -54,7 +64,7 @@ public sealed class SaveSlotStoreTests : IDisposable
 		Assert.Equal(character.GetSkillProficiency(Skill.Crafting), loaded.GetSkillProficiency(Skill.Crafting));
 		Assert.Equal(character.MaxHitPoints, loaded.MaxHitPoints);
 
-		var json = File.ReadAllText(Path.Combine(_directory, "slot-3.json"));
+		var json = File.ReadAllText(Path.Combine(_directory, "Aria Save.json"));
 		Assert.Contains("\"dexterity\": 2", json);
 	}
 
@@ -62,14 +72,14 @@ public sealed class SaveSlotStoreTests : IDisposable
 	public void SaveAndLoad_RoundTripsFullGameState()
 	{
 		var data = LoadData();
-		var store = new SaveSlotStore(_directory);
+		var store = new SaveStore(_directory);
 		var character = CreateCharacter(data, "Aria");
 		var torch = data.Items.Single(item => item.Id == "torch");
 		var dagger = data.Items.Single(item => item.Id == "dagger");
 		var leatherArmor = data.Items.Single(item => item.Id == "leather-armor");
 		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
 		var temple = data.Quests.Single(quest => quest.Id == "temple-blessing");
-		var snapshot = new SaveSlotData
+		var snapshot = new SaveData
 		{
 			Character = character,
 			Companions = new[] { "brann-ironfoot" },
@@ -82,7 +92,7 @@ public sealed class SaveSlotStoreTests : IDisposable
 			OpenedLootPoints = new[] { "gloomroot-cave:gloomroot-west-chest" },
 			Equipment = new[]
 			{
-				new EquipmentEntry(SaveSlotData.HeroOwnerId, EquipmentSlot.Armor, leatherArmor),
+				new EquipmentEntry(SaveData.HeroOwnerId, EquipmentSlot.Armor, leatherArmor),
 				new EquipmentEntry("brann-ironfoot", EquipmentSlot.Weapon, dagger)
 			},
 			Quests = new[]
@@ -92,8 +102,8 @@ public sealed class SaveSlotStoreTests : IDisposable
 			}
 		};
 
-		store.Save(4, snapshot);
-		var loaded = store.LoadData(4, data);
+		store.Save("Full Save", snapshot);
+		var loaded = store.LoadData("Full Save", data);
 
 		Assert.Equal("Aria", loaded.Character.Name);
 		Assert.Equal(snapshot.Companions, loaded.Companions);
@@ -107,7 +117,7 @@ public sealed class SaveSlotStoreTests : IDisposable
 		Assert.Equal(FacingDirection.Left, loaded.Facing);
 		Assert.Equal(snapshot.OpenedLootPoints, loaded.OpenedLootPoints);
 		Assert.Equal(2, loaded.Equipment.Length);
-		Assert.Same(leatherArmor, loaded.Equipment.Single(entry => entry.OwnerId == SaveSlotData.HeroOwnerId).Item);
+		Assert.Same(leatherArmor, loaded.Equipment.Single(entry => entry.OwnerId == SaveData.HeroOwnerId).Item);
 		Assert.Same(dagger, loaded.Equipment.Single(entry => entry.OwnerId == "brann-ironfoot").Item);
 		Assert.Equal(2, loaded.Quests.Length);
 		var loadedTrouble = loaded.Quests.Single(entry => entry.Quest.Id == "trouble-in-the-wilds");
@@ -119,30 +129,32 @@ public sealed class SaveSlotStoreTests : IDisposable
 		Assert.True(loadedTemple.IsCompleted);
 		Assert.Equal(1, loadedTemple.CompletedObjectives);
 
-		var json = File.ReadAllText(Path.Combine(_directory, "slot-4.json"));
+		var json = File.ReadAllText(Path.Combine(_directory, "Full Save.json"));
 		Assert.Contains("\"mapId\": \"millbrook\"", json);
+		Assert.Contains("\"savedAt\"", json);
+		Assert.NotEqual(default, loaded.SavedAt);
 	}
 
 	[Fact]
 	public void SaveAndLoadData_RoundTripsRecruitedCompanions()
 	{
 		var data = LoadData();
-		var store = new SaveSlotStore(_directory);
-		var slotData = new SaveSlotData
+		var store = new SaveStore(_directory);
+		var saveData = new SaveData
 		{
 			Character = CreateCharacter(data, "Aria"),
 			Companions = new[] { "brann-ironfoot", "pip-quickfingers" }
 		};
 
-		store.Save(7, slotData);
-		var loaded = store.LoadData(7, data);
+		store.Save("Party Save", saveData);
+		var loaded = store.LoadData("Party Save", data);
 
 		Assert.Equal("Aria", loaded.Character.Name);
-		Assert.Equal(slotData.Companions, loaded.Companions);
+		Assert.Equal(saveData.Companions, loaded.Companions);
 	}
 
 	[Fact]
-	public void LoadData_LegacyCharacterOnlyFormat_ReturnsNoCompanions()
+	public void LoadData_LegacyCharacterOnlyFormat_ReturnsDefaults()
 	{
 		var data = LoadData();
 		Directory.CreateDirectory(_directory);
@@ -158,12 +170,13 @@ public sealed class SaveSlotStoreTests : IDisposable
 				"trainedSkills": ["arcana", "crafting"]
 			}
 			""";
-		File.WriteAllText(Path.Combine(_directory, "slot-6.json"), legacyJson);
-		var store = new SaveSlotStore(_directory);
+		File.WriteAllText(Path.Combine(_directory, "old-save.json"), legacyJson);
+		var store = new SaveStore(_directory);
 
-		var loaded = store.LoadData(6, data);
+		var loaded = store.LoadData("old-save", data);
 
 		Assert.Equal("Old Hero", loaded.Character.Name);
+		Assert.NotEqual(default, loaded.SavedAt);
 		Assert.Empty(loaded.Companions);
 		Assert.Equal(data.Settings.StartingGold, loaded.Gold);
 		Assert.Empty(loaded.Items);
@@ -177,46 +190,66 @@ public sealed class SaveSlotStoreTests : IDisposable
 	}
 
 	[Fact]
-	public void Save_OverwritesExistingSlot()
+	public void Save_OverwritesExistingSaveWithSameName()
 	{
 		var data = LoadData();
-		var store = new SaveSlotStore(_directory);
-		store.Save(1, CreateCharacter(data, "First"));
-		store.Save(1, CreateCharacter(data, "Second"));
+		var store = new SaveStore(_directory);
+		store.Save("Same Name", CreateCharacter(data, "First"));
+		store.Save("Same Name", CreateCharacter(data, "Second"));
 
-		Assert.Equal("Second", store.Load(1, data).Name);
+		Assert.Equal("Second", store.Load("Same Name", data).Name);
+		Assert.Equal(new[] { "Same Name" }, store.ListSaveNames());
 	}
 
 	[Fact]
-	public void Validation_RejectsInvalidSlotNumbers()
+	public void Delete_RemovesSave()
 	{
 		var data = LoadData();
-		var store = new SaveSlotStore(_directory);
+		var store = new SaveStore(_directory);
+		store.Save("Delete Me", CreateCharacter(data, "Aria"));
 
-		Assert.Throws<ArgumentOutOfRangeException>(() => store.IsUsed(0));
-		Assert.Throws<ArgumentOutOfRangeException>(() => store.IsUsed(SaveSlotStore.SlotCount + 1));
-		Assert.Throws<ArgumentOutOfRangeException>(() => store.Load(0, data));
-		Assert.Throws<ArgumentOutOfRangeException>(() => store.Save(11, CreateCharacter(data, "Aria")));
+		store.Delete("Delete Me");
+
+		Assert.False(store.Exists("Delete Me"));
+		Assert.Empty(store.ListSaveNames());
+		store.Delete("Delete Me");
 	}
 
 	[Fact]
-	public void Load_EmptySlot_ThrowsFileNotFound()
+	public void Validation_RejectsInvalidSaveNames()
 	{
 		var data = LoadData();
-		var store = new SaveSlotStore(_directory);
+		var store = new SaveStore(_directory);
 
-		Assert.Throws<FileNotFoundException>(() => store.Load(2, data));
+		Assert.Throws<ArgumentException>(() => store.Exists(""));
+		Assert.Throws<ArgumentException>(() => store.Exists("   "));
+		Assert.Throws<ArgumentException>(() => store.Load("bad/name", data));
+		Assert.Throws<ArgumentException>(() => store.Save("bad/name", CreateCharacter(data, "Aria")));
+		Assert.Throws<ArgumentException>(() => store.Delete("bad:name"));
+		Assert.False(SaveStore.TryValidateName("trailing.", out _));
+		Assert.False(SaveStore.TryValidateName(new string('a', 81), out _));
+		Assert.True(SaveStore.TryValidateName("  Valid Name  ", out _));
+		Assert.Equal("Valid Name", SaveStore.NormalizeName("  Valid Name  "));
 	}
 
 	[Fact]
-	public void Load_CorruptedSlot_ThrowsJsonException()
+	public void Load_MissingSave_ThrowsFileNotFound()
+	{
+		var data = LoadData();
+		var store = new SaveStore(_directory);
+
+		Assert.Throws<FileNotFoundException>(() => store.Load("Missing", data));
+	}
+
+	[Fact]
+	public void Load_CorruptedSave_ThrowsJsonException()
 	{
 		var data = LoadData();
 		Directory.CreateDirectory(_directory);
-		File.WriteAllText(Path.Combine(_directory, "slot-5.json"), "{ not json");
-		var store = new SaveSlotStore(_directory);
+		File.WriteAllText(Path.Combine(_directory, "broken.json"), "{ not json");
+		var store = new SaveStore(_directory);
 
-		Assert.ThrowsAny<JsonException>(() => store.Load(5, data));
+		Assert.ThrowsAny<JsonException>(() => store.Load("broken", data));
 	}
 
 	private static GameData LoadData()

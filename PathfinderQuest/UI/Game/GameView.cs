@@ -181,6 +181,16 @@ namespace PathfinderQuest.UI
 				keyboard.IsKeyDown(Keys.E) || escapePressed ||
 				gamePad.Buttons.A == ButtonState.Pressed || gamePad.Buttons.B == ButtonState.Pressed;
 
+			if (_overlay is null && PQ.Desktop.HasModalWidget)
+			{
+				_partyKeyWasPressed = partyKeyPressed;
+				_journalKeyWasPressed = journalKeyPressed;
+				_saveKeyWasPressed = saveKeyPressed;
+				_escapeWasPressed = escapePressed;
+				_overlayDismissWasPressed = dismissPressed;
+				return;
+			}
+
 			if (_overlay is not null)
 			{
 				if (_overlay is JournalScreen)
@@ -291,9 +301,9 @@ namespace PathfinderQuest.UI
 
 			if (saveKeyPressed && !_saveKeyWasPressed)
 			{
-				PQ.SaveGameState();
-				ShowMessage("Game saved.");
-				PQ.LogInfo("Saved game in slot {0}", PQ.SelectedSlot);
+				_saveKeyWasPressed = saveKeyPressed;
+				OpenSaveGameDialog();
+				return;
 			}
 
 			_partyKeyWasPressed = partyKeyPressed;
@@ -592,6 +602,23 @@ namespace PathfinderQuest.UI
 			PQ.LogInfo("Opened journal");
 		}
 
+		private void OpenSaveGameDialog()
+		{
+			var initialName = string.IsNullOrWhiteSpace(PQ.CurrentSaveName) ? PQ.PlayerCharacter.Name : PQ.CurrentSaveName;
+			PQ.ShowSaveNameDialog("Save Game", initialName, saveName =>
+			{
+				if (PQ.SaveGameStateAs(saveName))
+				{
+					ShowMessage($"Game saved as '{saveName}'.");
+					PQ.LogInfo("Saved game as '{0}'", saveName);
+				}
+				else
+				{
+					ShowMessage("Could not save game.");
+				}
+			});
+		}
+
 		private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
 		{
 			var questUpdates = PQ.QuestLog?.NotifyEncounterConfronted(encounter);
@@ -793,7 +820,7 @@ namespace PathfinderQuest.UI
 			};
 		}
 
-		public SaveSlotData BuildSaveSlotData()
+		public SaveData BuildSaveData()
 		{
 			var equipment = new List<EquipmentEntry>();
 			var party = PQ.Party;
@@ -802,7 +829,7 @@ namespace PathfinderQuest.UI
 				for (var i = 0; i < party.Members.Count; i++)
 				{
 					var ownerId = i == 0
-						? SaveSlotData.HeroOwnerId
+						? SaveData.HeroOwnerId
 						: i - 1 < party.CompanionIds.Count ? party.CompanionIds[i - 1] : string.Empty;
 					if (string.IsNullOrWhiteSpace(ownerId))
 						continue;
@@ -825,7 +852,7 @@ namespace PathfinderQuest.UI
 				? Array.Empty<ItemEntry>()
 				: PQ.Inventory.Items.Select(entry => new ItemEntry(entry.Item, entry.Count)).ToArray();
 
-			return new SaveSlotData
+			return new SaveData
 			{
 				Character = PQ.PlayerCharacter,
 				Companions = party?.CompanionIds.ToArray() ?? Array.Empty<string>(),

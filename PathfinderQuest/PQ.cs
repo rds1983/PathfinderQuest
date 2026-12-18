@@ -16,12 +16,12 @@ public static class PQ
 	public static Game1 Game { get; set; }
 	public static AssetManager Assets { get; set; }
 	public static GameData Data { get; set; }
-	public static SaveSlotStore SaveSlots { get; set; }
+	public static SaveStore Saves { get; set; }
 	public static GameLaunchOptions LaunchOptions { get; set; } = new();
 	public static TextureRegionAtlas HeroAtlas { get; set; }
 	public static TextureRegionAtlas PortraitAtlas { get; set; }
 	public static GameView GameView { get; set; }
-	public static int SelectedSlot { get; set; }
+	public static string CurrentSaveName { get; set; } = string.Empty;
 	public static PathfinderCharacter PlayerCharacter { get; set; }
 	public static Party Party { get; set; }
 	public static QuestLog QuestLog { get; set; }
@@ -47,31 +47,31 @@ public static class PQ
 		Game.Exit();
 	}
 
-	public static void PlaySlot(int slotIndex)
+	public static void PlaySave(string saveName)
 	{
-		if (SaveSlots.IsUsed(slotIndex))
+		if (string.IsNullOrWhiteSpace(saveName))
 		{
-			try
-			{
-				var slotData = SaveSlots.LoadData(slotIndex, Data);
-				StartSession(slotIndex, slotData);
-			}
-			catch (Exception ex)
-			{
-				Logger.Error(ex, "Failed to load save slot {0}", slotIndex);
-				ShowScreen(new SlotSelectScreen());
-			}
+			ShowScreen(new SaveSelectScreen());
 			return;
 		}
 
-		SelectedSlot = slotIndex;
-		ShowScreen(new CharacterCreationScreen());
+		try
+		{
+			var saveData = Saves.LoadData(saveName, Data);
+			StartSession(saveName, saveData);
+		}
+		catch (Exception ex)
+		{
+			Logger.Error(ex, "Failed to load save '{0}'", saveName);
+			ShowScreen(new SaveSelectScreen());
+		}
 	}
 
-	public static void StartSession(int slotIndex, SaveSlotData data)
+	public static void StartSession(string saveName, SaveData data)
 	{
 		ArgumentNullException.ThrowIfNull(data);
-		SelectedSlot = slotIndex;
+		var normalizedName = SaveStore.NormalizeName(saveName);
+		CurrentSaveName = normalizedName;
 		var hero = data.Character;
 		PlayerCharacter = hero;
 
@@ -87,7 +87,7 @@ public static class PQ
 			var definition = Data.Companions.FirstOrDefault(companion => companion.Id == companionId);
 			if (definition?.Character is null)
 			{
-				Logger.Warn("Ignoring unknown companion '{0}' from save slot {1}", companionId, slotIndex);
+				Logger.Warn("Ignoring unknown companion '{0}' from save '{1}'", companionId, normalizedName);
 				continue;
 			}
 
@@ -96,7 +96,7 @@ public static class PQ
 
 		var equipmentOwners = new List<(string OwnerId, PathfinderCharacter Character)>
 		{
-			(SaveSlotData.HeroOwnerId, hero)
+			(SaveData.HeroOwnerId, hero)
 		};
 		for (var i = 0; i < party.CompanionIds.Count; i++)
 			equipmentOwners.Add((party.CompanionIds[i], party.Members[i + 1]));
@@ -139,8 +139,8 @@ public static class PQ
 		RestoredFromSave = data.Quests is { Length: > 0 };
 
 		Logger.Info(
-			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
-			slotIndex,
+			"Started game in save '{0}' with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
+			normalizedName,
 			hero.Name,
 			hero.Ancestry.Name,
 			hero.Class.Name,
@@ -154,10 +154,59 @@ public static class PQ
 
 	public static void SaveGameState()
 	{
-		if (PlayerCharacter is null || Party is null || GameView is null)
+		if (PlayerCharacter is null || Party is null || GameView is null || string.IsNullOrWhiteSpace(CurrentSaveName))
 			return;
 
-		SaveSlots.Save(SelectedSlot, GameView.BuildSaveSlotData());
+		Saves.Save(CurrentSaveName, GameView.BuildSaveData());
+	}
+
+	public static bool SaveGameStateAs(string saveName)
+	{
+		if (PlayerCharacter is null || Party is null || GameView is null)
+			return false;
+
+		try
+		{
+			var normalizedName = SaveStore.NormalizeName(saveName);
+			Saves.Save(normalizedName, GameView.BuildSaveData());
+			CurrentSaveName = normalizedName;
+			return true;
+		}
+		catch (Exception ex)
+		{
+			Logger.Error(ex, "Failed to save game as '{0}'", saveName);
+			return false;
+		}
+	}
+
+	public static void ShowSaveNameDialog(string title, string initialName, Action<string> onSave, Action onCancel = null)
+	{
+		SaveNameScreen dialog = null;
+		void Close()
+		{
+			if (dialog is not null)
+				Desktop.Widgets.Remove(dialog);
+		}
+
+		dialog = new SaveNameScreen(
+			title,
+			initialName,
+			saveName =>
+			{
+				Close();
+				onSave?.Invoke(saveName);
+			},
+			() =>
+			{
+				Close();
+				onCancel?.Invoke();
+			})
+		{
+			IsModal = true,
+			HorizontalAlignment = HorizontalAlignment.Stretch,
+			VerticalAlignment = VerticalAlignment.Stretch
+		};
+		Desktop.Widgets.Add(dialog);
 	}
 
 	public static void SavePartyState()

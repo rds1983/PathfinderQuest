@@ -1,4 +1,4 @@
-﻿using AssetManagementBase;
+using AssetManagementBase;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Myra;
@@ -70,15 +70,15 @@ public class Game1 : Game
 
 		PQ.HeroAtlas = PQ.Assets.LoadTextureRegionAtlas(HeroAtlasPath);
 		PQ.PortraitAtlas = PQ.Assets.LoadTextureRegionAtlas(PortraitAtlasPath);
-		PQ.SaveSlots = new SaveSlotStore(Path.Combine(AppContext.BaseDirectory, "Saves"));
+		PQ.Saves = new SaveStore(Path.Combine(AppContext.BaseDirectory, "Saves"));
 
 		Desktop = new Desktop();
 		Logger.Info("Myra UI initialized");
 
-		if (PQ.LaunchOptions.SlotIndex > 0)
+		if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.SaveName))
 		{
-			Logger.Info("Launching directly into game slot {0}", PQ.LaunchOptions.SlotIndex);
-			PQ.PlaySlot(PQ.LaunchOptions.SlotIndex);
+			Logger.Info("Launching directly into save '{0}'", PQ.LaunchOptions.SaveName);
+			PQ.PlaySave(PQ.LaunchOptions.SaveName);
 		}
 		else
 		{

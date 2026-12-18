@@ -102,7 +102,7 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
 
 - [ ] Audio: music, SFX, volume settings
 - [ ] Visual effects, transitions, animations
-- [ ] Main menu, settings, accessibility options, multiple save slots
+- [ ] Main menu, settings, accessibility options, named save/load management
 - [ ] Performance pass and build/packaging for release
 - [ ] Finalize documentation and license/attribution audit
 

@@ -85,7 +85,7 @@ namespace PathfinderQuest.UI
 		{
 			if (_stepIndex == 0)
 			{
-				PQ.ShowScreen(new SlotSelectScreen());
+				PQ.ShowScreen(new SaveSelectScreen());
 				return;
 			}
 
@@ -137,22 +137,34 @@ namespace PathfinderQuest.UI
 					}
 
 					var character = _state.CreateCharacter();
-					var snapshot = new SaveSlotData
+					PQ.ShowSaveNameDialog("Name Your Save", character.Name, saveName =>
 					{
-						Character = character,
-						Gold = PQ.Data.Settings.StartingGold
-					};
-					PQ.SaveSlots.Save(PQ.SelectedSlot, snapshot);
-					PQ.LogInfo(
-						"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
-						character.Name,
-						character.Ancestry.Name,
-						character.Heritage.Name,
-						character.Class.Name,
-						character.Level,
-						character.MaxHitPoints,
-						character.ArmorClass);
-					PQ.StartSession(PQ.SelectedSlot, snapshot);
+						var snapshot = new SaveData
+						{
+							Character = character,
+							Gold = PQ.Data.Settings.StartingGold
+						};
+						try
+						{
+							PQ.Saves.Save(saveName, snapshot);
+						}
+						catch (Exception ex)
+						{
+							PQ.LogError(ex, "Failed to create save '{0}'", saveName);
+							return;
+						}
+
+						PQ.LogInfo(
+							"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
+							character.Name,
+							character.Ancestry.Name,
+							character.Heritage.Name,
+							character.Class.Name,
+							character.Level,
+							character.MaxHitPoints,
+							character.ArmorClass);
+						PQ.StartSession(saveName, snapshot);
+					});
 					break;
 			}
 		}

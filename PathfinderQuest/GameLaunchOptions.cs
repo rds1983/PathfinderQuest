@@ -4,7 +4,7 @@ namespace PathfinderQuest;
 
 public sealed class GameLaunchOptions
 {
-	public int SlotIndex { get; private set; }
+	public string SaveName { get; private set; } = string.Empty;
 	public bool OpenParty { get; private set; }
 	public bool OpenJournal { get; private set; }
 	public string EncounterId { get; private set; } = string.Empty;
@@ -71,18 +71,18 @@ public sealed class GameLaunchOptions
 			}
 
 			string value = null;
-			if (args[i] == "--slot" && i + 1 < args.Length)
+			if (args[i] == "--save" && i + 1 < args.Length)
 			{
 				value = args[i + 1];
 				i++;
 			}
-			else if (args[i].StartsWith("--slot=", StringComparison.Ordinal))
+			else if (args[i].StartsWith("--save=", StringComparison.Ordinal))
 			{
-				value = args[i].Substring("--slot=".Length);
+				value = args[i].Substring("--save=".Length);
 			}
 
-			if (value != null && int.TryParse(value, out var slot) && slot >= 1 && slot <= SaveSlotStore.SlotCount)
-				options.SlotIndex = slot;
+			if (value != null && SaveStore.TryValidateName(value, out _))
+				options.SaveName = SaveStore.NormalizeName(value);
 		}
 
 		return options;

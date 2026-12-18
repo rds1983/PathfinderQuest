@@ -6,7 +6,7 @@ namespace PathfinderQuest.UI
 		{
 			BuildUI();
 
-			_menuItemPlay.Selected += (_, _) => PQ.ShowScreen(new SlotSelectScreen());
+			_menuItemPlay.Selected += (_, _) => PQ.ShowScreen(new SaveSelectScreen());
 			_menuItemOptions.Selected += (_, _) => PQ.ShowScreen(new OptionsScreen());
 			_menuItemQuit.Selected += (_, _) => PQ.Exit();
 		}

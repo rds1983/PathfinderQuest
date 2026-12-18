@@ -1,0 +1,27 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="SaveNameScreen" OutputPath="PathfinderQuest/UI/Screens" FieldsVisibility="Private" />
+  <Panel>
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="1200" Background="#1E2235" Padding="24">
+      <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
+      <Label Text="Existing saves:" />
+      <ScrollViewer Width="1140" Height="340" HorizontalAlignment="Center">
+        <VerticalStackPanel Id="_panelSaves" Spacing="6" Width="1100" />
+      </ScrollViewer>
+      <Label Id="_labelEmpty" />
+      <Label Id="_labelNewSave" Text="New save name:" />
+      <TextBox Id="_textBox" Width="1140" Height="48" />
+      <Label Id="_labelError" HorizontalAlignment="Center" TextColor="Red" Wrap="True" Width="1140" />
+      <HorizontalStackPanel HorizontalAlignment="Center" Spacing="16">
+        <Button Id="_buttonNewSave">
+          <Label Text="New Save" />
+        </Button>
+        <Button Id="_buttonSave">
+          <Label Text="Save" />
+        </Button>
+        <Button Id="_buttonCancel">
+          <Label Text="Cancel" />
+        </Button>
+      </HorizontalStackPanel>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

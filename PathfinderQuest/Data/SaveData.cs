@@ -2,11 +2,12 @@ using PathfinderQuest.Model;
 
 namespace PathfinderQuest.Data;
 
-public sealed record SaveSlotData
+public sealed record SaveData
 {
 	public const string HeroOwnerId = EquipmentEntry.HeroOwnerId;
 
 	public required PathfinderCharacter Character { get; init; }
+	public DateTime SavedAt { get; init; }
 	public string[] Companions { get; init; } = Array.Empty<string>();
 	public int Gold { get; init; }
 	public ItemEntry[] Items { get; init; } = Array.Empty<ItemEntry>();
