@@ -44,7 +44,11 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(3, overworld.Locations.Length);
 		Assert.Empty(overworld.Exits);
 		Assert.Equal(5, overworld.Enemies.Length);
-		Assert.Equal(5, data.Encounters.Count);
+		Assert.Equal(6, data.Encounters.Count);
+		var brood = data.Encounters.Single(e => e.Id == "gloomroot-brood");
+		Assert.Equal(DangerLevel.Hard, brood.Danger);
+		Assert.Equal(Skill.Nature, brood.LoreSkill);
+		Assert.Equal("Giant Spider", Assert.Single(brood.Enemies).Name);
 		Assert.Equal(2, data.Shops.Count);
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
 		Assert.Equal("Hungry Wolves", wolves.Name);

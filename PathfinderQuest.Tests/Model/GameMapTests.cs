@@ -352,7 +352,7 @@ public sealed class GameMapTests
 			["first-town"] = (9, 5),
 			["overworld"] = (5, 11),
 			["millbrook"] = (9, 10),
-			["gloomroot-cave"] = (5, 5)
+			["gloomroot-cave"] = (12, 13)
 		};
 		foreach (var map in maps)
 		{
@@ -394,6 +394,33 @@ public sealed class GameMapTests
 			foreach (var location in map.Locations)
 				Assert.Contains((location.TileX, location.TileY), reachable);
 		}
+	}
+
+	[Fact]
+	public void ShippedGloomrootCave_IsMultiRoomDungeonWithInteractablesAndBoss()
+	{
+		var maps = LoadMaps();
+		var encounters = LoadEncounters();
+		MapResolver.ResolveLinks(maps, encounters, LoadShops());
+
+		var cave = maps.Single(map => map.Id == "gloomroot-cave");
+		Assert.Equal(25, cave.Width);
+		Assert.Equal(17, cave.Height);
+		Assert.Equal(3, cave.PointsOfInterest.Length);
+		Assert.Equal(2, cave.Enemies.Length);
+		Assert.Equal(2, cave.Triggers.Length);
+		Assert.False(cave.IsSolid(12, 13));
+		Assert.False(cave.IsSolid(12, 15));
+		Assert.False(cave.IsSolid(12, 4));
+		Assert.False(cave.IsSolid(3, 3));
+		Assert.Equal("dungeon-chest", cave.GetPointOfInterestAt(2, 2).RegionId);
+		Assert.Equal("dungeon-rune", cave.GetPointOfInterestAt(10, 2).RegionId);
+		Assert.Contains("pressure plate", cave.GetTriggerAt(12, 10).Message, StringComparison.OrdinalIgnoreCase);
+		var boss = cave.GetEnemyAt(12, 2);
+		Assert.NotNull(boss);
+		Assert.Equal("enemy-spider", boss.RegionId);
+		Assert.Equal("gloomroot-brood", boss.Encounter.Id);
+		Assert.Equal("Giant Spider", Assert.Single(boss.Encounter.Enemies).Name);
 	}
 
 	[Fact]

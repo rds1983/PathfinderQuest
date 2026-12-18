@@ -52,10 +52,10 @@ Goal: launch the game and walk the hero around the first town.
   - [x] Additional town/city maps and building interiors (Millbrook with four interiors and town NPCs)
   - [x] Shops and inns with service UI
   - [x] Town-specific services and additional flavor
-- [ ] Dungeons
-  - [ ] Dungeon map layouts (rooms, corridors, dead ends, doors)
-  - [ ] Chests, traps, and interactable dungeon objects
-  - [ ] Boss rooms and dungeon objectives
+- [x] Dungeons
+  - [x] Dungeon map layouts (rooms, corridors, dead ends, doors)
+  - [x] Chests, traps, and interactable dungeon objects
+  - [x] Boss rooms and dungeon objectives
 - [ ] Dialogue system and NPC interaction (multi-page dialogue, choices, conditional lines)
 - [ ] Quest system, objectives, and journal
 - [ ] Inventory, equipment, loot, and gold

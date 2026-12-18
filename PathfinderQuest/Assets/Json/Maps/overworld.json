@@ -43,7 +43,7 @@
 	"locations": [
 		{"id": "first-town", "label": "First Town", "regionId": "location-town", "tileX": 5, "tileY": 11, "targetMapId": "first-town", "targetTileX": 9, "targetTileY": 10},
 		{"id": "millbrook", "label": "Millbrook", "regionId": "location-millbrook", "tileX": 20, "tileY": 3, "targetMapId": "millbrook", "targetTileX": 9, "targetTileY": 10},
-		{"id": "gloomroot-cave", "label": "Gloomroot Cave", "regionId": "poi-cave", "tileX": 12, "tileY": 3, "targetMapId": "gloomroot-cave", "targetTileX": 5, "targetTileY": 5}
+		{"id": "gloomroot-cave", "label": "Gloomroot Cave", "regionId": "poi-cave", "tileX": 12, "tileY": 3, "targetMapId": "gloomroot-cave", "targetTileX": 12, "targetTileY": 13}
 	],
 	"enemies": [
 		{"id": "wolves-north", "regionId": "enemy-wolf", "tileX": 2, "tileY": 8, "encounterId": "wilds-wolves"},
