@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
@@ -16,6 +18,18 @@ namespace PathfinderQuest.UI
 			Consumable
 		}
 
+		private enum FlowPhase
+		{
+			None,
+			PlayerAction,
+			EnemyStart,
+			EnemyAction
+		}
+
+		private const float PlayerActionSeconds = 0.8f;
+		private const float EnemyActionSeconds = 0.85f;
+		private const float EnemyTurnStartSeconds = 0.45f;
+
 		private readonly EncounterDefinition _encounter;
 		private readonly CombatEngine _engine;
 		private readonly GameView _returnTo;
@@ -23,12 +37,16 @@ namespace PathfinderQuest.UI
 		private readonly CombatLog _log;
 		private readonly CombatBattlefield _battlefield;
 		private readonly CombatActionMenu _actionMenu;
+		private readonly Stopwatch _flowStopwatch = new();
 		private UiActionMode _mode;
 		private CombatAbilityDefinition _pendingAbility;
 		private ItemDefinition _pendingConsumable;
 		private string _targetPrompt = string.Empty;
 		private bool _outcomeLogged;
 		private KeyboardState _previousKeyboardState;
+		private FlowPhase _phase;
+		private float _phaseTimer;
+		private TimeSpan _lastFlowTime;
 
 		internal CombatEngine Engine => _engine;
 		internal bool IsTargeting => _mode != UiActionMode.None;
@@ -57,23 +75,66 @@ namespace PathfinderQuest.UI
 			Widgets.Insert(2, _log);
 			Widgets.Insert(3, _actionMenu);
 
+			_flowStopwatch.Start();
+			_lastFlowTime = _flowStopwatch.Elapsed;
+
 			AddLog($"Battle begins: {_encounter.Name}.");
 			if (!string.IsNullOrWhiteSpace(introMessage))
 				AddLog(introMessage);
-			AdvanceEnemyTurns();
 			Refresh();
+			if (_engine.IsOver)
+				LogOutcomeIfNeeded();
+			else if (_engine.ActiveCombatant is not null && _engine.ActiveCombatant.Team == CombatTeam.Enemies)
+				StartEnemyTurn();
+			else
+				LogTurnStart();
 		}
 
 		public override void InternalRender(RenderContext context)
 		{
+			var now = _flowStopwatch.Elapsed;
+			var deltaSeconds = (float)(now - _lastFlowTime).TotalSeconds;
+			_lastFlowTime = now;
+			if (deltaSeconds < 0f)
+				deltaSeconds = 0f;
+			if (deltaSeconds > 0.1f)
+				deltaSeconds = 0.1f;
+
+			UpdateFlow(deltaSeconds);
 			PollKeyboard();
 			base.InternalRender(context);
+		}
+
+		private void UpdateFlow(float deltaSeconds)
+		{
+			if (_phase == FlowPhase.None)
+				return;
+
+			_phaseTimer -= deltaSeconds;
+			if (_phaseTimer > 0f)
+				return;
+
+			var completed = _phase;
+			_phase = FlowPhase.None;
+			switch (completed)
+			{
+				case FlowPhase.PlayerAction:
+					AfterPlayerAction();
+					break;
+				case FlowPhase.EnemyStart:
+					ExecuteEnemyAction();
+					break;
+				case FlowPhase.EnemyAction:
+					CompleteEnemyAction();
+					break;
+			}
 		}
 
 		private void PollKeyboard()
 		{
 			var keyboard = Keyboard.GetState();
-			if (_actionMenu.Visible
+			if (_phase == FlowPhase.None
+				&& _actionMenu.Visible
 				&& !_engine.IsOver
 				&& _engine.ActiveCombatant is not null
 				&& _engine.ActiveCombatant.Team == CombatTeam.Party)
@@ -101,7 +162,7 @@ namespace PathfinderQuest.UI
 			_ribbon.Sync(active);
 			_battlefield.Rebuild();
 
-			if (!_engine.IsOver && active is not null && active.Team == CombatTeam.Party)
+			if (_phase == FlowPhase.None && !_engine.IsOver && active is not null && active.Team == CombatTeam.Party)
 			{
 				_actionMenu.Rebuild(active, _mode != UiActionMode.None, _targetPrompt);
 				_actionMenu.Show();
@@ -117,7 +178,7 @@ namespace PathfinderQuest.UI
 
 		internal void OnUnitClicked(Combatant target)
 		{
-			if (_engine.IsOver || _mode == UiActionMode.None || !IsValidTargetForCurrentMode(target))
+			if (_phase != FlowPhase.None || _engine.IsOver || _mode == UiActionMode.None || !IsValidTargetForCurrentMode(target))
 				return;
 
 			var active = _engine.ActiveCombatant;
@@ -129,10 +190,8 @@ namespace PathfinderQuest.UI
 				case UiActionMode.Attack:
 				{
 					var result = _engine.TryStrike(target);
-					if (result is null)
-						return;
-					_log.AddStrikeResult(result);
-					AfterPlayerAction();
+					if (result is not null)
+						PresentStrike(result, FlowPhase.PlayerAction);
 					return;
 				}
 				case UiActionMode.Ability:
@@ -140,10 +199,8 @@ namespace PathfinderQuest.UI
 					if (_pendingAbility is null)
 						return;
 					var result = _engine.TryUseAbility(target, _pendingAbility);
-					if (result is null)
-						return;
-					_log.AddAbilityResult(result);
-					AfterPlayerAction();
+					if (result is not null)
+						PresentAbility(result, FlowPhase.PlayerAction);
 					return;
 				}
 				case UiActionMode.Consumable:
@@ -151,10 +208,8 @@ namespace PathfinderQuest.UI
 					if (_pendingConsumable is null || PQ.Inventory is null)
 						return;
 					var result = _engine.TryUseConsumable(target, _pendingConsumable, PQ.Inventory);
-					if (result is null)
-						return;
-					_log.AddAbilityResult(result);
-					AfterPlayerAction();
+					if (result is not null)
+						PresentAbility(result, FlowPhase.PlayerAction);
 					return;
 				}
 			}
@@ -162,7 +217,7 @@ namespace PathfinderQuest.UI
 
 		internal bool IsValidTargetForCurrentMode(Combatant target)
 		{
-			if (_engine.IsOver || target is null || !target.IsAlive)
+			if (_phase != FlowPhase.None || _engine.IsOver || target is null || !target.IsAlive)
 				return false;
 			var active = _engine.ActiveCombatant;
 			if (active is null || active.Team != CombatTeam.Party)
@@ -189,12 +244,16 @@ namespace PathfinderQuest.UI
 
 		internal void BeginAttackTargeting()
 		{
+			if (_phase != FlowPhase.None)
+				return;
 			BeginTargeting(UiActionMode.Attack, null, null, "enemy");
 		}
 
 		internal void OnAbilitySelected(CombatAbilityDefinition ability)
 		{
 			ArgumentNullException.ThrowIfNull(ability);
+			if (_phase != FlowPhase.None)
+				return;
 			var active = _engine.ActiveCombatant;
 			if (active is null)
 				return;
@@ -208,18 +267,22 @@ namespace PathfinderQuest.UI
 		internal void OnItemSelected(ItemDefinition item)
 		{
 			ArgumentNullException.ThrowIfNull(item);
+			if (_phase != FlowPhase.None)
+				return;
 			BeginTargeting(UiActionMode.Consumable, null, item, item.Name);
 		}
 
 		internal void CancelTargeting()
 		{
+			if (_phase != FlowPhase.None)
+				return;
 			ResetSelection();
 			Refresh();
 		}
 
 		internal void EndPlayerTurn()
 		{
-			if (_engine.IsOver)
+			if (_phase != FlowPhase.None || _engine.IsOver)
 				return;
 
 			var active = _engine.ActiveCombatant;
@@ -229,29 +292,177 @@ namespace PathfinderQuest.UI
 			AddLog($"{active.Name} ends their turn.");
 			_engine.EndTurn();
 			ResetSelection();
-			AdvanceEnemyTurns();
+			_actionMenu.Hide();
 			Refresh();
-		}
-
-		private void AdvanceEnemyTurns()
-		{
-			while (!_engine.IsOver
-				&& _engine.ActiveCombatant is not null
-				&& _engine.ActiveCombatant.Team == CombatTeam.Enemies)
+			if (_engine.IsOver)
 			{
-				var enemy = _engine.ActiveCombatant;
-				AddLog($"{enemy.Name}'s turn.");
-				var acted = _engine.RunAiTurn(_log.AddAiAction);
-				if (!acted)
-					AddLog($"{enemy.Name} has no action to take.");
-				if (!_engine.IsOver)
-					_engine.EndTurn();
+				LogOutcomeIfNeeded();
+				UpdateResult();
+				return;
 			}
 
+			var next = _engine.ActiveCombatant;
+			if (next is not null && next.Team == CombatTeam.Enemies)
+				StartEnemyTurn();
+			else if (next is not null)
+				LogTurnStart();
+		}
+
+		private void ExecuteEnemyAction()
+		{
 			if (_engine.IsOver)
+			{
 				LogOutcomeIfNeeded();
-			else if (_engine.ActiveCombatant is not null)
-				AddLog($"Round {_engine.Round} — {_engine.ActiveCombatant.Name}'s turn.");
+				Refresh();
+				return;
+			}
+
+			var enemy = _engine.ActiveCombatant;
+			if (enemy is null || enemy.Team != CombatTeam.Enemies)
+				return;
+
+			var action = EnemyAi.TryTakeAction(_engine);
+			if (action is null)
+			{
+				AddLog($"{enemy.Name} has no useful action.");
+				EndEnemyTurn();
+				return;
+			}
+
+			switch (action.Kind)
+			{
+				case EnemyAiActionKind.Strike:
+					PresentStrike(action.Strike, FlowPhase.EnemyAction);
+					break;
+				case EnemyAiActionKind.Ability:
+					PresentAbility(action.Ability, FlowPhase.EnemyAction);
+					break;
+				default:
+					_log.AddAiAction(action);
+					BeginPhase(FlowPhase.EnemyAction, EnemyActionSeconds);
+					break;
+			}
+		}
+
+		private void CompleteEnemyAction()
+		{
+			if (_engine.IsOver)
+			{
+				LogOutcomeIfNeeded();
+				Refresh();
+				return;
+			}
+
+			Refresh();
+			var active = _engine.ActiveCombatant;
+			if (active is not null && active.Team == CombatTeam.Enemies)
+				ExecuteEnemyAction();
+		}
+
+		private void EndEnemyTurn()
+		{
+			if (_engine.IsOver)
+			{
+				LogOutcomeIfNeeded();
+				Refresh();
+				return;
+			}
+
+			var enemy = _engine.ActiveCombatant;
+			if (enemy is not null)
+				_engine.EndTurn();
+			ResetSelection();
+			Refresh();
+			if (_engine.IsOver)
+			{
+				LogOutcomeIfNeeded();
+				UpdateResult();
+				return;
+			}
+
+			var next = _engine.ActiveCombatant;
+			if (next is null)
+				return;
+			if (next.Team == CombatTeam.Enemies)
+				StartEnemyTurn();
+			else
+				LogTurnStart();
+		}
+
+		private void StartEnemyTurn()
+		{
+			if (_engine.IsOver)
+				return;
+			var enemy = _engine.ActiveCombatant;
+			if (enemy is null || enemy.Team != CombatTeam.Enemies)
+				return;
+
+			LogTurnStart();
+			_actionMenu.Hide();
+			_phase = FlowPhase.EnemyStart;
+			_phaseTimer = EnemyTurnStartSeconds;
+		}
+
+		private void PresentStrike(CombatStrikeResult result, FlowPhase nextPhase)
+		{
+			_log.AddStrikeResult(result);
+			_battlefield.FindUnit(result.Attacker)?.PlayAttack();
+			_battlefield.FindUnit(result.Target)?.PlayHit(0.1f);
+			if (result.Damage > 0)
+			{
+				var color = result.Check.Degree == CombatDegreeOfSuccess.CriticalSuccess ? Color.Gold : Color.OrangeRed;
+				_battlefield.ShowFloatingText(result.Target, $"-{result.Damage}", color);
+			}
+			else
+			{
+				var text = result.Check.Degree == CombatDegreeOfSuccess.CriticalFailure ? "Critical Miss" : "Miss";
+				_battlefield.ShowFloatingText(result.Target, text, Color.LightGray);
+			}
+
+			BeginPhase(nextPhase, nextPhase == FlowPhase.EnemyAction ? EnemyActionSeconds : PlayerActionSeconds);
+		}
+
+		private void PresentAbility(CombatAbilityResult result, FlowPhase nextPhase)
+		{
+			_log.AddAbilityResult(result);
+			_battlefield.FindUnit(result.Caster)?.PlayCast();
+			var targetWidget = _battlefield.FindUnit(result.Target);
+			if (!string.IsNullOrWhiteSpace(result.Ability.HealDice))
+			{
+				targetWidget?.PlayHeal();
+				_battlefield.ShowFloatingText(result.Target, $"+{result.Healing}", Color.LightGreen);
+			}
+			else if (result.Damage > 0)
+			{
+				targetWidget?.PlayHit(0.1f);
+				_battlefield.ShowFloatingText(result.Target, $"-{result.Damage}", Color.OrangeRed);
+			}
+			else if (result.AppliedConditions.Length > 0)
+			{
+				targetWidget?.PlayHit(0.1f);
+				_battlefield.ShowFloatingText(result.Target, result.AppliedConditions[0].ToString(), Color.Gold);
+			}
+			else if (result.Ability.Resolution == CombatAbilityResolution.Save)
+			{
+				targetWidget?.PlayHit(0.08f);
+				_battlefield.ShowFloatingText(result.Target, "Resisted", Color.LightGray);
+			}
+			else
+			{
+				targetWidget?.PlayHit(0.1f);
+				var text = result.Check?.Degree == CombatDegreeOfSuccess.CriticalFailure ? "Critical Miss" : "Miss";
+				_battlefield.ShowFloatingText(result.Target, text, Color.LightGray);
+			}
+
+			BeginPhase(nextPhase, nextPhase == FlowPhase.EnemyAction ? EnemyActionSeconds : PlayerActionSeconds);
+		}
+
+		private void BeginPhase(FlowPhase phase, float durationSeconds)
+		{
+			_phase = phase;
+			_phaseTimer = durationSeconds;
+			_actionMenu.Hide();
+			UpdateHeader();
 		}
 
 		private void ExecuteAbilityDirectly(Combatant target, CombatAbilityDefinition ability)
@@ -260,8 +471,7 @@ namespace PathfinderQuest.UI
 			if (result is null)
 				return;
 
-			_log.AddAbilityResult(result);
-			AfterPlayerAction();
+			PresentAbility(result, FlowPhase.PlayerAction);
 		}
 
 		private void AfterPlayerAction()
@@ -299,6 +509,13 @@ namespace PathfinderQuest.UI
 			_pendingConsumable = null;
 			_targetPrompt = string.Empty;
 			_actionMenu.Reset();
+		}
+
+		private void LogTurnStart()
+		{
+			if (_engine.IsOver || _engine.ActiveCombatant is null)
+				return;
+			_log.AddLine($"Round {_engine.Round} — {_engine.ActiveCombatant.Name}'s turn.");
 		}
 
 		private static bool IsValidAbilityTarget(Combatant caster, CombatAbilityTarget targetType, Combatant target)

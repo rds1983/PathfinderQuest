@@ -33,6 +33,27 @@ public sealed class EnemyAiTests
 	}
 
 	[Fact]
+	public void TryTakeAction_ExecutesOneActionAtATime()
+	{
+		var data = LoadData();
+		var profile = data.AiProfiles.Single(candidate => candidate.Id == "brute");
+		var powerStrike = data.Abilities.Single(ability => ability.Id == "power-strike");
+		var enemy = CreateEnemy("orc", profile, new[] { powerStrike }, meleeAttackBonus: 6);
+		var target = CreatePartyMember("hero", maxHitPoints: 40, armorClass: 18);
+		target.X = 2;
+		target.Y = 1;
+		var engine = new CombatEngine(new[] { enemy, target }, new SequenceRandom(15, 5, 12, 5), 10, 8);
+
+		var first = EnemyAi.TryTakeAction(engine);
+
+		Assert.NotNull(first);
+		Assert.Equal(EnemyAiActionKind.Ability, first.Kind);
+		Assert.Equal("power-strike", first.Ability.Ability.Id);
+		Assert.Equal(31, target.CurrentHitPoints);
+		Assert.Equal(1, engine.ActionsRemaining);
+	}
+
+	[Fact]
 	public void Caster_MovesToPreferredRange_ThenCastsAttacks()
 	{
 		var data = LoadData();

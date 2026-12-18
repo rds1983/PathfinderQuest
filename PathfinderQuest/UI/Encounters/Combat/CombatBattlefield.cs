@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Xna.Framework;
+using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
 using PathfinderQuest.Model;
 
@@ -10,7 +12,8 @@ namespace PathfinderQuest.UI
 	{
 		private readonly CombatScreen _screen;
 		private readonly CombatEngine _engine;
-		private readonly List<Widget> _unitWidgets = new();
+		private readonly List<CombatUnitWidget> _unitWidgets = new();
+		private readonly List<CombatFloatingText> _floatingTexts = new();
 
 		public CombatBattlefield(CombatScreen screen)
 		{
@@ -38,6 +41,39 @@ namespace PathfinderQuest.UI
 			var enemies = _engine.Combatants.Where(combatant => combatant.Team == CombatTeam.Enemies && combatant.IsAlive).ToList();
 			PlaceColumn(partyMembers, partyColumnLeft, usableHeight);
 			PlaceColumn(enemies, enemyColumnLeft, usableHeight);
+		}
+
+		public CombatUnitWidget FindUnit(Combatant combatant)
+		{
+			return _unitWidgets.FirstOrDefault(widget => ReferenceEquals(widget.Combatant, combatant));
+		}
+
+		public void ShowFloatingText(Combatant target, string text, Color color)
+		{
+			if (target is null || string.IsNullOrWhiteSpace(text))
+				return;
+
+			var unit = FindUnit(target);
+			if (unit is null)
+				return;
+
+			var left = Math.Max(InitiativeRibbon.RibbonWidth + 6, unit.Left + CombatUnitWidget.UnitWidth / 2 - Math.Min(90, text.Length * 7));
+			var floating = new CombatFloatingText(text, color, left, unit.Top - 4);
+			Widgets.Add(floating);
+			_floatingTexts.Add(floating);
+		}
+
+		public override void InternalRender(RenderContext context)
+		{
+			for (var i = _floatingTexts.Count - 1; i >= 0; i--)
+			{
+				if (!_floatingTexts[i].IsFinished)
+					continue;
+				Widgets.Remove(_floatingTexts[i]);
+				_floatingTexts.RemoveAt(i);
+			}
+
+			base.InternalRender(context);
 		}
 
 		private void PlaceColumn(IReadOnlyList<Combatant> combatants, int left, int usableHeight)

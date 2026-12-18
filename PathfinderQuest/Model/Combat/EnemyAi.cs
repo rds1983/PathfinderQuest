@@ -2,6 +2,28 @@ namespace PathfinderQuest.Model;
 
 public static class EnemyAi
 {
+	public static EnemyAiAction TryTakeAction(CombatEngine engine)
+	{
+		ArgumentNullException.ThrowIfNull(engine);
+		var active = engine.ActiveCombatant;
+		if (engine.IsOver || active is null || !active.IsAlive || active.Team != CombatTeam.Enemies || active.AiProfile is null)
+			return null;
+
+		var profile = active.AiProfile;
+		var primaryTarget = SelectPrimaryTarget(engine, active, profile);
+		if (primaryTarget is null)
+			return null;
+
+		EnemyAiAction result = null;
+		if (ShouldRetreat(active, profile) && TryRetreat(engine, active, action => result = action))
+			return result;
+		if (TryUseBestAction(engine, active, profile, primaryTarget, action => result = action))
+			return result;
+		if (TryApproach(engine, active, profile, primaryTarget, action => result = action))
+			return result;
+		return null;
+	}
+
 	public static bool TakeTurn(CombatEngine engine)
 	{
 		return TakeTurn(engine, (Action<EnemyAiAction>)null);
