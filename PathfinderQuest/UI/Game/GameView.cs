@@ -151,6 +151,27 @@ namespace PathfinderQuest.UI
 					PQ.LogWarn("Launch option requested unknown shop '{0}'", PQ.LaunchOptions.ShopId);
 				}
 			}
+
+			if (PQ.LaunchFight is not null)
+			{
+				BeginCombat(PQ.LaunchFight, null);
+				PQ.LogInfo("Opened launch fight set '{0}'", PQ.LaunchFight.Id);
+			}
+		}
+
+		private void BeginCombat(EncounterDefinition encounter, string introMessage)
+		{
+			var engine = EncounterCombatFactory.Create(encounter, PQ.Party.Members, PQ.Data);
+			PQ.Desktop.Root = new CombatScreen(encounter, introMessage, engine, this);
+		}
+
+		internal void ResumeAfterCombat()
+		{
+			PQ.Desktop.Root = this;
+			PQ.GameView = this;
+			ClearEnemyHover();
+			_lastUpdateTime = _stopwatch.Elapsed;
+			UpdateStatusLabel();
 		}
 
 		public override void InternalRender(RenderContext context)
@@ -630,8 +651,8 @@ namespace PathfinderQuest.UI
 			}
 			PQ.SaveGameState();
 
-			OpenOverlay(new EncounterScreen(encounter, introMessage));
-			PQ.LogInfo("Encounter '{0}' started on map '{1}'", encounter.Id, _map.Id);
+			BeginCombat(encounter, introMessage);
+			PQ.LogInfo("Combat '{0}' started on map '{1}'", encounter.Id, _map.Id);
 		}
 
 		private void OpenInnScreen(MapNpc npc)

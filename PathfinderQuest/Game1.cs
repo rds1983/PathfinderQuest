@@ -69,8 +69,23 @@ public class Game1 : Game
 			Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", map.Name, map.Width, map.Height, map.TileSize);
 
 		PQ.HeroAtlas = PQ.Assets.LoadTextureRegionAtlas(HeroAtlasPath);
+		PQ.BattleAtlas = PQ.Assets.LoadTextureRegionAtlas("Atlases/Tiles/placeholder-tiles.xmat");
 		PQ.PortraitAtlas = PQ.Assets.LoadTextureRegionAtlas(PortraitAtlasPath);
 		PQ.Saves = new SaveStore(Path.Combine(AppContext.BaseDirectory, "Saves"));
+		if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.FightWith))
+		{
+			if (string.IsNullOrWhiteSpace(PQ.LaunchOptions.SaveName))
+				Logger.Warn("--fightWith '{0}' requires --save to return to a game after combat.", PQ.LaunchOptions.FightWith);
+			try
+			{
+				PQ.LaunchFight = FightSetLoader.Load(jsonLoader, PQ.LaunchOptions.FightWith);
+				Logger.Info("Loaded launch fight set '{0}' from '{1}'", PQ.LaunchFight.Id, PQ.LaunchOptions.FightWith);
+			}
+			catch (Exception ex)
+			{
+				Logger.Error(ex, "Failed to load launch fight set '{0}'", PQ.LaunchOptions.FightWith);
+			}
+		}
 
 		Desktop = new Desktop();
 		Logger.Info("Myra UI initialized");

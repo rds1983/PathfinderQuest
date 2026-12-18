@@ -19,6 +19,7 @@ public static class PQ
 	public static SaveStore Saves { get; set; }
 	public static GameLaunchOptions LaunchOptions { get; set; } = new();
 	public static TextureRegionAtlas HeroAtlas { get; set; }
+	public static TextureRegionAtlas BattleAtlas { get; set; }
 	public static TextureRegionAtlas PortraitAtlas { get; set; }
 	public static GameView GameView { get; set; }
 	public static string CurrentSaveName { get; set; } = string.Empty;
@@ -26,6 +27,7 @@ public static class PQ
 	public static Party Party { get; set; }
 	public static QuestLog QuestLog { get; set; }
 	public static Inventory Inventory { get; set; }
+	public static EncounterDefinition LaunchFight { get; set; }
 	public static string PendingMapId { get; set; } = "first-town";
 	public static int PendingTileX { get; set; } = 9;
 	public static int PendingTileY { get; set; } = 5;

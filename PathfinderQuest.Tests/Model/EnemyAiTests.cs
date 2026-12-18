@@ -18,12 +18,18 @@ public sealed class EnemyAiTests
 		target.Y = 1;
 		var engine = new CombatEngine(new[] { enemy, target }, new SequenceRandom(15, 5, 12, 5, 10), 10, 8);
 
-		var acted = engine.RunAiTurn();
+		var actions = new List<EnemyAiAction>();
+		var acted = engine.RunAiTurn(actions.Add);
 
 		Assert.True(acted);
 		Assert.Equal(0, engine.ActionsRemaining);
 		Assert.Equal(31, target.CurrentHitPoints);
 		Assert.Equal(2, engine.AttacksThisTurn);
+		Assert.Equal(2, actions.Count);
+		Assert.Equal(EnemyAiActionKind.Ability, actions[0].Kind);
+		Assert.Equal("power-strike", actions[0].Ability.Ability.Id);
+		Assert.Equal(EnemyAiActionKind.Strike, actions[1].Kind);
+		Assert.NotNull(actions[1].Strike);
 	}
 
 	[Fact]

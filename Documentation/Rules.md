@@ -84,7 +84,7 @@ The created character starts at level 1 with the background's trained skill and 
 
 ## Combat Rules (Core)
 
-The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is rules-only so far: combat abilities/spells, enemy AI, combat UI, and monster stat blocks are separate roadmap tasks.
+The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is rules-only so far: combat abilities/spells, enemy AI, combat UI, and monster stat blocks are separate roadmap tasks. The combat UI is positionless: grid cells/movement are not shown in battle, and encounter fights use `CombatEngine` with `isPositionless: true`, where attack/ability range checks are ignored and movement is disabled. The grid movement core remains available for rules tests and future battlefield gameplay.
 
 ### Combatants and initiative
 

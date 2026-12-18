@@ -59,3 +59,20 @@ public sealed record CombatAbilityResult(
 	int Healing,
 	CombatCondition[] AppliedConditions,
 	bool TargetDefeated);
+
+public enum EnemyAiActionKind
+{
+	Move,
+	Strike,
+	Ability
+}
+
+public sealed record EnemyAiAction(
+	EnemyAiActionKind Kind,
+	Combatant Actor,
+	int FromX,
+	int FromY,
+	int ToX,
+	int ToY,
+	CombatStrikeResult Strike,
+	CombatAbilityResult Ability);

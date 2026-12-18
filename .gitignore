@@ -17,6 +17,9 @@ TestResults/
 # Local agent/environment notes (machine-specific, not committed)
 AGENTS.local.md
 
+# Local launch profiles (machine-specific, not committed)
+PathfinderQuest/Properties/launchSettings.json
+
 # Generated texture atlases (regenerate with Tools/generate-atlases.bat)
 PathfinderQuest/Assets/Binary/Atlases/
 

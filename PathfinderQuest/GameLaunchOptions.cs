@@ -10,6 +10,7 @@ public sealed class GameLaunchOptions
 	public string EncounterId { get; private set; } = string.Empty;
 	public string DialogueId { get; private set; } = string.Empty;
 	public string ShopId { get; private set; } = string.Empty;
+	public string FightWith { get; private set; } = string.Empty;
 
 	public static GameLaunchOptions Parse(string[] args)
 	{
@@ -67,6 +68,19 @@ public sealed class GameLaunchOptions
 			if (args[i].StartsWith("--shop=", StringComparison.Ordinal))
 			{
 				options.ShopId = args[i].Substring("--shop=".Length);
+				continue;
+			}
+
+			if (string.Equals(args[i], "--fightWith", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+			{
+				options.FightWith = args[i + 1].Trim();
+				i++;
+				continue;
+			}
+
+			if (args[i].StartsWith("--fightWith=", StringComparison.OrdinalIgnoreCase))
+			{
+				options.FightWith = args[i].Substring("--fightWith=".Length).Trim();
 				continue;
 			}
 

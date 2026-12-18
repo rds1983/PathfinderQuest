@@ -1,0 +1,14 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CombatScreen" OutputPath="PathfinderQuest/UI/Encounters" FieldsVisibility="Private" />
+  <Panel Background="#06070B" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+    <Label Id="_labelHeader" HorizontalAlignment="Center" VerticalAlignment="Top" TextColor="Gold" />
+    <Panel Id="_panelResult" HorizontalAlignment="Center" VerticalAlignment="Center" Width="560" Background="#1E2235" Padding="24" Visible="False">
+      <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+        <Label Id="_labelResult" HorizontalAlignment="Center" TextColor="Gold" />
+        <Button Id="_buttonContinue" HorizontalAlignment="Center">
+          <Label Text="Continue" />
+        </Button>
+      </VerticalStackPanel>
+    </Panel>
+  </Panel>
+</Project>

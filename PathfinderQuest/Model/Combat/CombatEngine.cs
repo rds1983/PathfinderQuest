@@ -6,7 +6,7 @@ public sealed class CombatEngine
 	private readonly List<Combatant> _turnOrder;
 	private int _activeIndex;
 
-	public CombatEngine(IReadOnlyList<Combatant> combatants, Random random, int gridWidth = 12, int gridHeight = 9)
+	public CombatEngine(IReadOnlyList<Combatant> combatants, Random random, int gridWidth = 12, int gridHeight = 9, bool isPositionless = false)
 	{
 		ArgumentNullException.ThrowIfNull(combatants);
 		ArgumentNullException.ThrowIfNull(random);
@@ -19,6 +19,7 @@ public sealed class CombatEngine
 
 		GridWidth = gridWidth;
 		GridHeight = gridHeight;
+		IsPositionless = isPositionless;
 		_random = random;
 		Combatants = combatants.ToArray();
 
@@ -54,6 +55,7 @@ public sealed class CombatEngine
 
 	public int GridWidth { get; }
 	public int GridHeight { get; }
+	public bool IsPositionless { get; }
 	public IReadOnlyList<Combatant> Combatants { get; }
 	public IReadOnlyList<Combatant> TurnOrder => _turnOrder;
 	public int Round { get; private set; }
@@ -76,7 +78,7 @@ public sealed class CombatEngine
 
 	public bool TryMoveActive(int targetX, int targetY)
 	{
-		if (IsOver || ActiveCombatant is null || !ActiveCombatant.IsAlive || ActionsRemaining <= 0)
+		if (IsPositionless || IsOver || ActiveCombatant is null || !ActiveCombatant.IsAlive || ActionsRemaining <= 0)
 			return false;
 		if (targetX < 0 || targetY < 0 || targetX >= GridWidth || targetY >= GridHeight)
 			return false;
@@ -106,7 +108,7 @@ public sealed class CombatEngine
 			return null;
 
 		var distance = Math.Abs(attacker.X - target.X) + Math.Abs(attacker.Y - target.Y);
-		if (distance > chosenAttack.ReachTiles)
+		if (!IsPositionless && distance > chosenAttack.ReachTiles)
 			return null;
 
 		ActionsRemaining--;
@@ -231,11 +233,16 @@ public sealed class CombatEngine
 		return EnemyAi.TakeTurn(this);
 	}
 
+	public bool RunAiTurn(Action<EnemyAiAction> onAction)
+	{
+		return EnemyAi.TakeTurn(this, onAction);
+	}
+
 	public IReadOnlyList<(int X, int Y)> GetReachableCells(Combatant combatant)
 	{
 		ArgumentNullException.ThrowIfNull(combatant);
 		var results = new List<(int X, int Y)>();
-		if (!combatant.IsAlive)
+		if (IsPositionless || !combatant.IsAlive)
 			return results;
 
 		var visited = new bool[GridWidth, GridHeight];
@@ -476,7 +483,7 @@ public sealed class CombatEngine
 		}
 
 		var distance = Math.Abs(caster.X - target.X) + Math.Abs(caster.Y - target.Y);
-		return distance <= ability.RangeTiles;
+		return IsPositionless || distance <= ability.RangeTiles;
 	}
 
 	private int GetAbilityAttackBonus(Combatant caster, CombatAbilityDefinition ability)

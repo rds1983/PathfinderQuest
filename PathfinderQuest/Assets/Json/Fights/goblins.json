@@ -1,0 +1,10 @@
+{
+	"id": "fight-goblins",
+	"name": "Goblin War Band",
+	"description": "A pack of goblin warriors spills out from the brush, weapons raised.",
+	"danger": "moderate",
+	"loreSkill": "society",
+	"enemies": [
+		{ "name": "Goblin Warrior", "count": 3 }
+	]
+}

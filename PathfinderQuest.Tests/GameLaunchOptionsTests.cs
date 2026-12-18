@@ -52,6 +52,17 @@ public sealed class GameLaunchOptionsTests
 	}
 
 	[Theory]
+	[InlineData("--save", "rds", "--fightWith", "dragons.json")]
+	[InlineData("--save=rds", "--fightWith=dragons.json")]
+	public void Parse_FightWithArguments_SetSaveNameAndFightFile(params string[] args)
+	{
+		var options = GameLaunchOptions.Parse(args);
+
+		Assert.Equal("rds", options.SaveName);
+		Assert.Equal("dragons.json", options.FightWith);
+	}
+
+	[Theory]
 	[InlineData("--save")]
 	[InlineData("--save", "   ")]
 	[InlineData("--save=bad/name")]

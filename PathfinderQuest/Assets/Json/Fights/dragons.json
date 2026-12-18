@@ -1,0 +1,11 @@
+{
+	"id": "fight-dragons",
+	"name": "Dragon Flight",
+	"description": "Two young dragons descend with wings spread and eyes burning.",
+	"danger": "deadly",
+	"loreSkill": "arcana",
+	"enemies": [
+		{ "name": "Young Red Dragon", "count": 1 },
+		{ "name": "Young Blue Dragon", "count": 1 }
+	]
+}

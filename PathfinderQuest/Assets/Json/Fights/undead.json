@@ -1,0 +1,11 @@
+{
+	"id": "fight-undead",
+	"name": "Restless Dead",
+	"description": "Skeletal warriors and a shambling corpse rise from the dark earth.",
+	"danger": "hard",
+	"loreSkill": "religion",
+	"enemies": [
+		{ "name": "Skeleton Warrior", "count": 2 },
+		{ "name": "Zombie", "count": 1 }
+	]
+}

@@ -4,15 +4,25 @@ public static class EnemyAi
 {
 	public static bool TakeTurn(CombatEngine engine)
 	{
+		return TakeTurn(engine, (Action<EnemyAiAction>)null);
+	}
+
+	public static bool TakeTurn(CombatEngine engine, Action<EnemyAiAction> onAction)
+	{
 		ArgumentNullException.ThrowIfNull(engine);
 		var active = engine.ActiveCombatant;
 		if (active is null || engine.IsOver || !active.IsAlive || active.Team != CombatTeam.Enemies || active.AiProfile is null)
 			return false;
 
-		return TakeTurn(engine, active, active.AiProfile);
+		return TakeTurn(engine, active, active.AiProfile, onAction);
 	}
 
 	public static bool TakeTurn(CombatEngine engine, Combatant combatant, EnemyAiProfileDefinition profile)
+	{
+		return TakeTurn(engine, combatant, profile, null);
+	}
+
+	public static bool TakeTurn(CombatEngine engine, Combatant combatant, EnemyAiProfileDefinition profile, Action<EnemyAiAction> onAction)
 	{
 		ArgumentNullException.ThrowIfNull(engine);
 		ArgumentNullException.ThrowIfNull(combatant);
@@ -32,13 +42,13 @@ public static class EnemyAi
 
 			if (ShouldRetreat(combatant, profile))
 			{
-				if (TryRetreat(engine, combatant))
+				if (TryRetreat(engine, combatant, onAction))
 				{
 					tookAction = true;
 					continue;
 				}
 
-				if (TryUseBestAction(engine, combatant, profile, primaryTarget))
+				if (TryUseBestAction(engine, combatant, profile, primaryTarget, onAction))
 				{
 					tookAction = true;
 					continue;
@@ -47,13 +57,13 @@ public static class EnemyAi
 				break;
 			}
 
-			if (TryUseBestAction(engine, combatant, profile, primaryTarget))
+			if (TryUseBestAction(engine, combatant, profile, primaryTarget, onAction))
 			{
 				tookAction = true;
 				continue;
 			}
 
-			if (TryApproach(engine, combatant, profile, primaryTarget))
+			if (TryApproach(engine, combatant, profile, primaryTarget, onAction))
 			{
 				tookAction = true;
 				continue;
@@ -69,7 +79,8 @@ public static class EnemyAi
 		CombatEngine engine,
 		Combatant combatant,
 		EnemyAiProfileDefinition profile,
-		Combatant primaryTarget)
+		Combatant primaryTarget,
+		Action<EnemyAiAction> onAction)
 	{
 		AiActionOption best = null;
 
@@ -77,7 +88,7 @@ public static class EnemyAi
 		{
 			foreach (var attack in combatant.Attacks)
 			{
-				if (Distance(combatant, primaryTarget) > attack.ReachTiles)
+				if (!engine.IsPositionless && Distance(combatant, primaryTarget) > attack.ReachTiles)
 					continue;
 				var option = new AiActionOption(null, attack, primaryTarget, profile.BasicAttackWeight, 1, $"attack:{attack.Name}");
 				if (IsBetter(option, best))
@@ -96,7 +107,7 @@ public static class EnemyAi
 				continue;
 
 			var target = SelectAbilityTarget(engine, combatant, ability, primaryTarget);
-			if (target is null || !IsWithinAbilityRange(combatant, ability, target))
+			if (target is null || !IsWithinAbilityRange(engine, combatant, ability, target))
 				continue;
 
 			var option = new AiActionOption(ability, null, target, abilityWeight.Weight, ability.ActionCost, $"ability:{ability.Id}");
@@ -108,17 +119,47 @@ public static class EnemyAi
 			return false;
 
 		if (best.Ability is not null)
-			return engine.TryUseAbility(best.Target, best.Ability) is not null;
+		{
+			var abilityResult = engine.TryUseAbility(best.Target, best.Ability);
+			if (abilityResult is null)
+				return false;
+			onAction?.Invoke(new EnemyAiAction(
+				EnemyAiActionKind.Ability,
+				combatant,
+				combatant.X,
+				combatant.Y,
+				best.Target.X,
+				best.Target.Y,
+				null,
+				abilityResult));
+			return true;
+		}
 
-		return engine.TryStrike(best.Target, best.Attack) is not null;
+		var strikeResult = engine.TryStrike(best.Target, best.Attack);
+		if (strikeResult is null)
+			return false;
+		onAction?.Invoke(new EnemyAiAction(
+			EnemyAiActionKind.Strike,
+			combatant,
+			combatant.X,
+			combatant.Y,
+			best.Target.X,
+			best.Target.Y,
+			strikeResult,
+			null));
+		return true;
 	}
 
 	private static bool TryApproach(
 		CombatEngine engine,
 		Combatant combatant,
 		EnemyAiProfileDefinition profile,
-		Combatant primaryTarget)
+		Combatant primaryTarget,
+		Action<EnemyAiAction> onAction)
 	{
+		if (engine.IsPositionless)
+			return false;
+
 		var maxRange = GetMaxOffensiveRange(combatant, profile);
 		if (maxRange <= 0)
 			return false;
@@ -145,11 +186,27 @@ public static class EnemyAi
 		if (bestCell is null || bestScore >= currentScore)
 			return false;
 
-		return engine.TryMoveActive(bestCell.Value.X, bestCell.Value.Y);
+		var fromX = combatant.X;
+		var fromY = combatant.Y;
+		if (!engine.TryMoveActive(bestCell.Value.X, bestCell.Value.Y))
+			return false;
+		onAction?.Invoke(new EnemyAiAction(
+			EnemyAiActionKind.Move,
+			combatant,
+			fromX,
+			fromY,
+			bestCell.Value.X,
+			bestCell.Value.Y,
+			null,
+			null));
+		return true;
 	}
 
-	private static bool TryRetreat(CombatEngine engine, Combatant combatant)
+	private static bool TryRetreat(CombatEngine engine, Combatant combatant, Action<EnemyAiAction> onAction)
 	{
+		if (engine.IsPositionless)
+			return false;
+
 		var enemies = engine.Combatants
 			.Where(candidate => candidate.IsAlive && candidate.Team != combatant.Team)
 			.ToArray();
@@ -173,7 +230,20 @@ public static class EnemyAi
 		if (bestCell is null)
 			return false;
 
-		return engine.TryMoveActive(bestCell.Value.X, bestCell.Value.Y);
+		var fromX = combatant.X;
+		var fromY = combatant.Y;
+		if (!engine.TryMoveActive(bestCell.Value.X, bestCell.Value.Y))
+			return false;
+		onAction?.Invoke(new EnemyAiAction(
+			EnemyAiActionKind.Move,
+			combatant,
+			fromX,
+			fromY,
+			bestCell.Value.X,
+			bestCell.Value.Y,
+			null,
+			null));
+		return true;
 	}
 
 	private static Combatant SelectPrimaryTarget(CombatEngine engine, Combatant combatant, EnemyAiProfileDefinition profile)
@@ -240,11 +310,11 @@ public static class EnemyAi
 		}
 	}
 
-	private static bool IsWithinAbilityRange(Combatant combatant, CombatAbilityDefinition ability, Combatant target)
+	private static bool IsWithinAbilityRange(CombatEngine engine, Combatant combatant, CombatAbilityDefinition ability, Combatant target)
 	{
 		if (ability.Target == CombatAbilityTarget.Self)
 			return ReferenceEquals(combatant, target);
-		return Distance(combatant, target) <= ability.RangeTiles;
+		return engine.IsPositionless || Distance(combatant, target) <= ability.RangeTiles;
 	}
 
 	private static bool ShouldRetreat(Combatant combatant, EnemyAiProfileDefinition profile)

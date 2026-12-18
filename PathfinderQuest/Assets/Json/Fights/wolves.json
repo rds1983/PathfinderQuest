@@ -1,0 +1,11 @@
+{
+	"id": "fight-wolves",
+	"name": "Wolf Pack",
+	"description": "Hungry wolves circle from the treeline with a dire wolf prowling behind them.",
+	"danger": "moderate",
+	"loreSkill": "nature",
+	"enemies": [
+		{ "name": "Wolf", "count": 2 },
+		{ "name": "Dire Wolf", "count": 1 }
+	]
+}
