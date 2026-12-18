@@ -85,7 +85,7 @@ public sealed class GameMapTests
 		Assert.True(town.IsSolid(0, 0));
 		Assert.False(town.IsSolid(1, 5));
 
-		Assert.Equal(5, town.Objects.Length);
+		Assert.Equal(8, town.Objects.Length);
 		Assert.Equal(8, town.Npcs.Length);
 		var exit = Assert.Single(town.Exits);
 		Assert.Equal("south-road", exit.Id);

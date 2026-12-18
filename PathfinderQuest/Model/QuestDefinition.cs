@@ -1,0 +1,85 @@
+using System.Text.Json.Serialization;
+
+namespace PathfinderQuest.Model;
+
+public sealed class QuestDefinition
+{
+	public string Id { get; init; } = string.Empty;
+	public string Name { get; init; } = string.Empty;
+	public string Description { get; init; } = string.Empty;
+	public bool StartAutomatically { get; init; }
+	public QuestObjective[] Objectives { get; init; } = Array.Empty<QuestObjective>();
+
+	public void EnsureValid(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters)
+	{
+		ArgumentNullException.ThrowIfNull(maps);
+		ArgumentNullException.ThrowIfNull(encounters);
+
+		var errors = new List<string>();
+		if (string.IsNullOrWhiteSpace(Id))
+			errors.Add("id must be non-empty.");
+		if (string.IsNullOrWhiteSpace(Name))
+			errors.Add("name must be non-empty.");
+		if (string.IsNullOrWhiteSpace(Description))
+			errors.Add("description must be non-empty.");
+		if (Objectives is null || Objectives.Length == 0)
+			errors.Add("objectives must contain at least one objective.");
+		else
+		{
+			var objectiveIds = new HashSet<string>(StringComparer.Ordinal);
+			foreach (var objective in Objectives)
+			{
+				if (objective is null || string.IsNullOrWhiteSpace(objective.Id))
+				{
+					errors.Add("objectives contain an empty id.");
+					continue;
+				}
+
+				if (!objectiveIds.Add(objective.Id))
+					errors.Add($"duplicate objective id '{objective.Id}'.");
+				if (string.IsNullOrWhiteSpace(objective.Description))
+					errors.Add($"objective '{objective.Id}' has an empty description.");
+				if (!Enum.IsDefined(typeof(QuestObjectiveType), objective.Type))
+				{
+					errors.Add($"objective '{objective.Id}' has invalid type '{objective.Type}'.");
+					continue;
+				}
+
+				if (objective.Type == QuestObjectiveType.VisitMap)
+				{
+					var target = maps.FirstOrDefault(map => map.Id == objective.TargetMap?.Id);
+					if (target is null)
+						errors.Add($"objective '{objective.Id}' references unknown map '{objective.TargetMap?.Id}'.");
+					else
+						objective.TargetMap = target;
+				}
+				else if (objective.Type == QuestObjectiveType.ConfrontEncounter)
+				{
+					var target = encounters.FirstOrDefault(encounter => encounter.Id == objective.TargetEncounter?.Id);
+					if (target is null)
+						errors.Add($"objective '{objective.Id}' references unknown encounter '{objective.TargetEncounter?.Id}'.");
+					else
+						objective.TargetEncounter = target;
+				}
+			}
+		}
+
+		if (errors.Count > 0)
+			throw new InvalidDataException($"Quest '{Id}' is invalid: {string.Join(" ", errors)}");
+	}
+}
+
+public sealed class QuestObjective
+{
+	public string Id { get; init; } = string.Empty;
+	public string Description { get; init; } = string.Empty;
+	public QuestObjectiveType Type { get; init; } = QuestObjectiveType.VisitMap;
+
+	[JsonPropertyName("targetMapId")]
+	[JsonConverter(typeof(MapReferenceJsonConverter))]
+	public GameMap TargetMap { get; set; }
+
+	[JsonPropertyName("targetEncounterId")]
+	[JsonConverter(typeof(EncounterReferenceJsonConverter))]
+	public EncounterDefinition TargetEncounter { get; set; }
+}

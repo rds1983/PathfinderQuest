@@ -24,6 +24,7 @@ public static class PQ
 	public static int SelectedSlot { get; set; }
 	public static PathfinderCharacter PlayerCharacter { get; set; }
 	public static Party Party { get; set; }
+	public static QuestLog QuestLog { get; set; }
 
 	public static Desktop Desktop => Game.Desktop;
 	public static GraphicsDevice GraphicsDevice => Game.GraphicsDevice;
@@ -81,6 +82,14 @@ public static class PQ
 		}
 
 		Party = party;
+
+		var questLog = new QuestLog();
+		foreach (var quest in Data.Quests)
+		{
+			if (quest.StartAutomatically && questLog.StartQuest(quest))
+				Logger.Info("Started quest '{0}' ({1})", quest.Name, quest.Id);
+		}
+		QuestLog = questLog;
 		Logger.Info(
 			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
 			slotIndex,

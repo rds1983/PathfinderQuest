@@ -159,7 +159,7 @@ public sealed record GameMap
 				continue;
 			}
 
-			if (Tiles[mapObject.TileY, mapObject.TileX].Solid)
+			if (Tiles[mapObject.TileY, mapObject.TileX].Solid && mapObject.Solid)
 				errors.Add($"object '{mapObject.RegionId}' at ({mapObject.TileX}, {mapObject.TileY}) is placed on a solid tile.");
 			if (!occupiedTiles.Add((mapObject.TileX, mapObject.TileY)))
 				errors.Add($"object '{mapObject.RegionId}' at ({mapObject.TileX}, {mapObject.TileY}) overlaps another object or NPC.");

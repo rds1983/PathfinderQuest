@@ -33,6 +33,7 @@ namespace PathfinderQuest.UI
 		private bool _interactWasPressed;
 		private bool _walkTalkTriggered;
 		private bool _partyKeyWasPressed;
+		private bool _journalKeyWasPressed;
 		private bool _escapeWasPressed;
 		private bool _overlayDismissWasPressed;
 		private bool _suppressExitUntilEscapeReleased;
@@ -74,8 +75,19 @@ namespace PathfinderQuest.UI
 			_stopwatch.Start();
 			_lastUpdateTime = _stopwatch.Elapsed;
 
+			var initialQuestUpdates = PQ.QuestLog?.NotifyMapEntered(_map);
+			if (initialQuestUpdates is not null && initialQuestUpdates.Count > 0)
+			{
+				foreach (var update in initialQuestUpdates)
+					PQ.LogInfo("{0}", update);
+				ShowMessage(initialQuestUpdates[^1]);
+			}
+
 			if (PQ.LaunchOptions.OpenParty)
 				OpenPartyScreen();
+
+			if (PQ.LaunchOptions.OpenJournal)
+				OpenJournalScreen();
 
 			if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.EncounterId))
 			{
@@ -122,6 +134,7 @@ namespace PathfinderQuest.UI
 			var gamePad = GamePad.GetState(PlayerIndex.One);
 
 			var partyKeyPressed = keyboard.IsKeyDown(Keys.P) || gamePad.Buttons.Y == ButtonState.Pressed;
+			var journalKeyPressed = keyboard.IsKeyDown(Keys.J) || gamePad.Buttons.X == ButtonState.Pressed;
 			var escapePressed = keyboard.IsKeyDown(Keys.Escape) || gamePad.Buttons.Back == ButtonState.Pressed;
 			var dismissPressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
 				keyboard.IsKeyDown(Keys.E) || escapePressed ||
@@ -129,6 +142,25 @@ namespace PathfinderQuest.UI
 
 			if (_overlay is not null)
 			{
+				if (_overlay is JournalScreen)
+				{
+					var closePressed = (journalKeyPressed && !_journalKeyWasPressed) ||
+						(escapePressed && !_escapeWasPressed) ||
+						(dismissPressed && !_overlayDismissWasPressed);
+					if (closePressed)
+					{
+						if (escapePressed)
+							_suppressExitUntilEscapeReleased = true;
+						CloseOverlay();
+					}
+
+					_journalKeyWasPressed = journalKeyPressed;
+					_overlayDismissWasPressed = dismissPressed;
+					_partyKeyWasPressed = partyKeyPressed;
+					_escapeWasPressed = escapePressed;
+					return;
+				}
+
 				if (_overlay is DialogueScreen dialogue)
 				{
 					var advancePressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
@@ -201,7 +233,17 @@ namespace PathfinderQuest.UI
 				return;
 			}
 
+			if (journalKeyPressed && !_journalKeyWasPressed)
+			{
+				_journalKeyWasPressed = true;
+				_partyKeyWasPressed = partyKeyPressed;
+				_escapeWasPressed = escapePressed;
+				OpenJournalScreen();
+				return;
+			}
+
 			_partyKeyWasPressed = partyKeyPressed;
+			_journalKeyWasPressed = journalKeyPressed;
 			_escapeWasPressed = escapePressed;
 
 			var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
@@ -332,6 +374,15 @@ namespace PathfinderQuest.UI
 				tileX,
 				tileY,
 				via);
+
+			var questUpdates = PQ.QuestLog?.NotifyMapEntered(targetMap);
+			if (questUpdates is not null && questUpdates.Count > 0)
+			{
+				foreach (var update in questUpdates)
+					PQ.LogInfo("{0}", update);
+				ShowMessage(questUpdates[^1]);
+			}
+
 			return true;
 		}
 
@@ -432,8 +483,22 @@ namespace PathfinderQuest.UI
 			OpenOverlay(new PartyScreen());
 		}
 
+		private void OpenJournalScreen()
+		{
+			OpenOverlay(new JournalScreen());
+			PQ.LogInfo("Opened journal");
+		}
+
 		private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
 		{
+			var questUpdates = PQ.QuestLog?.NotifyEncounterConfronted(encounter);
+			if (questUpdates is not null && questUpdates.Count > 0)
+			{
+				foreach (var update in questUpdates)
+					PQ.LogInfo("{0}", update);
+				ShowMessage(questUpdates[^1]);
+			}
+
 			OpenOverlay(new EncounterScreen(encounter, introMessage));
 			PQ.LogInfo("Encounter '{0}' started on map '{1}'", encounter.Id, _map.Id);
 		}
@@ -583,7 +648,7 @@ namespace PathfinderQuest.UI
 				? $"{_title} — {player.Name} | Overworld — {_map.Name}"
 				: $"{_title} — {player.Name} ({_map.Name})";
 			var party = PQ.Party;
-			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party";
+			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party | J: Journal";
 			var locationHint = mapLocation is null
 				? GetFacingInteractionHint()
 				: FormatInteractionHint($"Enter {mapLocation.Label}");

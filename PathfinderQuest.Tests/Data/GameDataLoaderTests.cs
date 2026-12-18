@@ -50,6 +50,15 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(Skill.Nature, brood.LoreSkill);
 		Assert.Equal("Giant Spider", Assert.Single(brood.Enemies).Name);
 		Assert.Equal(2, data.Shops.Count);
+		Assert.Equal(2, data.Quests.Count);
+		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
+		Assert.True(trouble.StartAutomatically);
+		Assert.Equal(3, trouble.Objectives.Length);
+		Assert.Same(data.Maps.Single(map => map.Id == "millbrook"), trouble.Objectives[0].TargetMap);
+		Assert.Same(data.Encounters.Single(encounter => encounter.Id == "gloomroot-brood"), trouble.Objectives[1].TargetEncounter);
+		Assert.Same(data.Maps.Single(map => map.Id == "first-town"), trouble.Objectives[2].TargetMap);
+		var templeQuest = data.Quests.Single(quest => quest.Id == "temple-blessing");
+		Assert.Same(data.Maps.Single(map => map.Id == "millbrook-temple"), templeQuest.Objectives[0].TargetMap);
 		Assert.Equal(3, data.Dialogues.Count);
 		var elderDialogue = data.Dialogues.Single(d => d.Id == "elder-marlow");
 		Assert.Equal(4, elderDialogue.Lines.Length);

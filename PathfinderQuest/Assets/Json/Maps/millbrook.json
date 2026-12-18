@@ -25,7 +25,10 @@
 		{"regionId": "barrel", "tileX": 10, "tileY": 3, "solid": true},
 		{"regionId": "crate", "tileX": 8, "tileY": 3, "solid": true},
 		{"regionId": "sign", "tileX": 8, "tileY": 5, "solid": true},
-		{"regionId": "well", "tileX": 14, "tileY": 6, "solid": true}
+		{"regionId": "well", "tileX": 14, "tileY": 6, "solid": true},
+		{"regionId": "sign-inn", "tileX": 3, "tileY": 3, "solid": false},
+		{"regionId": "sign-shop", "tileX": 13, "tileY": 3, "solid": false},
+		{"regionId": "sign-temple", "tileX": 17, "tileY": 3, "solid": false}
 	],
 	"npcs": [
 		{"id": "millbrook-guard", "name": "Millbrook Watchman", "regionId": "npc-guard", "tileX": 8, "tileY": 10, "dialogue": "Welcome to Millbrook. The Copper Kettle serves the best stew on this side of the river."},

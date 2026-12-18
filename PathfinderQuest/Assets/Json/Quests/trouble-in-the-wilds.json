@@ -1,0 +1,11 @@
+{
+	"id": "trouble-in-the-wilds",
+	"name": "Trouble in the Wilds",
+	"description": "Elder Marlow warned of wolves, goblin raiders, and strange lights near Gloomroot Cave. Millbrook lies far to the east, and the cave's upper chamber must be cleared.",
+	"startAutomatically": true,
+	"objectives": [
+		{"id": "reach-millbrook", "description": "Travel east to Millbrook.", "type": "visitMap", "targetMapId": "millbrook"},
+		{"id": "confront-brood", "description": "Confront the Gloomroot Brood in the upper chamber of Gloomroot Cave.", "type": "confrontEncounter", "targetEncounterId": "gloomroot-brood"},
+		{"id": "return-first-town", "description": "Return to First Town to report to Elder Marlow.", "type": "visitMap", "targetMapId": "first-town"}
+	]
+}

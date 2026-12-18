@@ -1,0 +1,132 @@
+using PathfinderQuest.Data;
+using PathfinderQuest.Model;
+
+namespace PathfinderQuest.Tests.Model;
+
+public sealed class QuestTests
+{
+	[Fact]
+	public void QuestLog_AdvancesSequentialObjectivesAndCompletesQuest()
+	{
+		var data = LoadData();
+		var quest = data.Quests.Single(q => q.Id == "trouble-in-the-wilds");
+		var millbrook = data.Maps.Single(m => m.Id == "millbrook");
+		var firstTown = data.Maps.Single(m => m.Id == "first-town");
+		var brood = data.Encounters.Single(e => e.Id == "gloomroot-brood");
+		var log = new QuestLog();
+
+		Assert.True(log.StartQuest(quest));
+		Assert.True(log.IsActive(quest));
+		Assert.Single(log.ActiveQuests);
+		Assert.Equal(0, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal("reach-millbrook", log.GetCurrentObjective(quest).Id);
+
+		Assert.Empty(log.NotifyMapEntered(firstTown));
+		Assert.Equal(0, log.GetCompletedObjectiveCount(quest));
+
+		var reachUpdates = log.NotifyMapEntered(millbrook);
+		Assert.Single(reachUpdates);
+		Assert.Contains("Objective complete", reachUpdates[0], StringComparison.Ordinal);
+		Assert.Equal(1, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal("confront-brood", log.GetCurrentObjective(quest).Id);
+
+		Assert.Empty(log.NotifyMapEntered(firstTown));
+		var broodUpdates = log.NotifyEncounterConfronted(brood);
+		Assert.Single(broodUpdates);
+		Assert.Equal(2, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal("return-first-town", log.GetCurrentObjective(quest).Id);
+
+		var finalUpdates = log.NotifyMapEntered(firstTown);
+		Assert.Contains(finalUpdates, update => update.Contains("Quest complete", StringComparison.Ordinal));
+		Assert.True(log.IsCompleted(quest));
+		Assert.False(log.IsActive(quest));
+		Assert.Empty(log.ActiveQuests);
+		Assert.Single(log.CompletedQuests);
+		Assert.Equal(3, log.GetCompletedObjectiveCount(quest));
+		Assert.Null(log.GetCurrentObjective(quest));
+	}
+
+	[Fact]
+	public void QuestLog_StartQuest_IgnoresDuplicatesAndCompletedQuests()
+	{
+		var data = LoadData();
+		var quest = data.Quests.Single(q => q.Id == "temple-blessing");
+		var temple = data.Maps.Single(m => m.Id == "millbrook-temple");
+		var log = new QuestLog();
+
+		Assert.True(log.StartQuest(quest));
+		Assert.False(log.StartQuest(quest));
+		Assert.Single(log.ActiveQuests);
+
+		Assert.NotEmpty(log.NotifyMapEntered(temple));
+		Assert.True(log.IsCompleted(quest));
+		Assert.False(log.StartQuest(quest));
+		Assert.Single(log.CompletedQuests);
+	}
+
+	[Fact]
+	public void QuestDefinition_EnsureValid_ResolvesTargetsAndRejectsUnknownOnes()
+	{
+		var data = LoadData();
+
+		var valid = new QuestDefinition
+		{
+			Id = "test",
+			Name = "Test Quest",
+			Description = "Test description.",
+			Objectives = new[]
+			{
+				new QuestObjective
+				{
+					Id = "visit",
+					Description = "Visit Millbrook.",
+					Type = QuestObjectiveType.VisitMap,
+					TargetMap = new GameMap { Id = "millbrook" }
+				},
+				new QuestObjective
+				{
+					Id = "fight",
+					Description = "Confront the brood.",
+					Type = QuestObjectiveType.ConfrontEncounter,
+					TargetEncounter = new EncounterDefinition { Id = "gloomroot-brood" }
+				}
+			}
+		};
+		valid.EnsureValid(data.Maps, data.Encounters);
+		Assert.Same(data.Maps.Single(m => m.Id == "millbrook"), valid.Objectives[0].TargetMap);
+		Assert.Same(data.Encounters.Single(e => e.Id == "gloomroot-brood"), valid.Objectives[1].TargetEncounter);
+
+		var invalid = new QuestDefinition
+		{
+			Id = "broken",
+			Name = "Broken",
+			Description = "Broken quest.",
+			Objectives = new[]
+			{
+				new QuestObjective
+				{
+					Id = "visit",
+					Description = "Visit nowhere.",
+					Type = QuestObjectiveType.VisitMap,
+					TargetMap = new GameMap { Id = "nowhere" }
+				},
+				new QuestObjective
+				{
+					Id = "fight",
+					Description = "Confront nothing.",
+					Type = QuestObjectiveType.ConfrontEncounter,
+					TargetEncounter = new EncounterDefinition { Id = "missing" }
+				}
+			}
+		};
+		var ex = Assert.Throws<InvalidDataException>(() => invalid.EnsureValid(data.Maps, data.Encounters));
+		Assert.Contains("unknown map 'nowhere'", ex.Message, StringComparison.Ordinal);
+		Assert.Contains("unknown encounter 'missing'", ex.Message, StringComparison.Ordinal);
+	}
+
+	private static GameData LoadData()
+	{
+		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		return GameDataLoader.Load(loader);
+	}
+}
