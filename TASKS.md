@@ -1,12 +1,12 @@
-﻿# Pathfinder Quest вЂ” Tasks & Roadmap
+# Pathfinder Quest — Tasks & Roadmap
 
 Work top to bottom unless priorities change. After a task is confirmed finished, remaining tasks may be reorganized freely. Break large tasks into smaller ones whenever useful.
 
-`[ ]` todo В· `[~]` in progress В· `[x]` done (only after developer confirmation)
+`[ ]` todo · `[~]` in progress · `[x]` done (only after developer confirmation)
 
-**End goal:** a 30вЂ“40 hour main quest plus substantial side quests, with a huge Pathfinder-faithful bestiary. Gameplay structure/feel is inspired by Dragon Quest-style 2D JRPGs; rules/mechanics and monsters come from Pathfinder.
+**End goal:** a 30–40 hour main quest plus substantial side quests, with a huge Pathfinder-faithful bestiary. Gameplay structure/feel is inspired by Dragon Quest-style 2D JRPGs; rules/mechanics and monsters come from Pathfinder.
 
-## Milestone 0 вЂ” Project Foundation
+## Milestone 0 — Project Foundation
 
 - [x] Create `PathfinderQuest.slnx` with `PathfinderQuest` (MonoGame, .NET 10, C#) and `PathfinderQuest.Tests` (xUnit)
 - [x] Configure NLog (console + file targets) and wire it into the game startup
@@ -15,7 +15,7 @@ Work top to bottom unless priorities change. After a task is confirmed finished,
 - [x] Create `Licenses/` conventions and record dependency licenses (MonoGame, Myra, XNAssets, NLog, JsonSchema.Net); document asset folder conventions in `Documentation/`
 - [x] Produce first placeholder/generated art and audio assets and record their licenses/attribution in `Licenses/`
 
-## Milestone 1 вЂ” First Playable: Hero Moves in the First Town (Early Priority)
+## Milestone 1 — First Playable: Hero Moves in the First Town (Early Priority)
 
 Goal: launch the game and walk the hero around the first town.
 
@@ -26,7 +26,7 @@ Goal: launch the game and walk the hero around the first town.
 - [x] First town layout: buildings, props, NPCs, exits, boundaries
 - [x] Final Milestone 1 check: review movement/collision test coverage and build/run docs
 
-## Milestone 2 вЂ” Pathfinder Character Creation & Party
+## Milestone 2 — Pathfinder Character Creation & Party
 
 - [x] Pathfinder character model: ability scores, ancestry, heritage, background, class, skills, feats, proficiency, HP, AC, saves
 - [x] Character creation rules and validation with unit tests
@@ -34,9 +34,9 @@ Goal: launch the game and walk the hero around the first town.
 - [x] Companion authoring (designed by us) and recruitment events
 - [x] Party management UI, maximum party size 4
 
-## Milestone 3 вЂ” World Exploration
+## Milestone 3 — World Exploration
 
-- [~] Refactor to "everything is UI" architecture (minimal `Game1`, `PQ` singleton holder, `GameView`/`GameScreen` widgets)
+- [x] Refactor to "everything is UI" architecture (minimal `Game1`, `PQ` singleton holder, `GameView`/`GameScreen` widgets)
 - [x] Map system: tile maps, triggers, doors, map transitions
 - [x] Overworld travel, encounters, and points of interest
   - [x] Overworld points of interest with inspectable landmarks and custom sprites
@@ -61,7 +61,7 @@ Goal: launch the game and walk the hero around the first town.
 - [ ] Inventory, equipment, loot, and gold
 - [ ] Save/load system (persist world position, quest flags, inventory, and party)
 
-## Milestone 4 вЂ” Turn-Based Pathfinder Combat
+## Milestone 4 — Turn-Based Pathfinder Combat
 
 - [ ] Combat engine core: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
 - [ ] Combat abilities, spells, and consumables loaded from JSON data
@@ -71,7 +71,7 @@ Goal: launch the game and walk the hero around the first town.
 - [ ] Victory/defeat, rewards, retreat, and party defeat handling
 - [ ] Unit tests for combat rules
 
-## Milestone 5 вЂ” Monster Diversity (Major Pillar: Huge Bestiary)
+## Milestone 5 — Monster Diversity (Major Pillar: Huge Bestiary)
 
 Goal: 200+ distinct Pathfinder monsters (growing continuously) across every creature type, not a handful. Use Pathfinder monster names, traits, and abilities.
 
@@ -85,18 +85,18 @@ Goal: 200+ distinct Pathfinder monsters (growing continuously) across every crea
 - [ ] Encounter builder using Pathfinder level budgets and group compositions
 - [ ] Continuous bestiary expansion tracked as recurring tasks (aim for hundreds of distinct monsters)
 
-## Milestone 6 вЂ” Content & World Building (30вЂ“40 Hour Target)
+## Milestone 6 — Content & World Building (30–40 Hour Target)
 
-Goal: a 30вЂ“40 hour main quest plus substantial optional side content.
+Goal: a 30–40 hour main quest plus substantial optional side content.
 
-- [ ] Main story arcs/chapters with clear goals, twists, and memorable locations (target 30вЂ“40 hours total with combat and exploration)
+- [ ] Main story arcs/chapters with clear goals, twists, and memorable locations (target 30–40 hours total with combat and exploration)
 - [ ] Major side quests and quest chains (target 20+ side quests with rewards and world impact)
 - [ ] Content regions: multiple overworld areas, towns, wilderness, and dungeons
 - [ ] Companions: more recruitable companions with personal quests and dialogue
 - [ ] Boss encounters and unique monsters (Pathfinder-inspired)
 - [ ] Faction/reputation systems and environmental interactions (locks, secret passages, puzzles)
 
-## Milestone 7 вЂ” Polish & Release
+## Milestone 7 — Polish & Release
 
 - [ ] Audio: music, SFX, volume settings
 - [ ] Visual effects, transitions, animations

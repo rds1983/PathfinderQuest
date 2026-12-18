@@ -1,13 +1,13 @@
-﻿# Agent Workflow
+# Agent Workflow
 
 This file defines how an AI agent works on Pathfinder Quest.
 
 ## Task Loop
 
 1. **Get the next task** from `TASKS.md` (top to bottom unless priorities changed).
-2. **Do it** вЂ” implement the change following project conventions.
-3. **Test thoroughly** вЂ” run `dotnet build` and `dotnet test`, verify behavior end-to-end where possible, fix any failures, and stop any dev servers/processes you started.
-4. **Update docs** вЂ” update `Documentation/`, `Licenses/` (for new assets), and `TASKS.md` notes as needed. Keep `README.md` brief.
+2. **Do it** — implement the change following project conventions.
+3. **Test thoroughly** — run `dotnet build` and `dotnet test`, verify behavior end-to-end where possible, fix any failures, and stop any dev servers/processes you started.
+4. **Update docs** — update `Documentation/`, `Licenses/` (for new assets), and `TASKS.md` notes as needed. Keep `README.md` brief.
 5. **Ask the developer** whether the task is finished. Do not mark it done yet.
 6. **Only after explicit confirmation**:
    - Mark the task as finished in `TASKS.md` (`[x]`).
@@ -19,24 +19,24 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 ## Project Rules
 
 - Stack: C#/.NET 10, MonoGame, Myra, XNAssets, NLog, xUnit.
-- Architecture: "everything is UI" вЂ” keep `Game1` minimal (only graphics/window setup, loading data/assets, creating the Myra `Desktop`, rendering it). Gameplay state, input, rendering of the world, and overlays live in UI widgets (root `GameView` and custom `GameScreen` widget in `UI/`). Access singletons through the static holder `PQ` (e.g. `PQ.Data`, `PQ.Assets`, `PQ.Desktop`, `PQ.Game`, `PQ.SaveSlots`, `PQ.Session`, `PQ.GameView`, `PQ.ShowScreen(...)`) rather than passing singletons to constructors. Pure state/rules classes may still accept data parameters for unit tests.
+- Architecture: "everything is UI" — keep `Game1` minimal (only graphics/window setup, loading data/assets, creating the Myra `Desktop`, rendering it). Gameplay state, input, rendering of the world, and overlays live in UI widgets (root `GameView` and custom `GameScreen` widget in `UI/`). Access singletons through the static holder `PQ` (e.g. `PQ.Data`, `PQ.Assets`, `PQ.Desktop`, `PQ.Game`, `PQ.SaveSlots`, `PQ.Session`, `PQ.GameView`, `PQ.ShowScreen(...)`) rather than passing singletons to constructors. Pure state/rules classes may still accept data parameters for unit tests.
 - Game code and `.csproj` files live in `PathfinderQuest/`.
 - JSON game data lives under `PathfinderQuest/Assets/Json/<category>/`.
 - `PathfinderQuest/Model/` holds all data models loaded from JSON (including maps and character rules); `PathfinderQuest/Rendering/` holds rendering helpers/classes (`Camera2D`, `HeroAnimation`); custom Myra widgets live in `PathfinderQuest/UI/` (`GameView`, `GameScreen`).
 - Prefer storing object references in the data model rather than string ids. Use the two-phase loading system: phase 1 JSON loading creates placeholder objects (e.g. `TargetMap = new GameMap { Id = targetMapId }`, converters on properties may read id strings from JSON); phase 2 resolves placeholders to the actual loaded objects (e.g. `MapExit.TargetMap`/`MapDoor.TargetMap` via `MapResolver.ResolveLinks`, `MapTile.Region` via the asset manager). Validate references after resolution.
 - Binary assets (images, audio, etc.) live under `PathfinderQuest/Assets/Binary/<category>/`.
-- Every asset вЂ” generated or downloaded вЂ” must have its license and attribution recorded in `Licenses/`.
+- Every asset — generated or downloaded — must have its license and attribution recorded in `Licenses/`.
 - The player creates their main hero (full Pathfinder character creation). Companions are authored by us and found during the game.
 - Maximum party size is 4.
 - Monster diversity is a core pillar: prefer data-driven content, templates, and variants, and keep expanding the bestiary.
 - Gameplay structure/feel is inspired by Dragon Quest-style 2D JRPGs, but mechanics and monsters come from Pathfinder: use Pathfinder rules and Pathfinder monster names/types (e.g. goblin warrior, wolf, dire wolf, animated statue) rather than inventing generic fantasy monsters when a Pathfinder equivalent exists.
 - Documentation belongs in `Documentation/` (Markdown). Keep `README.md` minimal.
-- `TASKS.md` is a living roadmap, not an etched-in-stone list. The project is huge and will change often вЂ” freely add, remove, reorder, and split large tasks into smaller ones whenever useful (while still marking tasks complete only after developer confirmation).
+- `TASKS.md` is a living roadmap, not an etched-in-stone list. The project is huge and will change often — freely add, remove, reorder, and split large tasks into smaller ones whenever useful (while still marking tasks complete only after developer confirmation).
 - Unit-test game rules and data loading in `PathfinderQuest.Tests/`.
 - If some software is required for the job and it's not installed, ask the developer to install it. Use only freeware software for such purposes.
 - Check `AGENTS.local.md` (gitignored) for machine-specific tool paths before asking for installation.
 - Generated texture atlases are build artifacts and must stay gitignored (currently `PathfinderQuest/Assets/Binary/Atlases/`). Never commit them; regenerate them with `Tools/generate-atlases.bat` (requires `myratexpack`) before building.
 - All UI forms must be authored as `.xmmp` files under `PathfinderQuest/UI/` next to their generated C# files, with `FieldsVisibility="Private"` in the export options. Regenerate with `Tools/export-ui.bat` (`myra-export`); put custom logic in the `*.cs` file (not overwritten by export), never edit `*.Generated.cs` by hand.
 - You are free to add command-line arguments for testing/debugging (e.g. `--slot N` to boot directly into a slot/screen); document any new arguments in `Documentation/Development.md`.
-- Keep the Code Metrics table in `README.md` up to date (`.cs` file count, lines, non-blank lines, size per project and total) вЂ” regenerate it with `Tools\update-metrics.bat` as part of finishing a task.
+- Keep the Code Metrics table in `README.md` up to date (`.cs` file count, lines, non-blank lines, size per project and total) — regenerate it with `Tools\update-metrics.bat` as part of finishing a task.
 - Keep one gameplay screenshot in `README.md` (`Documentation/Images/gameplay.png`) and refresh it occasionally (e.g., after notable visual/content changes).
