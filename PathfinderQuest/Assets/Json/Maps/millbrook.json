@@ -1,0 +1,48 @@
+{
+	"id": "millbrook",
+	"name": "Millbrook",
+	"kind": "town",
+	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
+	"tileSize": 32,
+	"width": 20,
+	"height": 12,
+	"tiles": [
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["door", false], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["tree", true]],
+		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["door", false], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["dirt", false], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
+	],
+	"objects": [
+		{"regionId": "lamp", "tileX": 10, "tileY": 1, "solid": true},
+		{"regionId": "barrel", "tileX": 10, "tileY": 3, "solid": true},
+		{"regionId": "crate", "tileX": 8, "tileY": 3, "solid": true},
+		{"regionId": "sign", "tileX": 8, "tileY": 5, "solid": true},
+		{"regionId": "well", "tileX": 14, "tileY": 6, "solid": true}
+	],
+	"npcs": [
+		{"id": "millbrook-guard", "name": "Millbrook Watchman", "regionId": "npc-guard", "tileX": 8, "tileY": 10, "dialogue": "Welcome to Millbrook. The Copper Kettle serves the best stew on this side of the river."},
+		{"id": "millbrook-villager", "name": "Marla the Baker", "regionId": "npc-villager", "tileX": 12, "tileY": 5, "dialogue": "Fresh loaves in the morning, and the mill wheel never stops turning."}
+	],
+	"exits": [
+		{"id": "to-overworld", "label": "Overworld", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 13, "targetTileY": 8}
+	],
+	"doors": [
+		{"id": "millbrook-inn-door", "label": "The Copper Kettle Inn", "tileX": 4, "tileY": 3, "targetMapId": "millbrook-inn", "targetTileX": 4, "targetTileY": 5},
+		{"id": "millbrook-shop-door", "label": "Millbrook Outfitters", "tileX": 12, "tileY": 3, "targetMapId": "millbrook-shop", "targetTileX": 4, "targetTileY": 5},
+		{"id": "millbrook-temple-door", "label": "Temple of the Dawn", "tileX": 16, "tileY": 3, "targetMapId": "millbrook-temple", "targetTileX": 4, "targetTileY": 5},
+		{"id": "millbrook-house-door", "label": "Miller's House", "tileX": 4, "tileY": 7, "targetMapId": "millbrook-house", "targetTileX": 4, "targetTileY": 5}
+	],
+	"triggers": [
+		{"id": "millbrook-welcome", "tileX": 9, "tileY": 9, "message": "The creak of the mill wheel and the smell of fresh bread welcome you to Millbrook."}
+	],
+	"pointsOfInterest": [],
+	"enemies": []
+}

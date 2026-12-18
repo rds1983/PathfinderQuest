@@ -15,7 +15,7 @@
 		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
 		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
 		[["tree", true], ["tree", true], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["tree", true], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false]],
 		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
 	],
 	"objects": [
@@ -25,7 +25,8 @@
 		{"id": "traveler", "name": "Traveler Orin", "regionId": "npc-villager", "tileX": 6, "tileY": 3, "dialogue": "The roads beyond First Town are still being charted, traveler. Stay on the path."}
 	],
 	"exits": [
-		{"id": "to-first-town", "label": "First Town", "tileX": 7, "tileY": 0, "targetMapId": "first-town", "targetTileX": 9, "targetTileY": 10}
+		{"id": "to-first-town", "label": "First Town", "tileX": 7, "tileY": 0, "targetMapId": "first-town", "targetTileX": 9, "targetTileY": 10},
+		{"id": "to-millbrook", "label": "Millbrook", "tileX": 14, "tileY": 8, "targetMapId": "millbrook", "targetTileX": 9, "targetTileY": 10}
 	],
 	"doors": [],
 	"triggers": [

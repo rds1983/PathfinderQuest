@@ -14,13 +14,22 @@ public sealed class GameDataLoaderTests
 
 		Assert.Equal("Pathfinder Quest", data.Settings.Title);
 		Assert.Equal(4, data.Settings.MaxPartySize);
-		Assert.Equal(6, data.Maps.Count);
+		Assert.Equal(11, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
 		Assert.Contains(data.Maps, map => map.Id == "first-town-inn");
 		Assert.Contains(data.Maps, map => map.Id == "first-town-shop");
 		Assert.Contains(data.Maps, map => map.Id == "first-town-house");
 		Assert.Contains(data.Maps, map => map.Id == "first-town-hall");
+		Assert.Contains(data.Maps, map => map.Id == "millbrook");
+		Assert.Contains(data.Maps, map => map.Id == "millbrook-inn");
+		Assert.Contains(data.Maps, map => map.Id == "millbrook-shop");
+		Assert.Contains(data.Maps, map => map.Id == "millbrook-temple");
+		Assert.Contains(data.Maps, map => map.Id == "millbrook-house");
+		var millbrook = data.Maps.Single(m => m.Id == "millbrook");
+		Assert.Equal(MapKind.Town, millbrook.Kind);
+		Assert.Equal(4, millbrook.Doors.Length);
+		Assert.Equal(2, millbrook.Npcs.Length);
 		Assert.Equal(4, town.Doors.Length);
 		var overworld = data.Maps.Single(m => m.Id == "overworld");
 		Assert.Equal(MapKind.Overworld, overworld.Kind);

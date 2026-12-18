@@ -55,7 +55,7 @@ public sealed class GameMapTests
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		var maps = loader.LoadCategory<GameMap>("Maps");
-		Assert.Equal(6, maps.Count);
+		Assert.Equal(11, maps.Count);
 		var town = maps.Single(map => map.Id == "first-town");
 
 		Assert.Equal("first-town", town.Id);
@@ -350,7 +350,8 @@ public sealed class GameMapTests
 		var starts = new Dictionary<string, (int X, int Y)>
 		{
 			["first-town"] = (9, 5),
-			["overworld"] = (7, 0)
+			["overworld"] = (7, 0),
+			["millbrook"] = (9, 10)
 		};
 		foreach (var map in maps)
 		{
