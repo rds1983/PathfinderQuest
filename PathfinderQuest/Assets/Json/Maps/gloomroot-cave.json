@@ -47,8 +47,8 @@
 		{"id": "gloomroot-boss-warning", "tileX": 12, "tileY": 6, "message": "A cold draft spills down from the upper chamber. Something lingers there, waiting."}
 	],
 	"pointsOfInterest": [
-		{"id": "gloomroot-west-chest", "name": "Dusty Chest", "description": "A dust-covered chest. Inside, wrapped in oilcloth, lies a small pouch of silver and a rusty iron key.", "regionId": "dungeon-chest", "tileX": 2, "tileY": 2, "solid": true},
-		{"id": "gloomroot-east-chest", "name": "Bandit Cache", "description": "A patched travel chest: spare torches, a coil of rope, and a chipped dagger.", "regionId": "dungeon-chest", "tileX": 22, "tileY": 1, "solid": true},
+		{"id": "gloomroot-west-chest", "name": "Dusty Chest", "description": "A dust-covered chest. Inside, wrapped in oilcloth, lies a small pouch of silver and a rusty iron key.", "regionId": "dungeon-chest", "tileX": 2, "tileY": 2, "solid": true, "gold": 35, "lootItemIds": ["iron-key"]},
+		{"id": "gloomroot-east-chest", "name": "Bandit Cache", "description": "A patched travel chest: spare torches, a coil of rope, and a chipped dagger.", "regionId": "dungeon-chest", "tileX": 22, "tileY": 1, "solid": true, "gold": 25, "lootItemIds": ["torch", "torch", "hemp-rope", "dagger"]},
 		{"id": "gloomroot-rune", "name": "Gloomroot Rune", "description": "A stone tablet pulses with faint blue light. Its carved warning reads: 'Quiet the brood in the upper chamber, and the deep roots will rest.'", "regionId": "dungeon-rune", "tileX": 10, "tileY": 2, "solid": true}
 	],
 	"locations": [],

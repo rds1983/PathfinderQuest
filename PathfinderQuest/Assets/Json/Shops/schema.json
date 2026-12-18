@@ -19,26 +19,16 @@
 			"type": "array",
 			"minItems": 1,
 			"items": {
-				"type": "object",
-				"properties": {
-					"name": {
-						"type": "string",
-						"minLength": 1
-					},
-					"description": {
-						"type": "string",
-						"minLength": 1
-					},
-					"price": {
-						"type": "integer",
-						"minimum": 0
-					}
-				},
-				"required": ["name", "description", "price"],
-				"additionalProperties": false
+				"type": "string",
+				"minLength": 1
 			}
 		}
 	},
-	"required": ["id", "name", "greeting", "wares"],
+	"required": [
+		"id",
+		"name",
+		"greeting",
+		"wares"
+	],
 	"additionalProperties": false
 }

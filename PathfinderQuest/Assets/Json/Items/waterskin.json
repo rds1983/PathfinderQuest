@@ -1,0 +1,7 @@
+{
+	"id": "waterskin",
+	"name": "Waterskin",
+	"description": "Keeps a day's water cool on the road.",
+	"kind": "gear",
+	"price": 8
+}

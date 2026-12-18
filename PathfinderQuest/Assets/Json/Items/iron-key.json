@@ -1,0 +1,7 @@
+{
+	"id": "iron-key",
+	"name": "Rusty Iron Key",
+	"description": "A heavy iron key, green with age. It might open something in Gloomroot Cave.",
+	"kind": "treasure",
+	"price": 0
+}

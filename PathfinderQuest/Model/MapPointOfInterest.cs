@@ -12,6 +12,11 @@ public sealed class MapPointOfInterest
 	public required int TileX { get; init; }
 	public required int TileY { get; init; }
 	public required bool Solid { get; init; }
+	public int Gold { get; init; }
+
+	[JsonPropertyName("lootItemIds")]
+	[JsonConverter(typeof(ItemReferenceListJsonConverter))]
+	public ItemDefinition[] LootItems { get; set; } = Array.Empty<ItemDefinition>();
 
 	[JsonIgnore]
 	public TextureRegion Region { get; set; }

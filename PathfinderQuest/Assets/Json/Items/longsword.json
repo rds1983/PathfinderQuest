@@ -1,0 +1,8 @@
+{
+	"id": "longsword",
+	"name": "Longsword",
+	"description": "A balanced steel blade favored by soldiers and adventurers.",
+	"kind": "weapon",
+	"price": 150,
+	"damage": "1d8 slashing"
+}

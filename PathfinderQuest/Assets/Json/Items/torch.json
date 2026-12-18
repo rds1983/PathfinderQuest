@@ -1,0 +1,7 @@
+{
+	"id": "torch",
+	"name": "Torch",
+	"description": "Burns for an hour and lights the way.",
+	"kind": "gear",
+	"price": 2
+}

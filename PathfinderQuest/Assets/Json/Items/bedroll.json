@@ -1,0 +1,7 @@
+{
+	"id": "bedroll",
+	"name": "Bedroll",
+	"description": "A thick blanket for sleeping under the stars.",
+	"kind": "gear",
+	"price": 4
+}

@@ -14,6 +14,8 @@ public sealed class GameDataLoaderTests
 
 		Assert.Equal("Pathfinder Quest", data.Settings.Title);
 		Assert.Equal(4, data.Settings.MaxPartySize);
+		Assert.Equal(150, data.Settings.StartingGold);
+		Assert.Equal(13, data.Items.Count);
 		Assert.Equal(12, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
@@ -74,10 +76,19 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(Skill.Nature, wolves.LoreSkill);
 		Assert.Equal(2, wolves.Enemies.Length);
 
-		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues);
+		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues, data.Items);
 		Assert.Same(elderDialogue, elderNpc.DialogueScript);
 		Assert.Same(data.Dialogues.Single(d => d.Id == "wren-child"), data.Maps.Single(m => m.Id == "millbrook").GetNpcAt(13, 9).DialogueScript);
 		var breeShop = data.Shops.Single(s => s.Id == "bree-goods");
+		Assert.Same(data.Items.Single(item => item.Id == "hemp-rope"), breeShop.Wares.Single(ware => ware.Id == "hemp-rope"));
+		var cave = data.Maps.Single(m => m.Id == "gloomroot-cave");
+		var westChest = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-west-chest");
+		Assert.Equal(35, westChest.Gold);
+		Assert.Same(data.Items.Single(item => item.Id == "iron-key"), Assert.Single(westChest.LootItems));
+		var eastChest = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-east-chest");
+		Assert.Equal(25, eastChest.Gold);
+		Assert.Equal(4, eastChest.LootItems.Length);
+		Assert.All(eastChest.LootItems, item => Assert.Contains(item, data.Items));
 		var breeNpc = town.GetNpcAt(12, 9);
 		Assert.NotNull(breeNpc);
 		Assert.Equal(NpcService.Shop, breeNpc.Service);

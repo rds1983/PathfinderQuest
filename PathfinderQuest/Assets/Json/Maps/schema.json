@@ -13,7 +13,11 @@
 		},
 		"kind": {
 			"type": "string",
-			"enum": ["town", "interior", "overworld"]
+			"enum": [
+				"town",
+				"interior",
+				"overworld"
+			]
 		},
 		"tileset": {
 			"type": "string",
@@ -77,7 +81,12 @@
 						"type": "boolean"
 					}
 				},
-				"required": ["regionId", "tileX", "tileY", "solid"],
+				"required": [
+					"regionId",
+					"tileX",
+					"tileY",
+					"solid"
+				],
 				"additionalProperties": false
 			}
 		},
@@ -116,7 +125,11 @@
 					},
 					"service": {
 						"type": "string",
-						"enum": ["inn", "shop", "temple"]
+						"enum": [
+							"inn",
+							"shop",
+							"temple"
+						]
 					},
 					"shopId": {
 						"type": "string",
@@ -127,7 +140,14 @@
 						"minLength": 1
 					}
 				},
-				"required": ["id", "name", "regionId", "tileX", "tileY", "dialogue"],
+				"required": [
+					"id",
+					"name",
+					"regionId",
+					"tileX",
+					"tileY",
+					"dialogue"
+				],
 				"additionalProperties": false
 			}
 		},
@@ -165,7 +185,15 @@
 						"minimum": 0
 					}
 				},
-				"required": ["id", "label", "tileX", "tileY", "targetMapId", "targetTileX", "targetTileY"],
+				"required": [
+					"id",
+					"label",
+					"tileX",
+					"tileY",
+					"targetMapId",
+					"targetTileX",
+					"targetTileY"
+				],
 				"additionalProperties": false
 			}
 		},
@@ -203,7 +231,15 @@
 						"minimum": 0
 					}
 				},
-				"required": ["id", "label", "tileX", "tileY", "targetMapId", "targetTileX", "targetTileY"],
+				"required": [
+					"id",
+					"label",
+					"tileX",
+					"tileY",
+					"targetMapId",
+					"targetTileX",
+					"targetTileY"
+				],
 				"additionalProperties": false
 			}
 		},
@@ -233,10 +269,22 @@
 						"minLength": 1
 					}
 				},
-				"required": ["id", "tileX", "tileY"],
+				"required": [
+					"id",
+					"tileX",
+					"tileY"
+				],
 				"anyOf": [
-					{ "required": ["message"] },
-					{ "required": ["encounterId"] }
+					{
+						"required": [
+							"message"
+						]
+					},
+					{
+						"required": [
+							"encounterId"
+						]
+					}
 				],
 				"additionalProperties": false
 			}
@@ -272,9 +320,28 @@
 					},
 					"solid": {
 						"type": "boolean"
+					},
+					"gold": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"lootItemIds": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1
+						}
 					}
 				},
-				"required": ["id", "name", "description", "regionId", "tileX", "tileY", "solid"],
+				"required": [
+					"id",
+					"name",
+					"description",
+					"regionId",
+					"tileX",
+					"tileY",
+					"solid"
+				],
 				"additionalProperties": false
 			}
 		},
@@ -316,7 +383,16 @@
 						"minimum": 0
 					}
 				},
-				"required": ["id", "label", "regionId", "tileX", "tileY", "targetMapId", "targetTileX", "targetTileY"],
+				"required": [
+					"id",
+					"label",
+					"regionId",
+					"tileX",
+					"tileY",
+					"targetMapId",
+					"targetTileX",
+					"targetTileY"
+				],
 				"additionalProperties": false
 			}
 		},
@@ -346,11 +422,34 @@
 						"minLength": 1
 					}
 				},
-				"required": ["id", "regionId", "tileX", "tileY", "encounterId"],
+				"required": [
+					"id",
+					"regionId",
+					"tileX",
+					"tileY",
+					"encounterId"
+				],
 				"additionalProperties": false
 			}
 		}
 	},
-	"required": ["id", "name", "kind", "tileset", "tileSize", "width", "height", "tiles", "objects", "npcs", "exits", "doors", "triggers", "pointsOfInterest", "locations", "enemies"],
+	"required": [
+		"id",
+		"name",
+		"kind",
+		"tileset",
+		"tileSize",
+		"width",
+		"height",
+		"tiles",
+		"objects",
+		"npcs",
+		"exits",
+		"doors",
+		"triggers",
+		"pointsOfInterest",
+		"locations",
+		"enemies"
+	],
 	"additionalProperties": false
 }

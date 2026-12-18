@@ -1,0 +1,8 @@
+{
+	"id": "dagger",
+	"name": "Dagger",
+	"description": "A simple light blade that fits in a boot.",
+	"kind": "weapon",
+	"price": 20,
+	"damage": "1d4 piercing"
+}

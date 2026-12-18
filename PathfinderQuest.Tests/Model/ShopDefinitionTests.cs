@@ -12,16 +12,14 @@ public sealed class ShopDefinitionTests
 			Id = "",
 			Name = "",
 			Greeting = "",
-			Wares = new[] { new ShopItem { Name = "", Description = "", Price = -1 } }
+			Wares = new[] { new ItemDefinition { Id = "" } }
 		};
 
 		var ex = Assert.Throws<InvalidDataException>(() => shop.EnsureValid());
 		Assert.Contains("id", ex.Message);
 		Assert.Contains("name", ex.Message);
 		Assert.Contains("greeting", ex.Message);
-		Assert.Contains("empty name", ex.Message);
-		Assert.Contains("empty description", ex.Message);
-		Assert.Contains("negative price", ex.Message);
+		Assert.Contains("empty item id", ex.Message);
 	}
 
 	[Fact]
@@ -32,7 +30,7 @@ public sealed class ShopDefinitionTests
 			Id = "goods",
 			Name = "Goods",
 			Greeting = "Welcome!",
-			Wares = new[] { new ShopItem { Name = "Rope", Description = "Sturdy rope.", Price = 10 } }
+			Wares = new[] { new ItemDefinition { Id = "hemp-rope" } }
 		};
 
 		shop.EnsureValid();

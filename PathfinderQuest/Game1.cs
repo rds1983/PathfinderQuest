@@ -45,6 +45,8 @@ public class Game1 : Game
 		base.LoadContent();
 
 		MyraEnvironment.Game = this;
+		MyraEnvironment.EnableModalDarkening = true;
+		MyraEnvironment.DarkeningColor = new Color(0, 0, 0, 160);
 
 		// Phase 1: load all JSON game data.
 		var jsonLoader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
@@ -62,7 +64,7 @@ public class Game1 : Game
 		Stylesheet.Current = PQ.Assets.LoadStylesheet("UI/styles.xmms");
 
 		// Phase 2: resolve references to runtime assets.
-		MapResolver.Resolve(PQ.Data.Maps, PQ.Data.Encounters, PQ.Data.Shops, PQ.Data.Dialogues, PQ.Assets);
+		MapResolver.Resolve(PQ.Data.Maps, PQ.Data.Encounters, PQ.Data.Shops, PQ.Data.Dialogues, PQ.Data.Items, PQ.Assets);
 		foreach (var map in PQ.Data.Maps)
 			Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", map.Name, map.Width, map.Height, map.TileSize);
 

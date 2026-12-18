@@ -14,6 +14,7 @@ public sealed record GameData
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
 	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
+	public required IReadOnlyList<ItemDefinition> Items { get; init; }
 	public required IReadOnlyList<ShopDefinition> Shops { get; init; }
 	public required IReadOnlyList<DialogueDefinition> Dialogues { get; init; }
 	public required IReadOnlyList<QuestDefinition> Quests { get; init; }
@@ -41,6 +42,7 @@ public static class GameDataLoader
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
 		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
+		var items = loader.LoadCategory<ItemDefinition>("Items");
 		var shops = loader.LoadCategory<ShopDefinition>("Shops");
 		var dialogues = loader.LoadCategory<DialogueDefinition>("Dialogues");
 		var quests = loader.LoadCategory<QuestDefinition>("Quests");
@@ -51,6 +53,14 @@ public static class GameDataLoader
 			encounter.EnsureValid();
 			if (!encounterIds.Add(encounter.Id))
 				throw new InvalidDataException($"Duplicate encounter id '{encounter.Id}'.");
+		}
+
+		var itemIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var item in items)
+		{
+			item.EnsureValid();
+			if (!itemIds.Add(item.Id))
+				throw new InvalidDataException($"Duplicate item id '{item.Id}'.");
 		}
 
 		var shopIds = new HashSet<string>(StringComparer.Ordinal);
@@ -89,6 +99,7 @@ public static class GameDataLoader
 			Skills = skills,
 			Companions = companions,
 			Encounters = encounters,
+			Items = items,
 			Shops = shops,
 			Dialogues = dialogues,
 			Quests = quests

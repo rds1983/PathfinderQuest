@@ -1,7 +1,7 @@
 <Project>
   <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="PartyScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
-  <Panel Background="#1E2235">
-    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1500">
+  <Panel>
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1500" Background="#1E2235" Padding="24">
       <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
       <Label Text="Select a party member. Companions can be reordered or dismissed; the hero remains in the party." HorizontalAlignment="Center" Wrap="True" Width="1440" />
       <HorizontalStackPanel Spacing="24">

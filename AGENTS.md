@@ -28,6 +28,7 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - Every asset — generated or downloaded — must have its license and attribution recorded in `Licenses/`.
 - The player creates their main hero (full Pathfinder character creation). Companions are authored by us and found during the game.
 - Maximum party size is 4.
+- Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ruins, magic, etc.) for the world, plot, locations, and characters; Pathfinder rules and monster names still govern mechanics and the bestiary.
 - Monster diversity is a core pillar: prefer data-driven content, templates, and variants, and keep expanding the bestiary.
 - Gameplay structure/feel is inspired by Dragon Quest-style 2D JRPGs, but mechanics and monsters come from Pathfinder: use Pathfinder rules and Pathfinder monster names/types (e.g. goblin warrior, wolf, dire wolf, animated statue) rather than inventing generic fantasy monsters when a Pathfinder equivalent exists.
 - Documentation belongs in `Documentation/` (Markdown). Keep `README.md` minimal.

@@ -1,7 +1,7 @@
 <Project>
   <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="DialogueScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
-  <Panel Background="#1E2235">
-    <Panel Background="#121622" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1440" Height="460">
+  <Panel>
+    <Panel Background="#1E2235" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1440" Height="460">
       <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="1360">
         <HorizontalStackPanel HorizontalAlignment="Center" Spacing="24">
           <Image Id="_portrait" Width="192" Height="192" VerticalAlignment="Center" />

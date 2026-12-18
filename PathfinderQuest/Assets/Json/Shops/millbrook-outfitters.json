@@ -3,10 +3,14 @@
 	"name": "Millbrook Outfitters",
 	"greeting": "Rope, rations, and sturdy boots — Millbrook Outfitters stocks what the road demands.",
 	"wares": [
-		{"name": "Rations (1 day)", "description": "A day's worth of trail food.", "price": 5},
-		{"name": "Waterskin", "description": "Keeps a day's water cool on the road.", "price": 8},
-		{"name": "Hooded Lantern", "description": "A shielded lantern for cave and dungeon.", "price": 15},
-		{"name": "Bedroll", "description": "A thick blanket for sleeping under the stars.", "price": 4},
-		{"name": "Flint and Steel", "description": "Sparks a fire in a pinch.", "price": 5}
+		"rations",
+		"waterskin",
+		"hooded-lantern",
+		"bedroll",
+		"flint-and-steel",
+		"leather-armor",
+		"wooden-shield",
+		"longsword",
+		"dagger"
 	]
 }

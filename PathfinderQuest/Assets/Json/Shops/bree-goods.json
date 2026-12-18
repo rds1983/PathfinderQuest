@@ -3,9 +3,10 @@
 	"name": "Bree's Goods",
 	"greeting": "Welcome! Travel light and travel prepared — see anything you like?",
 	"wares": [
-		{"name": "Rations (1 day)", "description": "A day's worth of trail food.", "price": 5},
-		{"name": "Hemp Rope (50 ft.)", "description": "Sturdy rope for climbing and binding.", "price": 10},
-		{"name": "Torch", "description": "Burns for an hour and lights the way.", "price": 2},
-		{"name": "Backpack", "description": "A traveler's pack with room for supplies.", "price": 20}
+		"rations",
+		"hemp-rope",
+		"torch",
+		"backpack",
+		"dagger"
 	]
 }

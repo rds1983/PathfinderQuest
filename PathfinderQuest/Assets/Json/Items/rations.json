@@ -1,0 +1,7 @@
+{
+	"id": "rations",
+	"name": "Rations",
+	"description": "One day's worth of trail food.",
+	"kind": "gear",
+	"price": 5
+}

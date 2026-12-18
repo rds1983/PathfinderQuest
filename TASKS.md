@@ -58,7 +58,7 @@ Goal: launch the game and walk the hero around the first town.
   - [x] Boss rooms and dungeon objectives
 - [x] Dialogue system and NPC interaction (linear multi-page JRPG popups with portraits/speakers; walk-to-talk)
 - [x] Quest system, objectives, and journal
-- [ ] Inventory, equipment, loot, and gold
+- [x] Inventory, equipment, loot, and gold
 - [ ] Save/load system (persist world position, quest flags, inventory, and party)
 
 ## Milestone 4 — Turn-Based Pathfinder Combat
@@ -88,6 +88,8 @@ Goal: 200+ distinct Pathfinder monsters (growing continuously) across every crea
 ## Milestone 6 — Content & World Building (30–40 Hour Target)
 
 Goal: a 30–40 hour main quest plus substantial optional side content.
+
+Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ruins, magic, etc.) for the world, plot, locations, and characters; Pathfinder rules and monster names still govern mechanics and the bestiary.
 
 - [ ] Main story arcs/chapters with clear goals, twists, and memorable locations (target 30–40 hours total with combat and exploration)
 - [ ] Major side quests and quest chains (target 20+ side quests with rewards and world impact)

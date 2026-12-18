@@ -34,6 +34,8 @@ namespace PathfinderQuest.UI
 		private bool _walkTalkTriggered;
 		private bool _partyKeyWasPressed;
 		private bool _journalKeyWasPressed;
+		private bool _inventoryKeyWasPressed;
+		private readonly HashSet<string> _openedLootPoints = new(StringComparer.Ordinal);
 		private bool _escapeWasPressed;
 		private bool _overlayDismissWasPressed;
 		private bool _suppressExitUntilEscapeReleased;
@@ -82,12 +84,18 @@ namespace PathfinderQuest.UI
 					PQ.LogInfo("{0}", update);
 				ShowMessage(initialQuestUpdates[^1]);
 			}
+		}
 
+		public void OpenLaunchOverlays()
+		{
 			if (PQ.LaunchOptions.OpenParty)
 				OpenPartyScreen();
 
 			if (PQ.LaunchOptions.OpenJournal)
 				OpenJournalScreen();
+
+			if (PQ.LaunchOptions.OpenInventory)
+				OpenInventoryScreen();
 
 			if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.EncounterId))
 			{
@@ -109,6 +117,20 @@ namespace PathfinderQuest.UI
 				else
 				{
 					PQ.LogWarn("Launch option requested unknown dialogue '{0}'", PQ.LaunchOptions.DialogueId);
+				}
+			}
+
+			if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.ShopId))
+			{
+				var launchShop = PQ.Data.Shops.FirstOrDefault(shop => shop.Id == PQ.LaunchOptions.ShopId);
+				if (launchShop is not null)
+				{
+					OpenOverlay(new ShopScreen(launchShop));
+					PQ.LogInfo("Opened shop preview '{0}'", launchShop.Id);
+				}
+				else
+				{
+					PQ.LogWarn("Launch option requested unknown shop '{0}'", PQ.LaunchOptions.ShopId);
 				}
 			}
 		}
@@ -135,6 +157,7 @@ namespace PathfinderQuest.UI
 
 			var partyKeyPressed = keyboard.IsKeyDown(Keys.P) || gamePad.Buttons.Y == ButtonState.Pressed;
 			var journalKeyPressed = keyboard.IsKeyDown(Keys.J) || gamePad.Buttons.X == ButtonState.Pressed;
+			var inventoryKeyPressed = keyboard.IsKeyDown(Keys.I) || gamePad.Buttons.LeftShoulder == ButtonState.Pressed;
 			var escapePressed = keyboard.IsKeyDown(Keys.Escape) || gamePad.Buttons.Back == ButtonState.Pressed;
 			var dismissPressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
 				keyboard.IsKeyDown(Keys.E) || escapePressed ||
@@ -155,6 +178,25 @@ namespace PathfinderQuest.UI
 					}
 
 					_journalKeyWasPressed = journalKeyPressed;
+					_overlayDismissWasPressed = dismissPressed;
+					_partyKeyWasPressed = partyKeyPressed;
+					_escapeWasPressed = escapePressed;
+					return;
+				}
+
+				if (_overlay is InventoryScreen)
+				{
+					var closePressed = (inventoryKeyPressed && !_inventoryKeyWasPressed) ||
+						(escapePressed && !_escapeWasPressed) ||
+						(dismissPressed && !_overlayDismissWasPressed);
+					if (closePressed)
+					{
+						if (escapePressed)
+							_suppressExitUntilEscapeReleased = true;
+						CloseOverlay();
+					}
+
+					_inventoryKeyWasPressed = inventoryKeyPressed;
 					_overlayDismissWasPressed = dismissPressed;
 					_partyKeyWasPressed = partyKeyPressed;
 					_escapeWasPressed = escapePressed;
@@ -242,8 +284,19 @@ namespace PathfinderQuest.UI
 				return;
 			}
 
+			if (inventoryKeyPressed && !_inventoryKeyWasPressed)
+			{
+				_inventoryKeyWasPressed = true;
+				_journalKeyWasPressed = journalKeyPressed;
+				_partyKeyWasPressed = partyKeyPressed;
+				_escapeWasPressed = escapePressed;
+				OpenInventoryScreen();
+				return;
+			}
+
 			_partyKeyWasPressed = partyKeyPressed;
 			_journalKeyWasPressed = journalKeyPressed;
+			_inventoryKeyWasPressed = inventoryKeyPressed;
 			_escapeWasPressed = escapePressed;
 
 			var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
@@ -408,7 +461,53 @@ namespace PathfinderQuest.UI
 
 			var poi = _map.GetPointOfInterestAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
 			if (poi is not null)
+				InspectPointOfInterest(poi);
+		}
+
+		private void InspectPointOfInterest(MapPointOfInterest poi)
+		{
+			if (poi.Gold <= 0 && (poi.LootItems is null || poi.LootItems.Length == 0))
+			{
 				ShowMessage($"{poi.Name}: {poi.Description}");
+				return;
+			}
+
+			var key = $"{_map.Id}:{poi.Id}";
+			if (!_openedLootPoints.Add(key))
+			{
+				ShowMessage($"{poi.Name}: Empty — you have already taken everything.");
+				return;
+			}
+
+			var lootParts = new List<string>();
+			if (poi.Gold > 0)
+			{
+				PQ.Inventory.AddGold(poi.Gold);
+				lootParts.Add($"{poi.Gold} sp");
+			}
+
+			var lootEntries = new List<ItemEntry>();
+			if (poi.LootItems is not null)
+			{
+				foreach (var item in poi.LootItems)
+				{
+					if (item is null)
+						continue;
+					PQ.Inventory.AddItem(item);
+					var entry = lootEntries.FirstOrDefault(existing => ReferenceEquals(existing.Item, item) || string.Equals(existing.Item.Id, item.Id, StringComparison.Ordinal));
+					if (entry is null)
+						lootEntries.Add(new ItemEntry(item, 1));
+					else
+						entry.Count++;
+				}
+			}
+
+			foreach (var entry in lootEntries.OrderBy(entry => entry.Item.Name))
+				lootParts.Add(entry.Count > 1 ? $"{entry.Count}x {entry.Item.Name}" : entry.Item.Name);
+
+			var summary = string.Join(", ", lootParts);
+			ShowMessage($"{poi.Name}: {poi.Description} You find {summary}.");
+			PQ.LogInfo("Looted point of interest '{0}' on map '{1}' at ({2},{3}): {4}", poi.Id, _map.Id, poi.TileX, poi.TileY, summary);
 		}
 
 		private void InteractWithNpc(MapNpc npc)
@@ -489,6 +588,12 @@ namespace PathfinderQuest.UI
 			PQ.LogInfo("Opened journal");
 		}
 
+		private void OpenInventoryScreen()
+		{
+			OpenOverlay(new InventoryScreen());
+			PQ.LogInfo("Opened inventory");
+		}
+
 		private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
 		{
 			var questUpdates = PQ.QuestLog?.NotifyEncounterConfronted(encounter);
@@ -537,11 +642,12 @@ namespace PathfinderQuest.UI
 				return;
 
 			ClearEnemyHover();
+			overlay.IsModal = true;
 			overlay.HorizontalAlignment = HorizontalAlignment.Stretch;
 			overlay.VerticalAlignment = VerticalAlignment.Stretch;
 			_overlay = overlay;
 			_overlayDismissWasPressed = true;
-			Widgets.Add(overlay);
+			PQ.Desktop.Widgets.Add(overlay);
 		}
 
 		public void CloseOverlay()
@@ -549,7 +655,7 @@ namespace PathfinderQuest.UI
 			if (_overlay is null)
 				return;
 
-			Widgets.Remove(_overlay);
+			PQ.Desktop.Widgets.Remove(_overlay);
 			_overlay = null;
 			ClearEnemyHover();
 			UpdateStatusLabel();
@@ -648,7 +754,7 @@ namespace PathfinderQuest.UI
 				? $"{_title} — {player.Name} | Overworld — {_map.Name}"
 				: $"{_title} — {player.Name} ({_map.Name})";
 			var party = PQ.Party;
-			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party | J: Journal";
+			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party | J: Journal | I: Inventory";
 			var locationHint = mapLocation is null
 				? GetFacingInteractionHint()
 				: FormatInteractionHint($"Enter {mapLocation.Label}");

@@ -8,7 +8,9 @@ public sealed class ShopDefinition
 	public string Id { get; init; } = string.Empty;
 	public string Name { get; init; } = string.Empty;
 	public string Greeting { get; init; } = string.Empty;
-	public ShopItem[] Wares { get; init; } = Array.Empty<ShopItem>();
+
+	[JsonConverter(typeof(ItemReferenceListJsonConverter))]
+	public ItemDefinition[] Wares { get; init; } = Array.Empty<ItemDefinition>();
 
 	public void EnsureValid()
 	{
@@ -25,25 +27,14 @@ public sealed class ShopDefinition
 		{
 			foreach (var ware in Wares)
 			{
-				if (string.IsNullOrWhiteSpace(ware.Name))
-					errors.Add("wares contain an empty name.");
-				if (string.IsNullOrWhiteSpace(ware.Description))
-					errors.Add($"ware '{ware.Name}' has an empty description.");
-				if (ware.Price < 0)
-					errors.Add($"ware '{ware.Name}' has a negative price.");
+				if (ware is null || string.IsNullOrWhiteSpace(ware.Id))
+					errors.Add("wares contain an empty item id.");
 			}
 		}
 
 		if (errors.Count > 0)
 			throw new InvalidDataException($"Shop '{Id}' is invalid: {string.Join(" ", errors)}");
 	}
-}
-
-public sealed class ShopItem
-{
-	public string Name { get; init; } = string.Empty;
-	public string Description { get; init; } = string.Empty;
-	public int Price { get; init; }
 }
 
 public sealed class ShopReferenceJsonConverter : JsonConverter<ShopDefinition>

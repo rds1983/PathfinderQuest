@@ -1,0 +1,7 @@
+{
+	"id": "hooded-lantern",
+	"name": "Hooded Lantern",
+	"description": "A shielded lantern for cave and dungeon.",
+	"kind": "gear",
+	"price": 15
+}

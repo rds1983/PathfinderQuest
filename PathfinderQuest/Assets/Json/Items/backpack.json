@@ -1,0 +1,7 @@
+{
+	"id": "backpack",
+	"name": "Backpack",
+	"description": "A traveler's pack with room for supplies.",
+	"kind": "gear",
+	"price": 20
+}

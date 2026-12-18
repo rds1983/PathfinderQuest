@@ -1,0 +1,7 @@
+{
+	"id": "flint-and-steel",
+	"name": "Flint and Steel",
+	"description": "Sparks a fire in a pinch.",
+	"kind": "gear",
+	"price": 5
+}

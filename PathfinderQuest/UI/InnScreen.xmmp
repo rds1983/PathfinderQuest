@@ -1,7 +1,7 @@
 <Project>
   <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="InnScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
-  <Panel Background="#1E2235">
-    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1100">
+  <Panel>
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1100" Background="#1E2235" Padding="24">
       <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
       <Label Id="_labelGreeting" HorizontalAlignment="Center" Wrap="True" Width="1000" />
       <Label Text="A warm bed and a hot meal wait inside. Resting restores the party for the road ahead." HorizontalAlignment="Center" Wrap="True" Width="1000" />

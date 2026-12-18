@@ -25,6 +25,7 @@ public static class PQ
 	public static PathfinderCharacter PlayerCharacter { get; set; }
 	public static Party Party { get; set; }
 	public static QuestLog QuestLog { get; set; }
+	public static Inventory Inventory { get; set; }
 
 	public static Desktop Desktop => Game.Desktop;
 	public static GraphicsDevice GraphicsDevice => Game.GraphicsDevice;
@@ -90,6 +91,7 @@ public static class PQ
 				Logger.Info("Started quest '{0}' ({1})", quest.Name, quest.Id);
 		}
 		QuestLog = questLog;
+		Inventory = new Inventory(Data.Settings.StartingGold);
 		Logger.Info(
 			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
 			slotIndex,
@@ -99,7 +101,9 @@ public static class PQ
 			hero.Level,
 			party.Members.Count,
 			party.MaxSize);
-		ShowScreen(new GameView());
+		var view = new GameView();
+		ShowScreen(view);
+		view.OpenLaunchOverlays();
 	}
 
 	public static void SavePartyState()

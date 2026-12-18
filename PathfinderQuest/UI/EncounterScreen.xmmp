@@ -1,7 +1,7 @@
 <Project>
   <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="EncounterScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
-  <Panel Background="#1E2235">
-    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1200">
+  <Panel>
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1200" Background="#1E2235" Padding="24">
       <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
       <Label Id="_labelDescription" HorizontalAlignment="Center" Wrap="True" Width="1100" />
       <Label Id="_labelEnemies" HorizontalAlignment="Center" Wrap="True" Width="1100" />

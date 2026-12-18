@@ -208,6 +208,13 @@ public sealed record GameMap
 				errors.Add($"point of interest '{poi.Id}' has an empty description.");
 			if (string.IsNullOrWhiteSpace(poi.RegionId))
 				errors.Add($"point of interest '{poi.Id}' has an empty region id.");
+			if (poi.Gold < 0)
+				errors.Add($"point of interest '{poi.Id}' has a negative gold amount.");
+			foreach (var lootItem in poi.LootItems ?? Array.Empty<ItemDefinition>())
+			{
+				if (lootItem is null || string.IsNullOrWhiteSpace(lootItem.Id))
+					errors.Add($"point of interest '{poi.Id}' has an empty loot item id.");
+			}
 
 			if (!IsInside(poi.TileX, poi.TileY))
 			{

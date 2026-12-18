@@ -1,0 +1,8 @@
+{
+	"id": "leather-armor",
+	"name": "Leather Armor",
+	"description": "Boiled leather plates that protect without weighing down the wearer.",
+	"kind": "armor",
+	"price": 100,
+	"armorClassBonus": 2
+}

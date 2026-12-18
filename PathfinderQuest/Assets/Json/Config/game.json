@@ -1,4 +1,5 @@
 {
 	"title": "Pathfinder Quest",
-	"maxPartySize": 4
+	"maxPartySize": 4,
+	"startingGold": 150
 }
