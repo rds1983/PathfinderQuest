@@ -1,0 +1,23 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="PartyEquipmentScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
+  <Panel Background="#000000AA">
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="1400" Background="#1E2235" Padding="24">
+      <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
+      <HorizontalStackPanel HorizontalAlignment="Center" Spacing="24">
+        <VerticalStackPanel Spacing="6" Width="580">
+          <Label Id="_labelEquipmentTitle" TextColor="Gold" />
+          <VerticalStackPanel Id="_panelEquipment" Spacing="8" Width="580" />
+        </VerticalStackPanel>
+        <VerticalStackPanel Spacing="6" Width="720">
+          <Label Text="Party Inventory (shared)" TextColor="Gold" />
+          <Label Id="_labelGold" />
+          <VerticalStackPanel Id="_panelItems" Spacing="8" Width="720" />
+        </VerticalStackPanel>
+      </HorizontalStackPanel>
+      <Label Id="_labelStatus" HorizontalAlignment="Center" TextColor="Gold" Wrap="True" Width="1320" />
+      <Button Id="_buttonClose" HorizontalAlignment="Center">
+        <Label Text="Close" />
+      </Button>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

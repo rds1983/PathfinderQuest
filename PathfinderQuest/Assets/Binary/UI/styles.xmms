@@ -51,6 +51,14 @@
   <ScrollViewerStyles>
     <ScrollViewerStyle HorizontalScrollBackground="button" HorizontalScrollKnob="button-over" VerticalScrollBackground="button" VerticalScrollKnob="button-over" />
   </ScrollViewerStyles>
+  <TabControlStyles>
+    <TabControlStyle ButtonSpacing="6" HeaderSpacing="6" TabSelectorPosition="Top">
+      <TabItemStyle Background="button" OverBackground="button-over" PressedBackground="button-down" Padding="14, 8">
+        <LabelStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="default-font" />
+      </TabItemStyle>
+      <ContentStyle Background="panel" Padding="16" />
+    </TabControlStyle>
+  </TabControlStyles>
   <PanelStyles>
     <WidgetStyle />
   </PanelStyles>

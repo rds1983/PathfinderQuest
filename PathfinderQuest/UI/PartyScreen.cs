@@ -1,5 +1,5 @@
 using System;
-using System.Linq;
+using Microsoft.Xna.Framework;
 using Myra.Graphics2D.UI;
 using PathfinderQuest.Model;
 
@@ -8,132 +8,103 @@ namespace PathfinderQuest.UI
 	public partial class PartyScreen
 	{
 		private readonly Party _party;
-		private PathfinderCharacter _selected;
+		private Widget _childWindow;
 
 		public PartyScreen()
 		{
 			_party = PQ.Party;
 			BuildUI();
 
-			_buttonMoveUp.Click += (_, _) => MoveSelected(-1);
-			_buttonMoveDown.Click += (_, _) => MoveSelected(1);
-			_buttonDismiss.Click += (_, _) => DismissSelected();
 			_buttonClose.Click += (_, _) => PQ.GameView.CloseOverlay();
-
-			_selected = _party.Members.Count > 0 ? _party.Members[0] : null;
 			Refresh();
 		}
 
 		private void Refresh()
 		{
-			if (_party.Members.Count == 0)
-			{
-				_panelRoster.Widgets.Clear();
-				_labelTitle.Text = "Party (0/0)";
-				_labelName.Text = string.Empty;
-				_labelSummary.Text = string.Empty;
-				_labelVitals.Text = string.Empty;
-				_labelAbilities.Text = string.Empty;
-				_labelSkills.Text = string.Empty;
-				_labelFeats.Text = string.Empty;
-				_buttonMoveUp.Enabled = false;
-				_buttonMoveDown.Enabled = false;
-				_buttonDismiss.Enabled = false;
-				return;
-			}
-
-			if (_selected is null || !_party.Members.Contains(_selected))
-				_selected = _party.Members[0];
-
 			_labelTitle.Text = $"Party ({_party.Members.Count}/{_party.MaxSize})";
 			RebuildRoster();
-
-			var selectedIndex = IndexOfMember(_selected);
-			var isHero = selectedIndex == 0;
-			_buttonMoveUp.Enabled = !isHero && selectedIndex > 1;
-			_buttonMoveDown.Enabled = !isHero && selectedIndex < _party.Members.Count - 1;
-			_buttonDismiss.Enabled = !isHero;
-
-			ShowDetails(_selected);
 		}
 
 		private void RebuildRoster()
 		{
 			_panelRoster.Widgets.Clear();
-			for (var i = 0; i < _party.MaxSize; i++)
+			for (var i = 0; i < _party.Members.Count; i++)
 			{
-				var slot = i + 1;
-				var hasMember = i < _party.Members.Count;
-				Button button;
+				var index = i;
+				var member = _party.Members[index];
+				var row = new HorizontalStackPanel { Spacing = 10, Width = 1420 };
 
-				if (hasMember)
+				var portrait = new Image
 				{
-					var member = _party.Members[i];
-					var isSelected = ReferenceEquals(member, _selected);
-					button = new Button
-					{
-						Width = 520,
-						Content = new Label
-						{
-							Text = $"{(isSelected ? "> " : "  ")}{slot}. {member.Name} — {member.Ancestry.Name} {member.Class.Name}"
-						}
-					};
-					button.Click += (_, _) =>
-					{
-						_selected = member;
-						_labelStatus.Text = string.Empty;
-						Refresh();
-					};
-				}
-				else
-				{
-					button = new Button
-					{
-						Width = 520,
-						Enabled = false,
-						Content = new Label { Text = $"  {slot}. Empty" }
-					};
-				}
+					Width = 64,
+					Height = 64,
+					ResizeMode = ImageResizeMode.KeepAspectRatio,
+					VerticalAlignment = VerticalAlignment.Center
+				};
+				var portraitId = $"portrait-{member.Class.Id}";
+				if (PQ.PortraitAtlas is not null && PQ.PortraitAtlas.Regions.TryGetValue(portraitId, out var region))
+					portrait.Renderable = region;
+				row.Widgets.Add(portrait);
 
-				_panelRoster.Widgets.Add(button);
+				var info = new VerticalStackPanel
+				{
+					Spacing = 2,
+					Width = 580,
+					VerticalAlignment = VerticalAlignment.Center
+				};
+				info.Widgets.Add(new Label { Text = member.Name, TextColor = Color.Gold });
+				info.Widgets.Add(new Label { Text = $"{member.Ancestry.Name} {member.Class.Name} — Level {member.Level}" });
+				info.Widgets.Add(new Label
+				{
+					Text = $"HP {member.MaxHitPoints} | AC {member.ArmorClass}",
+					TextColor = Color.LightGray
+				});
+				row.Widgets.Add(info);
+
+				var characterButton = new Button
+				{
+					Width = 150,
+					Content = new Label { Text = "Character" }
+				};
+				characterButton.Click += (_, _) => OpenChildWindow(new PartyCharacterScreen(member, CloseChildWindow));
+				row.Widgets.Add(characterButton);
+
+				var equipmentButton = new Button
+				{
+					Width = 150,
+					Content = new Label { Text = "Equipment" }
+				};
+				equipmentButton.Click += (_, _) => OpenChildWindow(new PartyEquipmentScreen(member, CloseChildWindow));
+				row.Widgets.Add(equipmentButton);
+
+				var moveDown = new Button
+				{
+					Width = 165,
+					Enabled = index > 0 && index < _party.Members.Count - 1,
+					Content = new Label { Text = "Move Down" }
+				};
+				moveDown.Click += (_, _) => MoveMember(index, 1);
+				row.Widgets.Add(moveDown);
+
+				var moveUp = new Button
+				{
+					Width = 150,
+					Enabled = index > 1,
+					Content = new Label { Text = "Move Up" }
+				};
+				moveUp.Click += (_, _) => MoveMember(index, -1);
+				row.Widgets.Add(moveUp);
+
+				_panelRoster.Widgets.Add(row);
 			}
 		}
 
-		private void ShowDetails(PathfinderCharacter character)
+		private void MoveMember(int memberIndex, int offset)
 		{
-			_labelName.Text =
-				$"{character.Name} — Level {character.Level} {character.Ancestry.Name} {character.Heritage.Name} {character.Class.Name}";
-			_labelSummary.Text =
-				$"Background: {character.Background.Name} | Key ability: {character.KeyAbility}";
-
-			var abilities = string.Join(" | ", Enum.GetValues<Ability>().Select(ability =>
-			{
-				var modifier = character.AbilityScores.GetModifier(ability);
-				return $"{ability}: {character.AbilityScores[ability]} ({FormatBonus(modifier)})";
-			}));
-			_labelAbilities.Text = $"Abilities: {abilities}";
-
-			_labelVitals.Text =
-				$"HP: {character.MaxHitPoints} | AC: {character.ArmorClass} | Perception: {FormatBonus(character.Perception)}\n" +
-				$"Fortitude: {FormatBonus(character.Fortitude)} | Reflex: {FormatBonus(character.Reflex)} | Will: {FormatBonus(character.Will)}";
-
-			var trainedSkills = character.SkillProficiencies
-				.Where(pair => pair.Value != ProficiencyRank.Untrained)
-				.OrderBy(pair => pair.Key)
-				.Select(pair => $"{pair.Key} {FormatBonus(character.GetSkillBonus(pair.Key))}")
-				.ToArray();
-			_labelSkills.Text = $"Trained skills: {(trainedSkills.Length == 0 ? "None" : string.Join(", ", trainedSkills))}";
-
-			var feats = character.Feats.Select(feat => feat.Name).ToArray();
-			_labelFeats.Text = $"Feats: {(feats.Length == 0 ? "None" : string.Join(", ", feats))}";
-		}
-
-		private void MoveSelected(int offset)
-		{
-			var companionId = GetSelectedCompanionId();
-			if (companionId is null)
+			if (memberIndex <= 0 || memberIndex - 1 >= _party.CompanionIds.Count)
 				return;
 
+			var companionId = _party.CompanionIds[memberIndex - 1];
 			if (_party.TryMoveCompanion(companionId, offset))
 			{
 				_labelStatus.Text = string.Empty;
@@ -142,45 +113,34 @@ namespace PathfinderQuest.UI
 			}
 		}
 
-		private void DismissSelected()
+		private void OpenChildWindow(Widget window)
 		{
-			var companionId = GetSelectedCompanionId();
-			if (companionId is null)
+			if (_childWindow is not null)
 				return;
 
-			var name = _selected.Name;
-			if (_party.TryRemoveCompanion(companionId))
-			{
-				_selected = _party.Members[0];
-				Refresh();
-				_labelStatus.Text = $"{name} has left the party.";
-				PQ.SavePartyState();
-			}
+			_childWindow = window;
+			window.HorizontalAlignment = HorizontalAlignment.Stretch;
+			window.VerticalAlignment = VerticalAlignment.Stretch;
+			Widgets.Add(window);
 		}
 
-		private string GetSelectedCompanionId()
+		private void CloseChildWindow()
 		{
-			var index = IndexOfMember(_selected);
-			if (index <= 0 || index - 1 >= _party.CompanionIds.Count)
-				return null;
+			if (_childWindow is null)
+				return;
 
-			return _party.CompanionIds[index - 1];
+			Widgets.Remove(_childWindow);
+			_childWindow = null;
+			Refresh();
 		}
 
-		private int IndexOfMember(PathfinderCharacter character)
+		public bool CloseChildIfOpen()
 		{
-			for (var i = 0; i < _party.Members.Count; i++)
-			{
-				if (ReferenceEquals(_party.Members[i], character))
-					return i;
-			}
+			if (_childWindow is null)
+				return false;
 
-			return -1;
-		}
-
-		private static string FormatBonus(int value)
-		{
-			return value >= 0 ? $"+{value}" : value.ToString();
+			CloseChildWindow();
+			return true;
 		}
 	}
 }

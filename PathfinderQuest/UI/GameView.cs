@@ -225,15 +225,21 @@ namespace PathfinderQuest.UI
 					return;
 				}
 
-				if (_overlay is PartyScreen)
+				if (_overlay is PartyScreen partyScreen)
 				{
 					var closePressed = (partyKeyPressed && !_partyKeyWasPressed) ||
 						(escapePressed && !_escapeWasPressed);
 					if (closePressed)
 					{
-						if (escapePressed)
-							_suppressExitUntilEscapeReleased = true;
-						CloseOverlay();
+						if (escapePressed && partyScreen.CloseChildIfOpen())
+						{
+						}
+						else
+						{
+							if (escapePressed)
+								_suppressExitUntilEscapeReleased = true;
+							CloseOverlay();
+						}
 					}
 				}
 				else

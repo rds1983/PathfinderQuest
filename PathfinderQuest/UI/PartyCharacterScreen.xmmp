@@ -1,0 +1,12 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="PartyCharacterScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
+  <Panel Background="#000000AA">
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="1360" Background="#1E2235" Padding="24">
+      <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
+      <TabControl Id="_tabControl" HorizontalAlignment="Center" Width="1260" Height="640" />
+      <Button Id="_buttonClose" HorizontalAlignment="Center">
+        <Label Text="Close" />
+      </Button>
+    </VerticalStackPanel>
+  </Panel>
+</Project>
