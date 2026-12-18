@@ -49,6 +49,10 @@ public class Game1 : Game
 	private string _message = string.Empty;
 	private float _messageTimeRemaining;
 	private bool _interactWasPressed;
+	private PartyScreen _partyScreen;
+	private bool _partyKeyWasPressed;
+	private bool _escapeWasPressed;
+	private bool _suppressExitUntilEscapeReleased;
 
 	public Game1(GameLaunchOptions launchOptions)
 	{
@@ -246,6 +250,9 @@ public class Game1 : Game
 			character.Level,
 			_party.Members.Count,
 			_party.MaxSize);
+
+		if (_launchOptions.OpenParty)
+			OpenPartyScreen();
 	}
 
 	protected override void Update(GameTime gameTime)
@@ -259,8 +266,50 @@ public class Game1 : Game
 			return;
 		}
 
-		if (gamePad.Buttons.Back == ButtonState.Pressed || keyboard.IsKeyDown(Keys.Escape))
-			Exit();
+		var partyKeyPressed = keyboard.IsKeyDown(Keys.P) || gamePad.Buttons.Y == ButtonState.Pressed;
+		var escapePressed = keyboard.IsKeyDown(Keys.Escape) || gamePad.Buttons.Back == ButtonState.Pressed;
+
+		if (_partyScreen is not null)
+		{
+			var closePressed = (partyKeyPressed && !_partyKeyWasPressed) ||
+				(escapePressed && !_escapeWasPressed);
+			if (closePressed)
+			{
+				if (escapePressed)
+					_suppressExitUntilEscapeReleased = true;
+				ClosePartyScreen();
+			}
+
+			_partyKeyWasPressed = partyKeyPressed;
+			_escapeWasPressed = escapePressed;
+			base.Update(gameTime);
+			return;
+		}
+
+		if (escapePressed)
+		{
+			if (!_suppressExitUntilEscapeReleased)
+			{
+				Exit();
+				return;
+			}
+		}
+		else
+		{
+			_suppressExitUntilEscapeReleased = false;
+		}
+
+		if (partyKeyPressed && !_partyKeyWasPressed)
+		{
+			OpenPartyScreen();
+			_partyKeyWasPressed = true;
+			_escapeWasPressed = escapePressed;
+			base.Update(gameTime);
+			return;
+		}
+
+		_partyKeyWasPressed = partyKeyPressed;
+		_escapeWasPressed = escapePressed;
 
 		var deltaSeconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
 		var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
@@ -330,6 +379,21 @@ public class Game1 : Game
 		}
 	}
 
+	private void OpenPartyScreen()
+	{
+		_partyScreen = new PartyScreen(_party);
+		_partyScreen.CloseRequested += ClosePartyScreen;
+		_partyScreen.PartyChanged += SavePartyState;
+		_desktop.Root = _partyScreen;
+	}
+
+	private void ClosePartyScreen()
+	{
+		_partyScreen = null;
+		_desktop.Root = _statusLabel;
+		UpdateStatusLabel();
+	}
+
 	private void SavePartyState()
 	{
 		if (_currentBuildRequest is null)
@@ -338,7 +402,7 @@ public class Game1 : Game
 		_slotStore.Save(_selectedSlot, new SaveSlotData
 		{
 			Character = _currentBuildRequest,
-			Companions = _party.CompanionIds.OrderBy(id => id).ToArray()
+			Companions = _party.CompanionIds.ToArray()
 		});
 	}
 
@@ -358,7 +422,7 @@ public class Game1 : Game
 
 		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
 		var locationTitle = _playerCharacter is null ? _title : $"{_title} — {_playerCharacter.Name}";
-		var partyText = _party is null ? string.Empty : $" | Party {_party.Members.Count}/{_party.MaxSize}";
+		var partyText = _party is null ? string.Empty : $" | Party {_party.Members.Count}/{_party.MaxSize} | P: Party";
 		_statusLabel.Text = exit is null
 			? $"{locationTitle}{partyText}"
 			: $"{locationTitle}{partyText} | {exit.Label} → {exit.TargetMapId}";

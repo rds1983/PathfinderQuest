@@ -10,6 +10,16 @@ public sealed class GameLaunchOptionsTests
 		var options = GameLaunchOptions.Parse(Array.Empty<string>());
 
 		Assert.Equal(0, options.SlotIndex);
+		Assert.False(options.OpenParty);
+	}
+
+	[Fact]
+	public void Parse_PartyFlag_SetsOpenParty()
+	{
+		var options = GameLaunchOptions.Parse(new[] { "--slot", "3", "--party" });
+
+		Assert.Equal(3, options.SlotIndex);
+		Assert.True(options.OpenParty);
 	}
 
 	[Theory]

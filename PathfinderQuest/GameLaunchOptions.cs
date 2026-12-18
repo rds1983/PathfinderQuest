@@ -5,6 +5,7 @@ namespace PathfinderQuest;
 public sealed class GameLaunchOptions
 {
 	public int SlotIndex { get; private set; }
+	public bool OpenParty { get; private set; }
 
 	public static GameLaunchOptions Parse(string[] args)
 	{
@@ -14,6 +15,12 @@ public sealed class GameLaunchOptions
 
 		for (var i = 0; i < args.Length; i++)
 		{
+			if (args[i] == "--party")
+			{
+				options.OpenParty = true;
+				continue;
+			}
+
 			string value = null;
 			if (args[i] == "--slot" && i + 1 < args.Length)
 			{

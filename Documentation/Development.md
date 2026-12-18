@@ -43,9 +43,11 @@ dotnet run --project PathfinderQuest
 ## Command-line Arguments
 
 - `--slot N` / `--slot=N` — start directly in game slot `N` (1–10), skipping the main menu. If the slot has a saved hero, it is loaded and the game enters town; if the slot is empty, character creation opens for that slot. Invalid or out-of-range values are ignored (main menu is shown).
+- `--party` — open the party management screen immediately after entering town (use with `--slot N`, useful for inspecting/testing the party UI).
 
 ```
 dotnet run --project PathfinderQuest -- --slot 3
+dotnet run --project PathfinderQuest -- --slot 3 --party
 ```
 
 ## Controls
@@ -53,7 +55,8 @@ dotnet run --project PathfinderQuest -- --slot 3
 - **Menus / character creation:** mouse selects options. Main Menu → Play → game slot (1–10) → 5-step creation wizard (Ancestry & Heritage, Background & Class, Ability Boosts, Skills, Review) using Back / Next / Create Hero. Ability boosts are allocated with +/- buttons per attribute (showing point sources); skill checkboxes disable once the class skill count is reached.
 - **Move / face direction (in town):** Arrow keys or WASD, or gamepad D-pad / left stick
 - **Interact / recruit (in town):** Face an adjacent NPC and press E or Space (gamepad A) — generic NPCs show their dialogue; companion NPCs join the party if not full
-- **Exit game:** Esc or gamepad Back while in town; Quit on the main menu
+- **Party management (in town):** P or gamepad Y opens/closes `PartyScreen` (max party size 4). The roster shows the hero and companions in order; select a member to view stats, abilities, skills, and feats. Companions can be moved up/down (the hero stays first) or dismissed, freeing their slot; changes are saved to the slot. P or Esc or gamepad B also closes the screen from within it
+- **Exit game:** Esc or gamepad Back while in town (with the party screen closed); Quit on the main menu
 
 ## Test
 
@@ -75,7 +78,7 @@ dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 - Fixed timestep: `Update` runs at 60 Hz (`IsFixedTimeStep = true`, `TargetElapsedTime = 1/60 s`), with `MaxElapsedTime` capped at 250 ms to avoid spiraling after stalls.
 - `Camera2D` (`PathfinderQuest/Rendering/`) provides world-space camera position, zoom, rotation, view matrix, and `WorldToScreen`/`ScreenToWorld` conversions.
 - `Game1.LoadContent` runs two phases: (1) `GameDataLoader` loads all JSON data (`GameSettings`, `GameMap` data with rectangular `MapTile[,]` tiles), then (2) `MapResolver` resolves each tile's `RegionId` to a `TextureRegion` in `MapTile.Region` via `assetManager.LoadTextureRegion("<atlas>:<regionId>")`. `Game1` also loads the hero atlas (`Atlases/Characters/hero.xmat`) into a `HeroSprite` placed at tile (9,5). `HeroMovement` handles grid-step movement (0.2 s per tile) with smooth interpolation and collision against solid map tiles (`GameMap.IsSolid`; out-of-bounds counts as solid), chaining steps while input is held. Arrow/WASD keys and gamepad drive it in `Game1.Update`. The first-town map includes buildings, solid props (`well`, `sign`, `barrel`, `crate`, `lamp`), four town NPCs (`villager`, `guard`, `merchant`, `elder`), three recruitable companion NPCs (`brann-ironfoot`, `pip-quickfingers`, `elowen-dawnlight`), boundary trees/water/buildings, and a south-road exit at (9,11); standing on the exit updates the Myra status label. `Game1.Draw` renders map tiles, props, NPCs, and hero with `SpriteBatch` through the camera's view matrix (nearest-neighbor sampling) behind the Myra UI.
-- **Startup flow:** `MainMenu` (Play, Options, Quit) → `SlotSelectScreen` lists 10 slots stored as `Saves/slot-N.json` next to the executable (`SaveSlotStore`). A used slot loads its saved `CharacterBuildRequest` plus recruited companion IDs, rebuilds the hero/companions, and enters the town. An empty slot opens `CharacterCreationScreen`, which hosts a single Back/Next frame and swaps `.xmmp`-defined step controls (`CharacterAncestryStep`, `CharacterClassStep`, `CharacterBoostsStep`, `CharacterSkillsStep`, `CharacterReviewStep`) backed by the testable `CharacterCreationState`. `CharacterBoostsStep` shows the point sources from ancestry/background/class and allocates the pooled ability points with +/− buttons; `CharacterSkillsStep` disables unused checkboxes when the class skill count is reached and shows the hovered skill's description; `CharacterReviewStep` summarizes the build. UI forms use Myra's 2x stylesheet (`DefaultAssets.DefaultStylesheet2X`). **Create Hero** validates, writes the build request to the chosen slot, and enters town gameplay. Recruited companion IDs are also saved in the slot (`SaveSlotData`) and restored on load; the HUD shows `Party X/Y`.
+- **Startup flow:** `MainMenu` (Play, Options, Quit) → `SlotSelectScreen` lists 10 slots stored as `Saves/slot-N.json` next to the executable (`SaveSlotStore`). A used slot loads its saved `CharacterBuildRequest` plus recruited companion IDs, rebuilds the hero/companions, and enters the town. An empty slot opens `CharacterCreationScreen`, which hosts a single Back/Next frame and swaps `.xmmp`-defined step controls (`CharacterAncestryStep`, `CharacterClassStep`, `CharacterBoostsStep`, `CharacterSkillsStep`, `CharacterReviewStep`) backed by the testable `CharacterCreationState`. `CharacterBoostsStep` shows the point sources from ancestry/background/class and allocates the pooled ability points with +/− buttons; `CharacterSkillsStep` disables unused checkboxes when the class skill count is reached and shows the hovered skill's description; `CharacterReviewStep` summarizes the build. UI forms use the custom pixel-art Myra stylesheet (`Assets/Binary/UI/styles.xmms`). **Create Hero** validates, writes the build request to the chosen slot, and enters town gameplay. Recruited companion IDs are saved in order in the slot (`SaveSlotData`) and restored on load; the HUD shows `Party X/Y`. `PartyScreen` (`UI/PartyScreen.xmmp`) lists the party roster, shows the selected member's sheet, lets companions be reordered or dismissed (hero stays first), and saves changes to the slot.
 
 ## Assets & UI
 
