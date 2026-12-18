@@ -87,3 +87,4 @@ Goal: hundreds of distinct enemies, not a handful.
 - [ ] Keep `Documentation/` current
 - [ ] Keep `Licenses/` current for every generated/downloaded asset
 - [ ] Maintain unit test coverage for rules and data loading
+- [ ] Keep the README gameplay screenshot (`Documentation/Images/gameplay.png`) refreshed after notable visual/content changes

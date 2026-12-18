@@ -17,5 +17,6 @@ Every asset used in Pathfinder Quest (art, audio, fonts, etc.) must have an entr
 | `Binary/Images/UI/title-banner.png` | Image | Generated | Pathfinder Quest contributors | MIT | 480×120 px placeholder title banner. Text rendered with the system Segoe UI font (no font file redistributed). |
 | `Binary/Audio/Sfx/placeholder-beep.wav` | Audio (SFX) | Generated | Pathfinder Quest contributors | MIT | 0.18 s 660 Hz beep, 16-bit PCM mono 44.1 kHz. |
 | `Binary/Audio/Music/placeholder-theme.ogg` | Audio (Music) | Generated | Pathfinder Quest contributors | MIT | 8 s looping placeholder melody, OGG Vorbis mono 22.05 kHz (converted from generated WAV with ffmpeg/libvorbis). |
+| `Documentation/Images/gameplay.png` | Screenshot | Generated | Pathfinder Quest contributors | MIT | Gameplay screenshot of the first town captured from the running game for `README.md`; refresh after notable visual changes. |
 
 Empty `.gitkeep` markers are not assets.

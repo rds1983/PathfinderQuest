@@ -2,6 +2,8 @@
 
 Dragon Quest–style turn-based 2D RPG with an overworld, cities, and dungeons, built on the Pathfinder roleplaying system.
 
+![Pathfinder Quest gameplay](Documentation/Images/gameplay.png)
+
 ## Tech Stack
 
 - C# / .NET 10

@@ -34,3 +34,4 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - All UI forms must be authored as `.xmmp` files under `PathfinderQuest/UI/` next to their generated C# files, with `FieldsVisibility="Private"` in the export options. Regenerate with `Tools/export-ui.bat` (`myra-export`); put custom logic in the `*.cs` file (not overwritten by export), never edit `*.Generated.cs` by hand.
 - You are free to add command-line arguments for testing/debugging (e.g. `--slot N` to boot directly into a slot/screen); document any new arguments in `Documentation/Development.md`.
 - Keep the Code Metrics table in `README.md` up to date (`.cs` file count, lines, non-blank lines, size per project and total) — regenerate it with `Tools\update-metrics.bat` as part of finishing a task.
+- Keep one gameplay screenshot in `README.md` (`Documentation/Images/gameplay.png`) and refresh it occasionally (e.g., after notable visual/content changes).
