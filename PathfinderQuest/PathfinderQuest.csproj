@@ -41,7 +41,7 @@
     </None>
   </ItemGroup>
   <Target Name="CheckGeneratedAtlases" BeforeTargets="BeforeBuild">
-    <Error Condition="!Exists('Assets\Binary\Atlases\Tiles\placeholder-tiles.png') Or !Exists('Assets\Binary\Atlases\Tiles\placeholder-tiles.xmat') Or !Exists('Assets\Binary\Atlases\Characters\hero.png') Or !Exists('Assets\Binary\Atlases\Characters\hero.xmat') Or !Exists('Assets\Binary\Atlases\UI\ui-atlas.png') Or !Exists('Assets\Binary\Atlases\UI\ui-atlas.xmat')"
+    <Error Condition="!Exists('Assets\Binary\Atlases\Tiles\placeholder-tiles.png') Or !Exists('Assets\Binary\Atlases\Tiles\placeholder-tiles.xmat') Or !Exists('Assets\Binary\Atlases\Characters\hero.png') Or !Exists('Assets\Binary\Atlases\Characters\hero.xmat') Or !Exists('Assets\Binary\Atlases\UI\ui-atlas.png') Or !Exists('Assets\Binary\Atlases\UI\ui-atlas.xmat') Or !Exists('Assets\Binary\Atlases\Portraits\portraits.png') Or !Exists('Assets\Binary\Atlases\Portraits\portraits.xmat')"
       Text="Generated texture atlases are missing. Install myratexpack (dotnet tool install --global myratexpack) and run Tools\generate-atlases.bat from the repository root before building." />
   </Target>
 </Project>

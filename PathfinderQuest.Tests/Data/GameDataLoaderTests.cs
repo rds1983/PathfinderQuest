@@ -50,13 +50,24 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(Skill.Nature, brood.LoreSkill);
 		Assert.Equal("Giant Spider", Assert.Single(brood.Enemies).Name);
 		Assert.Equal(2, data.Shops.Count);
+		Assert.Equal(3, data.Dialogues.Count);
+		var elderDialogue = data.Dialogues.Single(d => d.Id == "elder-marlow");
+		Assert.Equal(4, elderDialogue.Lines.Length);
+		Assert.Equal("Elder Marlow", elderDialogue.Lines[0].Speaker);
+		Assert.Equal("portrait-elder", elderDialogue.Lines[0].PortraitId);
+		var elderNpc = town.GetNpcAt(10, 6);
+		Assert.NotNull(elderNpc);
+		Assert.Equal("elder-marlow", elderNpc.DialogueScript.Id);
+		Assert.Equal("wren-child", data.Maps.Single(m => m.Id == "millbrook").GetNpcAt(13, 9).DialogueScript.Id);
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
 		Assert.Equal("Hungry Wolves", wolves.Name);
 		Assert.Equal(DangerLevel.Moderate, wolves.Danger);
 		Assert.Equal(Skill.Nature, wolves.LoreSkill);
 		Assert.Equal(2, wolves.Enemies.Length);
 
-		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops);
+		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues);
+		Assert.Same(elderDialogue, elderNpc.DialogueScript);
+		Assert.Same(data.Dialogues.Single(d => d.Id == "wren-child"), data.Maps.Single(m => m.Id == "millbrook").GetNpcAt(13, 9).DialogueScript);
 		var breeShop = data.Shops.Single(s => s.Id == "bree-goods");
 		var breeNpc = town.GetNpcAt(12, 9);
 		Assert.NotNull(breeNpc);

@@ -56,7 +56,7 @@ Goal: launch the game and walk the hero around the first town.
   - [x] Dungeon map layouts (rooms, corridors, dead ends, doors)
   - [x] Chests, traps, and interactable dungeon objects
   - [x] Boss rooms and dungeon objectives
-- [ ] Dialogue system and NPC interaction (multi-page dialogue, choices, conditional lines)
+- [x] Dialogue system and NPC interaction (linear multi-page JRPG popups with portraits/speakers; walk-to-talk)
 - [ ] Quest system, objectives, and journal
 - [ ] Inventory, equipment, loot, and gold
 - [ ] Save/load system (persist world position, quest flags, inventory, and party)

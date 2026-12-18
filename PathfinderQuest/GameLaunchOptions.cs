@@ -7,6 +7,7 @@ public sealed class GameLaunchOptions
 	public int SlotIndex { get; private set; }
 	public bool OpenParty { get; private set; }
 	public string EncounterId { get; private set; } = string.Empty;
+	public string DialogueId { get; private set; } = string.Empty;
 
 	public static GameLaunchOptions Parse(string[] args)
 	{
@@ -32,6 +33,19 @@ public sealed class GameLaunchOptions
 			if (args[i].StartsWith("--encounter=", StringComparison.Ordinal))
 			{
 				options.EncounterId = args[i].Substring("--encounter=".Length);
+				continue;
+			}
+
+			if (args[i] == "--dialogue" && i + 1 < args.Length)
+			{
+				options.DialogueId = args[i + 1];
+				i++;
+				continue;
+			}
+
+			if (args[i].StartsWith("--dialogue=", StringComparison.Ordinal))
+			{
+				options.DialogueId = args[i].Substring("--dialogue=".Length);
 				continue;
 			}
 

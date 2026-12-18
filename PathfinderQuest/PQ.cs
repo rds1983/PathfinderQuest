@@ -19,6 +19,7 @@ public static class PQ
 	public static SaveSlotStore SaveSlots { get; set; }
 	public static GameLaunchOptions LaunchOptions { get; set; } = new();
 	public static TextureRegionAtlas HeroAtlas { get; set; }
+	public static TextureRegionAtlas PortraitAtlas { get; set; }
 	public static GameView GameView { get; set; }
 	public static int SelectedSlot { get; set; }
 	public static PathfinderCharacter PlayerCharacter { get; set; }

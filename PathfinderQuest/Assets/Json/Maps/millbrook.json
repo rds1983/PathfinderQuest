@@ -30,7 +30,7 @@
 	"npcs": [
 		{"id": "millbrook-guard", "name": "Millbrook Watchman", "regionId": "npc-guard", "tileX": 8, "tileY": 10, "dialogue": "Welcome to Millbrook. The Copper Kettle serves the best stew on this side of the river."},
 		{"id": "millbrook-villager", "name": "Marla the Baker", "regionId": "npc-villager", "tileX": 12, "tileY": 5, "dialogue": "Fresh loaves in the morning, and the mill wheel never stops turning."},
-		{"id": "child-wren", "name": "Wren the Child", "regionId": "npc-villager", "tileX": 13, "tileY": 9, "dialogue": "I saw a huge troll near Gloomroot Cave once! I ran all the way home!"}
+		{"id": "child-wren", "name": "Wren the Child", "regionId": "npc-villager", "tileX": 13, "tileY": 9, "dialogue": "I saw a huge troll near Gloomroot Cave once! I ran all the way home!", "dialogueId": "wren-child"}
 	],
 	"exits": [
 		{"id": "to-overworld", "label": "Overworld", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 20, "targetTileY": 3}

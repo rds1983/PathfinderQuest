@@ -31,6 +31,7 @@ namespace PathfinderQuest.UI
 		private string _message = string.Empty;
 		private float _messageTimeRemaining;
 		private bool _interactWasPressed;
+		private bool _walkTalkTriggered;
 		private bool _partyKeyWasPressed;
 		private bool _escapeWasPressed;
 		private bool _overlayDismissWasPressed;
@@ -84,6 +85,20 @@ namespace PathfinderQuest.UI
 				else
 					PQ.LogWarn("Launch option requested unknown encounter '{0}'", PQ.LaunchOptions.EncounterId);
 			}
+
+			if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.DialogueId))
+			{
+				var launchDialogue = PQ.Data.Dialogues.FirstOrDefault(dialogue => dialogue.Id == PQ.LaunchOptions.DialogueId);
+				if (launchDialogue is not null)
+				{
+					OpenOverlay(new DialogueScreen(launchDialogue));
+					PQ.LogInfo("Opened dialogue preview '{0}'", launchDialogue.Id);
+				}
+				else
+				{
+					PQ.LogWarn("Launch option requested unknown dialogue '{0}'", PQ.LaunchOptions.DialogueId);
+				}
+			}
 		}
 
 		public override void InternalRender(RenderContext context)
@@ -114,6 +129,28 @@ namespace PathfinderQuest.UI
 
 			if (_overlay is not null)
 			{
+				if (_overlay is DialogueScreen dialogue)
+				{
+					var advancePressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
+						keyboard.IsKeyDown(Keys.E) || gamePad.Buttons.A == ButtonState.Pressed;
+					var dialogueClosePressed = escapePressed || gamePad.Buttons.B == ButtonState.Pressed;
+					if (dialogueClosePressed && !_escapeWasPressed)
+					{
+						if (escapePressed)
+							_suppressExitUntilEscapeReleased = true;
+						CloseOverlay();
+					}
+					else if (advancePressed && !_overlayDismissWasPressed)
+					{
+						dialogue.Advance();
+					}
+
+					_overlayDismissWasPressed = advancePressed;
+					_escapeWasPressed = dialogueClosePressed;
+					_partyKeyWasPressed = partyKeyPressed;
+					return;
+				}
+
 				if (_overlay is PartyScreen)
 				{
 					var closePressed = (partyKeyPressed && !_partyKeyWasPressed) ||
@@ -169,6 +206,24 @@ namespace PathfinderQuest.UI
 
 			var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
 			_heroMovement.Update(hasInput, facing, deltaSeconds);
+
+			if (!hasInput)
+			{
+				_walkTalkTriggered = false;
+			}
+			else if (!_heroMovement.IsMoving && !_walkTalkTriggered)
+			{
+				var (walkDx, walkDy) = FacingDelta(_heroMovement.Animation.Facing);
+				var facedNpc = _map.GetNpcAt(_heroMovement.TileX + walkDx, _heroMovement.TileY + walkDy);
+				if (facedNpc is not null)
+				{
+					_walkTalkTriggered = true;
+					InteractWithNpc(facedNpc);
+					_partyKeyWasPressed = partyKeyPressed;
+					_escapeWasPressed = escapePressed;
+					return;
+				}
+			}
 
 			var currentTile = (X: _heroMovement.TileX, Y: _heroMovement.TileY);
 			var transitioned = false;
@@ -294,14 +349,19 @@ namespace PathfinderQuest.UI
 
 			var (dx, dy) = FacingDelta(_heroMovement.Animation.Facing);
 			var npc = _map.GetNpcAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
-			if (npc is null)
+			if (npc is not null)
 			{
-				var poi = _map.GetPointOfInterestAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
-				if (poi is not null)
-					ShowMessage($"{poi.Name}: {poi.Description}");
+				InteractWithNpc(npc);
 				return;
 			}
 
+			var poi = _map.GetPointOfInterestAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
+			if (poi is not null)
+				ShowMessage($"{poi.Name}: {poi.Description}");
+		}
+
+		private void InteractWithNpc(MapNpc npc)
+		{
 			if (string.IsNullOrWhiteSpace(npc.CompanionId))
 			{
 				if (npc.Service == NpcService.Inn)
@@ -322,7 +382,7 @@ namespace PathfinderQuest.UI
 					return;
 				}
 
-				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				ShowNpcDialogue(npc);
 				return;
 			}
 
@@ -330,13 +390,13 @@ namespace PathfinderQuest.UI
 			var definition = PQ.Data.Companions.FirstOrDefault(companion => companion.Id == npc.CompanionId);
 			if (definition is null)
 			{
-				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				ShowNpcDialogue(npc);
 				return;
 			}
 
 			if (party.HasCompanion(definition.Id))
 			{
-				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				ShowNpcDialogue(npc);
 				return;
 			}
 
@@ -349,7 +409,7 @@ namespace PathfinderQuest.UI
 			var companion = definition.Character;
 			if (companion is null)
 			{
-				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				ShowNpcDialogue(npc);
 				return;
 			}
 
@@ -392,6 +452,18 @@ namespace PathfinderQuest.UI
 		private void OpenTempleScreen(MapNpc npc)
 		{
 			OpenOverlay(new TempleScreen(npc.Name, npc.Dialogue));
+		}
+
+		private void ShowNpcDialogue(MapNpc npc)
+		{
+			if (npc.DialogueScript is not null)
+			{
+				OpenOverlay(new DialogueScreen(npc.DialogueScript));
+				PQ.LogInfo("Opened dialogue '{0}' at npc '{1}' on map '{2}'", npc.DialogueScript.Id, npc.Id, _map.Id);
+				return;
+			}
+
+			ShowMessage($"{npc.Name}: {npc.Dialogue}");
 		}
 
 		private void OpenOverlay(Widget overlay)
@@ -512,10 +584,48 @@ namespace PathfinderQuest.UI
 				: $"{_title} — {player.Name} ({_map.Name})";
 			var party = PQ.Party;
 			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party";
-			var locationHint = mapLocation is null ? string.Empty : $" | Press /c[#FFD700]E/c[#F0EAD6]: Enter {mapLocation.Label}";
+			var locationHint = mapLocation is null
+				? GetFacingInteractionHint()
+				: FormatInteractionHint($"Enter {mapLocation.Label}");
 			_statusLabel.Text = exit is null
 				? $"{locationTitle}{partyText}{locationHint}"
 				: $"{locationTitle}{partyText}{locationHint} | {exit.Label} → {exit.TargetMap.Id}";
+		}
+
+		private string GetFacingInteractionHint()
+		{
+			var (dx, dy) = FacingDelta(_heroMovement.Animation.Facing);
+			var facingX = _heroMovement.TileX + dx;
+			var facingY = _heroMovement.TileY + dy;
+
+			var npc = _map.GetNpcAt(facingX, facingY);
+			if (npc is not null)
+				return $" | Walk into {npc.Name} to {GetNpcActionVerb(npc)}";
+
+			var poi = _map.GetPointOfInterestAt(facingX, facingY);
+			if (poi is not null)
+				return FormatInteractionHint($"Inspect {poi.Name}");
+
+			return string.Empty;
+		}
+
+		private static string GetNpcActionVerb(MapNpc npc)
+		{
+			if (!string.IsNullOrWhiteSpace(npc.CompanionId))
+				return PQ.Party is not null && PQ.Party.HasCompanion(npc.CompanionId) ? "talk" : "recruit";
+
+			return npc.Service switch
+			{
+				NpcService.Inn => "rest",
+				NpcService.Shop => "shop",
+				NpcService.Temple => "receive a blessing",
+				_ => "talk"
+			};
+		}
+
+		private static string FormatInteractionHint(string action)
+		{
+			return $" | Press /c[#FFD700]E/c[#F0EAD6]: {action}";
 		}
 
 		private static (int Dx, int Dy) FacingDelta(FacingDirection facing)

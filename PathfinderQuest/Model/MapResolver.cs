@@ -25,12 +25,18 @@ public static class MapResolver
 
 	public static void Resolve(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, IReadOnlyList<ShopDefinition> shops, AssetManager assetManager)
 	{
+		Resolve(maps, encounters, shops, Array.Empty<DialogueDefinition>(), assetManager);
+	}
+
+	public static void Resolve(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, IReadOnlyList<ShopDefinition> shops, IReadOnlyList<DialogueDefinition> dialogues, AssetManager assetManager)
+	{
 		ArgumentNullException.ThrowIfNull(maps);
 		ArgumentNullException.ThrowIfNull(encounters);
 		ArgumentNullException.ThrowIfNull(shops);
+		ArgumentNullException.ThrowIfNull(dialogues);
 		ArgumentNullException.ThrowIfNull(assetManager);
 
-		ResolveLinks(maps, encounters, shops);
+		ResolveLinks(maps, encounters, shops, dialogues);
 		MapLinkValidator.Validate(maps);
 		foreach (var map in maps)
 			Resolve(map, assetManager);
@@ -38,19 +44,25 @@ public static class MapResolver
 
 	public static void ResolveLinks(IReadOnlyList<GameMap> maps)
 	{
-		ResolveLinks(maps, Array.Empty<EncounterDefinition>(), Array.Empty<ShopDefinition>());
+		ResolveLinks(maps, Array.Empty<EncounterDefinition>(), Array.Empty<ShopDefinition>(), Array.Empty<DialogueDefinition>());
 	}
 
 	public static void ResolveLinks(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters)
 	{
-		ResolveLinks(maps, encounters, Array.Empty<ShopDefinition>());
+		ResolveLinks(maps, encounters, Array.Empty<ShopDefinition>(), Array.Empty<DialogueDefinition>());
 	}
 
 	public static void ResolveLinks(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, IReadOnlyList<ShopDefinition> shops)
 	{
+		ResolveLinks(maps, encounters, shops, Array.Empty<DialogueDefinition>());
+	}
+
+	public static void ResolveLinks(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, IReadOnlyList<ShopDefinition> shops, IReadOnlyList<DialogueDefinition> dialogues)
+	{
 		ArgumentNullException.ThrowIfNull(maps);
 		ArgumentNullException.ThrowIfNull(encounters);
 		ArgumentNullException.ThrowIfNull(shops);
+		ArgumentNullException.ThrowIfNull(dialogues);
 
 		var mapsById = new Dictionary<string, GameMap>(StringComparer.Ordinal);
 		foreach (var map in maps)
@@ -63,6 +75,10 @@ public static class MapResolver
 		var shopsById = new Dictionary<string, ShopDefinition>(StringComparer.Ordinal);
 		foreach (var shop in shops)
 			shopsById[shop.Id] = shop;
+
+		var dialoguesById = new Dictionary<string, DialogueDefinition>(StringComparer.Ordinal);
+		foreach (var dialogue in dialogues)
+			dialoguesById[dialogue.Id] = dialogue;
 
 		foreach (var map in maps)
 		{
@@ -86,6 +102,8 @@ public static class MapResolver
 			{
 				if (npc.Shop is not null)
 					npc.Shop = ResolveShop(map, npc.Id, npc.Shop, shopsById);
+				if (npc.DialogueScript is not null)
+					npc.DialogueScript = ResolveDialogue(map, npc.Id, npc.DialogueScript, dialoguesById);
 			}
 		}
 	}
@@ -121,6 +139,17 @@ public static class MapResolver
 			throw new InvalidDataException($"Map '{sourceMap.Id}' npc '{npcId}' references unknown shop '{reference.Id}'.");
 
 		return shop;
+	}
+
+	private static DialogueDefinition ResolveDialogue(GameMap sourceMap, string npcId, DialogueDefinition reference, IReadOnlyDictionary<string, DialogueDefinition> byId)
+	{
+		if (reference is null || string.IsNullOrWhiteSpace(reference.Id))
+			throw new InvalidDataException($"Map '{sourceMap.Id}' npc '{npcId}' has an empty dialogue id.");
+
+		if (!byId.TryGetValue(reference.Id, out var dialogue))
+			throw new InvalidDataException($"Map '{sourceMap.Id}' npc '{npcId}' references unknown dialogue '{reference.Id}'.");
+
+		return dialogue;
 	}
 
 	public static void Resolve(GameMap map, Func<string, TextureRegion> resolveRegion)

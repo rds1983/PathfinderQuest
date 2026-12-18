@@ -121,6 +121,10 @@
 					"shopId": {
 						"type": "string",
 						"minLength": 1
+					},
+					"dialogueId": {
+						"type": "string",
+						"minLength": 1
 					}
 				},
 				"required": ["id", "name", "regionId", "tileX", "tileY", "dialogue"],

@@ -31,11 +31,11 @@
 		{"id": "villager", "name": "Mira the Villager", "regionId": "npc-villager", "tileX": 5, "tileY": 7, "dialogue": "Fresh air from the fields today, isn't it?"},
 		{"id": "guard", "name": "Gate Guard Tomas", "regionId": "npc-guard", "tileX": 8, "tileY": 10, "dialogue": "The south road leads out of town. Stay safe out there."},
 		{"id": "merchant", "name": "Merchant Bree", "regionId": "npc-merchant", "tileX": 12, "tileY": 9, "dialogue": "Welcome! My wares will be on display soon.", "service": "shop", "shopId": "bree-goods"},
-		{"id": "elder", "name": "Elder Marlow", "regionId": "npc-elder", "tileX": 10, "tileY": 6, "dialogue": "First Town has stood for a century. Rest at the inn if you need it."},
+		{"id": "elder", "name": "Elder Marlow", "regionId": "npc-elder", "tileX": 10, "tileY": 6, "dialogue": "First Town has stood for a century. Rest at the inn if you need it.", "dialogueId": "elder-marlow"},
 		{"id": "brann", "name": "Brann Ironfoot", "regionId": "npc-guard", "tileX": 8, "tileY": 4, "dialogue": "A dwarf's axe is yours if you'll have me at your side.", "companionId": "brann-ironfoot"},
 		{"id": "pip", "name": "Pip Quickfingers", "regionId": "npc-merchant", "tileX": 12, "tileY": 8, "dialogue": "You look like you could use someone who knows their way around a locked door!", "companionId": "pip-quickfingers"},
 		{"id": "elowen", "name": "Elowen Dawnlight", "regionId": "npc-villager", "tileX": 8, "tileY": 7, "dialogue": "May the dawn guide us both. I will lend my prayers to your journey.", "companionId": "elowen-dawnlight"},
-		{"id": "fisher", "name": "Fisher Barley", "regionId": "npc-villager", "tileX": 6, "tileY": 8, "dialogue": "The pond's quiet today. If you head east toward Millbrook, mind the goblins along the road."}
+		{"id": "fisher", "name": "Fisher Barley", "regionId": "npc-villager", "tileX": 6, "tileY": 8, "dialogue": "The pond's quiet today. If you head east toward Millbrook, mind the goblins along the road.", "dialogueId": "fisher-barley"}
 	],
 	"exits": [
 		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 5, "targetTileY": 11}

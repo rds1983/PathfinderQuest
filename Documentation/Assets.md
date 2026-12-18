@@ -9,6 +9,8 @@ PathfinderQuest/Assets/
 ├── Binary/                      # runtime binary assets (copied to output)
 │   ├── Atlases/                 # generated texture atlases (.png + .xmat), gitignored
 │   │   ├── Tiles/               # e.g. placeholder-tiles.png + placeholder-tiles.xmat
+│   │   ├── Characters/          # hero.png + hero.xmat
+│   │   ├── Portraits/           # portraits.png + portraits.xmat for dialogue portraits
 │   │   └── UI/                  # ui-atlas.png + ui-atlas.xmat for the UI stylesheet
 │   ├── Fonts/                   # TTF fonts used by the UI stylesheet
 │   ├── UI/                      # Myra stylesheet (styles.xmms)
@@ -28,6 +30,8 @@ PathfinderQuest/Assets/
         │   └── hero/            # 12 hero frame PNGs (4 directions × idle/walk-a/walk-b)
         ├── Tiles/
         │   └── placeholder-tiles/   # tile, prop, POI, location, enemy, and NPC source PNGs
+        ├── Portraits/
+        │   └── portraits/           # 64×64 dialogue portrait PNGs (elder, fisher, wren, baker)
         └── UI/                  # pixel-art UI nine-patch/icon source PNGs
 ```
 

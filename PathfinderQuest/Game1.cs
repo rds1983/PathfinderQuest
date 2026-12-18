@@ -17,6 +17,7 @@ public class Game1 : Game
 	private const int WindowHeight = 1200;
 	private const int TargetUpdatesPerSecond = 60;
 	private const string HeroAtlasPath = "Atlases/Characters/hero.xmat";
+	private const string PortraitAtlasPath = "Atlases/Portraits/portraits.xmat";
 
 	private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
@@ -61,11 +62,12 @@ public class Game1 : Game
 		Stylesheet.Current = PQ.Assets.LoadStylesheet("UI/styles.xmms");
 
 		// Phase 2: resolve references to runtime assets.
-		MapResolver.Resolve(PQ.Data.Maps, PQ.Data.Encounters, PQ.Data.Shops, PQ.Assets);
+		MapResolver.Resolve(PQ.Data.Maps, PQ.Data.Encounters, PQ.Data.Shops, PQ.Data.Dialogues, PQ.Assets);
 		foreach (var map in PQ.Data.Maps)
 			Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", map.Name, map.Width, map.Height, map.TileSize);
 
 		PQ.HeroAtlas = PQ.Assets.LoadTextureRegionAtlas(HeroAtlasPath);
+		PQ.PortraitAtlas = PQ.Assets.LoadTextureRegionAtlas(PortraitAtlasPath);
 		PQ.SaveSlots = new SaveSlotStore(Path.Combine(AppContext.BaseDirectory, "Saves"));
 
 		Desktop = new Desktop();

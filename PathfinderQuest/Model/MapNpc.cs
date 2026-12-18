@@ -18,6 +18,10 @@ public sealed class MapNpc
 	[JsonConverter(typeof(ShopReferenceJsonConverter))]
 	public ShopDefinition Shop { get; set; }
 
+	[JsonPropertyName("dialogueId")]
+	[JsonConverter(typeof(DialogueReferenceJsonConverter))]
+	public DialogueDefinition DialogueScript { get; set; }
+
 	[JsonIgnore]
 	public TextureRegion Region { get; set; }
 }

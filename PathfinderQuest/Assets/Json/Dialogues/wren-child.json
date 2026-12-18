@@ -1,0 +1,9 @@
+{
+	"id": "wren-child",
+	"lines": [
+		{"speaker": "Wren the Child", "portraitId": "portrait-wren", "text": "I saw a huge troll near Gloomroot Cave once! I ran all the way home!"},
+		{"speaker": "Marla the Baker", "portraitId": "portrait-baker", "text": "Wren, you shouldn't scare travelers with tall tales. ...Though the part about the troll is true enough."},
+		{"speaker": "Wren the Child", "portraitId": "portrait-wren", "text": "It was taller than the mill door, and it carried a big rock like it was a loaf of bread!"},
+		{"speaker": "Marla the Baker", "portraitId": "portrait-baker", "text": "The cave rune glows blue at night, and the road isn't safe after dark. Mind yourself out there."}
+	]
+}

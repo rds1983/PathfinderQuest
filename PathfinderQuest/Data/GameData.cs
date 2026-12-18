@@ -15,6 +15,7 @@ public sealed record GameData
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
 	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
 	public required IReadOnlyList<ShopDefinition> Shops { get; init; }
+	public required IReadOnlyList<DialogueDefinition> Dialogues { get; init; }
 }
 
 public static class GameDataLoader
@@ -40,6 +41,7 @@ public static class GameDataLoader
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
 		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
 		var shops = loader.LoadCategory<ShopDefinition>("Shops");
+		var dialogues = loader.LoadCategory<DialogueDefinition>("Dialogues");
 
 		var encounterIds = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var encounter in encounters)
@@ -57,6 +59,14 @@ public static class GameDataLoader
 				throw new InvalidDataException($"Duplicate shop id '{shop.Id}'.");
 		}
 
+		var dialogueIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var dialogue in dialogues)
+		{
+			if (!dialogueIds.Add(dialogue.Id))
+				throw new InvalidDataException($"Duplicate dialogue id '{dialogue.Id}'.");
+			dialogue.EnsureValid();
+		}
+
 		var result = new GameData
 		{
 			Settings = settings[0],
@@ -69,7 +79,8 @@ public static class GameDataLoader
 			Skills = skills,
 			Companions = companions,
 			Encounters = encounters,
-			Shops = shops
+			Shops = shops,
+			Dialogues = dialogues
 		};
 
 		foreach (var companion in companions)
