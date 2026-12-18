@@ -1,0 +1,18 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CharacterCreationScreen" OutputPath="PathfinderQuest/UI/CharacterCreation" FieldsVisibility="Private" />
+  <Panel Background="#1E2235">
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="1500">
+      <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
+      <Panel Id="_stepHost" />
+      <Label Id="_labelError" HorizontalAlignment="Center" TextColor="Red" Wrap="True" Width="1440" />
+      <HorizontalStackPanel Spacing="16" HorizontalAlignment="Center">
+        <Button Id="_buttonBack">
+          <Label Text="Back" />
+        </Button>
+        <Button Id="_buttonNext">
+          <Label Text="Next" Id="_labelNextButton" />
+        </Button>
+      </HorizontalStackPanel>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

@@ -1,9 +1,0 @@
-<Project>
-  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CharacterBoostsStep" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
-  <VerticalStackPanel Width="1440" HorizontalAlignment="Center" Spacing="10">
-    <Label Id="_labelPoints" HorizontalAlignment="Center" />
-    <Label Id="_labelSources" Wrap="True" />
-    <VerticalStackPanel Id="_panelAbilities" HorizontalAlignment="Center" Spacing="6" />
-    <Label Id="_labelDerived" Wrap="True" />
-  </VerticalStackPanel>
-</Project>

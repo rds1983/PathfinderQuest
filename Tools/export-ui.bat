@@ -12,7 +12,7 @@ if not defined EXPORTER (
 )
 
 pushd "%ROOT%"
-for %%F in ("PathfinderQuest\UI\*.xmmp") do (
+for /r "PathfinderQuest\UI" %%F in (*.xmmp) do (
 	echo [export-ui] Exporting %%~nxF...
 	"%EXPORTER%" "%%~fF"
 	if errorlevel 1 (popd & exit /b 1)

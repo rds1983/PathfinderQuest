@@ -1,0 +1,36 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="ShopScreen" OutputPath="PathfinderQuest/UI/Services" FieldsVisibility="Private" />
+  <Panel>
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="1700" Background="#1E2235" Padding="24">
+      <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
+      <Label Id="_labelGreeting" HorizontalAlignment="Center" Wrap="True" Width="1600" />
+      <HorizontalStackPanel HorizontalAlignment="Center" Spacing="20">
+        <VerticalStackPanel Spacing="8" Width="600">
+          <Label Id="_labelPlayer" TextColor="Gold" />
+          <Label Id="_labelPlayerGold" />
+          <VerticalStackPanel Id="_panelPlayerItems" Spacing="6" Width="600" />
+        </VerticalStackPanel>
+        <VerticalStackPanel Spacing="10" Width="420">
+          <Label Text="Barter" HorizontalAlignment="Center" TextColor="Gold" />
+          <Label Id="_labelArrow" HorizontalAlignment="Center" Wrap="True" Width="400" TextColor="Gold" />
+          <Button Id="_buttonTrade" HorizontalAlignment="Center">
+            <Label Text="Trade" />
+          </Button>
+          <Button Id="_buttonClear" HorizontalAlignment="Center">
+            <Label Text="Clear" />
+          </Button>
+        </VerticalStackPanel>
+        <VerticalStackPanel Spacing="8" Width="600">
+          <Label Id="_labelTrader" TextColor="Gold" />
+          <Label Id="_labelTraderHint" Wrap="True" Width="600" />
+          <VerticalStackPanel Id="_panelTraderItems" Spacing="6" Width="600" />
+        </VerticalStackPanel>
+      </HorizontalStackPanel>
+      <Label Id="_labelDetails" HorizontalAlignment="Center" Wrap="True" Width="1600" />
+      <Label Id="_labelStatus" HorizontalAlignment="Center" Wrap="True" Width="1600" />
+      <Button Id="_buttonLeave" HorizontalAlignment="Center">
+        <Label Text="Leave" />
+      </Button>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

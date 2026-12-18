@@ -1,9 +1,0 @@
-<Project>
-  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CharacterClassStep" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
-  <VerticalStackPanel Width="1440" HorizontalAlignment="Center" Spacing="10">
-    <ComboView Id="_comboBackground" />
-    <ComboView Id="_comboClass" />
-    <ComboView Id="_comboKeyAbility" />
-    <Label Id="_labelDetails" Wrap="True" />
-  </VerticalStackPanel>
-</Project>

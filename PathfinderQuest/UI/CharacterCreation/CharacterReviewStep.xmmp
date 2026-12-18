@@ -1,0 +1,7 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CharacterReviewStep" OutputPath="PathfinderQuest/UI/CharacterCreation" FieldsVisibility="Private" />
+  <VerticalStackPanel Width="1440" HorizontalAlignment="Center" Spacing="14">
+    <Label Id="_labelSummary" Wrap="True" />
+    <Label Id="_labelDetails" Wrap="True" />
+  </VerticalStackPanel>
+</Project>

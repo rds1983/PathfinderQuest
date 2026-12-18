@@ -1,0 +1,28 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="DialogueScreen" OutputPath="PathfinderQuest/UI/Dialogues" FieldsVisibility="Private" />
+  <Panel>
+    <Panel Background="#1E2235" HorizontalAlignment="Center" VerticalAlignment="Center" Width="1440" Height="460">
+      <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="1360">
+        <HorizontalStackPanel HorizontalAlignment="Center" Spacing="24">
+          <Image Id="_portrait" Width="192" Height="192" VerticalAlignment="Center" />
+          <VerticalStackPanel Spacing="12" Width="1100" VerticalAlignment="Center">
+            <Label Id="_labelSpeaker" TextColor="Gold" />
+            <Label Id="_labelText" Wrap="True" Width="1100" />
+          </VerticalStackPanel>
+        </HorizontalStackPanel>
+        <Label Id="_labelPage" HorizontalAlignment="Center" />
+        <HorizontalStackPanel HorizontalAlignment="Center" Spacing="16">
+          <Button Id="_buttonBack">
+            <Label Text="Back" />
+          </Button>
+          <Button Id="_buttonNext">
+            <Label Text="Next" />
+          </Button>
+          <Button Id="_buttonLeave">
+            <Label Text="Leave" />
+          </Button>
+        </HorizontalStackPanel>
+      </VerticalStackPanel>
+    </Panel>
+  </Panel>
+</Project>
