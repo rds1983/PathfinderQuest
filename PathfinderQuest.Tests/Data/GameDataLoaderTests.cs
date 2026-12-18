@@ -30,7 +30,11 @@ public sealed class GameDataLoaderTests
 		var millbrook = data.Maps.Single(m => m.Id == "millbrook");
 		Assert.Equal(MapKind.Town, millbrook.Kind);
 		Assert.Equal(4, millbrook.Doors.Length);
-		Assert.Equal(2, millbrook.Npcs.Length);
+		Assert.Equal(3, millbrook.Npcs.Length);
+		Assert.Single(millbrook.PointsOfInterest);
+		Assert.Single(town.PointsOfInterest);
+		Assert.Equal(8, town.Npcs.Length);
+		Assert.Equal(NpcService.Temple, data.Maps.Single(m => m.Id == "millbrook-temple").Npcs[0].Service);
 		Assert.Equal(4, town.Doors.Length);
 		var overworld = data.Maps.Single(m => m.Id == "overworld");
 		Assert.Equal(MapKind.Overworld, overworld.Kind);

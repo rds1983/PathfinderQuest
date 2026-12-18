@@ -316,6 +316,12 @@ namespace PathfinderQuest.UI
 					return;
 				}
 
+				if (npc.Service == NpcService.Temple)
+				{
+					OpenTempleScreen(npc);
+					return;
+				}
+
 				ShowMessage($"{npc.Name}: {npc.Dialogue}");
 				return;
 			}
@@ -383,6 +389,11 @@ namespace PathfinderQuest.UI
 			PQ.LogInfo("Opened shop '{0}' at npc '{1}' on map '{2}'", npc.Shop.Id, npc.Id, _map.Id);
 		}
 
+		private void OpenTempleScreen(MapNpc npc)
+		{
+			OpenOverlay(new TempleScreen(npc.Name, npc.Dialogue));
+		}
+
 		private void OpenOverlay(Widget overlay)
 		{
 			if (_overlay is not null)
@@ -412,6 +423,13 @@ namespace PathfinderQuest.UI
 			CloseOverlay();
 			ShowMessage($"You rest at {innName}'s inn. The party wakes fully refreshed.");
 			PQ.LogInfo("Rested at inn '{0}' on map '{1}'", innName, _map.Id);
+		}
+
+		public void ReceiveBlessing(string templeName)
+		{
+			CloseOverlay();
+			ShowMessage($"You receive the blessing of {templeName}. You feel refreshed and protected.");
+			PQ.LogInfo("Received blessing at '{0}' on map '{1}'", templeName, _map.Id);
 		}
 
 		private void ShowMessage(string message)

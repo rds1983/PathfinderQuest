@@ -4,5 +4,6 @@ public enum NpcService
 {
 	None,
 	Inn,
-	Shop
+	Shop,
+	Temple
 }

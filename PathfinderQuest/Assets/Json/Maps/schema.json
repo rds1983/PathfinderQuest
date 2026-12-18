@@ -116,7 +116,7 @@
 					},
 					"service": {
 						"type": "string",
-						"enum": ["inn", "shop"]
+						"enum": ["inn", "shop", "temple"]
 					},
 					"shopId": {
 						"type": "string",

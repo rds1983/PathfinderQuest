@@ -34,7 +34,8 @@
 		{"id": "elder", "name": "Elder Marlow", "regionId": "npc-elder", "tileX": 10, "tileY": 6, "dialogue": "First Town has stood for a century. Rest at the inn if you need it."},
 		{"id": "brann", "name": "Brann Ironfoot", "regionId": "npc-guard", "tileX": 8, "tileY": 4, "dialogue": "A dwarf's axe is yours if you'll have me at your side.", "companionId": "brann-ironfoot"},
 		{"id": "pip", "name": "Pip Quickfingers", "regionId": "npc-merchant", "tileX": 12, "tileY": 8, "dialogue": "You look like you could use someone who knows their way around a locked door!", "companionId": "pip-quickfingers"},
-		{"id": "elowen", "name": "Elowen Dawnlight", "regionId": "npc-villager", "tileX": 8, "tileY": 7, "dialogue": "May the dawn guide us both. I will lend my prayers to your journey.", "companionId": "elowen-dawnlight"}
+		{"id": "elowen", "name": "Elowen Dawnlight", "regionId": "npc-villager", "tileX": 8, "tileY": 7, "dialogue": "May the dawn guide us both. I will lend my prayers to your journey.", "companionId": "elowen-dawnlight"},
+		{"id": "fisher", "name": "Fisher Barley", "regionId": "npc-villager", "tileX": 6, "tileY": 8, "dialogue": "The pond's quiet today. If you head east toward Millbrook, mind the goblins along the road."}
 	],
 	"exits": [
 		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 5, "targetTileY": 11}
@@ -48,7 +49,9 @@
 	"triggers": [
 		{"id": "south-milestone", "tileX": 9, "tileY": 9, "message": "The south road leaves First Town and winds into the wilds."}
 	],
-	"pointsOfInterest": [],
+	"pointsOfInterest": [
+		{"id": "first-town-notice-board", "name": "Town Notice Board", "description": "Weathered notices call for adventurers: strange lights near Gloomroot Cave, and wolves harrying the eastern road.", "regionId": "sign", "tileX": 11, "tileY": 6, "solid": true}
+	],
 	"locations": [],
 	"enemies": []
 }

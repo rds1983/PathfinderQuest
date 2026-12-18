@@ -20,7 +20,7 @@
 		{"regionId": "lamp", "tileX": 6, "tileY": 1, "solid": true}
 	],
 	"npcs": [
-		{"id": "millbrook-priest", "name": "Priestess Elara", "regionId": "npc-elder", "tileX": 4, "tileY": 2, "dialogue": "The Dawn brings light to every road. Rest here and take heart, travelers."}
+		{"id": "millbrook-priest", "name": "Priestess Elara", "regionId": "npc-elder", "tileX": 4, "tileY": 2, "dialogue": "The Dawn brings light to every road. Rest here and take heart, travelers.", "service": "temple"}
 	],
 	"exits": [
 		{"id": "exit", "label": "Exit to Millbrook", "tileX": 4, "tileY": 6, "targetMapId": "millbrook", "targetTileX": 16, "targetTileY": 4}
