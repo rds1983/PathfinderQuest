@@ -1,0 +1,34 @@
+{
+	"id": "monk",
+	"name": "Monk",
+	"description": "An unarmed martial artist who channels inner discipline into swift strikes and stances.",
+	"hitPointsPerLevel": 10,
+	"keyAbilities": [
+		"strength",
+		"dexterity"
+	],
+	"saves": {
+		"fortitude": "expert",
+		"reflex": "expert",
+		"will": "expert"
+	},
+	"defenseRank": "trained",
+	"perceptionRank": "trained",
+	"trainedSkillCount": 3,
+	"classSkills": [
+		"acrobatics",
+		"athletics",
+		"crafting",
+		"deception",
+		"diplomacy",
+		"intimidation",
+		"medicine",
+		"nature",
+		"occultism",
+		"performance",
+		"religion",
+		"society",
+		"stealth",
+		"survival"
+	]
+}

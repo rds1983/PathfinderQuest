@@ -1,0 +1,63 @@
+<Stylesheet TextureRegionAtlas="../Atlases/UI/ui-atlas.xmat">
+  <Fonts>
+    <Font Id="default-font" File="../Fonts/VT323-Regular.ttf" Size="32" />
+    <Font Id="small-font" File="../Fonts/VT323-Regular.ttf" Size="24" />
+  </Fonts>
+  <DesktopStyle />
+  <LabelStyles>
+    <LabelStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="default-font" />
+  </LabelStyles>
+  <TooltipStyles>
+    <LabelStyle TextColor="#F0EAD6" Font="small-font" Background="panel" Padding="10" />
+  </TooltipStyles>
+  <TextBoxStyles>
+    <TextBoxStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="default-font" Cursor="cursor" Selection="selection" Background="textfield" />
+  </TextBoxStyles>
+  <ButtonStyles>
+    <ButtonStyle Background="button" OverBackground="button-over" PressedBackground="button-down" Padding="14, 8" />
+  </ButtonStyles>
+  <CheckBoxStyles>
+    <CheckButtonStyle>
+      <ImageStyle Image="checkbox" PressedImage="checkbox-checked" />
+    </CheckButtonStyle>
+  </CheckBoxStyles>
+  <ComboBoxStyles>
+    <ComboBoxStyle Background="select">
+      <ListBoxStyle Background="panel">
+        <ListItemStyle OverBackground="button-over" PressedBackground="button-down" Padding="10, 3" />
+      </ListBoxStyle>
+      <LabelStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="default-font" />
+    </ComboBoxStyle>
+  </ComboBoxStyles>
+  <ListBoxStyles>
+    <ListBoxStyle Background="panel">
+      <ListItemStyle OverBackground="button-over" PressedBackground="button-down" Padding="10, 3" />
+    </ListBoxStyle>
+  </ListBoxStyles>
+  <GridStyles>
+    <GridStyle GridLinesColor="Transparent" SelectionBackground="button-down" SelectionHoverBackground="button-over" />
+  </GridStyles>
+  <HorizontalMenuStyles>
+    <MenuStyle SelectionHoverBackground="button-over" SelectionBackground="button-down" SpecialCharColor="Red" Background="panel">
+      <LabelStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="default-font" Padding="16, 4" />
+    </MenuStyle>
+  </HorizontalMenuStyles>
+  <VerticalMenuStyles>
+    <MenuStyle SelectionHoverBackground="button-over" SelectionBackground="button-down" SpecialCharColor="Red" Background="panel" Padding="6">
+      <LabelStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="default-font" Padding="28, 8" />
+      <ShortcutStyle TextColor="#F0EAD6" DisabledTextColor="#6B7280" Font="small-font" Padding="0, 0, 20, 0" />
+    </MenuStyle>
+  </VerticalMenuStyles>
+  <ScrollViewerStyles>
+    <ScrollViewerStyle HorizontalScrollBackground="button" HorizontalScrollKnob="button-over" VerticalScrollBackground="button" VerticalScrollKnob="button-over" />
+  </ScrollViewerStyles>
+  <PanelStyles>
+    <WidgetStyle />
+  </PanelStyles>
+  <HorizontalStackPanelStyles>
+    <WidgetStyle />
+  </HorizontalStackPanelStyles>
+  <VerticalStackPanelStyles>
+    <WidgetStyle />
+  </VerticalStackPanelStyles>
+</Stylesheet>

@@ -89,7 +89,7 @@ public class Game1 : Game
 
 		MyraEnvironment.Game = this;
 		MyraAssets.DefaultAssetManager = _assetManager;
-		Stylesheet.Current = DefaultAssets.DefaultStylesheet2X;
+		Stylesheet.Current = _assetManager.LoadStylesheet("UI/styles.xmms");
 
 		// Phase 2: resolve references to runtime assets.
 		var townMap = gameData.Maps.Single(map => map.Id == FirstTownMapId);

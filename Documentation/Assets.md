@@ -8,7 +8,10 @@ Asset conventions for Pathfinder Quest. The project does not use the MonoGame Co
 PathfinderQuest/Assets/
 ├── Binary/                      # runtime binary assets (copied to output)
 │   ├── Atlases/                 # generated texture atlases (.png + .xmat), gitignored
-│   │   └── Tiles/               # e.g. placeholder-tiles.png + placeholder-tiles.xmat
+│   │   ├── Tiles/               # e.g. placeholder-tiles.png + placeholder-tiles.xmat
+│   │   └── UI/                  # ui-atlas.png + ui-atlas.xmat for the UI stylesheet
+│   ├── Fonts/                   # TTF fonts used by the UI stylesheet
+│   ├── UI/                      # Myra stylesheet (styles.xmms)
 │   ├── Images/                  # standalone images not packed into atlases
 │   │   ├── Characters/          # hero and companion sprites
 │   │   ├── Monsters/            # enemy sprites
@@ -23,8 +26,9 @@ PathfinderQuest/Assets/
     └── Images/
         ├── Characters/
         │   └── hero/            # 12 hero frame PNGs (4 directions × idle/walk-a/walk-b)
-        └── Tiles/
-            └── placeholder-tiles/   # tile, prop, and NPC source PNGs
+        ├── Tiles/
+        │   └── placeholder-tiles/   # tile, prop, and NPC source PNGs
+        └── UI/                  # pixel-art UI nine-patch/icon source PNGs
 ```
 
 - At runtime the XNAssets `AssetManager` is rooted at `<app>/Assets/Binary`, so asset keys are relative to that folder, e.g. `Atlases/Tiles/placeholder-tiles.xmat` or `Audio/Sfx/confirm.wav`.
@@ -74,6 +78,13 @@ Sprites and UI images are packed into Myra texture-region atlases rather than lo
   ```
 
 - Individual regions can also be addressed by Myra with the `"<atlas>.xmat:<region-id>"` syntax (e.g., `MyraAssets.LoadTextureRegion("Atlases/Tiles/placeholder-tiles.xmat:grass")`).
+
+## UI Stylesheet
+
+- `PathfinderQuest/Assets/Binary/UI/styles.xmms` is the project's custom Myra stylesheet, giving the UI a pixel-art look matching the game palette (navy panels, gold borders).
+- It references the generated UI atlas `../Atlases/UI/ui-atlas.xmat` (regions: `button`, `button-over`, `button-down`, `select`, `textfield`, `panel` nine-patches; `checkbox`, `checkbox-checked`, `cursor`, `selection`) built from `Assets/Source/Images/UI/*.png` by `Tools\generate-atlases.bat`.
+- Font: `Assets/Binary/Fonts/VT323-Regular.ttf` (SIL Open Font License 1.1; attribution in `Licenses/Assets.md`, license text in `Licenses/Texts/VT323-OFL.txt`).
+- At startup `Game1` loads the stylesheet with `_assetManager.LoadStylesheet("UI/styles.xmms")` and sets `Stylesheet.Current`.
 
 ## Formats
 

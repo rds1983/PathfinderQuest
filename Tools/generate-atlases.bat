@@ -15,6 +15,8 @@ call :pack "Images\Tiles\placeholder-tiles" "Atlases\Tiles\placeholder-tiles" 25
 if errorlevel 1 exit /b 1
 call :pack "Images\Characters\hero" "Atlases\Characters\hero" 256 128 1
 if errorlevel 1 exit /b 1
+call :pack "Images\UI" "Atlases\UI\ui-atlas" 256 128 1
+if errorlevel 1 exit /b 1
 
 echo [generate-atlases] Done.
 exit /b 0

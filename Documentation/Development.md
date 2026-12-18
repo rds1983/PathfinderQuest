@@ -88,6 +88,7 @@ dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 - Every UI form is authored as a `.xmmp` file in `PathfinderQuest/UI/`, next to its generated `.cs` files.
 - Each `.xmmp` sets `<Project.ExportOptions Namespace="PathfinderQuest.UI" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" ... />`, so exported widget fields are private.
 - Run `Tools\export-ui.bat` to regenerate all forms with `myra-export`.
+- UI styling comes from the custom pixel-art Myra stylesheet `Assets/Binary/UI/styles.xmms` (loaded via `_assetManager.LoadStylesheet("UI/styles.xmms")` into `Stylesheet.Current`), using the generated UI atlas and the VT323 font.
 - `myra-export` writes `Form.Generated.cs` (designer: `BuildUI` and private fields; regenerated every export) and `Form.cs` (main partial class; only created if missing, so handlers/wiring live there and are preserved).
 - Do not edit `*.Generated.cs` by hand; edit the `.xmmp` and re-export. Logic goes in the adjacent `*.cs` file.
 

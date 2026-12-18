@@ -18,5 +18,8 @@ Every asset used in Pathfinder Quest (art, audio, fonts, etc.) must have an entr
 | `Binary/Audio/Sfx/placeholder-beep.wav` | Audio (SFX) | Generated | Pathfinder Quest contributors | MIT | 0.18 s 660 Hz beep, 16-bit PCM mono 44.1 kHz. |
 | `Binary/Audio/Music/placeholder-theme.ogg` | Audio (Music) | Generated | Pathfinder Quest contributors | MIT | 8 s looping placeholder melody, OGG Vorbis mono 22.05 kHz (converted from generated WAV with ffmpeg/libvorbis). |
 | `Documentation/Images/gameplay.png` | Screenshot | Generated | Pathfinder Quest contributors | MIT | Gameplay screenshot of the first town captured from the running game for `README.md`; refresh after notable visual changes. |
+| `Source/Images/UI/*.png` | Image (atlas source) | Generated | Pathfinder Quest contributors | MIT | Pixel-art UI graphics packed into the UI atlas: nine-patch `button`, `button-over`, `button-down`, `select`, `textfield`, `panel`, plus `checkbox`, `checkbox-checked`, `cursor`, `selection`. |
+| `Binary/Atlases/UI/ui-atlas.png` + `.xmat` | Image (generated atlas) | Generated | Pathfinder Quest contributors | MIT | Build artifact generated from `Source/Images/UI/*.png` by `Tools/generate-atlases.bat` (gitignored, not committed): UI texture atlas and Myra region XML used by `Binary/UI/styles.xmms`. |
+| `Binary/Fonts/VT323-Regular.ttf` | Font | Downloaded | VT323 Project Authors (Peter Hull) | SIL Open Font License 1.1 | Pixel-style UI font from Google Fonts (`https://github.com/google/fonts/tree/main/ofl/vt323`). Full license text: `Licenses/Texts/VT323-OFL.txt`. |
 
 Empty `.gitkeep` markers are not assets.

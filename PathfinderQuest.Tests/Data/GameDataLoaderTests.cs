@@ -21,7 +21,7 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(8, data.Heritages.Count);
 		Assert.Equal(4, data.Backgrounds.Count);
 		Assert.Equal(4, data.Feats.Count);
-		Assert.Equal(4, data.Classes.Count);
+		Assert.Equal(5, data.Classes.Count);
 		Assert.Equal(17, data.Skills.Count);
 		var acrobatics = data.Skills.Single(s => s.Skill == Skill.Acrobatics);
 		Assert.False(string.IsNullOrWhiteSpace(acrobatics.Description));
@@ -63,6 +63,18 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(ProficiencyRank.Trained, wizard.PerceptionRank);
 		Assert.Equal(2, wizard.TrainedSkillCount);
 		Assert.Contains(Skill.Arcana, wizard.ClassSkills);
+
+		var monk = data.Classes.Single(c => c.Id == "monk");
+		Assert.Equal("Monk", monk.Name);
+		Assert.Equal(10, monk.HitPointsPerLevel);
+		Assert.Contains(Ability.Strength, monk.KeyAbilities);
+		Assert.Contains(Ability.Dexterity, monk.KeyAbilities);
+		Assert.Equal(ProficiencyRank.Expert, monk.Saves.Fortitude);
+		Assert.Equal(ProficiencyRank.Expert, monk.Saves.Reflex);
+		Assert.Equal(ProficiencyRank.Expert, monk.Saves.Will);
+		Assert.Equal(3, monk.TrainedSkillCount);
+		Assert.Contains(Skill.Acrobatics, monk.ClassSkills);
+		Assert.Contains(Skill.Athletics, monk.ClassSkills);
 	}
 
 	[Fact]

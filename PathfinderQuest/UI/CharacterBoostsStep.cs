@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Xna.Framework;
 using Myra.Graphics2D.UI;
 using PathfinderQuest.Model;
 
@@ -8,8 +9,11 @@ namespace PathfinderQuest.UI
 {
 	public partial class CharacterBoostsStep
 	{
+		private static readonly Color NormalColor = new(240, 234, 214);
+		private static readonly Color BoostedColor = new(130, 190, 255);
+
 		private readonly CharacterCreationState _state;
-		private readonly Dictionary<Ability, (Label Score, Button Minus, Button Plus)> _rows = new();
+		private readonly Dictionary<Ability, (Label Name, Label Score, Button Minus, Button Plus)> _rows = new();
 
 		public CharacterBoostsStep(CharacterCreationState state)
 		{
@@ -21,7 +25,8 @@ namespace PathfinderQuest.UI
 			{
 				var abilityCopy = ability;
 				var row = new HorizontalStackPanel { Spacing = 12 };
-				row.Widgets.Add(new Label { Text = ability.ToString(), Width = 230 });
+				var nameLabel = new Label { Text = ability.ToString(), Width = 300, TextColor = NormalColor };
+				row.Widgets.Add(nameLabel);
 
 				var score = new Label { Width = 220 };
 				var minus = new Button
@@ -66,7 +71,7 @@ namespace PathfinderQuest.UI
 				row.Widgets.Add(minus);
 				row.Widgets.Add(plus);
 				_panelAbilities.Widgets.Add(row);
-				_rows[ability] = (score, minus, plus);
+				_rows[ability] = (nameLabel, score, minus, plus);
 			}
 
 			Refresh();
@@ -87,6 +92,25 @@ namespace PathfinderQuest.UI
 			{
 				var row = _rows[ability];
 				var modifier = scores.GetModifier(ability);
+				var isKeyAbility = _state.Class.KeyAbilities.Contains(ability);
+				var isBoosted = _state.Ancestry.AbilityBoosts.Contains(ability) ||
+					_state.Background.AbilityBoosts.Contains(ability);
+				if (isKeyAbility)
+				{
+					row.Name.Text = $"{ability} (class key)";
+					row.Name.TextColor = Color.Gold;
+				}
+				else if (isBoosted)
+				{
+					row.Name.Text = $"{ability} (boosted)";
+					row.Name.TextColor = BoostedColor;
+				}
+				else
+				{
+					row.Name.Text = ability.ToString();
+					row.Name.TextColor = NormalColor;
+				}
+
 				row.Score.Text = $"{scores[ability]} ({FormatModifier(modifier)})";
 				row.Minus.Enabled = _state.CanRemoveAbilityBoost(ability);
 				row.Plus.Enabled = _state.CanAddAbilityBoost(ability);
