@@ -19,7 +19,7 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 ## Project Rules
 
 - Stack: C#/.NET 10, MonoGame, Myra, XNAssets, NLog, xUnit.
-- Architecture: "everything is UI" — keep `Game1` minimal (only graphics/window setup, loading data/assets, creating the Myra `Desktop`, rendering it). Gameplay state, input, rendering of the world, and overlays live in UI widgets (root `GameView` and custom `GameScreen` widget in `UI/`). Access singletons through the static holder `PQ` (e.g. `PQ.Data`, `PQ.Assets`, `PQ.Desktop`, `PQ.Game`, `PQ.SaveSlots`, `PQ.Session`, `PQ.GameView`, `PQ.ShowScreen(...)`) rather than passing singletons to constructors. Pure state/rules classes may still accept data parameters for unit tests.
+- Architecture: "everything is UI" — keep `Game1` minimal (only graphics/window setup, loading data/assets, creating the Myra `Desktop`, rendering it). Gameplay state, input, rendering of the world, and overlays live in UI widgets (root `GameView` and custom `GameScreen` widget in `UI/`). Access singletons through the static holder `PQ` (e.g. `PQ.Data`, `PQ.Assets`, `PQ.Desktop`, `PQ.Game`, `PQ.SaveSlots`, `PQ.PlayerCharacter`, `PQ.Party`, `PQ.GameView`, `PQ.ShowScreen(...)`) rather than passing singletons to constructors. Pure state/rules classes may still accept data parameters for unit tests.
 - Game code and `.csproj` files live in `PathfinderQuest/`.
 - JSON game data lives under `PathfinderQuest/Assets/Json/<category>/`.
 - `PathfinderQuest/Model/` holds all data models loaded from JSON (including maps and character rules); `PathfinderQuest/Rendering/` holds rendering helpers/classes (`Camera2D`, `HeroAnimation`); custom Myra widgets live in `PathfinderQuest/UI/` (`GameView`, `GameScreen`).

@@ -135,9 +135,8 @@ namespace PathfinderQuest.UI
 						return;
 					}
 
-					var request = _state.BuildRequest();
 					var character = _state.CreateCharacter();
-					PQ.SaveSlots.Save(PQ.SelectedSlot, request);
+					PQ.SaveSlots.Save(PQ.SelectedSlot, character);
 					PQ.LogInfo(
 						"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
 						character.Name,
@@ -147,7 +146,7 @@ namespace PathfinderQuest.UI
 						character.Level,
 						character.MaxHitPoints,
 						character.ArmorClass);
-					PQ.StartSession(PQ.SelectedSlot, request, character, Array.Empty<string>());
+					PQ.StartSession(PQ.SelectedSlot, character, Array.Empty<string>());
 					break;
 			}
 		}

@@ -12,7 +12,7 @@ namespace PathfinderQuest.UI
 
 		public PartyScreen()
 		{
-			_party = PQ.Session.Party;
+			_party = PQ.Party;
 			BuildUI();
 
 			_buttonMoveUp.Click += (_, _) => MoveSelected(-1);
@@ -138,7 +138,7 @@ namespace PathfinderQuest.UI
 			{
 				_labelStatus.Text = string.Empty;
 				Refresh();
-				PQ.Session.SavePartyState();
+				PQ.SavePartyState();
 			}
 		}
 
@@ -154,7 +154,7 @@ namespace PathfinderQuest.UI
 				_selected = _party.Members[0];
 				Refresh();
 				_labelStatus.Text = $"{name} has left the party.";
-				PQ.Session.SavePartyState();
+				PQ.SavePartyState();
 			}
 		}
 

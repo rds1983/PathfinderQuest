@@ -19,9 +19,10 @@ public static class PQ
 	public static SaveSlotStore SaveSlots { get; set; }
 	public static GameLaunchOptions LaunchOptions { get; set; } = new();
 	public static TextureRegionAtlas HeroAtlas { get; set; }
-	public static GameSession Session { get; set; }
 	public static GameView GameView { get; set; }
 	public static int SelectedSlot { get; set; }
+	public static PathfinderCharacter PlayerCharacter { get; set; }
+	public static Party Party { get; set; }
 
 	public static Desktop Desktop => Game.Desktop;
 	public static GraphicsDevice GraphicsDevice => Game.GraphicsDevice;
@@ -43,10 +44,8 @@ public static class PQ
 		{
 			try
 			{
-				var slotData = SaveSlots.LoadData(slotIndex);
-				var request = slotData.Character;
-				var character = CharacterBuilder.Create(Data, request);
-				StartSession(slotIndex, request, character, slotData.Companions);
+				var slotData = SaveSlots.LoadData(slotIndex, Data);
+				StartSession(slotIndex, slotData.Character, slotData.Companions);
 			}
 			catch (Exception ex)
 			{
@@ -60,32 +59,27 @@ public static class PQ
 		ShowScreen(new CharacterCreationScreen());
 	}
 
-	public static void StartSession(int slotIndex, CharacterBuildRequest buildRequest, PathfinderCharacter hero, IReadOnlyList<string> companionIds)
+	public static void StartSession(int slotIndex, PathfinderCharacter hero, IReadOnlyList<string> companionIds)
 	{
+		SelectedSlot = slotIndex;
+		PlayerCharacter = hero;
+
 		var party = new Party(Data.Settings.MaxPartySize);
 		party.AddHero(hero);
 
 		foreach (var companionId in companionIds)
 		{
 			var definition = Data.Companions.FirstOrDefault(companion => companion.Id == companionId);
-			if (definition is null)
+			if (definition?.Character is null)
 			{
 				Logger.Warn("Ignoring unknown companion '{0}' from save slot {1}", companionId, slotIndex);
 				continue;
 			}
 
-			try
-			{
-				var companion = CompanionBuilder.Create(Data, definition);
-				party.TryRecruit(companion, definition.Id);
-			}
-			catch (Exception ex)
-			{
-				Logger.Error(ex, "Failed to restore companion '{0}' from save slot {1}", companionId, slotIndex);
-			}
+			party.TryRecruit(definition.Character, definition.Id);
 		}
 
-		Session = new GameSession(slotIndex, buildRequest, hero, party);
+		Party = party;
 		Logger.Info(
 			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
 			slotIndex,
@@ -96,6 +90,18 @@ public static class PQ
 			party.Members.Count,
 			party.MaxSize);
 		ShowScreen(new GameView());
+	}
+
+	public static void SavePartyState()
+	{
+		if (PlayerCharacter is null || Party is null)
+			return;
+
+		SaveSlots.Save(SelectedSlot, new SaveSlotData
+		{
+			Character = PlayerCharacter,
+			Companions = Party.CompanionIds.ToArray()
+		});
 	}
 
 	public static void LogInfo(string message, params object[] args)

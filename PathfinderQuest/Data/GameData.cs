@@ -74,9 +74,23 @@ public static class GameDataLoader
 
 		foreach (var companion in companions)
 		{
-			var errors = CharacterBuilder.Validate(result, CompanionBuilder.BuildRequest(companion));
-			if (errors.Count > 0)
-				throw new InvalidDataException($"Companion '{companion.Id}' is invalid: {string.Join(" ", errors)}");
+			try
+			{
+				companion.Character = CharacterBuilder.Create(
+					result,
+					companion.Name,
+					companion.AncestryId,
+					companion.HeritageId,
+					companion.BackgroundId,
+					companion.ClassId,
+					companion.KeyAbility,
+					companion.AbilityBoosts,
+					companion.TrainedSkills);
+			}
+			catch (CharacterValidationException ex)
+			{
+				throw new InvalidDataException($"Companion '{companion.Id}' is invalid: {string.Join(" ", ex.Errors)}");
+			}
 		}
 
 		foreach (var map in maps)

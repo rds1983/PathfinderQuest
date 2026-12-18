@@ -57,23 +57,25 @@ Each category folder contains `schema.json` and one JSON file per definition (JS
 
 ## Character Creation
 
-`CharacterBuilder` builds a level-1 `PathfinderCharacter` from a `CharacterBuildRequest`:
+`CharacterBuilder` builds a level-1 `PathfinderCharacter` from raw creation choices:
 
-- `Name`, `AncestryId`, `HeritageId`, `BackgroundId`, `ClassId`
-- `KeyAbility` (must be one of the chosen class's `keyAbilities`)
-- `AbilityBoosts` — dictionary mapping an `Ability` to the number of ability points allocated to it (stored in save JSON as a camelCase object, e.g. `"abilityBoosts": { "dexterity": 2 }`). Each allocated point adds +2 to that ability; multiple points may go into the same ability, and the total number of points must equal `ancestry.freeAbilityBoosts + 4` (free ancestry points and the 4 free points share one pool). No resulting score may exceed 18.
-- `TrainedSkills` (exactly `class.trainedSkillCount` choices; distinct; must be class skills and cannot duplicate the background's trained skill)
+- `name`, `ancestryId`, `heritageId`, `backgroundId`, `classId`
+- `keyAbility` (must be one of the chosen class's `keyAbilities`)
+- `abilityBoosts` — dictionary mapping an `Ability` to the number of ability points allocated to it (stored in save JSON as a camelCase object, e.g. `"abilityBoosts": { "dexterity": 2 }`). Each allocated point adds +2 to that ability; multiple points may go into the same ability, and the total number of points must equal `ancestry.freeAbilityBoosts + 4` (free ancestry points and the 4 free points share one pool). No resulting score may exceed 18.
+- `trainedSkills` (exactly `class.trainedSkillCount` choices; distinct; must be class skills and cannot duplicate the background's trained skill)
 
-`CharacterBuilder.Validate(gameData, request)` returns all validation errors as a list; `CharacterBuilder.Create(gameData, request)` throws `CharacterValidationException` (with `Errors`) if invalid. Validation checks:
+`CharacterBuilder.Validate(gameData, ...choices...)` returns all validation errors as a list; `CharacterBuilder.Create(gameData, ...choices...)` throws `CharacterValidationException` (with `Errors`) if invalid. Validation checks:
 
 - Required non-empty name; all referenced ancestry/heritage/background/class exist; heritage belongs to the chosen ancestry; the background's `skillFeatId` exists.
 - Key ability is valid for the class; the summed ability point count matches `ancestry.freeAbilityBoosts + 4`, all entries are valid abilities, and no count is negative.
 - Final ability scores are computed as: base 10, ancestry fixed boosts, ancestry flaws, background boosts, key ability boost, and the allocated ability points. No score may exceed 18 during character creation.
 - Trained skill choices are valid class skills, distinct, correct count, and not the background's trained skill.
 
+`PathfinderCharacter` is the single character model used at runtime and in saves — there is no separate build-request DTO. `SaveSlotStore` serializes a `PathfinderCharacter` directly to the compact creation-choice JSON (ids, key ability, derived ability boosts, trained skills) and rebuilds it with `CharacterBuilder` using `GameData` on load.
+
 ## Companions & Party
 
-- Companions are authored definitions in `Assets/Json/Companions/` (`CompanionDefinition`: `id`, `name`, `title`, `description`, `recruitDialogue`, and `build` holding the same fields as `CharacterBuildRequest` without `name`). Their builds are validated by `CharacterBuilder` at load time; `CompanionBuilder.Create(gameData, companion)` creates a character using the companion's name.
+- Companions are authored definitions in `Assets/Json/Companions/` (`CompanionDefinition`: `id`, `name`, `title`, `description`, `recruitDialogue`, plus flattened character choices `ancestryId`, `heritageId`, `backgroundId`, `classId`, `keyAbility`, `abilityBoosts`, `trainedSkills`). `GameDataLoader` builds and validates each companion's `PathfinderCharacter` at load time into `CompanionDefinition.Character`.
 - `Party` holds the hero plus recruited companions up to `GameSettings.MaxPartySize` (4). Each companion can be recruited once; `IsFull` blocks further recruits.
 - Town NPCs may carry an optional `companionId`. Standing adjacent to that NPC while facing them and pressing **E / Space / gamepad A** triggers recruitment (if the slot is unused and the party is not full); otherwise a message is shown.
 - Recruited companion IDs are persisted with the hero in the save slot (`SaveSlotData`: `character` + `companions`) and restored when loading the slot. Legacy slots containing only the character object still load with an empty companion list.

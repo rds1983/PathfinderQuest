@@ -151,10 +151,9 @@ public sealed class CharacterCreationStateTests
 		Assert.True(state.CanAddAbilityBoost(Ability.Strength));
 		state.AddAbilityBoost(Ability.Strength);
 
-		var request = state.BuildRequest();
-		Assert.Equal(6, request.AbilityBoosts.Values.Sum());
-		Assert.Equal(2, request.AbilityBoosts[Ability.Strength]);
-		Assert.False(request.AbilityBoosts.ContainsKey(Ability.Wisdom));
+		Assert.Equal(6, state.AbilityBoosts.Values.Sum());
+		Assert.Equal(2, state.AbilityBoosts[Ability.Strength]);
+		Assert.False(state.AbilityBoosts.ContainsKey(Ability.Wisdom));
 
 		Assert.Throws<ArgumentOutOfRangeException>(() => state.AddAbilityBoost((Ability)99));
 		Assert.Throws<ArgumentOutOfRangeException>(() => state.RemoveAbilityBoost((Ability)99));
@@ -194,7 +193,7 @@ public sealed class CharacterCreationStateTests
 		Assert.True(state.IsTrainedSkillSelected(Skill.Arcana));
 		state.SetTrainedSkill(Skill.Arcana, false);
 		Assert.False(state.IsTrainedSkillSelected(Skill.Arcana));
-		Assert.DoesNotContain(Skill.Arcana, state.BuildRequest().TrainedSkills);
+		Assert.DoesNotContain(Skill.Arcana, state.TrainedSkills);
 
 		Assert.Throws<ArgumentOutOfRangeException>(() => state.SetTrainedSkill((Skill)99, true));
 	}

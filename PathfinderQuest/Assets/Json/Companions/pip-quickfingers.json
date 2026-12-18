@@ -4,25 +4,23 @@
 	"title": "Halfling Rogue",
 	"description": "A cheerful halfling with light fingers and a knack for finding trouble.",
 	"recruitDialogue": "You look like you could use someone who knows their way around a locked door!",
-	"build": {
-		"ancestryId": "halfling",
-		"heritageId": "halfling-gutsy",
-		"backgroundId": "scholar",
-		"classId": "rogue",
-		"keyAbility": "dexterity",
-		"abilityBoosts": {
-			"dexterity": 2,
-			"constitution": 1,
-			"wisdom": 1
-		},
-		"trainedSkills": [
-			"acrobatics",
-			"athletics",
-			"deception",
-			"diplomacy",
-			"intimidation",
-			"stealth",
-			"thievery"
-		]
-	}
+	"ancestryId": "halfling",
+	"heritageId": "halfling-gutsy",
+	"backgroundId": "scholar",
+	"classId": "rogue",
+	"keyAbility": "dexterity",
+	"abilityBoosts": {
+		"dexterity": 2,
+		"constitution": 1,
+		"wisdom": 1
+	},
+	"trainedSkills": [
+		"acrobatics",
+		"athletics",
+		"deception",
+		"diplomacy",
+		"intimidation",
+		"stealth",
+		"thievery"
+	]
 }

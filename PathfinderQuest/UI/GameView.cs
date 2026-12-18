@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Linq;
 using Microsoft.Xna.Framework;
@@ -16,7 +16,6 @@ namespace PathfinderQuest.UI
 		private const int HeroStartTileX = 9;
 		private const int HeroStartTileY = 5;
 
-		private readonly GameSession _session;
 		private readonly string _title;
 		private readonly HashSet<string> _triggeredScriptedEncounters = new(StringComparer.Ordinal);
 		private readonly Stopwatch _stopwatch = new();
@@ -41,7 +40,8 @@ namespace PathfinderQuest.UI
 
 		public GameView()
 		{
-			_session = PQ.Session ?? throw new InvalidOperationException("No active game session.");
+			if (PQ.Party is null || PQ.PlayerCharacter is null)
+				throw new InvalidOperationException("No active game session.");
 			_title = PQ.Data.Settings.Title;
 
 			BuildUI();
@@ -245,14 +245,14 @@ namespace PathfinderQuest.UI
 			if (targetMap is null)
 			{
 				PQ.LogWarn("Cannot travel via {0}: target map reference is unresolved.", via);
-				ShowMessage("Cannot travel вЂ” destination is unknown.");
+				ShowMessage("Cannot travel — destination is unknown.");
 				return false;
 			}
 
 			if (targetMap.IsSolid(tileX, tileY))
 			{
 				PQ.LogWarn("Cannot travel via {0}: target tile ({1},{2}) on map '{3}' is solid.", via, tileX, tileY, targetMap.Id);
-				ShowMessage($"Cannot enter '{targetMap.Name}' вЂ” destination is blocked.");
+				ShowMessage($"Cannot enter '{targetMap.Name}' — destination is blocked.");
 				return false;
 			}
 
@@ -320,7 +320,7 @@ namespace PathfinderQuest.UI
 				return;
 			}
 
-			var party = _session.Party;
+			var party = PQ.Party;
 			var definition = PQ.Data.Companions.FirstOrDefault(companion => companion.Id == npc.CompanionId);
 			if (definition is null)
 			{
@@ -336,15 +336,21 @@ namespace PathfinderQuest.UI
 
 			if (party.IsFull)
 			{
-				ShowMessage($"The party is full ({party.MaxSize} members) вЂ” {npc.Name} cannot join.");
+				ShowMessage($"The party is full ({party.MaxSize} members) — {npc.Name} cannot join.");
 				return;
 			}
 
-			var companion = CompanionBuilder.Create(PQ.Data, definition);
+			var companion = definition.Character;
+			if (companion is null)
+			{
+				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				return;
+			}
+
 			if (party.TryRecruit(companion, definition.Id))
 			{
 				ShowMessage($"{companion.Name} joins the party! \"{definition.RecruitDialogue}\"");
-				_session.SavePartyState();
+				PQ.SavePartyState();
 				PQ.LogInfo(
 					"Recruited companion '{0}' ({1} {2}); party {3}/{4}",
 					companion.Name,
@@ -462,7 +468,7 @@ namespace PathfinderQuest.UI
 
 		private int GetPartySkillBonus(Skill skill)
 		{
-			var party = _session.Party;
+			var party = PQ.Party;
 			if (party.Members.Count == 0)
 				return 0;
 
@@ -482,16 +488,16 @@ namespace PathfinderQuest.UI
 
 			var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
 			var mapLocation = _map.GetLocationAt(_heroMovement.TileX, _heroMovement.TileY);
-			var player = _session.PlayerCharacter;
+			var player = PQ.PlayerCharacter;
 			var locationTitle = _map.Kind == MapKind.Overworld
-				? $"{_title} вЂ” {player.Name} | Overworld вЂ” {_map.Name}"
-				: $"{_title} вЂ” {player.Name} ({_map.Name})";
-			var party = _session.Party;
+				? $"{_title} — {player.Name} | Overworld — {_map.Name}"
+				: $"{_title} — {player.Name} ({_map.Name})";
+			var party = PQ.Party;
 			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party";
 			var locationHint = mapLocation is null ? string.Empty : $" | Press /c[#FFD700]E/c[#F0EAD6]: Enter {mapLocation.Label}";
 			_statusLabel.Text = exit is null
 				? $"{locationTitle}{partyText}{locationHint}"
-				: $"{locationTitle}{partyText}{locationHint} | {exit.Label} в†’ {exit.TargetMap.Id}";
+				: $"{locationTitle}{partyText}{locationHint} | {exit.Label} → {exit.TargetMap.Id}";
 		}
 
 		private static (int Dx, int Dy) FacingDelta(FacingDirection facing)

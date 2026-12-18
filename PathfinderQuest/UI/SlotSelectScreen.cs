@@ -51,10 +51,8 @@ namespace PathfinderQuest.UI
 
 			try
 			{
-				var request = PQ.SaveSlots.Load(slot);
-				var ancestry = PQ.Data.Ancestries.FirstOrDefault(a => a.Id == request.AncestryId);
-				var characterClass = PQ.Data.Classes.FirstOrDefault(c => c.Id == request.ClassId);
-				return $"Slot {slot}: {request.Name} — {ancestry?.Name ?? request.AncestryId} {characterClass?.Name ?? request.ClassId}";
+				var request = PQ.SaveSlots.Load(slot, PQ.Data);
+				return $"Slot {slot}: {request.Name} — {request.Ancestry.Name} {request.Class.Name}";
 			}
 			catch (Exception)
 			{

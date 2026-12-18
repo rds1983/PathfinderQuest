@@ -18,15 +18,15 @@ public sealed class PartyTests
 		Assert.False(party.IsFull);
 
 		var companions = data.Companions;
-		Assert.True(party.TryRecruit(CompanionBuilder.Create(data, companions[1]), companions[1].Id));
-		Assert.True(party.TryRecruit(CompanionBuilder.Create(data, companions[2]), companions[2].Id));
+		Assert.True(party.TryRecruit(companions[1].Character, companions[1].Id));
+		Assert.True(party.TryRecruit(companions[2].Character, companions[2].Id));
 		Assert.Equal(3, party.Members.Count);
 		Assert.True(party.HasCompanion(companions[1].Id));
 		Assert.Equal(2, party.CompanionIds.Count);
 		Assert.False(party.IsFull);
 
 		// Same companion cannot be recruited twice.
-		Assert.False(party.TryRecruit(CompanionBuilder.Create(data, companions[1]), companions[1].Id));
+		Assert.False(party.TryRecruit(companions[1].Character, companions[1].Id));
 		Assert.Equal(3, party.Members.Count);
 
 		// Fourth slot accepts one more member, then the party is full.
@@ -44,9 +44,9 @@ public sealed class PartyTests
 		party.AddHero(CreateCharacter(data, data.Companions[0].Name));
 		var companions = data.Companions;
 
-		Assert.True(party.TryRecruit(CompanionBuilder.Create(data, companions[0]), companions[0].Id));
-		Assert.True(party.TryRecruit(CompanionBuilder.Create(data, companions[1]), companions[1].Id));
-		Assert.True(party.TryRecruit(CompanionBuilder.Create(data, companions[2]), companions[2].Id));
+		Assert.True(party.TryRecruit(companions[0].Character, companions[0].Id));
+		Assert.True(party.TryRecruit(companions[1].Character, companions[1].Id));
+		Assert.True(party.TryRecruit(companions[2].Character, companions[2].Id));
 		Assert.Equal(new[] { companions[0].Id, companions[1].Id, companions[2].Id }, party.CompanionIds);
 
 		// Reorder companions while the hero remains first.
@@ -73,7 +73,7 @@ public sealed class PartyTests
 		Assert.Equal(companions[1].Name, party.Members[2].Name);
 
 		// A dismissed companion can be recruited again at the end of the party.
-		Assert.True(party.TryRecruit(CompanionBuilder.Create(data, companions[2]), companions[2].Id));
+		Assert.True(party.TryRecruit(companions[2].Character, companions[2].Id));
 		Assert.Equal(new[] { companions[0].Id, companions[1].Id, companions[2].Id }, party.CompanionIds);
 		Assert.True(party.IsFull);
 	}
@@ -98,10 +98,11 @@ public sealed class PartyTests
 		foreach (var companion in data.Companions)
 		{
 			Assert.True(ids.Add(companion.Id));
-			var character = CompanionBuilder.Create(data, companion);
+			var character = companion.Character;
+			Assert.NotNull(character);
 			Assert.Equal(companion.Name, character.Name);
-			Assert.Equal(companion.Build.AncestryId, character.Ancestry.Id);
-			Assert.Equal(companion.Build.ClassId, character.Class.Id);
+			Assert.Equal(companion.AncestryId, character.Ancestry.Id);
+			Assert.Equal(companion.ClassId, character.Class.Id);
 			Assert.True(character.MaxHitPoints > 0);
 		}
 	}
@@ -114,15 +115,21 @@ public sealed class PartyTests
 
 	private static PathfinderCharacter CreateCharacter(GameData data, string name)
 	{
-		var definition = data.Companions[0];
-		return CompanionBuilder.Create(data, new CompanionDefinition
-		{
-			Id = definition.Id,
-			Name = name,
-			Title = definition.Title,
-			Description = definition.Description,
-			RecruitDialogue = definition.RecruitDialogue,
-			Build = definition.Build
-		});
+		return CharacterBuilder.Create(
+			data,
+			name,
+			"human",
+			"human-skilled",
+			"acolyte",
+			"wizard",
+			Ability.Intelligence,
+			new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 2,
+				[Ability.Dexterity] = 2,
+				[Ability.Constitution] = 1,
+				[Ability.Charisma] = 1
+			},
+			new[] { Skill.Arcana, Skill.Crafting });
 	}
 }

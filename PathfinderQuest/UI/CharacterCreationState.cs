@@ -151,36 +151,54 @@ public sealed class CharacterCreationState
 		return _trainedSkills.Contains(skill);
 	}
 
-	public CharacterBuildRequest BuildRequest()
+	private Dictionary<Ability, int> CurrentAbilityBoosts()
 	{
-		return new CharacterBuildRequest
-		{
-			Name = Name,
-			AncestryId = Ancestry.Id,
-			HeritageId = Heritage.Id,
-			BackgroundId = Background.Id,
-			ClassId = Class.Id,
-			KeyAbility = KeyAbility,
-			AbilityBoosts = _abilityBoosts
-				.Where(pair => pair.Value > 0)
-				.ToDictionary(pair => pair.Key, pair => pair.Value),
-			TrainedSkills = _trainedSkills.OrderBy(skill => skill).ToArray()
-		};
+		return _abilityBoosts
+			.Where(pair => pair.Value > 0)
+			.ToDictionary(pair => pair.Key, pair => pair.Value);
+	}
+
+	private Skill[] CurrentTrainedSkills()
+	{
+		return _trainedSkills.OrderBy(skill => skill).ToArray();
+	}
+
+	private IReadOnlyList<string> ValidateChoices()
+	{
+		return CharacterBuilder.Validate(
+			Data,
+			Name,
+			Ancestry.Id,
+			Heritage.Id,
+			Background.Id,
+			Class.Id,
+			KeyAbility,
+			CurrentAbilityBoosts(),
+			CurrentTrainedSkills());
 	}
 
 	public IReadOnlyList<string> Validate()
 	{
-		return CharacterBuilder.Validate(Data, BuildRequest());
+		return ValidateChoices();
 	}
 
 	public PathfinderCharacter CreateCharacter()
 	{
-		return CharacterBuilder.Create(Data, BuildRequest());
+		return CharacterBuilder.Create(
+			Data,
+			Name,
+			Ancestry.Id,
+			Heritage.Id,
+			Background.Id,
+			Class.Id,
+			KeyAbility,
+			CurrentAbilityBoosts(),
+			CurrentTrainedSkills());
 	}
 
 	public AbilityScores PreviewAbilityScores()
 	{
-		return CharacterBuilder.BuildAbilityScores(Ancestry, Background, BuildRequest());
+		return CharacterBuilder.BuildAbilityScores(Ancestry, Background, KeyAbility, CurrentAbilityBoosts());
 	}
 
 	public int PreviewMaxHitPoints

@@ -10,7 +10,7 @@ public sealed class CharacterBuilderTests
 	{
 		var data = LoadData();
 
-		var errors = CharacterBuilder.Validate(data, CreateValidRequest());
+		var errors = Validate(data);
 
 		Assert.Empty(errors);
 	}
@@ -19,9 +19,8 @@ public sealed class CharacterBuilderTests
 	public void Create_ValidRequest_BuildsCharacterWithExpectedScoresAndStats()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest();
 
-		var character = CharacterBuilder.Create(data, request);
+		var character = Create(data);
 
 		Assert.Equal("Aria", character.Name);
 		Assert.Equal("human", character.Ancestry.Id);
@@ -61,9 +60,8 @@ public sealed class CharacterBuilderTests
 	public void Create_TrimsName()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest(name: "  Aria  ");
 
-		var character = CharacterBuilder.Create(data, request);
+		var character = Create(data, name: "  Aria  ");
 
 		Assert.Equal("Aria", character.Name);
 	}
@@ -73,7 +71,7 @@ public sealed class CharacterBuilderTests
 	{
 		var data = LoadData();
 
-		var errors = CharacterBuilder.Validate(data, CreateValidRequest(name: "   "));
+		var errors = Validate(data, name: "   ");
 
 		Assert.Contains(errors, error => error.Contains("Name is required", StringComparison.OrdinalIgnoreCase));
 	}
@@ -82,15 +80,8 @@ public sealed class CharacterBuilderTests
 	public void Validate_UnknownSelections_ReportErrors()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest() with
-		{
-			AncestryId = "goblin",
-			HeritageId = "goblin-x",
-			BackgroundId = "nope",
-			ClassId = "bard"
-		};
 
-		var errors = CharacterBuilder.Validate(data, request);
+		var errors = Validate(data, ancestryId: "goblin", heritageId: "goblin-x", backgroundId: "nope", classId: "bard");
 
 		Assert.Contains(errors, error => error.Contains("Unknown ancestry 'goblin'", StringComparison.Ordinal));
 		Assert.Contains(errors, error => error.Contains("Unknown heritage 'goblin-x'", StringComparison.Ordinal));
@@ -102,21 +93,18 @@ public sealed class CharacterBuilderTests
 	public void Validate_HeritageFromAnotherAncestry_ReportsError()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest() with
-		{
-			AncestryId = "dwarf",
-			HeritageId = "elf-ancient",
-			AbilityBoosts = new Dictionary<Ability, int>
+
+		var errors = Validate(
+			data,
+			ancestryId: "dwarf",
+			heritageId: "elf-ancient",
+			abilityBoosts: new Dictionary<Ability, int>
 			{
 				[Ability.Strength] = 1,
 				[Ability.Dexterity] = 1,
 				[Ability.Constitution] = 1,
 				[Ability.Charisma] = 1
-			},
-			KeyAbility = Ability.Intelligence
-		};
-
-		var errors = CharacterBuilder.Validate(data, request);
+			});
 
 		Assert.Contains(errors, error => error.Contains("does not belong to ancestry 'dwarf'", StringComparison.Ordinal));
 	}
@@ -125,9 +113,8 @@ public sealed class CharacterBuilderTests
 	public void Validate_InvalidKeyAbilityForClass_ReportsError()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest(keyAbility: Ability.Strength);
 
-		var errors = CharacterBuilder.Validate(data, request);
+		var errors = Validate(data, keyAbility: Ability.Strength);
 
 		Assert.Contains(errors, error => error.Contains("not valid for class 'wizard'", StringComparison.Ordinal));
 	}
@@ -136,18 +123,14 @@ public sealed class CharacterBuilderTests
 	public void Validate_WrongAbilityPointCount_ReportsError()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest() with
-		{
-			AbilityBoosts = new Dictionary<Ability, int>
-			{
-				[Ability.Strength] = 2,
-				[Ability.Dexterity] = 1,
-				[Ability.Constitution] = 1,
-				[Ability.Intelligence] = 1
-			}
-		};
 
-		var errors = CharacterBuilder.Validate(data, request);
+		var errors = Validate(data, abilityBoosts: new Dictionary<Ability, int>
+		{
+			[Ability.Strength] = 2,
+			[Ability.Dexterity] = 1,
+			[Ability.Constitution] = 1,
+			[Ability.Intelligence] = 1
+		});
 
 		Assert.Contains(errors, error => error.Contains("Expected 6 ability point(s), got 5", StringComparison.Ordinal));
 	}
@@ -156,19 +139,16 @@ public sealed class CharacterBuilderTests
 	public void Validate_AllowsStackedAbilityPoints_UpToCreationCap()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest() with
+		var boosts = new Dictionary<Ability, int>
 		{
-			AbilityBoosts = new Dictionary<Ability, int>
-			{
-				[Ability.Strength] = 3,
-				[Ability.Dexterity] = 1,
-				[Ability.Constitution] = 1,
-				[Ability.Charisma] = 1
-			}
+			[Ability.Strength] = 3,
+			[Ability.Dexterity] = 1,
+			[Ability.Constitution] = 1,
+			[Ability.Charisma] = 1
 		};
 
-		Assert.Empty(CharacterBuilder.Validate(data, request));
-		var character = CharacterBuilder.Create(data, request);
+		Assert.Empty(Validate(data, abilityBoosts: boosts));
+		var character = Create(data, abilityBoosts: boosts);
 		Assert.Equal(16, character.AbilityScores[Ability.Strength]);
 	}
 
@@ -177,28 +157,16 @@ public sealed class CharacterBuilderTests
 	{
 		var data = LoadData();
 
-		var wrongCount = CharacterBuilder.Validate(data, CreateValidRequest() with
-		{
-			TrainedSkills = new[] { Skill.Arcana }
-		});
+		var wrongCount = Validate(data, trainedSkills: new[] { Skill.Arcana });
 		Assert.Contains(wrongCount, error => error.Contains("Expected 2 trained skill choice(s), got 1", StringComparison.Ordinal));
 
-		var duplicate = CharacterBuilder.Validate(data, CreateValidRequest() with
-		{
-			TrainedSkills = new[] { Skill.Arcana, Skill.Arcana }
-		});
+		var duplicate = Validate(data, trainedSkills: new[] { Skill.Arcana, Skill.Arcana });
 		Assert.Contains(duplicate, error => error.Contains("Trained skill choices must be different", StringComparison.Ordinal));
 
-		var notClassSkill = CharacterBuilder.Validate(data, CreateValidRequest() with
-		{
-			TrainedSkills = new[] { Skill.Arcana, Skill.Athletics }
-		});
+		var notClassSkill = Validate(data, trainedSkills: new[] { Skill.Arcana, Skill.Athletics });
 		Assert.Contains(notClassSkill, error => error.Contains("not a class skill for class 'wizard'", StringComparison.Ordinal));
 
-		var fromBackground = CharacterBuilder.Validate(data, CreateValidRequest() with
-		{
-			TrainedSkills = new[] { Skill.Religion, Skill.Arcana }
-		});
+		var fromBackground = Validate(data, trainedSkills: new[] { Skill.Religion, Skill.Arcana });
 		Assert.Contains(fromBackground, error => error.Contains("already trained by background 'acolyte'", StringComparison.Ordinal));
 	}
 
@@ -231,23 +199,21 @@ public sealed class CharacterBuilderTests
 			Ancestries = data.Ancestries.Append(customAncestry).ToArray(),
 			Heritages = data.Heritages.Append(customHeritage).ToArray()
 		};
-		var request = new CharacterBuildRequest
-		{
-			Name = "Max",
-			AncestryId = "test-ancestry",
-			HeritageId = "test-heritage",
-			BackgroundId = "warrior",
-			ClassId = "fighter",
-			KeyAbility = Ability.Strength,
-			AbilityBoosts = new Dictionary<Ability, int>
+
+		var errors = Validate(
+			testData,
+			name: "Max",
+			ancestryId: "test-ancestry",
+			heritageId: "test-heritage",
+			backgroundId: "warrior",
+			classId: "fighter",
+			keyAbility: Ability.Strength,
+			abilityBoosts: new Dictionary<Ability, int>
 			{
 				[Ability.Strength] = 4,
 				[Ability.Dexterity] = 1
 			},
-			TrainedSkills = new[] { Skill.Acrobatics, Skill.Stealth, Skill.Survival }
-		};
-
-		var errors = CharacterBuilder.Validate(testData, request);
+			trainedSkills: new[] { Skill.Acrobatics, Skill.Stealth, Skill.Survival });
 
 		Assert.Contains(errors, error => error.Contains("exceeds 18", StringComparison.Ordinal));
 	}
@@ -256,9 +222,8 @@ public sealed class CharacterBuilderTests
 	public void Create_InvalidRequest_ThrowsWithErrors()
 	{
 		var data = LoadData();
-		var request = CreateValidRequest(name: "");
 
-		var exception = Assert.Throws<CharacterValidationException>(() => CharacterBuilder.Create(data, request));
+		var exception = Assert.Throws<CharacterValidationException>(() => Create(data, name: ""));
 
 		Assert.NotEmpty(exception.Errors);
 		Assert.Contains(exception.Errors, error => error.Contains("Name is required", StringComparison.Ordinal));
@@ -270,24 +235,60 @@ public sealed class CharacterBuilderTests
 		return GameDataLoader.Load(loader);
 	}
 
-	private static CharacterBuildRequest CreateValidRequest(string name = "Aria", Ability keyAbility = Ability.Intelligence)
+	private static Dictionary<Ability, int> DefaultBoosts()
 	{
-		return new CharacterBuildRequest
+		return new Dictionary<Ability, int>
 		{
-			Name = name,
-			AncestryId = "human",
-			HeritageId = "human-skilled",
-			BackgroundId = "acolyte",
-			ClassId = "wizard",
-			KeyAbility = keyAbility,
-			AbilityBoosts = new Dictionary<Ability, int>
-			{
-				[Ability.Strength] = 2,
-				[Ability.Dexterity] = 2,
-				[Ability.Constitution] = 1,
-				[Ability.Charisma] = 1
-			},
-			TrainedSkills = new[] { Skill.Arcana, Skill.Crafting }
+			[Ability.Strength] = 2,
+			[Ability.Dexterity] = 2,
+			[Ability.Constitution] = 1,
+			[Ability.Charisma] = 1
 		};
+	}
+
+	private static IReadOnlyList<string> Validate(
+		GameData data,
+		string name = "Aria",
+		string ancestryId = "human",
+		string heritageId = "human-skilled",
+		string backgroundId = "acolyte",
+		string classId = "wizard",
+		Ability keyAbility = Ability.Intelligence,
+		IReadOnlyDictionary<Ability, int>? abilityBoosts = null,
+		IReadOnlyList<Skill>? trainedSkills = null)
+	{
+		return CharacterBuilder.Validate(
+			data,
+			name,
+			ancestryId,
+			heritageId,
+			backgroundId,
+			classId,
+			keyAbility,
+			abilityBoosts ?? DefaultBoosts(),
+			trainedSkills ?? new[] { Skill.Arcana, Skill.Crafting });
+	}
+
+	private static PathfinderCharacter Create(
+		GameData data,
+		string name = "Aria",
+		string ancestryId = "human",
+		string heritageId = "human-skilled",
+		string backgroundId = "acolyte",
+		string classId = "wizard",
+		Ability keyAbility = Ability.Intelligence,
+		IReadOnlyDictionary<Ability, int>? abilityBoosts = null,
+		IReadOnlyList<Skill>? trainedSkills = null)
+	{
+		return CharacterBuilder.Create(
+			data,
+			name,
+			ancestryId,
+			heritageId,
+			backgroundId,
+			classId,
+			keyAbility,
+			abilityBoosts ?? DefaultBoosts(),
+			trainedSkills ?? new[] { Skill.Arcana, Skill.Crafting });
 	}
 }

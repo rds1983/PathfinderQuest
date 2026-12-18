@@ -23,49 +23,87 @@
 			"type": "string",
 			"minLength": 1
 		},
-		"build": {
+		"ancestryId": {
+			"type": "string",
+			"minLength": 1
+		},
+		"heritageId": {
+			"type": "string",
+			"minLength": 1
+		},
+		"backgroundId": {
+			"type": "string",
+			"minLength": 1
+		},
+		"classId": {
+			"type": "string",
+			"minLength": 1
+		},
+		"keyAbility": {
+			"enum": [
+				"strength",
+				"dexterity",
+				"constitution",
+				"intelligence",
+				"wisdom",
+				"charisma"
+			]
+		},
+		"abilityBoosts": {
 			"type": "object",
-			"properties": {
-				"ancestryId": {
-					"type": "string",
-					"minLength": 1
-				},
-				"heritageId": {
-					"type": "string",
-					"minLength": 1
-				},
-				"backgroundId": {
-					"type": "string",
-					"minLength": 1
-				},
-				"classId": {
-					"type": "string",
-					"minLength": 1
-				},
-				"keyAbility": {
-					"enum": ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"]
-				},
-				"abilityBoosts": {
-					"type": "object",
-					"propertyNames": {
-						"enum": ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"]
-					},
-					"additionalProperties": {
-						"type": "integer",
-						"minimum": 0
-					}
-				},
-				"trainedSkills": {
-					"type": "array",
-					"items": {
-						"enum": ["acrobatics", "arcana", "athletics", "crafting", "deception", "diplomacy", "intimidation", "lore", "medicine", "nature", "occultism", "performance", "religion", "society", "stealth", "survival", "thievery"]
-					}
-				}
+			"propertyNames": {
+				"enum": [
+					"strength",
+					"dexterity",
+					"constitution",
+					"intelligence",
+					"wisdom",
+					"charisma"
+				]
 			},
-			"required": ["ancestryId", "heritageId", "backgroundId", "classId", "keyAbility", "abilityBoosts", "trainedSkills"],
-			"additionalProperties": false
+			"additionalProperties": {
+				"type": "integer",
+				"minimum": 0
+			}
+		},
+		"trainedSkills": {
+			"type": "array",
+			"items": {
+				"enum": [
+					"acrobatics",
+					"arcana",
+					"athletics",
+					"crafting",
+					"deception",
+					"diplomacy",
+					"intimidation",
+					"lore",
+					"medicine",
+					"nature",
+					"occultism",
+					"performance",
+					"religion",
+					"society",
+					"stealth",
+					"survival",
+					"thievery"
+				]
+			}
 		}
 	},
-	"required": ["id", "name", "title", "description", "recruitDialogue", "build"],
+	"required": [
+		"id",
+		"name",
+		"title",
+		"description",
+		"recruitDialogue",
+		"ancestryId",
+		"heritageId",
+		"backgroundId",
+		"classId",
+		"keyAbility",
+		"abilityBoosts",
+		"trainedSkills"
+	],
 	"additionalProperties": false
 }
