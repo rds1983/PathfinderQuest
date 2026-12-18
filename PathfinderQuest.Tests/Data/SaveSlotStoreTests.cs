@@ -59,6 +59,71 @@ public sealed class SaveSlotStoreTests : IDisposable
 	}
 
 	[Fact]
+	public void SaveAndLoad_RoundTripsFullGameState()
+	{
+		var data = LoadData();
+		var store = new SaveSlotStore(_directory);
+		var character = CreateCharacter(data, "Aria");
+		var torch = data.Items.Single(item => item.Id == "torch");
+		var dagger = data.Items.Single(item => item.Id == "dagger");
+		var leatherArmor = data.Items.Single(item => item.Id == "leather-armor");
+		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
+		var temple = data.Quests.Single(quest => quest.Id == "temple-blessing");
+		var snapshot = new SaveSlotData
+		{
+			Character = character,
+			Companions = new[] { "brann-ironfoot" },
+			Gold = 77,
+			Items = new[] { new ItemEntry(torch, 2), new ItemEntry(dagger, 1) },
+			MapId = "millbrook",
+			TileX = 9,
+			TileY = 10,
+			Facing = FacingDirection.Left,
+			OpenedLootPoints = new[] { "gloomroot-cave:gloomroot-west-chest" },
+			Equipment = new[]
+			{
+				new EquipmentEntry(SaveSlotData.HeroOwnerId, EquipmentSlot.Armor, leatherArmor),
+				new EquipmentEntry("brann-ironfoot", EquipmentSlot.Weapon, dagger)
+			},
+			Quests = new[]
+			{
+				new QuestEntry(trouble, 1, false),
+				new QuestEntry(temple, 1, true)
+			}
+		};
+
+		store.Save(4, snapshot);
+		var loaded = store.LoadData(4, data);
+
+		Assert.Equal("Aria", loaded.Character.Name);
+		Assert.Equal(snapshot.Companions, loaded.Companions);
+		Assert.Equal(77, loaded.Gold);
+		Assert.Equal(2, loaded.Items.Length);
+		Assert.Same(torch, loaded.Items.Single(entry => entry.Item.Id == "torch").Item);
+		Assert.Equal(2, loaded.Items.Single(entry => entry.Item.Id == "torch").Count);
+		Assert.Equal("millbrook", loaded.MapId);
+		Assert.Equal(9, loaded.TileX);
+		Assert.Equal(10, loaded.TileY);
+		Assert.Equal(FacingDirection.Left, loaded.Facing);
+		Assert.Equal(snapshot.OpenedLootPoints, loaded.OpenedLootPoints);
+		Assert.Equal(2, loaded.Equipment.Length);
+		Assert.Same(leatherArmor, loaded.Equipment.Single(entry => entry.OwnerId == SaveSlotData.HeroOwnerId).Item);
+		Assert.Same(dagger, loaded.Equipment.Single(entry => entry.OwnerId == "brann-ironfoot").Item);
+		Assert.Equal(2, loaded.Quests.Length);
+		var loadedTrouble = loaded.Quests.Single(entry => entry.Quest.Id == "trouble-in-the-wilds");
+		Assert.Same(trouble, loadedTrouble.Quest);
+		Assert.Equal(1, loadedTrouble.CompletedObjectives);
+		Assert.False(loadedTrouble.IsCompleted);
+		var loadedTemple = loaded.Quests.Single(entry => entry.Quest.Id == "temple-blessing");
+		Assert.Same(temple, loadedTemple.Quest);
+		Assert.True(loadedTemple.IsCompleted);
+		Assert.Equal(1, loadedTemple.CompletedObjectives);
+
+		var json = File.ReadAllText(Path.Combine(_directory, "slot-4.json"));
+		Assert.Contains("\"mapId\": \"millbrook\"", json);
+	}
+
+	[Fact]
 	public void SaveAndLoadData_RoundTripsRecruitedCompanions()
 	{
 		var data = LoadData();
@@ -100,6 +165,15 @@ public sealed class SaveSlotStoreTests : IDisposable
 
 		Assert.Equal("Old Hero", loaded.Character.Name);
 		Assert.Empty(loaded.Companions);
+		Assert.Equal(data.Settings.StartingGold, loaded.Gold);
+		Assert.Empty(loaded.Items);
+		Assert.Equal("first-town", loaded.MapId);
+		Assert.Equal(9, loaded.TileX);
+		Assert.Equal(5, loaded.TileY);
+		Assert.Equal(FacingDirection.Down, loaded.Facing);
+		Assert.Empty(loaded.OpenedLootPoints);
+		Assert.Empty(loaded.Equipment);
+		Assert.Empty(loaded.Quests);
 	}
 
 	[Fact]

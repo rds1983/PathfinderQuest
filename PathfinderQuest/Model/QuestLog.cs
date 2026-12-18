@@ -20,6 +20,26 @@ public sealed class QuestLog
 		return true;
 	}
 
+	public void RestoreQuest(QuestDefinition quest, int completedObjectives, bool isCompleted)
+	{
+		ArgumentNullException.ThrowIfNull(quest);
+		if (completedObjectives < 0 || completedObjectives > quest.Objectives.Length)
+			throw new ArgumentOutOfRangeException(nameof(completedObjectives));
+		if (_completed.Contains(quest) || _active.Contains(quest))
+			return;
+
+		if (isCompleted)
+		{
+			_completed.Add(quest);
+			_completedObjectiveCounts[quest.Id] = quest.Objectives.Length;
+		}
+		else
+		{
+			_active.Add(quest);
+			_completedObjectiveCounts[quest.Id] = Math.Min(completedObjectives, Math.Max(0, quest.Objectives.Length - 1));
+		}
+	}
+
 	public bool IsActive(QuestDefinition quest)
 	{
 		ArgumentNullException.ThrowIfNull(quest);

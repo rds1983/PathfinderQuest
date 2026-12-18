@@ -56,6 +56,7 @@ namespace PathfinderQuest.UI
 						{
 							_labelStatus.Text = $"Unequipped {capturedItem.Name}.";
 							Refresh();
+							PQ.SaveGameState();
 						}
 					};
 					row.Widgets.Add(unequip);
@@ -103,6 +104,7 @@ namespace PathfinderQuest.UI
 						{
 							_labelStatus.Text = $"Equipped {item.Name} on {_character.Name}.";
 							Refresh();
+							PQ.SaveGameState();
 						}
 					};
 					row.Widgets.Add(equip);

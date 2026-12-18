@@ -342,6 +342,7 @@ namespace PathfinderQuest.UI
 			_sellEntries.Clear();
 			_buyEntries.Clear();
 			Refresh();
+			PQ.SaveGameState();
 		}
 
 		private static List<ItemDefinition> ExpandEntries(IReadOnlyList<ItemEntry> entries)

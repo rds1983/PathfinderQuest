@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Myra.Graphics2D.UI;
+using PathfinderQuest.Data;
 using PathfinderQuest.Model;
 
 namespace PathfinderQuest.UI
@@ -136,7 +137,12 @@ namespace PathfinderQuest.UI
 					}
 
 					var character = _state.CreateCharacter();
-					PQ.SaveSlots.Save(PQ.SelectedSlot, character);
+					var snapshot = new SaveSlotData
+					{
+						Character = character,
+						Gold = PQ.Data.Settings.StartingGold
+					};
+					PQ.SaveSlots.Save(PQ.SelectedSlot, snapshot);
 					PQ.LogInfo(
 						"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
 						character.Name,
@@ -146,7 +152,7 @@ namespace PathfinderQuest.UI
 						character.Level,
 						character.MaxHitPoints,
 						character.ArmorClass);
-					PQ.StartSession(PQ.SelectedSlot, character, Array.Empty<string>());
+					PQ.StartSession(PQ.SelectedSlot, snapshot);
 					break;
 			}
 		}

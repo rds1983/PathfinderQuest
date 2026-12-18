@@ -26,6 +26,12 @@ public static class PQ
 	public static Party Party { get; set; }
 	public static QuestLog QuestLog { get; set; }
 	public static Inventory Inventory { get; set; }
+	public static string PendingMapId { get; set; } = "first-town";
+	public static int PendingTileX { get; set; } = 9;
+	public static int PendingTileY { get; set; } = 5;
+	public static FacingDirection PendingFacing { get; set; } = FacingDirection.Down;
+	public static IReadOnlyList<string> PendingOpenedLootPoints { get; set; } = Array.Empty<string>();
+	public static bool RestoredFromSave { get; set; }
 
 	public static Desktop Desktop => Game.Desktop;
 	public static GraphicsDevice GraphicsDevice => Game.GraphicsDevice;
@@ -48,7 +54,7 @@ public static class PQ
 			try
 			{
 				var slotData = SaveSlots.LoadData(slotIndex, Data);
-				StartSession(slotIndex, slotData.Character, slotData.Companions);
+				StartSession(slotIndex, slotData);
 			}
 			catch (Exception ex)
 			{
@@ -62,15 +68,21 @@ public static class PQ
 		ShowScreen(new CharacterCreationScreen());
 	}
 
-	public static void StartSession(int slotIndex, PathfinderCharacter hero, IReadOnlyList<string> companionIds)
+	public static void StartSession(int slotIndex, SaveSlotData data)
 	{
+		ArgumentNullException.ThrowIfNull(data);
 		SelectedSlot = slotIndex;
+		var hero = data.Character;
 		PlayerCharacter = hero;
 
 		var party = new Party(Data.Settings.MaxPartySize);
 		party.AddHero(hero);
 
-		foreach (var companionId in companionIds)
+		foreach (var companion in Data.Companions)
+			companion.Character?.ClearEquipment();
+		hero.ClearEquipment();
+
+		foreach (var companionId in data.Companions)
 		{
 			var definition = Data.Companions.FirstOrDefault(companion => companion.Id == companionId);
 			if (definition?.Character is null)
@@ -82,16 +94,50 @@ public static class PQ
 			party.TryRecruit(definition.Character, definition.Id);
 		}
 
+		var equipmentOwners = new List<(string OwnerId, PathfinderCharacter Character)>
+		{
+			(SaveSlotData.HeroOwnerId, hero)
+		};
+		for (var i = 0; i < party.CompanionIds.Count; i++)
+			equipmentOwners.Add((party.CompanionIds[i], party.Members[i + 1]));
+
+		foreach (var entry in data.Equipment ?? Array.Empty<EquipmentEntry>())
+		{
+			var owner = equipmentOwners.FirstOrDefault(candidate => candidate.OwnerId == entry.OwnerId);
+			if (owner.Character is not null && entry.Item.Slot == entry.Slot)
+				owner.Character.Equip(entry.Item);
+		}
+
 		Party = party;
 
 		var questLog = new QuestLog();
-		foreach (var quest in Data.Quests)
+		if (data.Quests is { Length: > 0 })
 		{
-			if (quest.StartAutomatically && questLog.StartQuest(quest))
-				Logger.Info("Started quest '{0}' ({1})", quest.Name, quest.Id);
+			foreach (var entry in data.Quests)
+				questLog.RestoreQuest(entry.Quest, entry.CompletedObjectives, entry.IsCompleted);
+		}
+		else
+		{
+			foreach (var quest in Data.Quests)
+			{
+				if (quest.StartAutomatically && questLog.StartQuest(quest))
+					Logger.Info("Started quest '{0}' ({1})", quest.Name, quest.Id);
+			}
 		}
 		QuestLog = questLog;
-		Inventory = new Inventory(Data.Settings.StartingGold);
+
+		var inventory = new Inventory(data.Gold);
+		foreach (var entry in data.Items ?? Array.Empty<ItemEntry>())
+			inventory.AddItem(entry.Item, entry.Count);
+		Inventory = inventory;
+
+		PendingMapId = data.MapId;
+		PendingTileX = data.TileX;
+		PendingTileY = data.TileY;
+		PendingFacing = data.Facing;
+		PendingOpenedLootPoints = data.OpenedLootPoints ?? Array.Empty<string>();
+		RestoredFromSave = data.Quests is { Length: > 0 };
+
 		Logger.Info(
 			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
 			slotIndex,
@@ -106,16 +152,17 @@ public static class PQ
 		view.OpenLaunchOverlays();
 	}
 
-	public static void SavePartyState()
+	public static void SaveGameState()
 	{
-		if (PlayerCharacter is null || Party is null)
+		if (PlayerCharacter is null || Party is null || GameView is null)
 			return;
 
-		SaveSlots.Save(SelectedSlot, new SaveSlotData
-		{
-			Character = PlayerCharacter,
-			Companions = Party.CompanionIds.ToArray()
-		});
+		SaveSlots.Save(SelectedSlot, GameView.BuildSaveSlotData());
+	}
+
+	public static void SavePartyState()
+	{
+		SaveGameState();
 	}
 
 	public static void LogInfo(string message, params object[] args)

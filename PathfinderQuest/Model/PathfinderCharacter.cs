@@ -75,4 +75,9 @@ public sealed class PathfinderCharacter
 		_equipment.Remove(slot, out var removed);
 		return removed;
 	}
+
+	public void ClearEquipment()
+	{
+		_equipment.Clear();
+	}
 }

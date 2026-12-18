@@ -42,21 +42,39 @@ public sealed class SaveSlotStore
 		if (root.ValueKind != JsonValueKind.Object)
 			throw new JsonException("Save slot root must be an object.");
 
-		var characterElement = root;
-		var companions = Array.Empty<string>();
-		if (TryGetProperty(root, "character", out var wrappedCharacter))
+		if (!TryGetProperty(root, "character", out var wrappedCharacter))
 		{
-			characterElement = wrappedCharacter;
-			if (TryGetProperty(root, "companions", out var companionsElement))
+			var legacyCharacter = ReadCharacter(root, data);
+			return new SaveSlotData
 			{
-				if (companionsElement.ValueKind != JsonValueKind.Array)
-					throw new JsonException("Save slot companions must be an array.");
-				companions = companionsElement.EnumerateArray().Select(element => element.GetString() ?? string.Empty).ToArray();
-			}
+				Character = legacyCharacter,
+				Gold = data.Settings.StartingGold
+			};
 		}
 
-		var character = ReadCharacter(characterElement, data);
-		return new SaveSlotData { Character = character, Companions = companions };
+		var character = ReadCharacter(wrappedCharacter, data);
+		var companions = ReadStringArray(root, "companions");
+		var gold = ReadOptionalInt(root, "gold", data.Settings.StartingGold);
+		var items = ReadItems(root, data);
+		var world = ReadWorld(root, data);
+		var openedLoot = ReadStringArray(root, "openedLootPoints");
+		var equipment = ReadEquipment(root, data);
+		var quests = ReadQuests(root, data);
+
+		return new SaveSlotData
+		{
+			Character = character,
+			Companions = companions,
+			Gold = gold,
+			Items = items,
+			MapId = world.MapId,
+			TileX = world.TileX,
+			TileY = world.TileY,
+			Facing = world.Facing,
+			OpenedLootPoints = openedLoot,
+			Equipment = equipment,
+			Quests = quests
+		};
 	}
 
 	public void Save(int slot, PathfinderCharacter character)
@@ -76,14 +94,68 @@ public sealed class SaveSlotStore
 		using var stream = File.Create(GetSlotPath(slot));
 		using var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true });
 		writer.WriteStartObject();
+
 		writer.WritePropertyName("character");
 		WriteCharacter(writer, data.Character);
-		writer.WritePropertyName("companions");
+
+		WriteStringArray(writer, "companions", data.Companions);
+		writer.WriteNumber("gold", data.Gold);
+
+		writer.WritePropertyName("items");
 		writer.WriteStartArray();
-		foreach (var companionId in data.Companions)
-			writer.WriteStringValue(companionId);
+		foreach (var entry in data.Items ?? Array.Empty<ItemEntry>())
+		{
+			writer.WriteStartObject();
+			writer.WriteString("itemId", entry.Item.Id);
+			writer.WriteNumber("count", entry.Count);
+			writer.WriteEndObject();
+		}
 		writer.WriteEndArray();
+
+		writer.WritePropertyName("world");
+		writer.WriteStartObject();
+		writer.WriteString("mapId", data.MapId);
+		writer.WriteNumber("tileX", data.TileX);
+		writer.WriteNumber("tileY", data.TileY);
+		writer.WriteString("facing", ToCamelCase(data.Facing));
 		writer.WriteEndObject();
+
+		WriteStringArray(writer, "openedLootPoints", data.OpenedLootPoints);
+
+		writer.WritePropertyName("equipment");
+		writer.WriteStartArray();
+		foreach (var entry in data.Equipment ?? Array.Empty<EquipmentEntry>())
+		{
+			writer.WriteStartObject();
+			writer.WriteString("ownerId", entry.OwnerId);
+			writer.WriteString("slot", ToCamelCase(entry.Slot));
+			writer.WriteString("itemId", entry.Item.Id);
+			writer.WriteEndObject();
+		}
+		writer.WriteEndArray();
+
+		writer.WritePropertyName("quests");
+		writer.WriteStartArray();
+		foreach (var entry in data.Quests ?? Array.Empty<QuestEntry>())
+		{
+			writer.WriteStartObject();
+			writer.WriteString("questId", entry.Quest.Id);
+			writer.WriteNumber("completedObjectives", entry.CompletedObjectives);
+			writer.WriteBoolean("completed", entry.IsCompleted);
+			writer.WriteEndObject();
+		}
+		writer.WriteEndArray();
+
+		writer.WriteEndObject();
+	}
+
+	private static void WriteStringArray(Utf8JsonWriter writer, string propertyName, string[] values)
+	{
+		writer.WritePropertyName(propertyName);
+		writer.WriteStartArray();
+		foreach (var value in values ?? Array.Empty<string>())
+			writer.WriteStringValue(value);
+		writer.WriteEndArray();
 	}
 
 	private static void WriteCharacter(Utf8JsonWriter writer, PathfinderCharacter character)
@@ -161,6 +233,136 @@ public sealed class SaveSlotStore
 			trainedSkills);
 	}
 
+	private static ItemEntry[] ReadItems(JsonElement root, GameData data)
+	{
+		if (!TryGetProperty(root, "items", out var element) || element.ValueKind == JsonValueKind.Null)
+			return Array.Empty<ItemEntry>();
+		if (element.ValueKind != JsonValueKind.Array)
+			throw new JsonException("Save slot items must be an array.");
+
+		var entries = new List<ItemEntry>();
+		foreach (var itemElement in element.EnumerateArray())
+		{
+			if (itemElement.ValueKind != JsonValueKind.Object)
+				throw new JsonException("Save slot item entries must be objects.");
+			var itemId = GetRequiredString(itemElement, "itemId");
+			var count = ReadRequiredInt(itemElement, "count");
+			if (count <= 0)
+				throw new JsonException("Save slot item counts must be positive.");
+			entries.Add(new ItemEntry(ResolveItem(data, itemId), count));
+		}
+
+		return entries.ToArray();
+	}
+
+	private static EquipmentEntry[] ReadEquipment(JsonElement root, GameData data)
+	{
+		if (!TryGetProperty(root, "equipment", out var element) || element.ValueKind == JsonValueKind.Null)
+			return Array.Empty<EquipmentEntry>();
+		if (element.ValueKind != JsonValueKind.Array)
+			throw new JsonException("Save slot equipment must be an array.");
+
+		var entries = new List<EquipmentEntry>();
+		foreach (var equipmentElement in element.EnumerateArray())
+		{
+			if (equipmentElement.ValueKind != JsonValueKind.Object)
+				throw new JsonException("Save slot equipment entries must be objects.");
+			var ownerId = GetRequiredString(equipmentElement, "ownerId");
+			if (string.IsNullOrWhiteSpace(ownerId))
+				throw new JsonException("Save slot equipment ownerId must be non-empty.");
+			var slot = ParseEnum<EquipmentSlot>(GetRequiredString(equipmentElement, "slot"), "equipment slot");
+			if (slot == EquipmentSlot.None)
+				throw new JsonException("Save slot equipment slot cannot be none.");
+			var item = ResolveItem(data, GetRequiredString(equipmentElement, "itemId"));
+			if (item.Slot != slot)
+				throw new JsonException($"Save slot equipment slot '{slot}' does not match item '{item.Id}' slot '{item.Slot}'.");
+			entries.Add(new EquipmentEntry(ownerId, slot, item));
+		}
+
+		return entries.ToArray();
+	}
+
+	private static QuestEntry[] ReadQuests(JsonElement root, GameData data)
+	{
+		if (!TryGetProperty(root, "quests", out var element) || element.ValueKind == JsonValueKind.Null)
+			return Array.Empty<QuestEntry>();
+		if (element.ValueKind != JsonValueKind.Array)
+			throw new JsonException("Save slot quests must be an array.");
+
+		var entries = new List<QuestEntry>();
+		foreach (var questElement in element.EnumerateArray())
+		{
+			if (questElement.ValueKind != JsonValueKind.Object)
+				throw new JsonException("Save slot quest entries must be objects.");
+			var questId = GetRequiredString(questElement, "questId");
+			var quest = data.Quests.FirstOrDefault(q => q.Id == questId)
+				?? throw new InvalidDataException($"Save slot references unknown quest '{questId}'.");
+			var completedObjectives = ReadRequiredInt(questElement, "completedObjectives");
+			if (!TryGetProperty(questElement, "completed", out var completedElement)
+				|| (completedElement.ValueKind != JsonValueKind.True && completedElement.ValueKind != JsonValueKind.False))
+			{
+				throw new JsonException("Save slot quest completed value must be a boolean.");
+			}
+			var isCompleted = completedElement.GetBoolean();
+			if (isCompleted && completedObjectives != quest.Objectives.Length)
+				throw new JsonException($"Completed quest '{quest.Id}' has mismatched objective count.");
+			if (!isCompleted && completedObjectives >= quest.Objectives.Length)
+				throw new JsonException($"Active quest '{quest.Id}' has invalid objective count.");
+			entries.Add(new QuestEntry(quest, completedObjectives, isCompleted));
+		}
+
+		return entries.ToArray();
+	}
+
+	private static (string MapId, int TileX, int TileY, FacingDirection Facing) ReadWorld(JsonElement root, GameData data)
+	{
+		if (!TryGetProperty(root, "world", out var element) || element.ValueKind == JsonValueKind.Null)
+			return ("first-town", 9, 5, FacingDirection.Down);
+		if (element.ValueKind != JsonValueKind.Object)
+			throw new JsonException("Save slot world position must be an object.");
+
+		var mapId = GetRequiredString(element, "mapId");
+		var map = data.Maps.FirstOrDefault(m => m.Id == mapId)
+			?? throw new InvalidDataException($"Save slot references unknown map '{mapId}'.");
+		var tileX = ReadRequiredInt(element, "tileX");
+		var tileY = ReadRequiredInt(element, "tileY");
+		if (tileX < 0 || tileY < 0 || tileX >= map.Width || tileY >= map.Height || map.IsSolid(tileX, tileY))
+			throw new InvalidDataException($"Save slot world position ({tileX},{tileY}) is invalid on map '{mapId}'.");
+		var facing = ParseEnum<FacingDirection>(GetRequiredString(element, "facing"), "facing");
+		return (mapId, tileX, tileY, facing);
+	}
+
+	private static int ReadOptionalInt(JsonElement element, string propertyName, int defaultValue)
+	{
+		if (!TryGetProperty(element, propertyName, out var value))
+			return defaultValue;
+		if (!value.TryGetInt32(out var result))
+			throw new JsonException($"Save slot property '{propertyName}' must be an integer.");
+		return result;
+	}
+
+	private static int ReadRequiredInt(JsonElement element, string propertyName)
+	{
+		if (!TryGetProperty(element, propertyName, out var value) || !value.TryGetInt32(out var result))
+			throw new JsonException($"Missing or invalid '{propertyName}' integer in save data.");
+		return result;
+	}
+
+	private static string[] ReadStringArray(JsonElement element, string propertyName)
+	{
+		if (!TryGetProperty(element, propertyName, out var value) || value.ValueKind == JsonValueKind.Null)
+			return Array.Empty<string>();
+		if (value.ValueKind != JsonValueKind.Array)
+			throw new JsonException($"Save slot property '{propertyName}' must be an array.");
+		return value.EnumerateArray().Select(entry => entry.GetString() ?? string.Empty).ToArray();
+	}
+
+	private static ItemDefinition ResolveItem(GameData data, string itemId)
+	{
+		return data.Items.FirstOrDefault(item => item.Id == itemId)
+			?? throw new InvalidDataException($"Save slot references unknown item '{itemId}'.");
+	}
+
 	private static IEnumerable<KeyValuePair<Ability, int>> GetChosenAbilityBoosts(PathfinderCharacter character)
 	{
 		foreach (var ability in Enum.GetValues<Ability>())
@@ -194,7 +396,7 @@ public sealed class SaveSlotStore
 
 	private static T ParseEnum<T>(string value, string context) where T : struct, Enum
 	{
-		if (!Enum.TryParse<T>(value, ignoreCase: true, out var result))
+		if (!Enum.TryParse<T>(value, ignoreCase: true, out var result) || !Enum.IsDefined(typeof(T), result))
 			throw new JsonException($"Invalid {context} value '{value}'.");
 		return result;
 	}
@@ -202,7 +404,7 @@ public sealed class SaveSlotStore
 	private static string GetRequiredString(JsonElement element, string propertyName)
 	{
 		if (!TryGetProperty(element, propertyName, out var value) || value.ValueKind != JsonValueKind.String)
-			throw new JsonException($"Missing or invalid '{propertyName}' in character data.");
+			throw new JsonException($"Missing or invalid '{propertyName}' in save data.");
 		return value.GetString() ?? string.Empty;
 	}
 

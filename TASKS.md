@@ -59,7 +59,7 @@ Goal: launch the game and walk the hero around the first town.
 - [x] Dialogue system and NPC interaction (linear multi-page JRPG popups with portraits/speakers; walk-to-talk)
 - [x] Quest system, objectives, and journal
 - [x] Inventory, equipment, loot, and gold
-- [ ] Save/load system (persist world position, quest flags, inventory, and party)
+- [x] Save/load system (persist world position, quest flags, inventory, and party)
 
 ## Milestone 4 — Turn-Based Pathfinder Combat
 

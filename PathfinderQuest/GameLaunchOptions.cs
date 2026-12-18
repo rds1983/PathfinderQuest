@@ -7,7 +7,6 @@ public sealed class GameLaunchOptions
 	public int SlotIndex { get; private set; }
 	public bool OpenParty { get; private set; }
 	public bool OpenJournal { get; private set; }
-	public bool OpenInventory { get; private set; }
 	public string EncounterId { get; private set; } = string.Empty;
 	public string DialogueId { get; private set; } = string.Empty;
 	public string ShopId { get; private set; } = string.Empty;
@@ -29,12 +28,6 @@ public sealed class GameLaunchOptions
 			if (args[i] == "--journal")
 			{
 				options.OpenJournal = true;
-				continue;
-			}
-
-			if (args[i] == "--inventory")
-			{
-				options.OpenInventory = true;
 				continue;
 			}
 

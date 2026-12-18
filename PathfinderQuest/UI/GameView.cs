@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Myra.Graphics2D;
 using Myra.Graphics2D.UI;
+using PathfinderQuest.Data;
 using PathfinderQuest.Model;
 using PathfinderQuest.Rendering;
 
@@ -34,8 +35,8 @@ namespace PathfinderQuest.UI
 		private bool _walkTalkTriggered;
 		private bool _partyKeyWasPressed;
 		private bool _journalKeyWasPressed;
-		private bool _inventoryKeyWasPressed;
-		private readonly HashSet<string> _openedLootPoints = new(StringComparer.Ordinal);
+		private bool _saveKeyWasPressed;
+		private HashSet<string> _openedLootPoints = new(StringComparer.Ordinal);
 		private bool _escapeWasPressed;
 		private bool _overlayDismissWasPressed;
 		private bool _suppressExitUntilEscapeReleased;
@@ -51,15 +52,33 @@ namespace PathfinderQuest.UI
 			BuildUI();
 			AcceptsKeyboardFocus = true;
 
-			_map = PQ.Data.Maps.Single(map => map.Id == FirstTownMapId);
+			_map = PQ.Data.Maps.FirstOrDefault(map => map.Id == PQ.PendingMapId)
+				?? PQ.Data.Maps.Single(map => map.Id == FirstTownMapId);
+			var startX = PQ.PendingTileX;
+			var startY = PQ.PendingTileY;
+			if (!IsWalkable(_map, startX, startY))
+			{
+				if (_map.Id == FirstTownMapId && IsWalkable(_map, HeroStartTileX, HeroStartTileY))
+				{
+					startX = HeroStartTileX;
+					startY = HeroStartTileY;
+				}
+				else
+				{
+					(startX, startY) = FindFirstWalkableTile(_map);
+				}
+			}
+
 			_camera = new Camera2D(PQ.GraphicsDevice.Viewport.Width, PQ.GraphicsDevice.Viewport.Height)
 			{
 				Position = new Vector2(_map.Width * _map.TileSize / 2f, _map.Height * _map.TileSize / 2f),
 				Zoom = GetCameraZoom(_map.Kind)
 			};
-			_heroMovement = new HeroMovement(_map, HeroStartTileX, HeroStartTileY);
+			_heroMovement = new HeroMovement(_map, startX, startY);
+			_heroMovement.Animation.SetFacing(PQ.PendingFacing);
+			_openedLootPoints = new HashSet<string>(PQ.PendingOpenedLootPoints ?? Array.Empty<string>(), StringComparer.Ordinal);
 			_enemyController = new MapEnemyController(_map);
-			_lastProcessedTile = (HeroStartTileX, HeroStartTileY);
+			_lastProcessedTile = (startX, startY);
 			_enemyTooltipAnchor = new Label();
 
 			_gameScreen = new GameScreen
@@ -77,7 +96,9 @@ namespace PathfinderQuest.UI
 			_stopwatch.Start();
 			_lastUpdateTime = _stopwatch.Elapsed;
 
-			var initialQuestUpdates = PQ.QuestLog?.NotifyMapEntered(_map);
+			IReadOnlyList<string> initialQuestUpdates = null;
+			if (!PQ.RestoredFromSave)
+				initialQuestUpdates = PQ.QuestLog?.NotifyMapEntered(_map);
 			if (initialQuestUpdates is not null && initialQuestUpdates.Count > 0)
 			{
 				foreach (var update in initialQuestUpdates)
@@ -93,9 +114,6 @@ namespace PathfinderQuest.UI
 
 			if (PQ.LaunchOptions.OpenJournal)
 				OpenJournalScreen();
-
-			if (PQ.LaunchOptions.OpenInventory)
-				OpenInventoryScreen();
 
 			if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.EncounterId))
 			{
@@ -157,7 +175,7 @@ namespace PathfinderQuest.UI
 
 			var partyKeyPressed = keyboard.IsKeyDown(Keys.P) || gamePad.Buttons.Y == ButtonState.Pressed;
 			var journalKeyPressed = keyboard.IsKeyDown(Keys.J) || gamePad.Buttons.X == ButtonState.Pressed;
-			var inventoryKeyPressed = keyboard.IsKeyDown(Keys.I) || gamePad.Buttons.LeftShoulder == ButtonState.Pressed;
+			var saveKeyPressed = keyboard.IsKeyDown(Keys.F5);
 			var escapePressed = keyboard.IsKeyDown(Keys.Escape) || gamePad.Buttons.Back == ButtonState.Pressed;
 			var dismissPressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
 				keyboard.IsKeyDown(Keys.E) || escapePressed ||
@@ -178,25 +196,6 @@ namespace PathfinderQuest.UI
 					}
 
 					_journalKeyWasPressed = journalKeyPressed;
-					_overlayDismissWasPressed = dismissPressed;
-					_partyKeyWasPressed = partyKeyPressed;
-					_escapeWasPressed = escapePressed;
-					return;
-				}
-
-				if (_overlay is InventoryScreen)
-				{
-					var closePressed = (inventoryKeyPressed && !_inventoryKeyWasPressed) ||
-						(escapePressed && !_escapeWasPressed) ||
-						(dismissPressed && !_overlayDismissWasPressed);
-					if (closePressed)
-					{
-						if (escapePressed)
-							_suppressExitUntilEscapeReleased = true;
-						CloseOverlay();
-					}
-
-					_inventoryKeyWasPressed = inventoryKeyPressed;
 					_overlayDismissWasPressed = dismissPressed;
 					_partyKeyWasPressed = partyKeyPressed;
 					_escapeWasPressed = escapePressed;
@@ -290,19 +289,16 @@ namespace PathfinderQuest.UI
 				return;
 			}
 
-			if (inventoryKeyPressed && !_inventoryKeyWasPressed)
+			if (saveKeyPressed && !_saveKeyWasPressed)
 			{
-				_inventoryKeyWasPressed = true;
-				_journalKeyWasPressed = journalKeyPressed;
-				_partyKeyWasPressed = partyKeyPressed;
-				_escapeWasPressed = escapePressed;
-				OpenInventoryScreen();
-				return;
+				PQ.SaveGameState();
+				ShowMessage("Game saved.");
+				PQ.LogInfo("Saved game in slot {0}", PQ.SelectedSlot);
 			}
 
 			_partyKeyWasPressed = partyKeyPressed;
 			_journalKeyWasPressed = journalKeyPressed;
-			_inventoryKeyWasPressed = inventoryKeyPressed;
+			_saveKeyWasPressed = saveKeyPressed;
 			_escapeWasPressed = escapePressed;
 
 			var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
@@ -441,6 +437,7 @@ namespace PathfinderQuest.UI
 					PQ.LogInfo("{0}", update);
 				ShowMessage(questUpdates[^1]);
 			}
+			PQ.SaveGameState();
 
 			return true;
 		}
@@ -514,6 +511,7 @@ namespace PathfinderQuest.UI
 			var summary = string.Join(", ", lootParts);
 			ShowMessage($"{poi.Name}: {poi.Description} You find {summary}.");
 			PQ.LogInfo("Looted point of interest '{0}' on map '{1}' at ({2},{3}): {4}", poi.Id, _map.Id, poi.TileX, poi.TileY, summary);
+			PQ.SaveGameState();
 		}
 
 		private void InteractWithNpc(MapNpc npc)
@@ -594,12 +592,6 @@ namespace PathfinderQuest.UI
 			PQ.LogInfo("Opened journal");
 		}
 
-		private void OpenInventoryScreen()
-		{
-			OpenOverlay(new InventoryScreen());
-			PQ.LogInfo("Opened inventory");
-		}
-
 		private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
 		{
 			var questUpdates = PQ.QuestLog?.NotifyEncounterConfronted(encounter);
@@ -609,6 +601,7 @@ namespace PathfinderQuest.UI
 					PQ.LogInfo("{0}", update);
 				ShowMessage(questUpdates[^1]);
 			}
+			PQ.SaveGameState();
 
 			OpenOverlay(new EncounterScreen(encounter, introMessage));
 			PQ.LogInfo("Encounter '{0}' started on map '{1}'", encounter.Id, _map.Id);
@@ -760,7 +753,7 @@ namespace PathfinderQuest.UI
 				? $"{_title} — {player.Name} | Overworld — {_map.Name}"
 				: $"{_title} — {player.Name} ({_map.Name})";
 			var party = PQ.Party;
-			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party | J: Journal | I: Inventory";
+			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party | J: Journal | F5: Save";
 			var locationHint = mapLocation is null
 				? GetFacingInteractionHint()
 				: FormatInteractionHint($"Enter {mapLocation.Label}");
@@ -798,6 +791,73 @@ namespace PathfinderQuest.UI
 				NpcService.Temple => "receive a blessing",
 				_ => "talk"
 			};
+		}
+
+		public SaveSlotData BuildSaveSlotData()
+		{
+			var equipment = new List<EquipmentEntry>();
+			var party = PQ.Party;
+			if (party is not null)
+			{
+				for (var i = 0; i < party.Members.Count; i++)
+				{
+					var ownerId = i == 0
+						? SaveSlotData.HeroOwnerId
+						: i - 1 < party.CompanionIds.Count ? party.CompanionIds[i - 1] : string.Empty;
+					if (string.IsNullOrWhiteSpace(ownerId))
+						continue;
+
+					foreach (var pair in party.Members[i].Equipment)
+						equipment.Add(new EquipmentEntry(ownerId, pair.Key, pair.Value));
+				}
+			}
+
+			var quests = new List<QuestEntry>();
+			if (PQ.QuestLog is not null)
+			{
+				foreach (var quest in PQ.QuestLog.ActiveQuests)
+					quests.Add(new QuestEntry(quest, PQ.QuestLog.GetCompletedObjectiveCount(quest), false));
+				foreach (var quest in PQ.QuestLog.CompletedQuests)
+					quests.Add(new QuestEntry(quest, quest.Objectives.Length, true));
+			}
+
+			var items = PQ.Inventory is null
+				? Array.Empty<ItemEntry>()
+				: PQ.Inventory.Items.Select(entry => new ItemEntry(entry.Item, entry.Count)).ToArray();
+
+			return new SaveSlotData
+			{
+				Character = PQ.PlayerCharacter,
+				Companions = party?.CompanionIds.ToArray() ?? Array.Empty<string>(),
+				Gold = PQ.Inventory?.Gold ?? 0,
+				Items = items,
+				MapId = _map.Id,
+				TileX = _heroMovement.TileX,
+				TileY = _heroMovement.TileY,
+				Facing = _heroMovement.Animation.Facing,
+				OpenedLootPoints = _openedLootPoints.OrderBy(point => point, StringComparer.Ordinal).ToArray(),
+				Equipment = equipment.ToArray(),
+				Quests = quests.ToArray()
+			};
+		}
+
+		private static bool IsWalkable(GameMap map, int x, int y)
+		{
+			return x >= 0 && y >= 0 && x < map.Width && y < map.Height && !map.IsSolid(x, y);
+		}
+
+		private static (int X, int Y) FindFirstWalkableTile(GameMap map)
+		{
+			for (var y = 0; y < map.Height; y++)
+			{
+				for (var x = 0; x < map.Width; x++)
+				{
+					if (!map.IsSolid(x, y))
+						return (x, y);
+				}
+			}
+
+			throw new InvalidOperationException($"Map '{map.Id}' has no walkable tiles.");
 		}
 
 		private static string FormatInteractionHint(string action)

@@ -26,6 +26,10 @@ Behavior:
 - Failed validation throws `JsonDataValidationException`, which exposes the file path and all collected validation errors. Missing files/directories throw the usual `FileNotFoundException` / `DirectoryNotFoundException`. Paths that escape the JSON root are rejected.
 - Deserialization uses camelCase property names, case-insensitive matching, and disallows unmapped members.
 
+## Save Slots
+
+Slots are JSON files at `Saves/slot-N.json`. The format stores the hero (`character`), companion ids (`companions`), `gold`, `items` (`{ itemId, count }`), `world` (`mapId`, `tileX`, `tileY`, `facing`), `openedLootPoints`, `equipment` (`{ ownerId, slot, itemId }`, with owner `"hero"` or a companion id), and `quests` (`{ questId, completedObjectives, completed }`). Older slots containing only the character object (or no extended fields) still load with defaults (starting gold, first-town start, no items/equipment/quest progress). References resolve against loaded `GameData` on load.
+
 ## Categories
 
 - `Config/` — game-wide settings (`GameSettings`: `title`, `maxPartySize`, `startingGold` in silver pieces).

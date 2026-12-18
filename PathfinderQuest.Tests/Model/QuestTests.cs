@@ -65,6 +65,27 @@ public sealed class QuestTests
 	}
 
 	[Fact]
+	public void RestoreQuest_PreservesActiveProgressAndCompletedQuests()
+	{
+		var data = LoadData();
+		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
+		var temple = data.Quests.Single(quest => quest.Id == "temple-blessing");
+		var confound = data.Maps.Single(map => map.Id == "millbrook");
+		var log = new QuestLog();
+
+		log.RestoreQuest(trouble, 1, isCompleted: false);
+		log.RestoreQuest(temple, 1, isCompleted: true);
+
+		Assert.True(log.IsActive(trouble));
+		Assert.Equal(1, log.GetCompletedObjectiveCount(trouble));
+		Assert.Equal("confront-brood", log.GetCurrentObjective(trouble).Id);
+		Assert.True(log.IsCompleted(temple));
+		Assert.False(log.IsActive(temple));
+		Assert.Equal(1, log.GetCompletedObjectiveCount(temple));
+		Assert.Empty(log.NotifyMapEntered(confound));
+	}
+
+	[Fact]
 	public void QuestDefinition_EnsureValid_ResolvesTargetsAndRejectsUnknownOnes()
 	{
 		var data = LoadData();
