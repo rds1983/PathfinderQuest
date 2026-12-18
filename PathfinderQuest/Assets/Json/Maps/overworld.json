@@ -1,0 +1,34 @@
+{
+	"id": "overworld",
+	"name": "First Town Wilds",
+	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
+	"tileSize": 32,
+	"width": 15,
+	"height": 10,
+	"tiles": [
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["dirt", false], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["tree", true], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["tree", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
+	],
+	"objects": [
+		{"regionId": "sign", "tileX": 9, "tileY": 2, "solid": true}
+	],
+	"npcs": [
+		{"id": "traveler", "name": "Traveler Orin", "regionId": "npc-villager", "tileX": 6, "tileY": 3, "dialogue": "The roads beyond First Town are still being charted, traveler. Stay on the path."}
+	],
+	"exits": [
+		{"id": "to-first-town", "label": "First Town", "tileX": 7, "tileY": 0, "targetMapId": "first-town", "targetTileX": 9, "targetTileY": 10}
+	],
+	"doors": [],
+	"triggers": [
+		{"id": "wilds-milestone", "tileX": 7, "tileY": 5, "message": "A weathered milestone reads: First Town — north. Wild lands await beyond."},
+		{"id": "wilds-breeze", "tileX": 8, "tileY": 3, "message": "A cool breeze carries the scent of pine and rain."}
+	]
+}

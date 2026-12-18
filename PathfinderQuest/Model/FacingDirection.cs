@@ -1,4 +1,4 @@
-namespace PathfinderQuest.World;
+﻿namespace PathfinderQuest.Model;
 
 public enum FacingDirection
 {

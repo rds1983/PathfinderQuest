@@ -14,8 +14,14 @@ public sealed class GameDataLoaderTests
 
 		Assert.Equal("Pathfinder Quest", data.Settings.Title);
 		Assert.Equal(4, data.Settings.MaxPartySize);
-		var town = Assert.Single(data.Maps);
-		Assert.Equal("first-town", town.Id);
+		Assert.Equal(6, data.Maps.Count);
+		var town = data.Maps.Single(m => m.Id == "first-town");
+		Assert.Contains(data.Maps, map => map.Id == "overworld");
+		Assert.Contains(data.Maps, map => map.Id == "first-town-inn");
+		Assert.Contains(data.Maps, map => map.Id == "first-town-shop");
+		Assert.Contains(data.Maps, map => map.Id == "first-town-house");
+		Assert.Contains(data.Maps, map => map.Id == "first-town-hall");
+		Assert.Equal(4, town.Doors.Length);
 
 		Assert.Equal(4, data.Ancestries.Count);
 		Assert.Equal(8, data.Heritages.Count);

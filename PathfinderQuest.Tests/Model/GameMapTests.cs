@@ -1,8 +1,8 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using PathfinderQuest.Data;
-using PathfinderQuest.World;
+using PathfinderQuest.Model;
 
-namespace PathfinderQuest.Tests.World;
+namespace PathfinderQuest.Tests.Model;
 
 public sealed class GameMapTests
 {
@@ -22,7 +22,7 @@ public sealed class GameMapTests
 	private static GameMap LoadFirstTown()
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
-		return Assert.Single(loader.LoadCategory<GameMap>("Maps"));
+		return loader.LoadCategory<GameMap>("Maps").Single(map => map.Id == "first-town");
 	}
 
 	private static HashSet<(int X, int Y)> FindReachable(GameMap map, int startX, int startY)
@@ -55,7 +55,8 @@ public sealed class GameMapTests
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		var maps = loader.LoadCategory<GameMap>("Maps");
-		var town = Assert.Single(maps);
+		Assert.Equal(6, maps.Count);
+		var town = maps.Single(map => map.Id == "first-town");
 
 		Assert.Equal("first-town", town.Id);
 		Assert.Equal("First Town", town.Name);
@@ -91,12 +92,32 @@ public sealed class GameMapTests
 		Assert.Equal("South Road", exit.Label);
 		Assert.Equal(9, exit.TileX);
 		Assert.Equal(11, exit.TileY);
-		Assert.Equal("overworld", exit.TargetMapId);
+		Assert.Equal("overworld", exit.TargetMap.Id);
+		Assert.Equal(7, exit.TargetTileX);
+		Assert.Equal(0, exit.TargetTileY);
+		Assert.Equal(4, town.Doors.Length);
+		var innDoor = town.GetDoorAt(5, 4);
+		Assert.NotNull(innDoor);
+		Assert.Equal("inn-door", innDoor.Id);
+		Assert.Equal("first-town-inn", innDoor.TargetMap.Id);
+		Assert.Equal(4, innDoor.TargetTileX);
+		Assert.Equal(5, innDoor.TargetTileY);
+		Assert.False(town.GetTile(5, 4).Solid);
+		Assert.Equal("first-town-shop", town.GetDoorAt(14, 4).TargetMap.Id);
+		Assert.Equal("first-town-house", town.GetDoorAt(3, 9).TargetMap.Id);
+		Assert.Equal("first-town-hall", town.GetDoorAt(15, 9).TargetMap.Id);
+		Assert.Null(town.GetDoorAt(0, 0));
+		var trigger = Assert.Single(town.Triggers);
+		Assert.Equal("south-milestone", trigger.Id);
+		Assert.False(string.IsNullOrWhiteSpace(trigger.Message));
+		Assert.Same(trigger, town.GetTriggerAt(9, 9));
+		Assert.Null(town.GetTriggerAt(0, 0));
 		Assert.Equal("well", town.GetObjectAt(8, 6).RegionId);
 		Assert.True(town.IsSolid(8, 6));
 		Assert.Equal("guard", town.GetNpcAt(8, 10).Id);
 		Assert.True(town.IsSolid(8, 10));
 		Assert.False(town.IsSolid(9, 11));
+		Assert.False(town.IsSolid(5, 4));
 		Assert.Null(town.GetNpcAt(0, 0));
 		Assert.Equal("brann-ironfoot", town.GetNpcAt(8, 4).CompanionId);
 		Assert.Equal("pip-quickfingers", town.GetNpcAt(12, 8).CompanionId);
@@ -283,7 +304,15 @@ public sealed class GameMapTests
 			},
 			Exits = new[]
 			{
-				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 2, TargetMapId = "next", TargetTileX = 0, TargetTileY = 0 }
+				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 2, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
+			},
+			Doors = new[]
+			{
+				new MapDoor { Id = "inn", Label = "Inn", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "inn-map" }, TargetTileX = 0, TargetTileY = 0 }
+			},
+			Triggers = new[]
+			{
+				new MapTrigger { Id = "note", TileX = 2, TileY = 1, Message = "A note." }
 			}
 		};
 
@@ -293,9 +322,99 @@ public sealed class GameMapTests
 		Assert.False(map.IsSolid(1, 1));
 		Assert.True(map.IsSolid(2, 0));
 		Assert.False(map.IsSolid(0, 2));
+		Assert.False(map.IsSolid(0, 0));
+		Assert.False(map.IsSolid(2, 1));
 		Assert.Equal("crate", map.GetObjectAt(1, 0).RegionId);
 		Assert.Equal("guard", map.GetNpcAt(2, 0).Id);
 		Assert.Equal("gate", map.GetExitAt(0, 2).Id);
+		Assert.Equal("inn", map.GetDoorAt(0, 0).Id);
+		Assert.Equal("note", map.GetTriggerAt(2, 1).Id);
+	}
+
+	[Fact]
+	public void ShippedMaps_AllEntitiesAreReachableFromArrivalTiles()
+	{
+		var maps = LoadMaps();
+		var starts = new Dictionary<string, (int X, int Y)>
+		{
+			["first-town"] = (9, 5),
+			["overworld"] = (7, 0)
+		};
+		foreach (var map in maps)
+		{
+			map.EnsureValid();
+			if (!starts.ContainsKey(map.Id))
+				starts[map.Id] = (4, 5);
+		}
+
+		MapResolver.ResolveLinks(maps);
+		MapLinkValidator.Validate(maps);
+
+		foreach (var map in maps)
+		{
+			var start = starts[map.Id];
+			Assert.False(map.IsSolid(start.X, start.Y), $"Start tile for map '{map.Id}' is solid.");
+			var reachable = FindReachable(map, start.X, start.Y);
+
+			foreach (var npc in map.Npcs)
+			{
+				var hasReachableAdjacentTile = Directions.Any(delta =>
+					reachable.Contains((npc.TileX + delta.Dx, npc.TileY + delta.Dy)));
+				Assert.True(hasReachableAdjacentTile, $"Map '{map.Id}' NPC '{npc.Id}' has no reachable adjacent tile.");
+			}
+
+			foreach (var exit in map.Exits)
+				Assert.Contains((exit.TileX, exit.TileY), reachable);
+			foreach (var door in map.Doors)
+				Assert.Contains((door.TileX, door.TileY), reachable);
+			foreach (var trigger in map.Triggers)
+				Assert.Contains((trigger.TileX, trigger.TileY), reachable);
+		}
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsDoorOnSolidTile()
+	{
+		var map = CreateValidMap() with
+		{
+			Doors = new[]
+			{
+				new MapDoor { Id = "bad-door", Label = "Bad Door", TileX = 1, TileY = 0, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("door 'bad-door'", ex.Message);
+		Assert.Contains("solid tile", ex.Message);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsTriggerOnSolidTileAndDuplicateIds()
+	{
+		var map = CreateValidMap() with
+		{
+			Doors = new[]
+			{
+				new MapDoor { Id = "door", Label = "Door", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 },
+				new MapDoor { Id = "door", Label = "Door Two", TileX = 0, TileY = 1, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
+			},
+			Triggers = new[]
+			{
+				new MapTrigger { Id = "trigger", TileX = 1, TileY = 0, Message = "One." },
+				new MapTrigger { Id = "trigger", TileX = 0, TileY = 1, Message = "Two." }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("doors contain duplicate id 'door'", ex.Message);
+		Assert.Contains("trigger 'trigger'", ex.Message);
+		Assert.Contains("solid tile", ex.Message);
+	}
+
+	private static IReadOnlyList<GameMap> LoadMaps()
+	{
+		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		return loader.LoadCategory<GameMap>("Maps");
 	}
 
 	[Fact]
@@ -339,7 +458,7 @@ public sealed class GameMapTests
 		{
 			Exits = new[]
 			{
-				new MapExit { Id = "bad", Label = "Bad", TileX = 1, TileY = 0, TargetMapId = "next", TargetTileX = 0, TargetTileY = 0 }
+				new MapExit { Id = "bad", Label = "Bad", TileX = 1, TileY = 0, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
 			}
 		};
 

@@ -1,4 +1,6 @@
-namespace PathfinderQuest.World;
+﻿using PathfinderQuest.Model;
+
+namespace PathfinderQuest.Rendering;
 
 public enum HeroFrame
 {

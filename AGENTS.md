@@ -21,6 +21,8 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - Stack: C#/.NET 10, MonoGame, Myra, XNAssets, NLog, xUnit.
 - Game code and `.csproj` files live in `PathfinderQuest/`.
 - JSON game data lives under `PathfinderQuest/Assets/Json/<category>/`.
+- `PathfinderQuest/Model/` holds all data models loaded from JSON (including maps and character rules); `PathfinderQuest/Rendering/` holds rendering classes (`Camera2D`, `TileMapRenderer`, `HeroSprite`, `HeroAnimation`).
+- Prefer storing object references in the data model rather than string ids. Use the two-phase loading system: phase 1 JSON loading creates placeholder objects (e.g. `TargetMap = new GameMap { Id = targetMapId }`, converters on properties may read id strings from JSON); phase 2 resolves placeholders to the actual loaded objects (e.g. `MapExit.TargetMap`/`MapDoor.TargetMap` via `MapResolver.ResolveLinks`, `MapTile.Region` via the asset manager). Validate references after resolution.
 - Binary assets (images, audio, etc.) live under `PathfinderQuest/Assets/Binary/<category>/`.
 - Every asset — generated or downloaded — must have its license and attribution recorded in `Licenses/`.
 - The player creates their main hero (full Pathfinder character creation). Companions are authored by us and found during the game.

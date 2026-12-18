@@ -10,7 +10,6 @@ using PathfinderQuest.Data;
 using PathfinderQuest.Model;
 using PathfinderQuest.Rendering;
 using PathfinderQuest.UI;
-using PathfinderQuest.World;
 
 namespace PathfinderQuest;
 
@@ -53,6 +52,7 @@ public class Game1 : Game
 	private bool _partyKeyWasPressed;
 	private bool _escapeWasPressed;
 	private bool _suppressExitUntilEscapeReleased;
+	private (int X, int Y) _lastProcessedTile;
 
 	public Game1(GameLaunchOptions launchOptions)
 	{
@@ -96,10 +96,11 @@ public class Game1 : Game
 		Stylesheet.Current = _assetManager.LoadStylesheet("UI/styles.xmms");
 
 		// Phase 2: resolve references to runtime assets.
-		var townMap = gameData.Maps.Single(map => map.Id == FirstTownMapId);
-		MapResolver.Resolve(townMap, _assetManager);
-		Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", townMap.Name, townMap.Width, townMap.Height, townMap.TileSize);
+		MapResolver.Resolve(gameData.Maps, _assetManager);
+		foreach (var map in gameData.Maps)
+			Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", map.Name, map.Width, map.Height, map.TileSize);
 
+		var townMap = gameData.Maps.Single(map => map.Id == FirstTownMapId);
 		_map = townMap;
 		_title = settings.Title;
 		_mapRenderer = new TileMapRenderer(townMap);
@@ -107,6 +108,7 @@ public class Game1 : Game
 		var heroAtlas = _assetManager.LoadTextureRegionAtlas(HeroAtlasPath);
 		_heroSprite = new HeroSprite(heroAtlas, townMap.TileSize);
 		_heroMovement = new HeroMovement(townMap, HeroStartTileX, HeroStartTileY);
+		_lastProcessedTile = (HeroStartTileX, HeroStartTileY);
 
 		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
 		{
@@ -239,6 +241,7 @@ public class Game1 : Game
 		}
 
 		_inGame = true;
+		_lastProcessedTile = (_heroMovement.TileX, _heroMovement.TileY);
 		_statusLabel.Text = $"{_title} — {character.Name}";
 		_desktop.Root = _statusLabel;
 		Logger.Info(
@@ -315,9 +318,17 @@ public class Game1 : Game
 		var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
 		_heroMovement.Update(hasInput, facing, deltaSeconds);
 
+		var currentTile = (X: _heroMovement.TileX, Y: _heroMovement.TileY);
+		var transitioned = false;
+		if (currentTile != _lastProcessedTile)
+		{
+			_lastProcessedTile = currentTile;
+			transitioned = HandleTileEntry(currentTile.X, currentTile.Y);
+		}
+
 		var interactPressed = keyboard.IsKeyDown(Keys.E) || keyboard.IsKeyDown(Keys.Space) ||
 			gamePad.Buttons.A == ButtonState.Pressed;
-		if (interactPressed && !_interactWasPressed)
+		if (!transitioned && interactPressed && !_interactWasPressed)
 			TryInteract();
 		_interactWasPressed = interactPressed;
 
@@ -327,6 +338,59 @@ public class Game1 : Game
 		UpdateStatusLabel();
 
 		base.Update(gameTime);
+	}
+
+	private bool HandleTileEntry(int tileX, int tileY)
+	{
+		var door = _map.GetDoorAt(tileX, tileY);
+		if (door is not null)
+			return TravelTo(door.TargetMap, door.TargetTileX, door.TargetTileY, $"door '{door.Id}' ({door.Label})");
+
+		var exit = _map.GetExitAt(tileX, tileY);
+		if (exit is not null)
+			return TravelTo(exit.TargetMap, exit.TargetTileX, exit.TargetTileY, $"exit '{exit.Id}' ({exit.Label})");
+
+		var trigger = _map.GetTriggerAt(tileX, tileY);
+		if (trigger is not null)
+			ShowMessage(trigger.Message);
+
+		return false;
+	}
+
+	private bool TravelTo(GameMap targetMap, int tileX, int tileY, string via)
+	{
+		if (targetMap is null)
+		{
+			Logger.Warn("Cannot travel via {0}: target map reference is unresolved.", via);
+			ShowMessage("Cannot travel — destination is unknown.");
+			return false;
+		}
+
+		if (targetMap.IsSolid(tileX, tileY))
+		{
+			Logger.Warn("Cannot travel via {0}: target tile ({1},{2}) on map '{3}' is solid.", via, tileX, tileY, targetMap.Id);
+			ShowMessage($"Cannot enter '{targetMap.Name}' — destination is blocked.");
+			return false;
+		}
+
+		var fromMapId = _map.Id;
+		_map = targetMap;
+		_mapRenderer = new TileMapRenderer(targetMap);
+		_heroMovement.Teleport(targetMap, tileX, tileY);
+		_camera.Position = new Vector2(
+			targetMap.Width * targetMap.TileSize / 2f,
+			targetMap.Height * targetMap.TileSize / 2f);
+		_lastProcessedTile = (tileX, tileY);
+		_message = string.Empty;
+		_messageTimeRemaining = 0f;
+		Logger.Info(
+			"Transitioned from map '{0}' to '{1}' at ({2},{3}) via {4}",
+			fromMapId,
+			targetMap.Id,
+			tileX,
+			tileY,
+			via);
+		return true;
 	}
 
 	private void TryInteract()
@@ -421,11 +485,13 @@ public class Game1 : Game
 		}
 
 		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
-		var locationTitle = _playerCharacter is null ? _title : $"{_title} — {_playerCharacter.Name}";
+		var locationTitle = _playerCharacter is null
+			? _title
+			: $"{_title} — {_playerCharacter.Name} ({_map.Name})";
 		var partyText = _party is null ? string.Empty : $" | Party {_party.Members.Count}/{_party.MaxSize} | P: Party";
 		_statusLabel.Text = exit is null
 			? $"{locationTitle}{partyText}"
-			: $"{locationTitle}{partyText} | {exit.Label} → {exit.TargetMapId}";
+			: $"{locationTitle}{partyText} | {exit.Label} → {exit.TargetMap.Id}";
 	}
 
 	private static (int Dx, int Dy) FacingDelta(FacingDirection facing)

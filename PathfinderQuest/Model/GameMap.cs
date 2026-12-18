@@ -1,22 +1,24 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
-namespace PathfinderQuest.World;
+namespace PathfinderQuest.Model;
 
 public sealed record GameMap
 {
-	public required string Id { get; init; }
-	public required string Name { get; init; }
-	public required string Tileset { get; init; }
-	public required int TileSize { get; init; }
-	public required int Width { get; init; }
-	public required int Height { get; init; }
+	public string Id { get; init; } = string.Empty;
+	public string Name { get; init; } = string.Empty;
+	public string Tileset { get; init; } = string.Empty;
+	public int TileSize { get; init; }
+	public int Width { get; init; }
+	public int Height { get; init; }
 
 	[JsonConverter(typeof(MapTileGridJsonConverter))]
-	public required MapTile[,] Tiles { get; init; }
+	public MapTile[,] Tiles { get; init; } = new MapTile[0, 0];
 
 	public MapObject[] Objects { get; init; } = Array.Empty<MapObject>();
 	public MapNpc[] Npcs { get; init; } = Array.Empty<MapNpc>();
 	public MapExit[] Exits { get; init; } = Array.Empty<MapExit>();
+	public MapDoor[] Doors { get; init; } = Array.Empty<MapDoor>();
+	public MapTrigger[] Triggers { get; init; } = Array.Empty<MapTrigger>();
 
 	public MapTile GetTile(int x, int y)
 	{
@@ -62,6 +64,16 @@ public sealed record GameMap
 	public MapExit GetExitAt(int x, int y)
 	{
 		return Exits.FirstOrDefault(exit => exit.TileX == x && exit.TileY == y);
+	}
+
+	public MapDoor GetDoorAt(int x, int y)
+	{
+		return Doors.FirstOrDefault(door => door.TileX == x && door.TileY == y);
+	}
+
+	public MapTrigger GetTriggerAt(int x, int y)
+	{
+		return Triggers.FirstOrDefault(trigger => trigger.TileX == x && trigger.TileY == y);
 	}
 
 	public void EnsureValid()
@@ -163,7 +175,7 @@ public sealed record GameMap
 				errors.Add($"exits contain duplicate id '{exit.Id}'.");
 			if (string.IsNullOrWhiteSpace(exit.Label))
 				errors.Add($"exit '{exit.Id}' has an empty label.");
-			if (string.IsNullOrWhiteSpace(exit.TargetMapId))
+			if (exit.TargetMap is null || string.IsNullOrWhiteSpace(exit.TargetMap.Id))
 				errors.Add($"exit '{exit.Id}' has an empty target map id.");
 			if (exit.TargetTileX < 0 || exit.TargetTileY < 0)
 				errors.Add($"exit '{exit.Id}' has negative target coordinates.");
@@ -178,6 +190,57 @@ public sealed record GameMap
 				errors.Add($"exit '{exit.Id}' at ({exit.TileX}, {exit.TileY}) is placed on a solid tile.");
 			if (occupiedTiles.Contains((exit.TileX, exit.TileY)))
 				errors.Add($"exit '{exit.Id}' at ({exit.TileX}, {exit.TileY}) overlaps an object or NPC.");
+			occupiedTiles.Add((exit.TileX, exit.TileY));
+		}
+
+		var doorIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var door in Doors)
+		{
+			if (string.IsNullOrWhiteSpace(door.Id))
+				errors.Add("doors contain an empty id.");
+			else if (!doorIds.Add(door.Id))
+				errors.Add($"doors contain duplicate id '{door.Id}'.");
+			if (string.IsNullOrWhiteSpace(door.Label))
+				errors.Add($"door '{door.Id}' has an empty label.");
+			if (door.TargetMap is null || string.IsNullOrWhiteSpace(door.TargetMap.Id))
+				errors.Add($"door '{door.Id}' has an empty target map id.");
+			if (door.TargetTileX < 0 || door.TargetTileY < 0)
+				errors.Add($"door '{door.Id}' has negative target coordinates.");
+
+			if (!IsInside(door.TileX, door.TileY))
+			{
+				errors.Add($"door '{door.Id}' at ({door.TileX}, {door.TileY}) is out of bounds ({Width}x{Height}).");
+				continue;
+			}
+
+			if (Tiles[door.TileY, door.TileX].Solid)
+				errors.Add($"door '{door.Id}' at ({door.TileX}, {door.TileY}) is placed on a solid tile.");
+			if (occupiedTiles.Contains((door.TileX, door.TileY)))
+				errors.Add($"door '{door.Id}' at ({door.TileX}, {door.TileY}) overlaps another object, NPC, exit, or door.");
+			occupiedTiles.Add((door.TileX, door.TileY));
+		}
+
+		var triggerIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var trigger in Triggers)
+		{
+			if (string.IsNullOrWhiteSpace(trigger.Id))
+				errors.Add("triggers contain an empty id.");
+			else if (!triggerIds.Add(trigger.Id))
+				errors.Add($"triggers contain duplicate id '{trigger.Id}'.");
+			if (string.IsNullOrWhiteSpace(trigger.Message))
+				errors.Add($"trigger '{trigger.Id}' has an empty message.");
+
+			if (!IsInside(trigger.TileX, trigger.TileY))
+			{
+				errors.Add($"trigger '{trigger.Id}' at ({trigger.TileX}, {trigger.TileY}) is out of bounds ({Width}x{Height}).");
+				continue;
+			}
+
+			if (Tiles[trigger.TileY, trigger.TileX].Solid)
+				errors.Add($"trigger '{trigger.Id}' at ({trigger.TileX}, {trigger.TileY}) is placed on a solid tile.");
+			if (occupiedTiles.Contains((trigger.TileX, trigger.TileY)))
+				errors.Add($"trigger '{trigger.Id}' at ({trigger.TileX}, {trigger.TileY}) overlaps another object, NPC, exit, door, or trigger.");
+			occupiedTiles.Add((trigger.TileX, trigger.TileY));
 		}
 	}
 

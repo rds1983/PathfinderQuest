@@ -1,7 +1,7 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using Myra.Graphics2D.TextureAtlases;
 
-namespace PathfinderQuest.World;
+namespace PathfinderQuest.Model;
 
 public sealed class MapNpc
 {

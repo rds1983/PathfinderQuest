@@ -10,12 +10,12 @@
 		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["tree", true]],
 		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["tree", true]],
 		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
 		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
 		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["tree", true]],
 		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["tree", true]],
 		[["tree", true], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["stone-wall", true], ["door", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["tree", true]],
 		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
 		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["dirt", false], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
 	],
@@ -36,6 +36,15 @@
 		{"id": "elowen", "name": "Elowen Dawnlight", "regionId": "npc-villager", "tileX": 8, "tileY": 7, "dialogue": "May the dawn guide us both. I will lend my prayers to your journey.", "companionId": "elowen-dawnlight"}
 	],
 	"exits": [
-		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 0, "targetTileY": 0}
+		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 7, "targetTileY": 0}
+	],
+	"doors": [
+		{"id": "inn-door", "label": "The Gilded Hearth Inn", "tileX": 5, "tileY": 4, "targetMapId": "first-town-inn", "targetTileX": 4, "targetTileY": 5},
+		{"id": "shop-door", "label": "Bree's Goods", "tileX": 14, "tileY": 4, "targetMapId": "first-town-shop", "targetTileX": 4, "targetTileY": 5},
+		{"id": "house-door", "label": "Marlow House", "tileX": 3, "tileY": 9, "targetMapId": "first-town-house", "targetTileX": 4, "targetTileY": 5},
+		{"id": "hall-door", "label": "Town Hall", "tileX": 15, "tileY": 9, "targetMapId": "first-town-hall", "targetTileX": 4, "targetTileY": 5}
+	],
+	"triggers": [
+		{"id": "south-milestone", "tileX": 9, "tileY": 9, "message": "The south road leaves First Town and winds into the wilds."}
 	]
 }

@@ -1,9 +1,9 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 using Myra.Graphics2D.TextureAtlases;
-using PathfinderQuest.World;
+using PathfinderQuest.Model;
 
-namespace PathfinderQuest.Tests.World;
+namespace PathfinderQuest.Tests.Model;
 
 public sealed class MapResolverTests
 {
@@ -59,7 +59,7 @@ public sealed class MapResolverTests
 			},
 			Exits = new[]
 			{
-				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 1, TargetMapId = "next", TargetTileX = 0, TargetTileY = 0 }
+				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 1, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
 			}
 		};
 		var requestedReferences = new List<string>();
@@ -75,6 +75,49 @@ public sealed class MapResolverTests
 		Assert.Contains("Atlases/Tiles/test.xmat:npc-guard", requestedReferences);
 		Assert.Same(region, map.Objects[0].Region);
 		Assert.Same(region, map.Npcs[0].Region);
+	}
+
+	[Fact]
+	public void ResolveLinks_ReplacesPlaceholdersWithActualMaps()
+	{
+		var town = CreateMap() with
+		{
+			Id = "town",
+			Exits = new[]
+			{
+				new MapExit { Id = "exit", Label = "Exit", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "field" }, TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+		var field = CreateMap() with
+		{
+			Id = "field",
+			Doors = new[]
+			{
+				new MapDoor { Id = "door", Label = "Door", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "town" }, TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+
+		Assert.Equal("field", town.Exits[0].TargetMap.Id);
+		MapResolver.ResolveLinks(new[] { town, field });
+
+		Assert.Same(field, town.Exits[0].TargetMap);
+		Assert.Same(town, field.Doors[0].TargetMap);
+	}
+
+	[Fact]
+	public void ResolveLinks_UnknownTargetMap_Throws()
+	{
+		var town = CreateMap() with
+		{
+			Id = "town",
+			Exits = new[]
+			{
+				new MapExit { Id = "exit", Label = "Exit", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "missing" }, TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => MapResolver.ResolveLinks(new[] { town }));
+		Assert.Contains("unknown target map 'missing'", ex.Message);
 	}
 
 	[Fact]

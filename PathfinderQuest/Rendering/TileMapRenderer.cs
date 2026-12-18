@@ -1,8 +1,9 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Myra.Graphics2D.TextureAtlases;
+using PathfinderQuest.Model;
 
-namespace PathfinderQuest.World;
+namespace PathfinderQuest.Rendering;
 
 public sealed class TileMapRenderer
 {

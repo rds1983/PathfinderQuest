@@ -1,6 +1,7 @@
-using PathfinderQuest.World;
+﻿using PathfinderQuest.Model;
+using PathfinderQuest.Rendering;
 
-namespace PathfinderQuest.Tests.World;
+namespace PathfinderQuest.Tests.Rendering;
 
 public sealed class HeroAnimationTests
 {

@@ -1,7 +1,8 @@
-using Microsoft.Xna.Framework;
-using PathfinderQuest.World;
+﻿using Microsoft.Xna.Framework;
+using PathfinderQuest.Model;
+using PathfinderQuest.Rendering;
 
-namespace PathfinderQuest.Tests.World;
+namespace PathfinderQuest.Tests.Model;
 
 public sealed class HeroMovementTests
 {
@@ -243,6 +244,50 @@ public sealed class HeroMovementTests
 		Assert.False(hero.IsMoving);
 		Assert.Equal(0, hero.TileX);
 		Assert.Equal(FacingDirection.Right, hero.Animation.Facing);
+	}
+
+	[Fact]
+	public void Teleport_SwitchesMapAndResetsMovement()
+	{
+		var map = CreateMap("...", "...");
+		var hero = new HeroMovement(map, 0, 0);
+		hero.Update(true, FacingDirection.Right, 0.1f);
+		Assert.True(hero.IsMoving);
+
+		var nextMap = CreateMap(
+			"...",
+			"...",
+			"...") with
+		{
+			Id = "next-map",
+			TileSize = 16
+		};
+
+		hero.Teleport(nextMap, 2, 1);
+
+		Assert.Equal(2, hero.TileX);
+		Assert.Equal(1, hero.TileY);
+		Assert.Equal(new Vector2(32, 16), hero.Position);
+		Assert.False(hero.IsMoving);
+		Assert.False(hero.Animation.IsMoving);
+
+		hero.Update(true, FacingDirection.Left, 0.1f);
+
+		Assert.True(hero.IsMoving);
+		Assert.Equal(2, hero.TileX);
+		Assert.Equal(new Vector2(24, 16), hero.Position);
+	}
+
+	[Fact]
+	public void Teleport_RejectsInvalidTargets()
+	{
+		var map = CreateMap("...");
+		var hero = new HeroMovement(map, 0, 0);
+		var solidMap = CreateMap(".#.");
+
+		Assert.Throws<ArgumentNullException>(() => hero.Teleport(null, 0, 0));
+		Assert.Throws<ArgumentOutOfRangeException>(() => hero.Teleport(map, 3, 0));
+		Assert.Throws<InvalidOperationException>(() => hero.Teleport(solidMap, 1, 0));
 	}
 
 	private static GameMap CreateMap(params string[] rows)

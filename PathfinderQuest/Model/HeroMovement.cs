@@ -1,12 +1,13 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using PathfinderQuest.Rendering;
 
-namespace PathfinderQuest.World;
+namespace PathfinderQuest.Model;
 
 public sealed class HeroMovement
 {
 	public const float StepDurationSeconds = 0.2f;
 
-	private readonly GameMap _map;
+	private GameMap _map;
 	private int _fromTileX;
 	private int _fromTileY;
 	private int _targetTileX;
@@ -102,6 +103,25 @@ public sealed class HeroMovement
 				TileToWorld(_targetTileX, _targetTileY),
 				progress);
 		}
+	}
+
+	public void Teleport(GameMap map, int tileX, int tileY)
+	{
+		ArgumentNullException.ThrowIfNull(map);
+		if (map.TileSize <= 0)
+			throw new ArgumentException("Map tile size must be positive.", nameof(map));
+
+		map.GetTile(tileX, tileY);
+		if (map.IsSolid(tileX, tileY))
+			throw new InvalidOperationException($"Tile ({tileX}, {tileY}) on map '{map.Id}' is solid.");
+
+		_map = map;
+		TileX = tileX;
+		TileY = tileY;
+		Position = TileToWorld(tileX, tileY);
+		IsMoving = false;
+		_stepElapsed = 0f;
+		Animation.SetMoving(false);
 	}
 
 	private bool TryStartStep(FacingDirection direction)

@@ -1,7 +1,7 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace PathfinderQuest.World;
+namespace PathfinderQuest.Model;
 
 public sealed class MapTileGridJsonConverter : JsonConverter<MapTile[,]>
 {

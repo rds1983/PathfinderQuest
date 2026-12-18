@@ -34,7 +34,7 @@ Goal: launch the game and walk the hero around the first town.
 
 ## Milestone 3 — World Exploration
 
-- [ ] Map system: tile maps, triggers, doors, map transitions
+- [x] Map system: tile maps, triggers, doors, map transitions
 - [ ] Overworld with travel, random/scripted encounters, points of interest
 - [ ] Multiple cities and towns with interiors, shops, inns, NPCs
 - [ ] Dungeons with rooms, corridors, chests, traps, boss rooms

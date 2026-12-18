@@ -1,8 +1,8 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Myra.Graphics2D.TextureAtlases;
 
-namespace PathfinderQuest.World;
+namespace PathfinderQuest.Model;
 
 [JsonConverter(typeof(MapTileJsonConverter))]
 public sealed class MapTile
