@@ -32,7 +32,7 @@
 		{"id": "millbrook-villager", "name": "Marla the Baker", "regionId": "npc-villager", "tileX": 12, "tileY": 5, "dialogue": "Fresh loaves in the morning, and the mill wheel never stops turning."}
 	],
 	"exits": [
-		{"id": "to-overworld", "label": "Overworld", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 13, "targetTileY": 8}
+		{"id": "to-overworld", "label": "Overworld", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 20, "targetTileY": 3}
 	],
 	"doors": [
 		{"id": "millbrook-inn-door", "label": "The Copper Kettle Inn", "tileX": 4, "tileY": 3, "targetMapId": "millbrook-inn", "targetTileX": 4, "targetTileY": 5},
@@ -44,5 +44,6 @@
 		{"id": "millbrook-welcome", "tileX": 9, "tileY": 9, "message": "The creak of the mill wheel and the smell of fresh bread welcome you to Millbrook."}
 	],
 	"pointsOfInterest": [],
+	"locations": [],
 	"enemies": []
 }

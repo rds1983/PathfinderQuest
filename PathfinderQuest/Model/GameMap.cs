@@ -21,6 +21,7 @@ public sealed record GameMap
 	public MapDoor[] Doors { get; init; } = Array.Empty<MapDoor>();
 	public MapTrigger[] Triggers { get; init; } = Array.Empty<MapTrigger>();
 	public MapPointOfInterest[] PointsOfInterest { get; init; } = Array.Empty<MapPointOfInterest>();
+	public MapLocation[] Locations { get; init; } = Array.Empty<MapLocation>();
 	public MapEnemy[] Enemies { get; init; } = Array.Empty<MapEnemy>();
 
 	public MapTile GetTile(int x, int y)
@@ -88,6 +89,11 @@ public sealed record GameMap
 	public MapPointOfInterest GetPointOfInterestAt(int x, int y)
 	{
 		return PointsOfInterest.FirstOrDefault(poi => poi.TileX == x && poi.TileY == y);
+	}
+
+	public MapLocation GetLocationAt(int x, int y)
+	{
+		return Locations.FirstOrDefault(location => location.TileX == x && location.TileY == y);
 	}
 
 	public MapEnemy GetEnemyAt(int x, int y)
@@ -209,6 +215,34 @@ public sealed record GameMap
 				errors.Add($"point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) is placed on a solid tile.");
 			if (!occupiedTiles.Add((poi.TileX, poi.TileY)))
 				errors.Add($"point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) overlaps another object, NPC, or point of interest.");
+		}
+
+		var locationIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var location in Locations)
+		{
+			if (string.IsNullOrWhiteSpace(location.Id))
+				errors.Add("locations contain an empty id.");
+			else if (!locationIds.Add(location.Id))
+				errors.Add($"locations contain duplicate id '{location.Id}'.");
+			if (string.IsNullOrWhiteSpace(location.Label))
+				errors.Add($"location '{location.Id}' has an empty label.");
+			if (string.IsNullOrWhiteSpace(location.RegionId))
+				errors.Add($"location '{location.Id}' has an empty region id.");
+			if (location.TargetMap is null || string.IsNullOrWhiteSpace(location.TargetMap.Id))
+				errors.Add($"location '{location.Id}' has an empty target map id.");
+			if (location.TargetTileX < 0 || location.TargetTileY < 0)
+				errors.Add($"location '{location.Id}' has negative target coordinates.");
+
+			if (!IsInside(location.TileX, location.TileY))
+			{
+				errors.Add($"location '{location.Id}' at ({location.TileX}, {location.TileY}) is out of bounds ({Width}x{Height}).");
+				continue;
+			}
+
+			if (Tiles[location.TileY, location.TileX].Solid)
+				errors.Add($"location '{location.Id}' at ({location.TileX}, {location.TileY}) is placed on a solid tile.");
+			if (!occupiedTiles.Add((location.TileX, location.TileY)))
+				errors.Add($"location '{location.Id}' at ({location.TileX}, {location.TileY}) overlaps another object, NPC, point of interest, or location.");
 		}
 
 		var exitIds = new HashSet<string>(StringComparer.Ordinal);

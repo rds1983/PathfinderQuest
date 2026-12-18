@@ -55,7 +55,7 @@ public sealed class GameMapTests
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		var maps = loader.LoadCategory<GameMap>("Maps");
-		Assert.Equal(11, maps.Count);
+		Assert.Equal(12, maps.Count);
 		var town = maps.Single(map => map.Id == "first-town");
 
 		Assert.Equal("first-town", town.Id);
@@ -93,8 +93,8 @@ public sealed class GameMapTests
 		Assert.Equal(9, exit.TileX);
 		Assert.Equal(11, exit.TileY);
 		Assert.Equal("overworld", exit.TargetMap.Id);
-		Assert.Equal(7, exit.TargetTileX);
-		Assert.Equal(0, exit.TargetTileY);
+		Assert.Equal(5, exit.TargetTileX);
+		Assert.Equal(11, exit.TargetTileY);
 		Assert.Equal(4, town.Doors.Length);
 		var innDoor = town.GetDoorAt(5, 4);
 		Assert.NotNull(innDoor);
@@ -350,8 +350,9 @@ public sealed class GameMapTests
 		var starts = new Dictionary<string, (int X, int Y)>
 		{
 			["first-town"] = (9, 5),
-			["overworld"] = (7, 0),
-			["millbrook"] = (9, 10)
+			["overworld"] = (5, 11),
+			["millbrook"] = (9, 10),
+			["gloomroot-cave"] = (5, 5)
 		};
 		foreach (var map in maps)
 		{
@@ -390,6 +391,8 @@ public sealed class GameMapTests
 			}
 			foreach (var enemy in map.Enemies)
 				Assert.Contains((enemy.TileX, enemy.TileY), reachable);
+			foreach (var location in map.Locations)
+				Assert.Contains((location.TileX, location.TileY), reachable);
 		}
 	}
 
@@ -401,7 +404,9 @@ public sealed class GameMapTests
 		MapResolver.ResolveLinks(maps, encounters);
 
 		var overworld = maps.Single(map => map.Id == "overworld");
-		Assert.Equal(4, overworld.PointsOfInterest.Length);
+		Assert.Equal(3, overworld.PointsOfInterest.Length);
+		Assert.Equal(3, overworld.Locations.Length);
+		Assert.Empty(overworld.Exits);
 		Assert.Equal(5, overworld.Enemies.Length);
 		Assert.Equal(
 			new[] { "wolves-north", "wolves-south", "bandits-road", "goblins-east", "cave-troll" },
@@ -411,10 +416,41 @@ public sealed class GameMapTests
 		Assert.Equal("enemy-troll", overworld.GetEnemyAt(13, 3).RegionId);
 		Assert.Equal("cave-troll", overworld.GetEnemyAt(13, 3).Encounter.Id);
 
-		var trigger = overworld.GetTriggerAt(2, 3);
+		var firstTownLocation = overworld.GetLocationAt(5, 11);
+		Assert.NotNull(firstTownLocation);
+		Assert.Equal("First Town", firstTownLocation.Label);
+		Assert.Same(maps.Single(m => m.Id == "first-town"), firstTownLocation.TargetMap);
+		var millbrookLocation = overworld.GetLocationAt(20, 3);
+		Assert.NotNull(millbrookLocation);
+		Assert.Same(maps.Single(m => m.Id == "millbrook"), millbrookLocation.TargetMap);
+		var caveLocation = overworld.GetLocationAt(12, 3);
+		Assert.NotNull(caveLocation);
+		Assert.Same(maps.Single(m => m.Id == "gloomroot-cave"), caveLocation.TargetMap);
+		Assert.Equal("poi-cave", caveLocation.RegionId);
+		Assert.True(
+			Math.Abs(firstTownLocation.TileX - millbrookLocation.TileX) + Math.Abs(firstTownLocation.TileY - millbrookLocation.TileY) >= 20,
+			"First Town and Millbrook should be far apart on the overworld.");
+
+		var trigger = overworld.GetTriggerAt(3, 5);
 		Assert.NotNull(trigger);
 		Assert.Equal("shrine-sentinel", trigger.Encounter.Id);
 		Assert.Contains(trigger.Encounter, encounters);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsInvalidLocation()
+	{
+		var map = CreateOpenMap() with
+		{
+			Locations = new[]
+			{
+				new MapLocation { Id = "town", Label = "Town", RegionId = "location-town", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "town-map" }, TargetTileX = 0, TargetTileY = 0 },
+				new MapLocation { Id = "town", Label = "Town 2", RegionId = "location-town", TileX = 1, TileY = 0, TargetMap = new GameMap { Id = "town-map" }, TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("locations contain duplicate id 'town'", ex.Message);
 	}
 
 	[Fact]

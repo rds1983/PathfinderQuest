@@ -212,6 +212,8 @@ public sealed class MapEnemyController
 			return false;
 		if (_map.IsSolid(tileX, tileY))
 			return false;
+		if (_map.GetLocationAt(tileX, tileY) is not null)
+			return false;
 
 		foreach (var other in _actors)
 		{

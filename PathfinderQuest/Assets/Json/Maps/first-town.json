@@ -37,7 +37,7 @@
 		{"id": "elowen", "name": "Elowen Dawnlight", "regionId": "npc-villager", "tileX": 8, "tileY": 7, "dialogue": "May the dawn guide us both. I will lend my prayers to your journey.", "companionId": "elowen-dawnlight"}
 	],
 	"exits": [
-		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 7, "targetTileY": 0}
+		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 5, "targetTileY": 11}
 	],
 	"doors": [
 		{"id": "inn-door", "label": "The Gilded Hearth Inn", "tileX": 5, "tileY": 4, "targetMapId": "first-town-inn", "targetTileX": 4, "targetTileY": 5},
@@ -49,5 +49,6 @@
 		{"id": "south-milestone", "tileX": 9, "tileY": 9, "message": "The south road leaves First Town and winds into the wilds."}
 	],
 	"pointsOfInterest": [],
+	"locations": [],
 	"enemies": []
 }

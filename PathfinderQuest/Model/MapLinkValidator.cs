@@ -21,6 +21,8 @@ public static class MapLinkValidator
 				ValidateTarget(map, "exit", exit.Id, exit.TargetMap, exit.TargetTileX, exit.TargetTileY, byId);
 			foreach (var door in map.Doors)
 				ValidateTarget(map, "door", door.Id, door.TargetMap, door.TargetTileX, door.TargetTileY, byId);
+			foreach (var location in map.Locations)
+				ValidateTarget(map, "location", location.Id, location.TargetMap, location.TargetTileX, location.TargetTileY, byId);
 		}
 	}
 

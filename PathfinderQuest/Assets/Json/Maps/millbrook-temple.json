@@ -28,5 +28,6 @@
 	"doors": [],
 	"triggers": [],
 	"pointsOfInterest": [],
+	"locations": [],
 	"enemies": []
 }

@@ -46,6 +46,7 @@ Goal: launch the game and walk the hero around the first town.
   - [x] Enemy AI: idle wandering, chase the player when spotted, return home when lost (slower than hero; faster in locations than overworld)
   - [x] Hover tooltip with approximate enemy list and danger level based on party lore skills
   - [x] Distinct overworld presentation (zoomed-out camera and Overworld HUD label)
+- [x] Overworld location icons: towns/locations entered by standing + E, leaving returns to the icon, HUD hint
 - [~] Multiple towns and cities with enterable interiors
   - [x] Additional town/city maps and building interiors (Millbrook with four interiors and town NPCs)
   - [ ] Shops and inns with service UI

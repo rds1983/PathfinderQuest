@@ -491,6 +491,13 @@ public class Game1 : Game
 		if (_heroMovement.IsMoving || _party is null)
 			return;
 
+		var mapLocation = _map.GetLocationAt(_heroMovement.TileX, _heroMovement.TileY);
+		if (mapLocation is not null)
+		{
+			TravelTo(mapLocation.TargetMap, mapLocation.TargetTileX, mapLocation.TargetTileY, $"location '{mapLocation.Id}' ({mapLocation.Label})");
+			return;
+		}
+
 		var (dx, dy) = FacingDelta(_heroMovement.Animation.Facing);
 		var npc = _map.GetNpcAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
 		if (npc is null)
@@ -641,15 +648,17 @@ public class Game1 : Game
 		}
 
 		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
+		var mapLocation = _map.GetLocationAt(_heroMovement.TileX, _heroMovement.TileY);
 		var locationTitle = _playerCharacter is null
 			? _title
 			: _map.Kind == MapKind.Overworld
 				? $"{_title} — {_playerCharacter.Name} | Overworld — {_map.Name}"
 				: $"{_title} — {_playerCharacter.Name} ({_map.Name})";
 		var partyText = _party is null ? string.Empty : $" | Party {_party.Members.Count}/{_party.MaxSize} | P: Party";
+		var locationHint = mapLocation is null ? string.Empty : $" | Press /c[#FFD700]E/c[#F0EAD6]: Enter {mapLocation.Label}";
 		_statusLabel.Text = exit is null
-			? $"{locationTitle}{partyText}"
-			: $"{locationTitle}{partyText} | {exit.Label} → {exit.TargetMap.Id}";
+			? $"{locationTitle}{partyText}{locationHint}"
+			: $"{locationTitle}{partyText}{locationHint} | {exit.Label} → {exit.TargetMap.Id}";
 	}
 
 	private static (int Dx, int Dy) FacingDelta(FacingDirection facing)

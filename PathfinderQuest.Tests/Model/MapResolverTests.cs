@@ -120,6 +120,34 @@ public sealed class MapResolverTests
 	}
 
 	[Fact]
+	public void Resolve_ResolvesLocationRegionsAndLinks()
+	{
+		var map = CreateMap() with
+		{
+			Id = "overworld",
+			Locations = new[]
+			{
+				new MapLocation { Id = "town", Label = "Town", RegionId = "location-town", TileX = 0, TileY = 0, TargetMap = new GameMap { Id = "town-map" }, TargetTileX = 0, TargetTileY = 0 }
+			}
+		};
+		var target = CreateMap() with { Id = "town-map" };
+		var maps = new[] { map, target };
+		MapResolver.ResolveLinks(maps);
+		Assert.Same(target, map.Locations[0].TargetMap);
+
+		var region = (TextureRegion)RuntimeHelpers.GetUninitializedObject(typeof(TextureRegion));
+		var requested = new List<string>();
+		MapResolver.Resolve(map, reference =>
+		{
+			requested.Add(reference);
+			return region;
+		});
+
+		Assert.Contains("Atlases/Tiles/test.xmat:location-town", requested);
+		Assert.Same(region, map.Locations[0].Region);
+	}
+
+	[Fact]
 	public void ResolveLinks_ReplacesPlaceholdersWithActualMaps()
 	{
 		var town = CreateMap() with

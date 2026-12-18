@@ -4,47 +4,52 @@
 	"kind": "overworld",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
-	"width": 15,
-	"height": 10,
+	"width": 25,
+	"height": 14,
 	"tiles": [
-		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["dirt", false], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["tree", true], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["tree", true], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false]],
-		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]],
+		[["tree", true], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["tree", true], ["grass", false], ["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["water", true], ["water", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true], ["tree", true], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["tree", true]],
+		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
 	],
 	"objects": [
-		{"regionId": "sign", "tileX": 9, "tileY": 2, "solid": true}
+		{"regionId": "sign", "tileX": 11, "tileY": 4, "solid": true}
 	],
 	"npcs": [
-		{"id": "traveler", "name": "Traveler Orin", "regionId": "npc-villager", "tileX": 6, "tileY": 3, "dialogue": "The roads beyond First Town are still being charted, traveler. Stay on the path."}
+		{"id": "traveler", "name": "Traveler Orin", "regionId": "npc-villager", "tileX": 6, "tileY": 6, "dialogue": "Millbrook lies far to the east along this road. Watch for wolves and worse on the way."}
 	],
-	"exits": [
-		{"id": "to-first-town", "label": "First Town", "tileX": 7, "tileY": 0, "targetMapId": "first-town", "targetTileX": 9, "targetTileY": 10},
-		{"id": "to-millbrook", "label": "Millbrook", "tileX": 14, "tileY": 8, "targetMapId": "millbrook", "targetTileX": 9, "targetTileY": 10}
-	],
+	"exits": [],
 	"doors": [],
 	"triggers": [
-		{"id": "wilds-milestone", "tileX": 7, "tileY": 5, "message": "A weathered milestone reads: First Town — north. Wild lands await beyond."},
-		{"id": "wilds-breeze", "tileX": 8, "tileY": 3, "message": "A cool breeze carries the scent of pine and rain."},
-		{"id": "shrine-awakening", "tileX": 2, "tileY": 3, "message": "The stones around the forgotten shrine begin to hum...", "encounterId": "shrine-sentinel"}
+		{"id": "wilds-milestone", "tileX": 7, "tileY": 5, "message": "A weathered milestone reads: First Town — south. Millbrook — east."},
+		{"id": "wilds-breeze", "tileX": 9, "tileY": 4, "message": "A cool breeze carries the scent of pine and rain."},
+		{"id": "shrine-awakening", "tileX": 3, "tileY": 5, "message": "The stones around the forgotten shrine begin to hum...", "encounterId": "shrine-sentinel"}
 	],
 	"pointsOfInterest": [
-		{"id": "forgotten-shrine", "name": "Forgotten Shrine", "description": "Moss-covered stones surround a weathered shrine. A faint warmth lingers in the air.", "regionId": "poi-shrine", "tileX": 2, "tileY": 2, "solid": true},
-		{"id": "old-ruins", "name": "Old Ruins", "description": "Broken columns jut from the grass, remnants of a watchtower long forgotten.", "regionId": "poi-ruins", "tileX": 11, "tileY": 5, "solid": true},
-		{"id": "abandoned-camp", "name": "Abandoned Camp", "description": "A patched tent and a cold fire pit mark where travelers once rested.", "regionId": "poi-camp", "tileX": 2, "tileY": 7, "solid": true},
-		{"id": "gloomroot-cave", "name": "Gloomroot Cave", "description": "A cold draft spills from the dark cave mouth. Something stirs in the shadows beyond.", "regionId": "poi-cave", "tileX": 12, "tileY": 2, "solid": true}
+		{"id": "forgotten-shrine", "name": "Forgotten Shrine", "description": "Moss-covered stones surround a weathered shrine. A faint warmth lingers in the air.", "regionId": "poi-shrine", "tileX": 3, "tileY": 4, "solid": true},
+		{"id": "old-ruins", "name": "Old Ruins", "description": "Broken columns jut from the grass, remnants of a watchtower long forgotten.", "regionId": "poi-ruins", "tileX": 16, "tileY": 9, "solid": true},
+		{"id": "abandoned-camp", "name": "Abandoned Camp", "description": "A patched tent and a cold fire pit mark where travelers once rested.", "regionId": "poi-camp", "tileX": 8, "tileY": 9, "solid": true}
+	],
+	"locations": [
+		{"id": "first-town", "label": "First Town", "regionId": "location-town", "tileX": 5, "tileY": 11, "targetMapId": "first-town", "targetTileX": 9, "targetTileY": 10},
+		{"id": "millbrook", "label": "Millbrook", "regionId": "location-millbrook", "tileX": 20, "tileY": 3, "targetMapId": "millbrook", "targetTileX": 9, "targetTileY": 10},
+		{"id": "gloomroot-cave", "label": "Gloomroot Cave", "regionId": "poi-cave", "tileX": 12, "tileY": 3, "targetMapId": "gloomroot-cave", "targetTileX": 5, "targetTileY": 5}
 	],
 	"enemies": [
-		{"id": "wolves-north", "regionId": "enemy-wolf", "tileX": 5, "tileY": 1, "encounterId": "wilds-wolves"},
-		{"id": "wolves-south", "regionId": "enemy-wolf", "tileX": 4, "tileY": 8, "encounterId": "wilds-wolves"},
-		{"id": "bandits-road", "regionId": "enemy-bandit", "tileX": 8, "tileY": 6, "encounterId": "road-bandits"},
-		{"id": "goblins-east", "regionId": "enemy-goblin", "tileX": 12, "tileY": 7, "encounterId": "goblin-raiders"},
+		{"id": "wolves-north", "regionId": "enemy-wolf", "tileX": 2, "tileY": 8, "encounterId": "wilds-wolves"},
+		{"id": "wolves-south", "regionId": "enemy-wolf", "tileX": 7, "tileY": 10, "encounterId": "wilds-wolves"},
+		{"id": "bandits-road", "regionId": "enemy-bandit", "tileX": 10, "tileY": 5, "encounterId": "road-bandits"},
+		{"id": "goblins-east", "regionId": "enemy-goblin", "tileX": 18, "tileY": 5, "encounterId": "goblin-raiders"},
 		{"id": "cave-troll", "regionId": "enemy-troll", "tileX": 13, "tileY": 3, "encounterId": "cave-troll"}
 	]
 }

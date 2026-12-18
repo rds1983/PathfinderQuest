@@ -54,6 +54,8 @@ public static class MapResolver
 				exit.TargetMap = ResolveTarget(map, "exit", exit.Id, exit.TargetMap, mapsById);
 			foreach (var door in map.Doors)
 				door.TargetMap = ResolveTarget(map, "door", door.Id, door.TargetMap, mapsById);
+			foreach (var location in map.Locations)
+				location.TargetMap = ResolveTarget(map, "location", location.Id, location.TargetMap, mapsById);
 
 			foreach (var trigger in map.Triggers)
 			{
@@ -109,6 +111,9 @@ public static class MapResolver
 
 		foreach (var poi in map.PointsOfInterest)
 			poi.Region = resolveRegion($"{map.Tileset}:{poi.RegionId}");
+
+		foreach (var location in map.Locations)
+			location.Region = resolveRegion($"{map.Tileset}:{location.RegionId}");
 
 		foreach (var enemy in map.Enemies)
 			enemy.Region = resolveRegion($"{map.Tileset}:{enemy.RegionId}");

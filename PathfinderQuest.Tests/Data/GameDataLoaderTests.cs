@@ -14,7 +14,7 @@ public sealed class GameDataLoaderTests
 
 		Assert.Equal("Pathfinder Quest", data.Settings.Title);
 		Assert.Equal(4, data.Settings.MaxPartySize);
-		Assert.Equal(11, data.Maps.Count);
+		Assert.Equal(12, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
 		Assert.Contains(data.Maps, map => map.Id == "first-town-inn");
@@ -26,6 +26,7 @@ public sealed class GameDataLoaderTests
 		Assert.Contains(data.Maps, map => map.Id == "millbrook-shop");
 		Assert.Contains(data.Maps, map => map.Id == "millbrook-temple");
 		Assert.Contains(data.Maps, map => map.Id == "millbrook-house");
+		Assert.Contains(data.Maps, map => map.Id == "gloomroot-cave");
 		var millbrook = data.Maps.Single(m => m.Id == "millbrook");
 		Assert.Equal(MapKind.Town, millbrook.Kind);
 		Assert.Equal(4, millbrook.Doors.Length);
@@ -35,7 +36,9 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(MapKind.Overworld, overworld.Kind);
 		Assert.Equal(MapKind.Town, town.Kind);
 		Assert.Equal(MapKind.Interior, data.Maps.Single(m => m.Id == "first-town-inn").Kind);
-		Assert.Equal(4, overworld.PointsOfInterest.Length);
+		Assert.Equal(3, overworld.PointsOfInterest.Length);
+		Assert.Equal(3, overworld.Locations.Length);
+		Assert.Empty(overworld.Exits);
 		Assert.Equal(5, overworld.Enemies.Length);
 		Assert.Equal(5, data.Encounters.Count);
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
@@ -45,7 +48,7 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(2, wolves.Enemies.Length);
 
 		MapResolver.ResolveLinks(data.Maps, data.Encounters);
-		var shrineTrigger = overworld.GetTriggerAt(2, 3);
+		var shrineTrigger = overworld.GetTriggerAt(3, 5);
 		Assert.NotNull(shrineTrigger);
 		Assert.Same(data.Encounters.Single(e => e.Id == "shrine-sentinel"), shrineTrigger.Encounter);
 		var caveTroll = overworld.GetEnemyAt(13, 3);
@@ -53,6 +56,13 @@ public sealed class GameDataLoaderTests
 		Assert.Equal("enemy-troll", caveTroll.RegionId);
 		Assert.Same(data.Encounters.Single(e => e.Id == "cave-troll"), caveTroll.Encounter);
 		Assert.Equal(DangerLevel.Impossible, caveTroll.Encounter.Danger);
+		var firstTownLocation = overworld.GetLocationAt(5, 11);
+		Assert.NotNull(firstTownLocation);
+		Assert.Same(town, firstTownLocation.TargetMap);
+		Assert.Equal("location-town", firstTownLocation.RegionId);
+		var caveLocation = overworld.GetLocationAt(12, 3);
+		Assert.NotNull(caveLocation);
+		Assert.Same(data.Maps.Single(m => m.Id == "gloomroot-cave"), caveLocation.TargetMap);
 
 		Assert.Equal(4, data.Ancestries.Count);
 		Assert.Equal(8, data.Heritages.Count);
