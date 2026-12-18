@@ -14,6 +14,9 @@
 	"defenseRank": "trained",
 	"perceptionRank": "trained",
 	"trainedSkillCount": 3,
+	"abilityIds": [
+		"heal"
+	],
 	"classSkills": [
 		"diplomacy",
 		"intimidation",

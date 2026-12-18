@@ -15,6 +15,10 @@
 	"defenseRank": "trained",
 	"perceptionRank": "expert",
 	"trainedSkillCount": 3,
+	"abilityIds": [
+		"power-strike",
+		"demoralize"
+	],
 	"classSkills": [
 		"acrobatics",
 		"athletics",

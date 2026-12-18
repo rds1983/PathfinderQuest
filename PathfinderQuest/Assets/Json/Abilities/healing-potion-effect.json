@@ -1,0 +1,12 @@
+{
+	"id": "healing-potion",
+	"name": "Healing Potion",
+	"description": "A bitter red draught that closes wounds.",
+	"kind": "consumable",
+	"actionCost": 1,
+	"target": "ally",
+	"resolution": "automatic",
+	"rangeTiles": 1,
+	"healDice": "1d8",
+	"healBonus": 2
+}

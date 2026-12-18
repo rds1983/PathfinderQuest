@@ -123,3 +123,15 @@ Current core effects:
 - `Clumsy N`: −N AC and −N Reflex saves.
 - `Stunned N`: loses `N` actions at the start of the turn, then `N` decreases by 1.
 - `Wounded N`: tracked for future dying/death rules; no automatic effect yet.
+
+## Combat Abilities, Spells, and Consumables
+
+Definitions live in `Assets/Json/Abilities/` (`CombatAbilityDefinition`, see [Data.md](Data.md)). Each ability has an `actionCost` (1–3 actions), a `target` (`enemy`, `ally`, or `self`), a `rangeTiles` limit, and one resolution mode:
+
+- **Attack**: uses the caster's melee/ranged/spell attack bonus (`Combatant.MeleeAttackBonus`, `RangedAttackBonus`, `SpellAttackBonus`; derived from the character's Strength/Dexterity/key ability and trained proficiency in `Combatant.FromCharacter`). Attack abilities suffer the same multi-attack penalty and condition penalties as weapon strikes, increment the turn's attack count, compare against effective AC, and double damage on a critical hit. Conditions in the ability apply on a hit.
+- **Save**: rolls the target's Fortitude/Reflex/Will save against the caster's `SpellSaveDC` (derived as `10 + spell attack bonus`). Damage uses Pathfinder basic-save results: critical success = 0 damage, success = half damage (rounded down), failure = full damage, critical failure = double damage. Conditions apply on a failure or critical failure.
+- **Automatic**: applies healing (`healDice`/`healBonus`, capped at max HP), direct damage, and conditions without a roll.
+
+`CombatEngine.TryUseAbility(target, ability)` requires the active combatant to have the ability in its `Abilities` list, spends its action cost, and rejects invalid targets (wrong team/self, out of range, dead, or already in a finished combat). `Combatant.FromCharacter` copies the character's class abilities into the combatant.
+
+Consumables are items with `kind: "consumable"` and an `abilityId` pointing at a `CombatAbilityDefinition`. `CombatEngine.TryUseConsumable(target, item, inventory)` validates the action cost and target, removes one item from the shared `Inventory`, spends the ability's action cost, and resolves its effect (for example, a Healing Potion heals an adjacent ally for `1d8+2`).

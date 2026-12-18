@@ -15,7 +15,8 @@ public sealed class GameDataLoaderTests
 		Assert.Equal("Pathfinder Quest", data.Settings.Title);
 		Assert.Equal(4, data.Settings.MaxPartySize);
 		Assert.Equal(150, data.Settings.StartingGold);
-		Assert.Equal(13, data.Items.Count);
+		Assert.Equal(14, data.Items.Count);
+		Assert.Equal(6, data.Abilities.Count);
 		Assert.Equal(12, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
@@ -157,6 +158,10 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(ProficiencyRank.Trained, wizard.PerceptionRank);
 		Assert.Equal(2, wizard.TrainedSkillCount);
 		Assert.Contains(Skill.Arcana, wizard.ClassSkills);
+		Assert.Same(data.Abilities.Single(a => a.Id == "fire-bolt"), Assert.Single(wizard.Abilities));
+		var healingPotion = data.Items.Single(item => item.Id == "healing-potion");
+		Assert.Equal(ItemKind.Consumable, healingPotion.Kind);
+		Assert.Same(data.Abilities.Single(a => a.Id == "healing-potion"), healingPotion.Ability);
 
 		var monk = data.Classes.Single(c => c.Id == "monk");
 		Assert.Equal("Monk", monk.Name);

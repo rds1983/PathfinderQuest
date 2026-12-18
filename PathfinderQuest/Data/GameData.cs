@@ -11,6 +11,7 @@ public sealed record GameData
 	public required IReadOnlyList<BackgroundDefinition> Backgrounds { get; init; }
 	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
 	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
+	public required IReadOnlyList<CombatAbilityDefinition> Abilities { get; init; }
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
 	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
@@ -39,6 +40,7 @@ public static class GameDataLoader
 		var backgrounds = loader.LoadCategory<BackgroundDefinition>("Backgrounds");
 		var feats = loader.LoadCategory<FeatDefinition>("Feats");
 		var classes = loader.LoadCategory<ClassDefinition>("Classes");
+		var abilities = loader.LoadCategory<CombatAbilityDefinition>("Abilities");
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
 		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
@@ -55,12 +57,41 @@ public static class GameDataLoader
 				throw new InvalidDataException($"Duplicate encounter id '{encounter.Id}'.");
 		}
 
+		var abilityIds = new HashSet<string>(StringComparer.Ordinal);
+		var abilitiesById = new Dictionary<string, CombatAbilityDefinition>(StringComparer.Ordinal);
+		foreach (var ability in abilities)
+		{
+			ability.EnsureValid();
+			if (!abilityIds.Add(ability.Id))
+				throw new InvalidDataException($"Duplicate combat ability id '{ability.Id}'.");
+			abilitiesById[ability.Id] = ability;
+		}
+
+		foreach (var characterClass in classes)
+		{
+			var classAbilities = new List<CombatAbilityDefinition>();
+			foreach (var abilityId in characterClass.AbilityIds)
+			{
+				if (!abilitiesById.TryGetValue(abilityId, out var ability))
+					throw new InvalidDataException($"Class '{characterClass.Id}' references unknown ability '{abilityId}'.");
+				classAbilities.Add(ability);
+			}
+
+			characterClass.Abilities = classAbilities.ToArray();
+		}
+
 		var itemIds = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var item in items)
 		{
 			item.EnsureValid();
 			if (!itemIds.Add(item.Id))
 				throw new InvalidDataException($"Duplicate item id '{item.Id}'.");
+			if (item.Kind == ItemKind.Consumable)
+			{
+				if (!abilitiesById.TryGetValue(item.AbilityId, out var ability))
+					throw new InvalidDataException($"Consumable item '{item.Id}' references unknown ability '{item.AbilityId}'.");
+				item.Ability = ability;
+			}
 		}
 
 		var shopIds = new HashSet<string>(StringComparer.Ordinal);
@@ -96,6 +127,7 @@ public static class GameDataLoader
 			Backgrounds = backgrounds,
 			Feats = feats,
 			Classes = classes,
+			Abilities = abilities,
 			Skills = skills,
 			Companions = companions,
 			Encounters = encounters,

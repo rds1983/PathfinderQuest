@@ -1,0 +1,14 @@
+{
+	"id": "power-strike",
+	"name": "Power Strike",
+	"description": "Put your whole weight behind a heavy melee blow.",
+	"kind": "ability",
+	"actionCost": 2,
+	"target": "enemy",
+	"resolution": "attack",
+	"attackKind": "melee",
+	"rangeTiles": 1,
+	"damageDice": "1d8",
+	"damageBonus": 4,
+	"damageType": "slashing"
+}

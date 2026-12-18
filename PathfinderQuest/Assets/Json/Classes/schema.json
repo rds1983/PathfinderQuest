@@ -60,6 +60,13 @@
 			"items": {
 				"enum": ["acrobatics", "arcana", "athletics", "crafting", "deception", "diplomacy", "intimidation", "lore", "medicine", "nature", "occultism", "performance", "religion", "society", "stealth", "survival", "thievery"]
 			}
+		},
+		"abilityIds": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			}
 		}
 	},
 	"required": ["id", "name", "description", "hitPointsPerLevel", "keyAbilities", "saves", "defenseRank", "perceptionRank", "trainedSkillCount", "classSkills"],

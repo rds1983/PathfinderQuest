@@ -128,15 +128,47 @@ public sealed class CombatEngine
 		return new CombatStrikeResult(attacker, target, chosenAttack, check, damage, !target.IsAlive);
 	}
 
+	public CombatAbilityResult TryUseAbility(Combatant target, CombatAbilityDefinition ability)
+	{
+		var caster = ActiveCombatant;
+		if (IsOver || caster is null || !caster.IsAlive || ability is null)
+			return null;
+		if (ability.Kind == CombatAbilityKind.Consumable || !caster.Abilities.Contains(ability))
+			return null;
+		if (ActionsRemaining < ability.ActionCost || !IsValidAbilityTarget(caster, ability, target))
+			return null;
+
+		ActionsRemaining -= ability.ActionCost;
+		return ResolveAbilityEffect(caster, ability, target);
+	}
+
+	public CombatAbilityResult TryUseConsumable(Combatant target, ItemDefinition item, Inventory inventory)
+	{
+		ArgumentNullException.ThrowIfNull(item);
+		ArgumentNullException.ThrowIfNull(inventory);
+		var caster = ActiveCombatant;
+		if (IsOver || caster is null || !caster.IsAlive)
+			return null;
+		if (item.Kind != ItemKind.Consumable || item.Ability is null)
+			return null;
+		if (ActionsRemaining < item.Ability.ActionCost || inventory.GetCount(item) <= 0)
+			return null;
+		if (!IsValidAbilityTarget(caster, item.Ability, target))
+			return null;
+		if (!inventory.RemoveItem(item))
+			return null;
+
+		ActionsRemaining -= item.Ability.ActionCost;
+		return ResolveAbilityEffect(caster, item.Ability, target);
+	}
+
 	public CombatCheckResult RollSave(Combatant combatant, CombatSave save, int difficultyClass)
 	{
 		ArgumentNullException.ThrowIfNull(combatant);
 		if (!combatant.IsAlive)
 			throw new InvalidOperationException("Defeated combatants cannot roll saves.");
 
-		var roll = _random.Next(1, 21);
-		var total = roll + GetSaveModifier(combatant, save);
-		return ResolveCheck(roll, total, difficultyClass);
+		return ResolveSaveCheck(combatant, save, difficultyClass);
 	}
 
 	public void ApplyDamage(Combatant target, int amount)
@@ -157,14 +189,7 @@ public sealed class CombatEngine
 		ArgumentNullException.ThrowIfNull(attacker);
 		ArgumentNullException.ThrowIfNull(attack);
 
-		var statusPenalty = Math.Max(
-			attacker.GetConditionValue(CombatCondition.Frightened),
-			Math.Max(
-				attacker.GetConditionValue(CombatCondition.Sickened),
-				attacker.GetConditionValue(CombatCondition.Enfeebled)));
-		var penalty = statusPenalty;
-		if (attacker.HasCondition(CombatCondition.Prone))
-			penalty += 2;
+		var penalty = GetAttackConditionPenalty(attacker);
 		if (ReferenceEquals(attacker, ActiveCombatant))
 			penalty += 5 * AttacksThisTurn;
 
@@ -284,22 +309,173 @@ public sealed class CombatEngine
 		return new CombatCheckResult(roll, total, dc, DetermineDegree(total, dc, roll));
 	}
 
+	private CombatCheckResult ResolveSaveCheck(Combatant combatant, CombatSave save, int dc)
+	{
+		var roll = _random.Next(1, 21);
+		var total = roll + GetSaveModifier(combatant, save);
+		return ResolveCheck(roll, total, dc);
+	}
+
 	private int RollDamage(CombatAttack attack)
 	{
-		var parts = attack.DamageDice.Split('d', StringSplitOptions.RemoveEmptyEntries);
+		return RollDice(attack.DamageDice, $"attack '{attack.Name}'") + attack.DamageBonus;
+	}
+
+	private int RollDice(string expression, string context)
+	{
+		var parts = expression.Split('d', StringSplitOptions.RemoveEmptyEntries);
 		if (parts.Length != 2
 			|| !int.TryParse(parts[0], out var diceCount)
 			|| !int.TryParse(parts[1], out var dieSides)
-			|| diceCount < 0
+			|| diceCount < 1
 			|| dieSides < 1)
 		{
-			throw new InvalidOperationException($"Invalid damage dice '{attack.DamageDice}' on attack '{attack.Name}'.");
+			throw new InvalidOperationException($"Invalid damage dice '{expression}' on {context}.");
 		}
 
-		var total = attack.DamageBonus;
+		var total = 0;
 		for (var i = 0; i < diceCount; i++)
 			total += _random.Next(1, dieSides + 1);
 		return total;
+	}
+
+	private CombatAbilityResult ResolveAbilityEffect(Combatant caster, CombatAbilityDefinition ability, Combatant target)
+	{
+		CombatCheckResult check = null;
+		var damage = 0;
+		var healing = 0;
+		var appliedConditions = new List<CombatCondition>();
+
+		switch (ability.Resolution)
+		{
+			case CombatAbilityResolution.Attack:
+			{
+				var roll = _random.Next(1, 21);
+				var total = roll + GetAbilityAttackBonus(caster, ability) - GetAttackConditionPenalty(caster) - 5 * AttacksThisTurn;
+				check = ResolveCheck(roll, total, GetEffectiveArmorClass(target));
+				AttacksThisTurn++;
+				if (check.Degree == CombatDegreeOfSuccess.Success || check.Degree == CombatDegreeOfSuccess.CriticalSuccess)
+				{
+					if (!string.IsNullOrWhiteSpace(ability.DamageDice))
+					{
+						damage = Math.Max(0, RollDice(ability.DamageDice, $"ability '{ability.Id}'") + ability.DamageBonus);
+						if (ability.AttackKind == CombatAttackKind.Melee)
+							damage = Math.Max(0, damage - caster.GetConditionValue(CombatCondition.Enfeebled));
+						if (check.Degree == CombatDegreeOfSuccess.CriticalSuccess)
+							damage *= 2;
+						target.TakeDamage(damage);
+					}
+
+					appliedConditions.AddRange(ApplyAbilityConditions(target, ability));
+					UpdateOutcome();
+				}
+				break;
+			}
+			case CombatAbilityResolution.Save:
+			{
+				check = ResolveSaveCheck(target, ability.Save!.Value, caster.SpellSaveDC);
+				if (!string.IsNullOrWhiteSpace(ability.DamageDice))
+				{
+					var fullDamage = Math.Max(0, RollDice(ability.DamageDice, $"ability '{ability.Id}'") + ability.DamageBonus);
+					damage = check.Degree switch
+					{
+						CombatDegreeOfSuccess.CriticalSuccess => 0,
+						CombatDegreeOfSuccess.Success => fullDamage / 2,
+						CombatDegreeOfSuccess.Failure => fullDamage,
+						_ => fullDamage * 2
+					};
+					target.TakeDamage(damage);
+				}
+				if (check.Degree == CombatDegreeOfSuccess.Failure || check.Degree == CombatDegreeOfSuccess.CriticalFailure)
+					appliedConditions.AddRange(ApplyAbilityConditions(target, ability));
+				UpdateOutcome();
+				break;
+			}
+			case CombatAbilityResolution.Automatic:
+			{
+				if (!string.IsNullOrWhiteSpace(ability.HealDice))
+				{
+					var amount = Math.Max(0, RollDice(ability.HealDice, $"ability '{ability.Id}'") + ability.HealBonus);
+					healing = target.Heal(amount);
+				}
+				if (!string.IsNullOrWhiteSpace(ability.DamageDice))
+				{
+					damage = Math.Max(0, RollDice(ability.DamageDice, $"ability '{ability.Id}'") + ability.DamageBonus);
+					target.TakeDamage(damage);
+				}
+				appliedConditions.AddRange(ApplyAbilityConditions(target, ability));
+				UpdateOutcome();
+				break;
+			}
+			default:
+				throw new InvalidOperationException($"Unsupported ability resolution '{ability.Resolution}'.");
+		}
+
+		return new CombatAbilityResult(caster, ability, target, check, damage, healing, appliedConditions.ToArray(), !target.IsAlive);
+	}
+
+	private bool IsValidAbilityTarget(Combatant caster, CombatAbilityDefinition ability, Combatant target)
+	{
+		if (target is null || !target.IsAlive)
+			return false;
+
+		switch (ability.Target)
+		{
+			case CombatAbilityTarget.Self:
+				return ReferenceEquals(target, caster);
+			case CombatAbilityTarget.Ally:
+				if (target.Team != caster.Team)
+					return false;
+				break;
+			case CombatAbilityTarget.Enemy:
+				if (target.Team == caster.Team)
+					return false;
+				break;
+			default:
+				throw new InvalidOperationException($"Unsupported ability target '{ability.Target}'.");
+		}
+
+		var distance = Math.Abs(caster.X - target.X) + Math.Abs(caster.Y - target.Y);
+		return distance <= ability.RangeTiles;
+	}
+
+	private int GetAbilityAttackBonus(Combatant caster, CombatAbilityDefinition ability)
+	{
+		return ability.AttackKind switch
+		{
+			CombatAttackKind.Melee => caster.MeleeAttackBonus,
+			CombatAttackKind.Ranged => caster.RangedAttackBonus,
+			CombatAttackKind.Spell => caster.SpellAttackBonus,
+			_ => throw new InvalidOperationException($"Unsupported attack kind '{ability.AttackKind}'.")
+		};
+	}
+
+	private static CombatCondition[] ApplyAbilityConditions(Combatant target, CombatAbilityDefinition ability)
+	{
+		if (ability.Conditions is null || ability.Conditions.Length == 0)
+			return Array.Empty<CombatCondition>();
+
+		var applied = new CombatCondition[ability.Conditions.Length];
+		for (var i = 0; i < ability.Conditions.Length; i++)
+		{
+			var effect = ability.Conditions[i];
+			target.SetCondition(effect.Condition, effect.Value);
+			applied[i] = effect.Condition;
+		}
+
+		return applied;
+	}
+
+	private static int GetAttackConditionPenalty(Combatant attacker)
+	{
+		var penalty = Math.Max(
+			attacker.GetConditionValue(CombatCondition.Frightened),
+			Math.Max(
+				attacker.GetConditionValue(CombatCondition.Sickened),
+				attacker.GetConditionValue(CombatCondition.Enfeebled)));
+		if (attacker.HasCondition(CombatCondition.Prone))
+			penalty += 2;
+		return penalty;
 	}
 
 	private bool IsOccupied(int x, int y, Combatant ignore)

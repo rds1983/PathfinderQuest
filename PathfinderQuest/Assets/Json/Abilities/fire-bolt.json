@@ -1,0 +1,14 @@
+{
+	"id": "fire-bolt",
+	"name": "Fire Bolt",
+	"description": "A dart of flame leaps from your hand toward a distant foe.",
+	"kind": "spell",
+	"actionCost": 1,
+	"target": "enemy",
+	"resolution": "attack",
+	"attackKind": "spell",
+	"rangeTiles": 6,
+	"damageDice": "1d6",
+	"damageBonus": 0,
+	"damageType": "fire"
+}

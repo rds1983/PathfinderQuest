@@ -12,6 +12,10 @@ public sealed class ItemDefinition
 	public int Price { get; init; }
 	public string Damage { get; init; } = string.Empty;
 	public int ArmorClassBonus { get; init; }
+	public string AbilityId { get; init; } = string.Empty;
+
+	[JsonIgnore]
+	public CombatAbilityDefinition Ability { get; internal set; }
 
 	[JsonIgnore]
 	public int SellPrice => Price / 2;
@@ -44,6 +48,10 @@ public sealed class ItemDefinition
 			errors.Add("weapons require a non-empty damage value.");
 		if ((Kind == ItemKind.Armor || Kind == ItemKind.Shield) && ArmorClassBonus <= 0)
 			errors.Add("armor and shields require a positive armorClassBonus.");
+		if (Kind == ItemKind.Consumable && string.IsNullOrWhiteSpace(AbilityId))
+			errors.Add("consumables require a non-empty abilityId.");
+		if (Kind != ItemKind.Consumable && !string.IsNullOrWhiteSpace(AbilityId))
+			errors.Add("only consumables may define abilityId.");
 
 		if (errors.Count > 0)
 			throw new InvalidDataException($"Item '{Id}' is invalid: {string.Join(" ", errors)}");

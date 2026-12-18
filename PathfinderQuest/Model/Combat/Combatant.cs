@@ -25,7 +25,12 @@ public sealed class Combatant
 	public required int Will { get; init; }
 	public required int InitiativeModifier { get; init; }
 	public int SpeedFeet { get; init; } = 25;
+	public int MeleeAttackBonus { get; init; }
+	public int RangedAttackBonus { get; init; }
+	public int SpellAttackBonus { get; init; }
+	public int SpellSaveDC { get; init; } = 10;
 	public IReadOnlyList<CombatAttack> Attacks { get; init; } = Array.Empty<CombatAttack>();
+	public IReadOnlyList<CombatAbilityDefinition> Abilities { get; init; } = Array.Empty<CombatAbilityDefinition>();
 	public int X { get; set; }
 	public int Y { get; set; }
 	public int Initiative { get; internal set; }
@@ -33,7 +38,7 @@ public sealed class Combatant
 	public int CurrentHitPoints
 	{
 		get => _currentHitPoints ?? MaxHitPoints;
-		set => _currentHitPoints = Math.Max(0, value);
+		set => _currentHitPoints = Math.Clamp(value, 0, MaxHitPoints);
 	}
 
 	public bool IsAlive => CurrentHitPoints > 0;
@@ -48,6 +53,16 @@ public sealed class Combatant
 		var before = CurrentHitPoints;
 		CurrentHitPoints = Math.Max(0, before - amount);
 		return before - CurrentHitPoints;
+	}
+
+	public int Heal(int amount)
+	{
+		if (amount < 0)
+			throw new ArgumentOutOfRangeException(nameof(amount));
+
+		var before = CurrentHitPoints;
+		CurrentHitPoints = Math.Min(MaxHitPoints, before + amount);
+		return CurrentHitPoints - before;
 	}
 
 	public void SetCondition(CombatCondition condition, int value)
@@ -88,6 +103,12 @@ public sealed class Combatant
 	{
 		ArgumentNullException.ThrowIfNull(character);
 
+		var strengthModifier = character.AbilityScores.GetModifier(Ability.Strength);
+		var dexterityModifier = character.AbilityScores.GetModifier(Ability.Dexterity);
+		var keyAbilityModifier = character.AbilityScores.GetModifier(character.KeyAbility);
+		var trainedBonus = Proficiency.GetBonus(ProficiencyRank.Trained, character.Level);
+		var spellAttackBonus = keyAbilityModifier + trainedBonus;
+
 		return new Combatant
 		{
 			Id = $"character:{character.Name}",
@@ -100,7 +121,12 @@ public sealed class Combatant
 			Will = character.Will,
 			InitiativeModifier = character.Perception,
 			SpeedFeet = character.Ancestry.Speed,
+			MeleeAttackBonus = strengthModifier + trainedBonus,
+			RangedAttackBonus = dexterityModifier + trainedBonus,
+			SpellAttackBonus = spellAttackBonus,
+			SpellSaveDC = 10 + spellAttackBonus,
 			Attacks = new[] { BuildCharacterAttack(character) },
+			Abilities = character.Class.Abilities,
 			X = x,
 			Y = y
 		};

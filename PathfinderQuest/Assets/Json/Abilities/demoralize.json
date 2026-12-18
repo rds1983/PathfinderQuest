@@ -1,0 +1,14 @@
+{
+	"id": "demoralize",
+	"name": "Demoralize",
+	"description": "A sharp threat or battle cry shakes an enemy's resolve.",
+	"kind": "ability",
+	"actionCost": 1,
+	"target": "enemy",
+	"resolution": "save",
+	"save": "will",
+	"rangeTiles": 3,
+	"conditions": [
+		{ "condition": "frightened", "value": 1 }
+	]
+}

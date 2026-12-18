@@ -49,3 +49,13 @@ public sealed record CombatStrikeResult(
 	CombatCheckResult Check,
 	int Damage,
 	bool TargetDefeated);
+
+public sealed record CombatAbilityResult(
+	Combatant Caster,
+	CombatAbilityDefinition Ability,
+	Combatant Target,
+	CombatCheckResult Check,
+	int Damage,
+	int Healing,
+	CombatCondition[] AppliedConditions,
+	bool TargetDefeated);

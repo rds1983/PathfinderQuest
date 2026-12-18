@@ -1,0 +1,14 @@
+{
+	"id": "burning-hands",
+	"name": "Burning Hands",
+	"description": "A fan of roaring flame sears everything caught in its path.",
+	"kind": "spell",
+	"actionCost": 2,
+	"target": "enemy",
+	"resolution": "save",
+	"save": "reflex",
+	"rangeTiles": 2,
+	"damageDice": "1d6",
+	"damageBonus": 1,
+	"damageType": "fire"
+}

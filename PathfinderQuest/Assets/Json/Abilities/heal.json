@@ -1,0 +1,12 @@
+{
+	"id": "heal",
+	"name": "Heal",
+	"description": "Lay a hand on an ally and mend their wounds with gentle light.",
+	"kind": "spell",
+	"actionCost": 2,
+	"target": "ally",
+	"resolution": "automatic",
+	"rangeTiles": 1,
+	"healDice": "1d8",
+	"healBonus": 4
+}

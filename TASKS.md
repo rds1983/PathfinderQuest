@@ -64,12 +64,22 @@ Goal: launch the game and walk the hero around the first town.
 ## Milestone 4 — Turn-Based Pathfinder Combat
 
 - [x] Combat engine core: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
-- [ ] Combat abilities, spells, and consumables loaded from JSON data
+- [x] Combat abilities, spells, and consumables loaded from JSON data
 - [ ] Enemy AI profiles and action selection
 - [ ] Combat UI (Myra): turn order, action bar, target selection, combat log
 - [ ] XP, leveling, and feat/spell selection
 - [ ] Victory/defeat, rewards, retreat, and party defeat handling
-- [ ] Unit tests for combat rules
+- [x] Unit tests for combat rules
+
+## Lore & Story (After Milestone 4, Before Bestiary)
+
+All lore and story documents live in `Documentation/Lore/`. The world uses a standard high-fantasy setting and is **strictly monotheistic** (one Creator/God, in the spirit of LOTR; divine servants are not gods and there is no pantheon). Story tone: simple and classic in the spirit of Final Fantasy IV, with clear stakes, personal drama, and moral ambiguity (duty vs. conscience, redemption, costly loyalty) rather than a convoluted plot.
+
+- [ ] World lore bible: creation/cosmology, the one God and faith, magic, history, calendar, and cosmology
+- [ ] Regions, settlements, factions, and cultures (elves, dwarves, halflings, humans, and other peoples)
+- [ ] Main story arcs, chapters, and key characters
+- [ ] Side quest hooks and regional conflicts
+- [ ] Story-driven bestiary priorities: which monsters and creature types belong in each region/story arc (informs Milestone 5)
 
 ## Milestone 5 — Monster Diversity (Major Pillar: Huge Bestiary)
 

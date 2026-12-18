@@ -15,6 +15,9 @@
 	"defenseRank": "trained",
 	"perceptionRank": "trained",
 	"trainedSkillCount": 3,
+	"abilityIds": [
+		"demoralize"
+	],
 	"classSkills": [
 		"acrobatics",
 		"athletics",

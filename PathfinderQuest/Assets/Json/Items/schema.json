@@ -22,7 +22,8 @@
 				"armor",
 				"shield",
 				"gear",
-				"treasure"
+				"treasure",
+				"consumable"
 			]
 		},
 		"price": {
@@ -36,6 +37,10 @@
 		"armorClassBonus": {
 			"type": "integer",
 			"minimum": 0
+		},
+		"abilityId": {
+			"type": "string",
+			"minLength": 1
 		}
 	},
 	"required": [

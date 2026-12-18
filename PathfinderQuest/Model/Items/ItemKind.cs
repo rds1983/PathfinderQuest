@@ -6,5 +6,6 @@ public enum ItemKind
 	Armor,
 	Shield,
 	Gear,
-	Treasure
+	Treasure,
+	Consumable
 }

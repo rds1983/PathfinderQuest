@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace PathfinderQuest.Model;
 
 public sealed class SavesDefinition
@@ -19,4 +21,8 @@ public sealed class ClassDefinition
 	public required ProficiencyRank PerceptionRank { get; init; }
 	public required int TrainedSkillCount { get; init; }
 	public required Skill[] ClassSkills { get; init; }
+	public string[] AbilityIds { get; init; } = Array.Empty<string>();
+
+	[JsonIgnore]
+	public CombatAbilityDefinition[] Abilities { get; internal set; } = Array.Empty<CombatAbilityDefinition>();
 }
