@@ -42,8 +42,7 @@ public static class CharacterBuilder
 		else if (characterClass is not null && !characterClass.KeyAbilities.Contains(request.KeyAbility))
 			errors.Add($"Key ability '{request.KeyAbility}' is not valid for class '{characterClass.Id}'.");
 
-		ValidateFreeAncestryBoosts(request.FreeAncestryBoosts, ancestry, errors);
-		ValidateFreeAbilityBoosts(request.FreeAbilityBoosts, errors);
+		ValidateAbilityBoosts(request.AbilityBoosts, ancestry, errors);
 		ValidateTrainedSkills(request.TrainedSkills, characterClass, background, errors);
 		ValidateAbilityScoreLimit(ancestry, background, characterClass, request, errors);
 
@@ -87,53 +86,30 @@ public static class CharacterBuilder
 		};
 	}
 
-	private static void ValidateFreeAncestryBoosts(Ability[] boosts, AncestryDefinition ancestry, List<string> errors)
+	private static void ValidateAbilityBoosts(Dictionary<Ability, int> boosts, AncestryDefinition ancestry, List<string> errors)
 	{
 		if (boosts is null)
 		{
-			errors.Add("Free ancestry boosts are missing.");
+			errors.Add("Ability boosts are missing.");
 			return;
 		}
 
-		if (ancestry is not null && boosts.Length != ancestry.FreeAbilityBoosts)
-			errors.Add($"Expected {ancestry.FreeAbilityBoosts} free ancestry boost(s), got {boosts.Length}.");
-
-		var seen = new HashSet<Ability>();
-		foreach (var ability in boosts)
+		var total = 0;
+		foreach (var pair in boosts)
 		{
-			if (!Enum.IsDefined(typeof(Ability), ability))
-			{
-				errors.Add($"Free ancestry boost '{ability}' is invalid.");
-				continue;
-			}
-
-			if (!seen.Add(ability))
-				errors.Add("Free ancestry boosts must target different abilities.");
-		}
-	}
-
-	private static void ValidateFreeAbilityBoosts(Ability[] boosts, List<string> errors)
-	{
-		if (boosts is null)
-		{
-			errors.Add("Free ability boosts are missing.");
-			return;
+			if (!Enum.IsDefined(typeof(Ability), pair.Key))
+				errors.Add($"Ability boost '{pair.Key}' is invalid.");
+			if (pair.Value < 0)
+				errors.Add($"Ability boost count for '{pair.Key}' cannot be negative.");
+			else
+				total += pair.Value;
 		}
 
-		if (boosts.Length != FreeAbilityBoostCount)
-			errors.Add($"Expected {FreeAbilityBoostCount} free ability boost(s), got {boosts.Length}.");
-
-		var seen = new HashSet<Ability>();
-		foreach (var ability in boosts)
+		if (ancestry is not null)
 		{
-			if (!Enum.IsDefined(typeof(Ability), ability))
-			{
-				errors.Add($"Free ability boost '{ability}' is invalid.");
-				continue;
-			}
-
-			if (!seen.Add(ability))
-				errors.Add("Free ability boosts must target different abilities.");
+			var expected = ancestry.FreeAbilityBoosts + FreeAbilityBoostCount;
+			if (total != expected)
+				errors.Add($"Expected {expected} ability point(s), got {total}.");
 		}
 	}
 
@@ -177,21 +153,19 @@ public static class CharacterBuilder
 	{
 		if (ancestry is null || background is null || characterClass is null)
 			return;
-		if (request.FreeAncestryBoosts is null || request.FreeAbilityBoosts is null)
+		if (request.AbilityBoosts is null)
 			return;
 		if (!Enum.IsDefined(typeof(Ability), request.KeyAbility) || !characterClass.KeyAbilities.Contains(request.KeyAbility))
 			return;
-		if (request.FreeAncestryBoosts.Length != ancestry.FreeAbilityBoosts)
-			return;
-		if (request.FreeAbilityBoosts.Length != FreeAbilityBoostCount)
-			return;
-		if (request.FreeAncestryBoosts.Any(a => !Enum.IsDefined(typeof(Ability), a)))
-			return;
-		if (request.FreeAbilityBoosts.Any(a => !Enum.IsDefined(typeof(Ability), a)))
-			return;
-		if (request.FreeAncestryBoosts.Distinct().Count() != request.FreeAncestryBoosts.Length)
-			return;
-		if (request.FreeAbilityBoosts.Distinct().Count() != request.FreeAbilityBoosts.Length)
+
+		var total = 0;
+		foreach (var pair in request.AbilityBoosts)
+		{
+			if (!Enum.IsDefined(typeof(Ability), pair.Key) || pair.Value < 0)
+				return;
+			total += pair.Value;
+		}
+		if (total != ancestry.FreeAbilityBoosts + FreeAbilityBoostCount)
 			return;
 
 		var scores = BuildAbilityScores(ancestry, background, request);
@@ -202,7 +176,7 @@ public static class CharacterBuilder
 		}
 	}
 
-	private static AbilityScores BuildAbilityScores(AncestryDefinition ancestry, BackgroundDefinition background, CharacterBuildRequest request)
+	public static AbilityScores BuildAbilityScores(AncestryDefinition ancestry, BackgroundDefinition background, CharacterBuildRequest request)
 	{
 		var scores = new AbilityScores();
 
@@ -210,13 +184,14 @@ public static class CharacterBuilder
 			scores.Boost(ability);
 		foreach (var ability in ancestry.AbilityFlaws)
 			scores.Flaw(ability);
-		foreach (var ability in request.FreeAncestryBoosts)
-			scores.Boost(ability);
 		foreach (var ability in background.AbilityBoosts)
 			scores.Boost(ability);
 		scores.Boost(request.KeyAbility);
-		foreach (var ability in request.FreeAbilityBoosts)
-			scores.Boost(ability);
+		foreach (var pair in request.AbilityBoosts)
+		{
+			for (var i = 0; i < pair.Value; i++)
+				scores.Boost(pair.Key);
+		}
 
 		return scores;
 	}

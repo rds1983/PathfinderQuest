@@ -25,6 +25,16 @@ Dragon Quest–style turn-based 2D RPG with an overworld, cities, and dungeons, 
 
 Full docs live in [Documentation/](Documentation/). Start with [TASKS.md](TASKS.md) for the roadmap and [AGENTS.md](AGENTS.md) for the workflow.
 
+## Code Metrics
+
+<!-- CODE_METRICS_START -->
+| Project | .cs files | Lines | Non-blank lines | Size (KB) |
+| --- | ---: | ---: | ---: | ---: |
+| `PathfinderQuest` | 59 | 3696 | 3140 | 104.1 |
+| `PathfinderQuest.Tests` | 14 | 2218 | 1873 | 65.0 |
+| **Total** | **73** | **5914** | **5013** | **169.0** |
+<!-- CODE_METRICS_END -->
+
 ## License
 
 Code is licensed under the [MIT License](LICENSE). Third-party assets and their attributions are listed in [Licenses/](Licenses/).

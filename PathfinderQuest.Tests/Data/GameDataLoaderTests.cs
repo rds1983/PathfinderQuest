@@ -22,6 +22,9 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(4, data.Backgrounds.Count);
 		Assert.Equal(4, data.Feats.Count);
 		Assert.Equal(4, data.Classes.Count);
+		Assert.Equal(17, data.Skills.Count);
+		var acrobatics = data.Skills.Single(s => s.Skill == Skill.Acrobatics);
+		Assert.False(string.IsNullOrWhiteSpace(acrobatics.Description));
 
 		var dwarf = data.Ancestries.Single(a => a.Id == "dwarf");
 		Assert.Equal(10, dwarf.HitPoints);

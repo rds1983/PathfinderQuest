@@ -1,0 +1,16 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Skill",
+	"type": "object",
+	"properties": {
+		"skill": {
+			"enum": ["acrobatics", "arcana", "athletics", "crafting", "deception", "diplomacy", "intimidation", "lore", "medicine", "nature", "occultism", "performance", "religion", "society", "stealth", "survival", "thievery"]
+		},
+		"description": {
+			"type": "string",
+			"minLength": 1
+		}
+	},
+	"required": ["skill", "description"],
+	"additionalProperties": false
+}

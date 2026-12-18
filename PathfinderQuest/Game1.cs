@@ -4,9 +4,12 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Myra;
 using Myra.Graphics2D.UI;
+using Myra.Graphics2D.UI.Styles;
 using NLog;
 using PathfinderQuest.Data;
+using PathfinderQuest.Model;
 using PathfinderQuest.Rendering;
+using PathfinderQuest.UI;
 using PathfinderQuest.World;
 
 namespace PathfinderQuest;
@@ -24,6 +27,7 @@ public class Game1 : Game
 	private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
 
 	private readonly GraphicsDeviceManager _graphics;
+	private readonly GameLaunchOptions _launchOptions;
 	private SpriteBatch _spriteBatch;
 	private AssetManager _assetManager;
 	private Desktop _desktop;
@@ -34,9 +38,17 @@ public class Game1 : Game
 	private GameMap _map;
 	private Label _statusLabel;
 	private string _title;
+	private GameData _gameData;
+	private SaveSlotStore _slotStore;
+	private CharacterCreationState _creationState;
+	private int _selectedSlot;
+	private bool _inGame;
+	private PathfinderCharacter _playerCharacter;
 
-	public Game1()
+	public Game1(GameLaunchOptions launchOptions)
 	{
+		_launchOptions = launchOptions ?? GameLaunchOptions.Parse(Array.Empty<string>());
+
 		_graphics = new GraphicsDeviceManager(this);
 		_graphics.PreferredBackBufferWidth = WindowWidth;
 		_graphics.PreferredBackBufferHeight = WindowHeight;
@@ -60,6 +72,7 @@ public class Game1 : Game
 		// Phase 1: load all JSON game data.
 		var jsonLoader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		var gameData = GameDataLoader.Load(jsonLoader);
+		_gameData = gameData;
 		var settings = gameData.Settings;
 		Window.Title = settings.Title;
 		Logger.Info("Loaded game settings: title='{0}', maxPartySize={1}", settings.Title, settings.MaxPartySize);
@@ -71,6 +84,7 @@ public class Game1 : Game
 
 		MyraEnvironment.Game = this;
 		MyraAssets.DefaultAssetManager = _assetManager;
+		Stylesheet.Current = DefaultAssets.DefaultStylesheet2X;
 
 		// Phase 2: resolve references to runtime assets.
 		var townMap = gameData.Maps.Single(map => map.Id == FirstTownMapId);
@@ -97,17 +111,121 @@ public class Game1 : Game
 			HorizontalAlignment = HorizontalAlignment.Left,
 			VerticalAlignment = VerticalAlignment.Top
 		};
-		_desktop = new Desktop
-		{
-			Root = _statusLabel
-		};
+
+		_slotStore = new SaveSlotStore(Path.Combine(AppContext.BaseDirectory, "Saves"));
+		_desktop = new Desktop();
 		Logger.Info("Myra UI initialized");
+
+		if (_launchOptions.SlotIndex > 0)
+		{
+			Logger.Info("Launching directly into game slot {0}", _launchOptions.SlotIndex);
+			OnSlotSelected(_launchOptions.SlotIndex);
+		}
+		else
+		{
+			ShowMainMenu();
+		}
+	}
+
+	private void ShowScreen(Widget root)
+	{
+		_desktop.Root = root;
+	}
+
+	private void ShowMainMenu()
+	{
+		var screen = new MainMenu();
+		screen.StartNewGameSelected += ShowSlotSelect;
+		screen.OptionsSelected += ShowOptions;
+		screen.QuitSelected += Exit;
+		ShowScreen(screen);
+	}
+
+	private void ShowOptions()
+	{
+		var screen = new OptionsScreen();
+		screen.BackSelected += ShowMainMenu;
+		ShowScreen(screen);
+	}
+
+	private void ShowSlotSelect()
+	{
+		var screen = new SlotSelectScreen(_slotStore, _gameData);
+		screen.SlotSelected += OnSlotSelected;
+		screen.BackSelected += ShowMainMenu;
+		ShowScreen(screen);
+	}
+
+	private void OnSlotSelected(int slot)
+	{
+		_selectedSlot = slot;
+
+		if (_slotStore.IsUsed(slot))
+		{
+			try
+			{
+				var request = _slotStore.Load(slot);
+				var character = CharacterBuilder.Create(_gameData, request);
+				StartGame(character);
+			}
+			catch (Exception ex)
+			{
+				Logger.Error(ex, "Failed to load save slot {0}", slot);
+				ShowSlotSelect();
+			}
+			return;
+		}
+
+		_creationState = new CharacterCreationState(_gameData);
+		ShowCharacterCreation();
+	}
+
+	private void ShowCharacterCreation()
+	{
+		var screen = new CharacterCreationScreen(_creationState, ShowSlotSelect, OnCharacterCreated);
+		ShowScreen(screen);
+	}
+
+	private void OnCharacterCreated(PathfinderCharacter character)
+	{
+		_slotStore.Save(_selectedSlot, _creationState.BuildRequest());
+		Logger.Info(
+			"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
+			character.Name,
+			character.Ancestry.Name,
+			character.Heritage.Name,
+			character.Class.Name,
+			character.Level,
+			character.MaxHitPoints,
+			character.ArmorClass);
+		StartGame(character);
+	}
+
+	private void StartGame(PathfinderCharacter character)
+	{
+		_playerCharacter = character;
+		_inGame = true;
+		_statusLabel.Text = $"{_title} — {character.Name}";
+		_desktop.Root = _statusLabel;
+		Logger.Info(
+			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4})",
+			_selectedSlot,
+			character.Name,
+			character.Ancestry.Name,
+			character.Class.Name,
+			character.Level);
 	}
 
 	protected override void Update(GameTime gameTime)
 	{
 		var keyboard = Keyboard.GetState();
 		var gamePad = GamePad.GetState(PlayerIndex.One);
+
+		if (!_inGame)
+		{
+			base.Update(gameTime);
+			return;
+		}
 
 		if (gamePad.Buttons.Back == ButtonState.Pressed || keyboard.IsKeyDown(Keys.Escape))
 			Exit();
@@ -116,9 +234,10 @@ public class Game1 : Game
 		_heroMovement.Update(hasInput, facing, (float)gameTime.ElapsedGameTime.TotalSeconds);
 
 		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
+		var locationTitle = _playerCharacter is null ? _title : $"{_title} — {_playerCharacter.Name}";
 		_statusLabel.Text = exit is null
-			? _title
-			: $"{_title} — {exit.Label} ({exit.TargetMapId})";
+			? locationTitle
+			: $"{locationTitle} | {exit.Label} → {exit.TargetMapId}";
 
 		base.Update(gameTime);
 	}
@@ -155,6 +274,14 @@ public class Game1 : Game
 
 	protected override void Draw(GameTime gameTime)
 	{
+		if (!_inGame)
+		{
+			GraphicsDevice.Clear(new Color(18, 22, 38));
+			_desktop.Render();
+			base.Draw(gameTime);
+			return;
+		}
+
 		GraphicsDevice.Clear(Color.Black);
 
 		_spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);

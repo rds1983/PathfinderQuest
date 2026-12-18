@@ -28,7 +28,7 @@ Goal: launch the game and walk the hero around the first town.
 
 - [x] Pathfinder character model: ability scores, ancestry, heritage, background, class, skills, feats, proficiency, HP, AC, saves
 - [x] Character creation rules and validation with unit tests
-- [ ] Myra UI for creating the player's main hero
+- [x] Myra UI for creating the player's main hero
 - [ ] Companion authoring (designed by us) and recruitment events
 - [ ] Party management UI, maximum party size 4
 

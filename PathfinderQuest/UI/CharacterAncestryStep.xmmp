@@ -1,0 +1,11 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CharacterAncestryStep" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
+  <VerticalStackPanel Width="1440" HorizontalAlignment="Center" Spacing="10">
+    <TextBox Id="_textName" HintText="Hero name" />
+    <ComboView Id="_comboAncestry" />
+    <ComboView Id="_comboHeritage" />
+    <Label Id="_labelStats" Wrap="True" />
+    <Label Id="_labelAncestryAbilities" Wrap="True" />
+    <Label Id="_labelDetails" Wrap="True" />
+  </VerticalStackPanel>
+</Project>

@@ -1,0 +1,11 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="CharacterSkillsStep" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
+  <VerticalStackPanel Width="1440" HorizontalAlignment="Center" Spacing="10">
+    <Label Text="Background skill (automatically trained):" />
+    <Label Id="_labelBackgroundSkill" />
+    <Label Text="Choose class skills:" />
+    <VerticalStackPanel Id="_panelSkills" Spacing="4" />
+    <Label Id="_labelSkillDescription" Wrap="True" />
+    <Label Id="_labelPreview" Wrap="True" />
+  </VerticalStackPanel>
+</Project>

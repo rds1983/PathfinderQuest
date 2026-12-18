@@ -12,6 +12,7 @@ public sealed record GameData
 	public required IReadOnlyList<BackgroundDefinition> Backgrounds { get; init; }
 	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
 	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
+	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 }
 
 public static class GameDataLoader
@@ -33,6 +34,7 @@ public static class GameDataLoader
 		var backgrounds = loader.LoadCategory<BackgroundDefinition>("Backgrounds");
 		var feats = loader.LoadCategory<FeatDefinition>("Feats");
 		var classes = loader.LoadCategory<ClassDefinition>("Classes");
+		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 
 		return new GameData
 		{
@@ -42,7 +44,8 @@ public static class GameDataLoader
 			Heritages = heritages,
 			Backgrounds = backgrounds,
 			Feats = feats,
-			Classes = classes
+			Classes = classes,
+			Skills = skills
 		};
 	}
 }

@@ -106,7 +106,13 @@ public sealed class CharacterBuilderTests
 		{
 			AncestryId = "dwarf",
 			HeritageId = "elf-ancient",
-			FreeAncestryBoosts = Array.Empty<Ability>(),
+			AbilityBoosts = new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 1,
+				[Ability.Dexterity] = 1,
+				[Ability.Constitution] = 1,
+				[Ability.Charisma] = 1
+			},
 			KeyAbility = Ability.Intelligence
 		};
 
@@ -127,59 +133,43 @@ public sealed class CharacterBuilderTests
 	}
 
 	[Fact]
-	public void Validate_WrongFreeAncestryBoostCount_ReportsError()
+	public void Validate_WrongAbilityPointCount_ReportsError()
 	{
 		var data = LoadData();
 		var request = CreateValidRequest() with
 		{
-			FreeAncestryBoosts = new[] { Ability.Strength }
+			AbilityBoosts = new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 2,
+				[Ability.Dexterity] = 1,
+				[Ability.Constitution] = 1,
+				[Ability.Intelligence] = 1
+			}
 		};
 
 		var errors = CharacterBuilder.Validate(data, request);
 
-		Assert.Contains(errors, error => error.Contains("Expected 2 free ancestry boost(s), got 1", StringComparison.Ordinal));
+		Assert.Contains(errors, error => error.Contains("Expected 6 ability point(s), got 5", StringComparison.Ordinal));
 	}
 
 	[Fact]
-	public void Validate_DuplicateFreeAncestryBoosts_ReportError()
+	public void Validate_AllowsStackedAbilityPoints_UpToCreationCap()
 	{
 		var data = LoadData();
 		var request = CreateValidRequest() with
 		{
-			FreeAncestryBoosts = new[] { Ability.Strength, Ability.Strength }
+			AbilityBoosts = new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 3,
+				[Ability.Dexterity] = 1,
+				[Ability.Constitution] = 1,
+				[Ability.Charisma] = 1
+			}
 		};
 
-		var errors = CharacterBuilder.Validate(data, request);
-
-		Assert.Contains(errors, error => error.Contains("Free ancestry boosts must target different abilities", StringComparison.Ordinal));
-	}
-
-	[Fact]
-	public void Validate_WrongFreeAbilityBoostCount_ReportsError()
-	{
-		var data = LoadData();
-		var request = CreateValidRequest() with
-		{
-			FreeAbilityBoosts = new[] { Ability.Strength, Ability.Dexterity, Ability.Constitution }
-		};
-
-		var errors = CharacterBuilder.Validate(data, request);
-
-		Assert.Contains(errors, error => error.Contains("Expected 4 free ability boost(s), got 3", StringComparison.Ordinal));
-	}
-
-	[Fact]
-	public void Validate_DuplicateFreeAbilityBoosts_ReportError()
-	{
-		var data = LoadData();
-		var request = CreateValidRequest() with
-		{
-			FreeAbilityBoosts = new[] { Ability.Strength, Ability.Strength, Ability.Strength, Ability.Strength }
-		};
-
-		var errors = CharacterBuilder.Validate(data, request);
-
-		Assert.Contains(errors, error => error.Contains("Free ability boosts must target different abilities", StringComparison.Ordinal));
+		Assert.Empty(CharacterBuilder.Validate(data, request));
+		var character = CharacterBuilder.Create(data, request);
+		Assert.Equal(16, character.AbilityScores[Ability.Strength]);
 	}
 
 	[Fact]
@@ -249,8 +239,11 @@ public sealed class CharacterBuilderTests
 			BackgroundId = "warrior",
 			ClassId = "fighter",
 			KeyAbility = Ability.Strength,
-			FreeAncestryBoosts = new[] { Ability.Strength },
-			FreeAbilityBoosts = new[] { Ability.Strength, Ability.Dexterity, Ability.Constitution, Ability.Intelligence },
+			AbilityBoosts = new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 4,
+				[Ability.Dexterity] = 1
+			},
 			TrainedSkills = new[] { Skill.Acrobatics, Skill.Stealth, Skill.Survival }
 		};
 
@@ -287,8 +280,13 @@ public sealed class CharacterBuilderTests
 			BackgroundId = "acolyte",
 			ClassId = "wizard",
 			KeyAbility = keyAbility,
-			FreeAncestryBoosts = new[] { Ability.Strength, Ability.Dexterity },
-			FreeAbilityBoosts = new[] { Ability.Strength, Ability.Dexterity, Ability.Constitution, Ability.Charisma },
+			AbilityBoosts = new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 2,
+				[Ability.Dexterity] = 2,
+				[Ability.Constitution] = 1,
+				[Ability.Charisma] = 1
+			},
 			TrainedSkills = new[] { Skill.Arcana, Skill.Crafting }
 		};
 	}

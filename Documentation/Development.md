@@ -18,6 +18,14 @@
 
   The script writes generated atlases into `PathfinderQuest/Assets/Binary/Atlases/`, which is gitignored. Re-run it after clone and whenever source images under `PathfinderQuest/Assets/Source/` change.
 
+- **myra-export** (only needed when editing UI `.xmmp` forms; generated `.cs` files are committed):
+
+  ```
+  dotnet tool install --global myra-export
+  ```
+
+  Regenerate UI forms from their `.xmmp` sources with `Tools\export-ui.bat` (see UI Forms below).
+
 ## Build
 
 ```
@@ -32,10 +40,19 @@ If the build reports generated texture atlases missing, install `myratexpack` an
 dotnet run --project PathfinderQuest
 ```
 
+## Command-line Arguments
+
+- `--slot N` / `--slot=N` — start directly in game slot `N` (1–10), skipping the main menu. If the slot has a saved hero, it is loaded and the game enters town; if the slot is empty, character creation opens for that slot. Invalid or out-of-range values are ignored (main menu is shown).
+
+```
+dotnet run --project PathfinderQuest -- --slot 3
+```
+
 ## Controls
 
-- **Move / face direction:** Arrow keys or WASD, or gamepad D-pad / left stick
-- **Exit game:** Esc or gamepad Back
+- **Menus / character creation:** mouse selects options. Main Menu → Start New Game → game slot (1–10) → 5-step creation wizard (Ancestry & Heritage, Background & Class, Ability Boosts, Skills, Review) using Back / Next / Create Hero. Ability boosts are allocated with +/- buttons per attribute (showing point sources); skill checkboxes disable once the class skill count is reached.
+- **Move / face direction (in town):** Arrow keys or WASD, or gamepad D-pad / left stick
+- **Exit game:** Esc or gamepad Back while in town; Quit on the main menu
 
 ## Test
 
@@ -57,12 +74,21 @@ dotnet test PathfinderQuest.slnx --filter "FullyQualifiedName~MyTestClass"
 - Fixed timestep: `Update` runs at 60 Hz (`IsFixedTimeStep = true`, `TargetElapsedTime = 1/60 s`), with `MaxElapsedTime` capped at 250 ms to avoid spiraling after stalls.
 - `Camera2D` (`PathfinderQuest/Rendering/`) provides world-space camera position, zoom, rotation, view matrix, and `WorldToScreen`/`ScreenToWorld` conversions.
 - `Game1.LoadContent` runs two phases: (1) `GameDataLoader` loads all JSON data (`GameSettings`, `GameMap` data with rectangular `MapTile[,]` tiles), then (2) `MapResolver` resolves each tile's `RegionId` to a `TextureRegion` in `MapTile.Region` via `assetManager.LoadTextureRegion("<atlas>:<regionId>")`. `Game1` also loads the hero atlas (`Atlases/Characters/hero.xmat`) into a `HeroSprite` placed at tile (9,5). `HeroMovement` handles grid-step movement (0.2 s per tile) with smooth interpolation and collision against solid map tiles (`GameMap.IsSolid`; out-of-bounds counts as solid), chaining steps while input is held. Arrow/WASD keys and gamepad drive it in `Game1.Update`. The first-town map includes buildings, solid props (`well`, `sign`, `barrel`, `crate`, `lamp`), four NPCs (`villager`, `guard`, `merchant`, `elder`), boundary trees/water/buildings, and a south-road exit at (9,11); standing on the exit updates the Myra status label. `Game1.Draw` renders map tiles, props, NPCs, and hero with `SpriteBatch` through the camera's view matrix (nearest-neighbor sampling) behind the Myra UI.
+- **Startup flow:** `MainMenu` (Start New Game, Options, Quit) → `SlotSelectScreen` lists 10 slots stored as `Saves/slot-N.json` next to the executable (`SaveSlotStore`). A used slot loads its saved `CharacterBuildRequest`, rebuilds the hero via `CharacterBuilder.Create`, and enters the town. An empty slot opens `CharacterCreationScreen`, which hosts a single Back/Next frame and swaps `.xmmp`-defined step controls (`CharacterAncestryStep`, `CharacterClassStep`, `CharacterBoostsStep`, `CharacterSkillsStep`, `CharacterReviewStep`) backed by the testable `CharacterCreationState`. `CharacterBoostsStep` shows the point sources from ancestry/background/class and allocates the pooled ability points with +/− buttons; `CharacterSkillsStep` disables unused checkboxes when the class skill count is reached and shows the hovered skill's description; `CharacterReviewStep` summarizes the build. UI forms use Myra's 2x stylesheet (`DefaultAssets.DefaultStylesheet2X`). **Create Hero** validates, writes the build request to the chosen slot, and enters town gameplay.
 
 ## Assets & UI
 
 - Binary assets live under `PathfinderQuest/Assets/Binary/` and are copied to `Assets/Binary/` next to the executable at build time.
 - At startup `Game1` creates an XNAssets `AssetManager` rooted at `<app>/Assets/Binary`, wires its logger to NLog, and assigns it as Myra's default asset manager (`MyraEnvironment.Game`, `MyraAssets.DefaultAssetManager`).
-- The UI is a Myra `Desktop` rendered in `Game1.Draw`.
+- The UI is a Myra `Desktop` whose root is swapped per screen; all screens are rendered in `Game1.Draw` and handle their own input through Myra.
+
+### UI Forms (xmmp / myra-export)
+
+- Every UI form is authored as a `.xmmp` file in `PathfinderQuest/UI/`, next to its generated `.cs` files.
+- Each `.xmmp` sets `<Project.ExportOptions Namespace="PathfinderQuest.UI" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" ... />`, so exported widget fields are private.
+- Run `Tools\export-ui.bat` to regenerate all forms with `myra-export`.
+- `myra-export` writes `Form.Generated.cs` (designer: `BuildUI` and private fields; regenerated every export) and `Form.cs` (main partial class; only created if missing, so handlers/wiring live there and are preserved).
+- Do not edit `*.Generated.cs` by hand; edit the `.xmmp` and re-export. Logic goes in the adjacent `*.cs` file.
 
 See [Data.md](Data.md) for JSON data conventions and loading, [Rules.md](Rules.md) for the character rules model, [Assets.md](Assets.md) for asset folder conventions, and [../Licenses/README.md](../Licenses/README.md) for license tracking.
 
@@ -74,3 +100,7 @@ NLog is configured in `PathfinderQuest/NLog.config` (copied to the output direct
 
 - `PathfinderQuest/` — MonoGame desktop game (DesktopGL, `net10.0`)
 - `PathfinderQuest.Tests/` — xUnit test project referencing the game project
+
+## Code Metrics
+
+Run `Tools\update-metrics.bat` to regenerate the per-project and total code metrics table in `README.md` (counts `.cs` files, lines, non-blank lines, and size, excluding `bin/` and `obj/`).

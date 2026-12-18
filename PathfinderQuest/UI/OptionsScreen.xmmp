@@ -1,0 +1,12 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="OptionsScreen" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
+  <Panel Background="#1E2235">
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+      <Label Text="Options" HorizontalAlignment="Center" TextColor="Gold" />
+      <Label Text="Options will be available in a later milestone." HorizontalAlignment="Center" />
+      <Button Id="_buttonBack" HorizontalAlignment="Center">
+        <Label Text="Back" />
+      </Button>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

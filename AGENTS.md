@@ -31,3 +31,6 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - If some software is required for the job and it's not installed, ask the developer to install it. Use only freeware software for such purposes.
 - Check `AGENTS.local.md` (gitignored) for machine-specific tool paths before asking for installation.
 - Generated texture atlases are build artifacts and must stay gitignored (currently `PathfinderQuest/Assets/Binary/Atlases/`). Never commit them; regenerate them with `Tools/generate-atlases.bat` (requires `myratexpack`) before building.
+- All UI forms must be authored as `.xmmp` files under `PathfinderQuest/UI/` next to their generated C# files, with `FieldsVisibility="Private"` in the export options. Regenerate with `Tools/export-ui.bat` (`myra-export`); put custom logic in the `*.cs` file (not overwritten by export), never edit `*.Generated.cs` by hand.
+- You are free to add command-line arguments for testing/debugging (e.g. `--slot N` to boot directly into a slot/screen); document any new arguments in `Documentation/Development.md`.
+- Keep the Code Metrics table in `README.md` up to date (`.cs` file count, lines, non-blank lines, size per project and total) — regenerate it with `Tools\update-metrics.bat` as part of finishing a task.

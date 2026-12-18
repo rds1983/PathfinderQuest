@@ -61,15 +61,14 @@ Each category folder contains `schema.json` and one JSON file per definition (JS
 
 - `Name`, `AncestryId`, `HeritageId`, `BackgroundId`, `ClassId`
 - `KeyAbility` (must be one of the chosen class's `keyAbilities`)
-- `FreeAncestryBoosts` (count must equal the ancestry's `freeAbilityBoosts`; distinct abilities)
-- `FreeAbilityBoosts` (exactly 4 boosts; distinct abilities)
+- `AbilityBoosts` — dictionary mapping an `Ability` to the number of ability points allocated to it (stored in save JSON as a camelCase object, e.g. `"abilityBoosts": { "dexterity": 2 }`). Each allocated point adds +2 to that ability; multiple points may go into the same ability, and the total number of points must equal `ancestry.freeAbilityBoosts + 4` (free ancestry points and the 4 free points share one pool). No resulting score may exceed 18.
 - `TrainedSkills` (exactly `class.trainedSkillCount` choices; distinct; must be class skills and cannot duplicate the background's trained skill)
 
 `CharacterBuilder.Validate(gameData, request)` returns all validation errors as a list; `CharacterBuilder.Create(gameData, request)` throws `CharacterValidationException` (with `Errors`) if invalid. Validation checks:
 
 - Required non-empty name; all referenced ancestry/heritage/background/class exist; heritage belongs to the chosen ancestry; the background's `skillFeatId` exists.
-- Key ability is valid for the class; boost lists have the right counts, valid abilities, and no duplicates within a list.
-- Final ability scores are computed as: base 10, then ancestry fixed boosts, ancestry flaws, free ancestry boosts, background boosts, key ability boost, and the 4 free ability boosts. No score may exceed 18 during character creation.
+- Key ability is valid for the class; the summed ability point count matches `ancestry.freeAbilityBoosts + 4`, all entries are valid abilities, and no count is negative.
+- Final ability scores are computed as: base 10, ancestry fixed boosts, ancestry flaws, background boosts, key ability boost, and the allocated ability points. No score may exceed 18 during character creation.
 - Trained skill choices are valid class skills, distinct, correct count, and not the background's trained skill.
 
-The created character starts at level 1 with the background's trained skill and skill feat plus the chosen class-trained skills.
+The created character starts at level 1 with the background's trained skill and skill feat plus the chosen class-trained skills. The creation UI shows the point sources from each choice (ancestry fixed boosts/flaws and free points, background boosts, class key ability boost, and the 4 free points) and allocates ability points with +/- controls per attribute.
