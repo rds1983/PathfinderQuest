@@ -63,7 +63,7 @@ Goal: launch the game and walk the hero around the first town.
 
 ## Milestone 4 — Turn-Based Pathfinder Combat
 
-- [ ] Combat engine core: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
+- [x] Combat engine core: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
 - [ ] Combat abilities, spells, and consumables loaded from JSON data
 - [ ] Enemy AI profiles and action selection
 - [ ] Combat UI (Myra): turn order, action bar, target selection, combat log

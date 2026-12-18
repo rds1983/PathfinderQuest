@@ -81,3 +81,45 @@ Each category folder contains `schema.json` and one JSON file per definition (JS
 - Recruited companion IDs are persisted with the hero in the current named save along with gold, shared inventory items, world position/facing, opened loot points, equipment for all party members, and quest progress (`SaveData`); all references resolve against `GameData` on load. Legacy save files containing only the character object still load with defaults (empty companions/inventory/equipment/quest progress, starting gold, First Town start).
 
 The created character starts at level 1 with the background's trained skill and skill feat plus the chosen class-trained skills. The creation UI shows the point sources from each choice (ancestry fixed boosts/flaws and free points, background boosts, class key ability boost, and the 4 free points) and allocates ability points with +/- controls per attribute.
+
+## Combat Rules (Core)
+
+The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is rules-only so far: combat abilities/spells, enemy AI, combat UI, and monster stat blocks are separate roadmap tasks.
+
+### Combatants and initiative
+
+- `Combatant` is the runtime combat state: team (`Party`/`Enemies`), HP, AC, Fortitude/Reflex/Will, Initiative modifier, speed, attacks, grid position, conditions, and current initiative result.
+- `Combatant.FromCharacter(character, team, x, y)` derives a combatant from a `PathfinderCharacter`:
+  - HP, AC, saves, Perception (used as initiative modifier), and ancestry speed come from the character.
+  - Melee attack bonus = Strength modifier + trained proficiency bonus (`level + 2`). Equipped weapon attacks parse `ItemDefinition.Damage` (e.g. `"1d8 slashing"` → dice `1d8`, type `slashing`) and add the Strength modifier to damage. Without a weapon the combatant uses `Fist` (`1d4`, `bludgeoning`).
+- Initiative is `d20 + InitiativeModifier`. Turn order is descending initiative, then descending modifier, then id. The engine tracks round number, active combatant, and actions remaining.
+
+### Turns and actions
+
+- Each turn starts with **3 actions** (Pathfinder 3-action economy).
+- `TryMoveActive(x, y)` spends 1 action to move up to `StrideTiles = max(1, SpeedFeet / 5)` tiles on the square grid using 4-direction movement; alive combatants block cells.
+- `TryStrike(target, attack)` spends 1 action to attack an adjacent/within-reach target (Manhattan distance ≤ attack `ReachTiles`).
+- `TrySpendActions(count)` reserves actions for future general actions/abilities.
+- At the start of a turn, `Stunned N` reduces available actions by `N` (to a minimum of 0) and reduces the condition value by 1. At the end of a turn, `Frightened N` decreases by 1.
+
+### Checks, attacks, and damage
+
+- All checks use `d20` and Pathfinder degrees of success: total ≥ DC + 10 is a critical success; ≥ DC is a success; ≤ DC − 10 is a critical failure; otherwise failure. A natural 20 upgrades the degree by one, and a natural 1 downgrades it by one (`CombatEngine.DetermineDegree`).
+- Attacks compare `d20 + attack modifier` against effective AC. The first attack in a turn has no penalty; each subsequent attack that turn has a −5 multi-attack penalty (−5, then −10). A hit deals damage; a critical hit doubles the damage total.
+- Saves use `RollSave(combatant, save, DC)` with the combatant's Fortitude, Reflex, or Will bonus and the same degree-of-success rules. The result is returned to the caller (spells/abilities will apply its effects).
+- `ApplyDamage` reduces HP to a minimum of 0; defeated combatants stop taking turns. The engine reports `Victory` when all enemies are defeated and `Defeat` when the party has no living combatants.
+
+### Conditions
+
+`CombatCondition`: `FlatFooted`, `Frightened`, `Prone`, `Sickened`, `Stunned`, `Wounded`, `Clumsy`, `Enfeebled`. Values are stored per combatant (`SetCondition`, `RemoveCondition`, `GetConditionValue`; 0 removes the condition).
+
+Current core effects:
+
+- `FlatFooted`: −2 AC.
+- `Prone`: −2 AC (does not stack with FlatFooted) and −2 attack rolls.
+- `Frightened N`: −N to attack rolls and saves (status penalty; does not stack with Sickened/Enfeebled — the highest applies); decreases by 1 at end of turn.
+- `Sickened N`: −N to attack rolls and saves (same status penalty pool).
+- `Enfeebled N`: −N to attack rolls (same pool) and −N damage.
+- `Clumsy N`: −N AC and −N Reflex saves.
+- `Stunned N`: loses `N` actions at the start of the turn, then `N` decreases by 1.
+- `Wounded N`: tracked for future dying/death rules; no automatic effect yet.
