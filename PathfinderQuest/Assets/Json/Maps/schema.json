@@ -11,6 +11,10 @@
 			"type": "string",
 			"minLength": 1
 		},
+		"kind": {
+			"type": "string",
+			"enum": ["town", "interior", "overworld"]
+		},
 		"tileset": {
 			"type": "string",
 			"minLength": 1
@@ -262,41 +266,37 @@
 				"additionalProperties": false
 			}
 		},
-		"randomEncounters": {
-			"type": "object",
-			"properties": {
-				"minSteps": {
-					"type": "integer",
-					"minimum": 1
-				},
-				"maxSteps": {
-					"type": "integer",
-					"minimum": 1
-				},
-				"entries": {
-					"type": "array",
-					"minItems": 1,
-					"items": {
-						"type": "object",
-						"properties": {
-							"encounterId": {
-								"type": "string",
-								"minLength": 1
-							},
-							"weight": {
-								"type": "integer",
-								"minimum": 1
-							}
-						},
-						"required": ["encounterId", "weight"],
-						"additionalProperties": false
+		"enemies": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"regionId": {
+						"type": "string",
+						"minLength": 1
+					},
+					"tileX": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"tileY": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"encounterId": {
+						"type": "string",
+						"minLength": 1
 					}
-				}
-			},
-			"required": ["minSteps", "maxSteps", "entries"],
-			"additionalProperties": false
+				},
+				"required": ["id", "regionId", "tileX", "tileY", "encounterId"],
+				"additionalProperties": false
+			}
 		}
 	},
-	"required": ["id", "name", "tileset", "tileSize", "width", "height", "tiles", "objects", "npcs", "exits", "doors", "triggers", "pointsOfInterest"],
+	"required": ["id", "name", "kind", "tileset", "tileSize", "width", "height", "tiles", "objects", "npcs", "exits", "doors", "triggers", "pointsOfInterest", "enemies"],
 	"additionalProperties": false
 }

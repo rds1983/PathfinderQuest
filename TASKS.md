@@ -39,9 +39,13 @@ Goal: launch the game and walk the hero around the first town.
 - [x] Map system: tile maps, triggers, doors, map transitions
 - [x] Overworld travel, encounters, and points of interest
   - [x] Overworld points of interest with inspectable landmarks and custom sprites
-  - [x] Data-driven encounter definitions and weighted random encounter tables
-  - [x] Scripted encounter triggers and encounter reference resolution
+  - [x] Data-driven encounter definitions and scripted encounter triggers
   - [x] Encounter presentation screen (pre-combat) and `--encounter` test flag
+- [x] Visible map enemies (avoidable on the map) and hover info
+  - [x] Visible enemy markers on maps that trigger encounters on contact instead of random step encounters
+  - [x] Enemy AI: idle wandering, chase the player when spotted, return home when lost (slower than hero; faster in locations than overworld)
+  - [x] Hover tooltip with approximate enemy list and danger level based on party lore skills
+  - [x] Distinct overworld presentation (zoomed-out camera and Overworld HUD label)
 - [ ] Multiple towns and cities with enterable interiors
   - [ ] Additional town/city maps and building interiors
   - [ ] Shops and inns with service UI

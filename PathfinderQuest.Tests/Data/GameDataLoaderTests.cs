@@ -23,19 +23,27 @@ public sealed class GameDataLoaderTests
 		Assert.Contains(data.Maps, map => map.Id == "first-town-hall");
 		Assert.Equal(4, town.Doors.Length);
 		var overworld = data.Maps.Single(m => m.Id == "overworld");
+		Assert.Equal(MapKind.Overworld, overworld.Kind);
+		Assert.Equal(MapKind.Town, town.Kind);
+		Assert.Equal(MapKind.Interior, data.Maps.Single(m => m.Id == "first-town-inn").Kind);
 		Assert.Equal(4, overworld.PointsOfInterest.Length);
-		Assert.NotNull(overworld.RandomEncounters);
-		Assert.Equal(3, overworld.RandomEncounters.Entries.Length);
-		Assert.Equal(4, data.Encounters.Count);
+		Assert.Equal(5, overworld.Enemies.Length);
+		Assert.Equal(5, data.Encounters.Count);
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
 		Assert.Equal("Hungry Wolves", wolves.Name);
+		Assert.Equal(DangerLevel.Moderate, wolves.Danger);
+		Assert.Equal(Skill.Nature, wolves.LoreSkill);
 		Assert.Equal(2, wolves.Enemies.Length);
 
 		MapResolver.ResolveLinks(data.Maps, data.Encounters);
 		var shrineTrigger = overworld.GetTriggerAt(2, 3);
 		Assert.NotNull(shrineTrigger);
 		Assert.Same(data.Encounters.Single(e => e.Id == "shrine-sentinel"), shrineTrigger.Encounter);
-		Assert.Same(wolves, overworld.RandomEncounters.Entries.Single(e => e.Encounter.Id == "wilds-wolves").Encounter);
+		var caveTroll = overworld.GetEnemyAt(13, 3);
+		Assert.NotNull(caveTroll);
+		Assert.Equal("enemy-troll", caveTroll.RegionId);
+		Assert.Same(data.Encounters.Single(e => e.Id == "cave-troll"), caveTroll.Encounter);
+		Assert.Equal(DangerLevel.Impossible, caveTroll.Encounter.Danger);
 
 		Assert.Equal(4, data.Ancestries.Count);
 		Assert.Equal(8, data.Heritages.Count);

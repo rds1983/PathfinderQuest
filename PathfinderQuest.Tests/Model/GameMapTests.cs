@@ -317,6 +317,10 @@ public sealed class GameMapTests
 			PointsOfInterest = new[]
 			{
 				new MapPointOfInterest { Id = "shrine", Name = "Shrine", Description = "An old shrine.", RegionId = "poi-shrine", TileX = 2, TileY = 2, Solid = true }
+			},
+			Enemies = new[]
+			{
+				new MapEnemy { Id = "wolves", RegionId = "enemy-wolf", TileX = 1, TileY = 2, Encounter = new EncounterDefinition { Id = "wilds-wolves" } }
 			}
 		};
 
@@ -329,12 +333,14 @@ public sealed class GameMapTests
 		Assert.False(map.IsSolid(0, 0));
 		Assert.False(map.IsSolid(2, 1));
 		Assert.True(map.IsSolid(2, 2));
+		Assert.False(map.IsSolid(1, 2));
 		Assert.Equal("crate", map.GetObjectAt(1, 0).RegionId);
 		Assert.Equal("guard", map.GetNpcAt(2, 0).Id);
 		Assert.Equal("gate", map.GetExitAt(0, 2).Id);
 		Assert.Equal("inn", map.GetDoorAt(0, 0).Id);
 		Assert.Equal("note", map.GetTriggerAt(2, 1).Id);
 		Assert.Equal("shrine", map.GetPointOfInterestAt(2, 2).Id);
+		Assert.Equal("wolves", map.GetEnemyAt(1, 2).Id);
 	}
 
 	[Fact]
@@ -381,11 +387,13 @@ public sealed class GameMapTests
 					reachable.Contains((poi.TileX + delta.Dx, poi.TileY + delta.Dy)));
 				Assert.True(hasReachableAdjacentTile, $"Map '{map.Id}' point of interest '{poi.Id}' has no reachable adjacent tile.");
 			}
+			foreach (var enemy in map.Enemies)
+				Assert.Contains((enemy.TileX, enemy.TileY), reachable);
 		}
 	}
 
 	[Fact]
-	public void ShippedOverworld_ResolvesPredefinedEncounters()
+	public void ShippedOverworld_ResolvesVisibleEnemyEncounters()
 	{
 		var maps = LoadMaps();
 		var encounters = LoadEncounters();
@@ -393,10 +401,14 @@ public sealed class GameMapTests
 
 		var overworld = maps.Single(map => map.Id == "overworld");
 		Assert.Equal(4, overworld.PointsOfInterest.Length);
-		Assert.NotNull(overworld.RandomEncounters);
-		Assert.Equal(new[] { "wilds-wolves", "road-bandits", "goblin-raiders" }, overworld.RandomEncounters.Entries.Select(e => e.Encounter.Id));
-		foreach (var entry in overworld.RandomEncounters.Entries)
-			Assert.Contains(entry.Encounter, encounters);
+		Assert.Equal(5, overworld.Enemies.Length);
+		Assert.Equal(
+			new[] { "wolves-north", "wolves-south", "bandits-road", "goblins-east", "cave-troll" },
+			overworld.Enemies.Select(e => e.Id));
+		foreach (var enemy in overworld.Enemies)
+			Assert.Contains(enemy.Encounter, encounters);
+		Assert.Equal("enemy-troll", overworld.GetEnemyAt(13, 3).RegionId);
+		Assert.Equal("cave-troll", overworld.GetEnemyAt(13, 3).Encounter.Id);
 
 		var trigger = overworld.GetTriggerAt(2, 3);
 		Assert.NotNull(trigger);
@@ -405,29 +417,40 @@ public sealed class GameMapTests
 	}
 
 	[Fact]
-	public void EnsureValid_RejectsInvalidRandomEncountersAndTriggerWithoutContent()
+	public void EnsureValid_RejectsTriggerWithoutContentAndInvalidEnemy()
 	{
 		var map = CreateOpenMap() with
 		{
 			Triggers = new[]
 			{
-				new MapTrigger { Id = "empty", TileX = 0, TileY = 0 }
+				new MapTrigger { Id = "empty", TileX = 2, TileY = 2 }
 			},
-			RandomEncounters = new MapRandomEncounterSettings
+			Enemies = new[]
 			{
-				MinSteps = 3,
-				MaxSteps = 2,
-				Entries = new[]
-				{
-					new MapRandomEncounterEntry { Weight = 0, Encounter = new EncounterDefinition { Id = "missing" } }
-				}
+				new MapEnemy { Id = "enemy", RegionId = "enemy-wolf", TileX = 0, TileY = 0, Encounter = new EncounterDefinition { Id = "wilds-wolves" } },
+				new MapEnemy { Id = "enemy", RegionId = "enemy-wolf", TileX = 1, TileY = 0, Encounter = new EncounterDefinition { Id = "wilds-wolves" } }
 			}
 		};
 
 		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
 		Assert.Contains("message or encounter id", ex.Message);
-		Assert.Contains("maxSteps must be at least minSteps", ex.Message);
-		Assert.Contains("positive weight", ex.Message);
+		Assert.Contains("enemies contain duplicate id 'enemy'", ex.Message);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsEnemyOnSolidTile()
+	{
+		var map = CreateValidMap() with
+		{
+			Enemies = new[]
+			{
+				new MapEnemy { Id = "enemy", RegionId = "enemy-wolf", TileX = 1, TileY = 0, Encounter = new EncounterDefinition { Id = "wilds-wolves" } }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("enemy 'enemy'", ex.Message);
+		Assert.Contains("solid tile", ex.Message);
 	}
 
 	[Fact]

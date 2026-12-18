@@ -1,6 +1,7 @@
 {
 	"id": "first-town-inn",
 	"name": "The Gilded Hearth Inn",
+	"kind": "interior",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
 	"width": 9,
@@ -26,5 +27,6 @@
 	],
 	"doors": [],
 	"triggers": [],
-	"pointsOfInterest": []
+	"pointsOfInterest": [],
+	"enemies": []
 }

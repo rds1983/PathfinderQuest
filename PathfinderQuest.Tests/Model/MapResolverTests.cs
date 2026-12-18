@@ -57,13 +57,13 @@ public sealed class MapResolverTests
 			{
 				new MapPointOfInterest { Id = "shrine", Name = "Shrine", Description = "Old shrine.", RegionId = "poi-shrine", TileX = 0, TileY = 1, Solid = true }
 			},
+			Enemies = new[]
+			{
+				new MapEnemy { Id = "wolves", RegionId = "enemy-wolf", TileX = 1, TileY = 1, Encounter = new EncounterDefinition { Id = "wilds-wolves" } }
+			},
 			Npcs = new[]
 			{
 				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 1, TileY = 0, Dialogue = "Halt." }
-			},
-			Exits = new[]
-			{
-				new MapExit { Id = "gate", Label = "Gate", TileX = 1, TileY = 1, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
 			}
 		};
 		var requestedReferences = new List<string>();
@@ -77,39 +77,30 @@ public sealed class MapResolverTests
 
 		Assert.Contains("Atlases/Tiles/test.xmat:well", requestedReferences);
 		Assert.Contains("Atlases/Tiles/test.xmat:poi-shrine", requestedReferences);
+		Assert.Contains("Atlases/Tiles/test.xmat:enemy-wolf", requestedReferences);
 		Assert.Contains("Atlases/Tiles/test.xmat:npc-guard", requestedReferences);
 		Assert.Same(region, map.Objects[0].Region);
 		Assert.Same(region, map.PointsOfInterest[0].Region);
+		Assert.Same(region, map.Enemies[0].Region);
 		Assert.Same(region, map.Npcs[0].Region);
 	}
 
 	[Fact]
-	public void ResolveLinks_ResolvesEncounterReferences()
+	public void ResolveLinks_ResolvesEnemyEncounterReferences()
 	{
 		var town = CreateMap() with
 		{
 			Id = "town",
-			Triggers = new[]
+			Enemies = new[]
 			{
-				new MapTrigger { Id = "ambush", TileX = 0, TileY = 0, Encounter = new EncounterDefinition { Id = "ambush-encounter" } }
-			},
-			RandomEncounters = new MapRandomEncounterSettings
-			{
-				MinSteps = 1,
-				MaxSteps = 1,
-				Entries = new[]
-				{
-					new MapRandomEncounterEntry { Weight = 1, Encounter = new EncounterDefinition { Id = "random-encounter" } }
-				}
+				new MapEnemy { Id = "wolves", RegionId = "enemy-wolf", TileX = 1, TileY = 1, Encounter = new EncounterDefinition { Id = "wilds-wolves" } }
 			}
 		};
-		var ambush = new EncounterDefinition { Id = "ambush-encounter" };
-		var random = new EncounterDefinition { Id = "random-encounter" };
+		var wolves = new EncounterDefinition { Id = "wilds-wolves" };
 
-		MapResolver.ResolveLinks(new[] { town }, new[] { ambush, random });
+		MapResolver.ResolveLinks(new[] { town }, new[] { wolves });
 
-		Assert.Same(ambush, town.Triggers[0].Encounter);
-		Assert.Same(random, town.RandomEncounters.Entries[0].Encounter);
+		Assert.Same(wolves, town.Enemies[0].Encounter);
 	}
 
 	[Fact]

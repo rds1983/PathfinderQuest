@@ -27,7 +27,7 @@ PathfinderQuest/Assets/
         ├── Characters/
         │   └── hero/            # 12 hero frame PNGs (4 directions × idle/walk-a/walk-b)
         ├── Tiles/
-        │   └── placeholder-tiles/   # tile, prop, POI, and NPC source PNGs
+        │   └── placeholder-tiles/   # tile, prop, POI, enemy, and NPC source PNGs
         └── UI/                  # pixel-art UI nine-patch/icon source PNGs
 ```
 

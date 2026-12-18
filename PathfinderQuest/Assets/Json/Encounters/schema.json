@@ -15,6 +15,32 @@
 			"type": "string",
 			"minLength": 1
 		},
+		"danger": {
+			"type": "string",
+			"enum": ["easy", "moderate", "hard", "deadly", "impossible"]
+		},
+		"loreSkill": {
+			"type": "string",
+			"enum": [
+				"acrobatics",
+				"arcana",
+				"athletics",
+				"crafting",
+				"deception",
+				"diplomacy",
+				"intimidation",
+				"lore",
+				"medicine",
+				"nature",
+				"occultism",
+				"performance",
+				"religion",
+				"society",
+				"stealth",
+				"survival",
+				"thievery"
+			]
+		},
 		"enemies": {
 			"type": "array",
 			"minItems": 1,
@@ -35,6 +61,6 @@
 			}
 		}
 	},
-	"required": ["id", "name", "description", "enemies"],
+	"required": ["id", "name", "description", "danger", "loreSkill", "enemies"],
 	"additionalProperties": false
 }

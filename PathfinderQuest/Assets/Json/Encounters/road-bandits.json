@@ -2,6 +2,8 @@
 	"id": "road-bandits",
 	"name": "Road Bandits",
 	"description": "Two bandits step onto the road with blades drawn.",
+	"danger": "easy",
+	"loreSkill": "society",
 	"enemies": [
 		{"name": "Bandit", "count": 2}
 	]

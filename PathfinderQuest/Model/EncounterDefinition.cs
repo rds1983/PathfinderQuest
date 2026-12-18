@@ -8,6 +8,8 @@ public sealed class EncounterDefinition
 	public string Id { get; init; } = string.Empty;
 	public string Name { get; init; } = string.Empty;
 	public string Description { get; init; } = string.Empty;
+	public DangerLevel Danger { get; init; } = DangerLevel.Moderate;
+	public Skill LoreSkill { get; init; } = Skill.Society;
 	public EncounterEnemy[] Enemies { get; init; } = Array.Empty<EncounterEnemy>();
 
 	public void EnsureValid()
@@ -19,6 +21,10 @@ public sealed class EncounterDefinition
 			errors.Add("name must be non-empty.");
 		if (string.IsNullOrWhiteSpace(Description))
 			errors.Add("description must be non-empty.");
+		if (!Enum.IsDefined(typeof(DangerLevel), Danger))
+			errors.Add("danger must be a valid danger level.");
+		if (!Enum.IsDefined(typeof(Skill), LoreSkill))
+			errors.Add("loreSkill must be a valid skill.");
 		if (Enemies is null || Enemies.Length == 0)
 			errors.Add("enemies must contain at least one enemy.");
 		else

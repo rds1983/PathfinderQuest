@@ -1,6 +1,7 @@
 {
 	"id": "first-town",
 	"name": "First Town",
+	"kind": "town",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
 	"width": 20,
@@ -47,5 +48,6 @@
 	"triggers": [
 		{"id": "south-milestone", "tileX": 9, "tileY": 9, "message": "The south road leaves First Town and winds into the wilds."}
 	],
-	"pointsOfInterest": []
+	"pointsOfInterest": [],
+	"enemies": []
 }

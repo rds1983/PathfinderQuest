@@ -6,6 +6,7 @@ public sealed record GameMap
 {
 	public string Id { get; init; } = string.Empty;
 	public string Name { get; init; } = string.Empty;
+	public MapKind Kind { get; init; } = MapKind.Town;
 	public string Tileset { get; init; } = string.Empty;
 	public int TileSize { get; init; }
 	public int Width { get; init; }
@@ -20,7 +21,7 @@ public sealed record GameMap
 	public MapDoor[] Doors { get; init; } = Array.Empty<MapDoor>();
 	public MapTrigger[] Triggers { get; init; } = Array.Empty<MapTrigger>();
 	public MapPointOfInterest[] PointsOfInterest { get; init; } = Array.Empty<MapPointOfInterest>();
-	public MapRandomEncounterSettings RandomEncounters { get; init; }
+	public MapEnemy[] Enemies { get; init; } = Array.Empty<MapEnemy>();
 
 	public MapTile GetTile(int x, int y)
 	{
@@ -87,6 +88,11 @@ public sealed record GameMap
 	public MapPointOfInterest GetPointOfInterestAt(int x, int y)
 	{
 		return PointsOfInterest.FirstOrDefault(poi => poi.TileX == x && poi.TileY == y);
+	}
+
+	public MapEnemy GetEnemyAt(int x, int y)
+	{
+		return Enemies.FirstOrDefault(enemy => enemy.TileX == x && enemy.TileY == y);
 	}
 
 	public void EnsureValid()
@@ -283,24 +289,28 @@ public sealed record GameMap
 			occupiedTiles.Add((trigger.TileX, trigger.TileY));
 		}
 
-		if (RandomEncounters is not null)
+		var enemyIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var enemy in Enemies)
 		{
-			if (RandomEncounters.MinSteps < 1)
-				errors.Add("randomEncounters.minSteps must be positive.");
-			if (RandomEncounters.MaxSteps < RandomEncounters.MinSteps)
-				errors.Add("randomEncounters.maxSteps must be at least minSteps.");
-			if (RandomEncounters.Entries is null || RandomEncounters.Entries.Length == 0)
-				errors.Add("randomEncounters.entries must contain at least one entry.");
-			else
+			if (string.IsNullOrWhiteSpace(enemy.Id))
+				errors.Add("enemies contain an empty id.");
+			else if (!enemyIds.Add(enemy.Id))
+				errors.Add($"enemies contain duplicate id '{enemy.Id}'.");
+			if (string.IsNullOrWhiteSpace(enemy.RegionId))
+				errors.Add($"enemy '{enemy.Id}' has an empty region id.");
+			if (enemy.Encounter is null || string.IsNullOrWhiteSpace(enemy.Encounter.Id))
+				errors.Add($"enemy '{enemy.Id}' has an empty encounter id.");
+
+			if (!IsInside(enemy.TileX, enemy.TileY))
 			{
-				foreach (var entry in RandomEncounters.Entries)
-				{
-					if (entry.Weight < 1)
-						errors.Add("randomEncounters entries must have positive weight.");
-					if (entry.Encounter is null || string.IsNullOrWhiteSpace(entry.Encounter.Id))
-						errors.Add("randomEncounters entries must have an encounter id.");
-				}
+				errors.Add($"enemy '{enemy.Id}' at ({enemy.TileX}, {enemy.TileY}) is out of bounds ({Width}x{Height}).");
+				continue;
 			}
+
+			if (Tiles[enemy.TileY, enemy.TileX].Solid)
+				errors.Add($"enemy '{enemy.Id}' at ({enemy.TileX}, {enemy.TileY}) is placed on a solid tile.");
+			if (!occupiedTiles.Add((enemy.TileX, enemy.TileY)))
+				errors.Add($"enemy '{enemy.Id}' at ({enemy.TileX}, {enemy.TileY}) overlaps another object, NPC, point of interest, exit, door, trigger, or enemy.");
 		}
 	}
 

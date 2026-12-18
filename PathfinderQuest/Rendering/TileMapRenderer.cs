@@ -40,6 +40,13 @@ public sealed class TileMapRenderer
 					$"Map '{map.Id}' point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) has no resolved region. Call MapResolver.Resolve before rendering.");
 		}
 
+		foreach (var enemy in map.Enemies)
+		{
+			if (enemy.Region is null)
+				throw new InvalidOperationException(
+					$"Map '{map.Id}' enemy '{enemy.Id}' at ({enemy.TileX}, {enemy.TileY}) has no resolved region. Call MapResolver.Resolve before rendering.");
+		}
+
 		foreach (var npc in map.Npcs)
 		{
 			if (npc.Region is null)
@@ -52,6 +59,13 @@ public sealed class TileMapRenderer
 
 	public void Draw(SpriteBatch spriteBatch)
 	{
+		Draw(spriteBatch, Array.Empty<MapEnemyActor>());
+	}
+
+	public void Draw(SpriteBatch spriteBatch, IReadOnlyList<MapEnemyActor> enemies)
+	{
+		ArgumentNullException.ThrowIfNull(enemies);
+
 		var tileSize = _map.TileSize;
 
 		for (var y = 0; y < _map.Height; y++)
@@ -66,13 +80,21 @@ public sealed class TileMapRenderer
 		foreach (var poi in _map.PointsOfInterest)
 			DrawRegion(spriteBatch, poi.Region, poi.TileX, poi.TileY, tileSize);
 
+		foreach (var enemy in enemies)
+			DrawRegionAt(spriteBatch, enemy.Definition.Region, enemy.Position, tileSize);
+
 		foreach (var npc in _map.Npcs)
 			DrawRegion(spriteBatch, npc.Region, npc.TileX, npc.TileY, tileSize);
 	}
 
 	private static void DrawRegion(SpriteBatch spriteBatch, TextureRegion region, int tileX, int tileY, int tileSize)
 	{
-		var destination = new Rectangle(tileX * tileSize, tileY * tileSize, tileSize, tileSize);
+		DrawRegionAt(spriteBatch, region, new Vector2(tileX * tileSize, tileY * tileSize), tileSize);
+	}
+
+	private static void DrawRegionAt(SpriteBatch spriteBatch, TextureRegion region, Vector2 position, int tileSize)
+	{
+		var destination = new Rectangle((int)position.X, (int)position.Y, tileSize, tileSize);
 		spriteBatch.Draw(region.Texture, destination, region.Bounds, Color.White);
 	}
 }

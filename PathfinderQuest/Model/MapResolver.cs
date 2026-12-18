@@ -61,14 +61,8 @@ public static class MapResolver
 					trigger.Encounter = ResolveEncounter(map, "trigger", trigger.Id, trigger.Encounter, encountersById);
 			}
 
-			if (map.RandomEncounters is not null)
-			{
-				foreach (var entry in map.RandomEncounters.Entries)
-				{
-					var linkId = entry.Encounter is null ? string.Empty : entry.Encounter.Id;
-					entry.Encounter = ResolveEncounter(map, "random encounter", linkId, entry.Encounter, encountersById);
-				}
-			}
+			foreach (var enemy in map.Enemies)
+				enemy.Encounter = ResolveEncounter(map, "enemy", enemy.Id, enemy.Encounter, encountersById);
 		}
 	}
 
@@ -115,6 +109,9 @@ public static class MapResolver
 
 		foreach (var poi in map.PointsOfInterest)
 			poi.Region = resolveRegion($"{map.Tileset}:{poi.RegionId}");
+
+		foreach (var enemy in map.Enemies)
+			enemy.Region = resolveRegion($"{map.Tileset}:{enemy.RegionId}");
 
 		foreach (var npc in map.Npcs)
 			npc.Region = resolveRegion($"{map.Tileset}:{npc.RegionId}");

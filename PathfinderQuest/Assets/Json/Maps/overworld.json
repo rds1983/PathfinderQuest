@@ -1,6 +1,7 @@
 {
 	"id": "overworld",
 	"name": "First Town Wilds",
+	"kind": "overworld",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
 	"width": 15,
@@ -38,13 +39,11 @@
 		{"id": "abandoned-camp", "name": "Abandoned Camp", "description": "A patched tent and a cold fire pit mark where travelers once rested.", "regionId": "poi-camp", "tileX": 2, "tileY": 7, "solid": true},
 		{"id": "gloomroot-cave", "name": "Gloomroot Cave", "description": "A cold draft spills from the dark cave mouth. Something stirs in the shadows beyond.", "regionId": "poi-cave", "tileX": 12, "tileY": 2, "solid": true}
 	],
-	"randomEncounters": {
-		"minSteps": 3,
-		"maxSteps": 6,
-		"entries": [
-			{"encounterId": "wilds-wolves", "weight": 3},
-			{"encounterId": "road-bandits", "weight": 2},
-			{"encounterId": "goblin-raiders", "weight": 2}
-		]
-	}
+	"enemies": [
+		{"id": "wolves-north", "regionId": "enemy-wolf", "tileX": 5, "tileY": 1, "encounterId": "wilds-wolves"},
+		{"id": "wolves-south", "regionId": "enemy-wolf", "tileX": 4, "tileY": 8, "encounterId": "wilds-wolves"},
+		{"id": "bandits-road", "regionId": "enemy-bandit", "tileX": 8, "tileY": 6, "encounterId": "road-bandits"},
+		{"id": "goblins-east", "regionId": "enemy-goblin", "tileX": 12, "tileY": 7, "encounterId": "goblin-raiders"},
+		{"id": "cave-troll", "regionId": "enemy-troll", "tileX": 13, "tileY": 3, "encounterId": "cave-troll"}
+	]
 }

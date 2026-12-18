@@ -55,7 +55,9 @@ public class Game1 : Game
 	private (int X, int Y) _lastProcessedTile;
 	private EncounterScreen _encounterScreen;
 	private bool _encounterDismissWasPressed;
-	private readonly RandomEncounterState _randomEncounters = new();
+	private MapEnemyController _enemyController;
+	private MapEnemyActor _hoveredEnemy;
+	private Label _enemyTooltipAnchor;
 	private readonly HashSet<string> _triggeredScriptedEncounters = new(StringComparer.Ordinal);
 
 	public Game1(GameLaunchOptions launchOptions)
@@ -112,12 +114,13 @@ public class Game1 : Game
 		var heroAtlas = _assetManager.LoadTextureRegionAtlas(HeroAtlasPath);
 		_heroSprite = new HeroSprite(heroAtlas, townMap.TileSize);
 		_heroMovement = new HeroMovement(townMap, HeroStartTileX, HeroStartTileY);
+		_enemyController = new MapEnemyController(townMap);
 		_lastProcessedTile = (HeroStartTileX, HeroStartTileY);
 
 		_camera = new Camera2D(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height)
 		{
 			Position = new Vector2(townMap.Width * townMap.TileSize / 2f, townMap.Height * townMap.TileSize / 2f),
-			Zoom = 2.8f
+			Zoom = GetCameraZoom(townMap.Kind)
 		};
 
 		_statusLabel = new Label
@@ -129,6 +132,7 @@ public class Game1 : Game
 
 		_slotStore = new SaveSlotStore(Path.Combine(AppContext.BaseDirectory, "Saves"));
 		_desktop = new Desktop();
+		_enemyTooltipAnchor = new Label();
 		Logger.Info("Myra UI initialized");
 
 		if (_launchOptions.SlotIndex > 0)
@@ -246,8 +250,9 @@ public class Game1 : Game
 
 		_inGame = true;
 		_lastProcessedTile = (_heroMovement.TileX, _heroMovement.TileY);
+		_enemyController = new MapEnemyController(_map);
 		_triggeredScriptedEncounters.Clear();
-		_randomEncounters.Reset(_map.RandomEncounters);
+		ClearEnemyHover();
 		_statusLabel.Text = $"{_title} — {character.Name}";
 		_desktop.Root = _statusLabel;
 		Logger.Info(
@@ -360,15 +365,6 @@ public class Game1 : Game
 		{
 			_lastProcessedTile = currentTile;
 			transitioned = HandleTileEntry(currentTile.X, currentTile.Y);
-			if (!transitioned)
-			{
-				var randomEncounter = _randomEncounters.Tick(_map.RandomEncounters);
-				if (randomEncounter is not null)
-				{
-					OpenEncounterScreen(randomEncounter, null);
-					transitioned = true;
-				}
-			}
 		}
 
 		var interactPressed = keyboard.IsKeyDown(Keys.E) || keyboard.IsKeyDown(Keys.Space) ||
@@ -381,6 +377,20 @@ public class Game1 : Game
 			_messageTimeRemaining = Math.Max(0f, _messageTimeRemaining - deltaSeconds);
 
 		UpdateStatusLabel();
+		if (_encounterScreen is null && _partyScreen is null)
+		{
+			_enemyController.Update(_heroMovement.TileX, _heroMovement.TileY, deltaSeconds);
+			var contactingEnemy = _enemyController.GetActorAt(_heroMovement.TileX, _heroMovement.TileY);
+			if (contactingEnemy is not null)
+			{
+				_enemyController.Remove(contactingEnemy);
+				OpenEncounterScreen(contactingEnemy.Definition.Encounter, null);
+			}
+			else
+			{
+				UpdateEnemyTooltip();
+			}
+		}
 
 		base.Update(gameTime);
 	}
@@ -394,6 +404,14 @@ public class Game1 : Game
 		var exit = _map.GetExitAt(tileX, tileY);
 		if (exit is not null)
 			return TravelTo(exit.TargetMap, exit.TargetTileX, exit.TargetTileY, $"exit '{exit.Id}' ({exit.Label})");
+
+		var mapEnemy = _enemyController.GetActorAt(tileX, tileY);
+		if (mapEnemy is not null)
+		{
+			_enemyController.Remove(mapEnemy);
+			OpenEncounterScreen(mapEnemy.Definition.Encounter, null);
+			return true;
+		}
 
 		var trigger = _map.GetTriggerAt(tileX, tileY);
 		if (trigger is not null)
@@ -415,6 +433,7 @@ public class Game1 : Game
 
 	private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
 	{
+		ClearEnemyHover();
 		_encounterScreen = new EncounterScreen(encounter, introMessage);
 		_encounterScreen.ContinueRequested += CloseEncounterScreen;
 		_desktop.Root = _encounterScreen;
@@ -445,16 +464,18 @@ public class Game1 : Game
 		}
 
 		var fromMapId = _map.Id;
+		ClearEnemyHover();
 		_map = targetMap;
 		_mapRenderer = new TileMapRenderer(targetMap);
+		_enemyController = new MapEnemyController(targetMap);
 		_heroMovement.Teleport(targetMap, tileX, tileY);
 		_camera.Position = new Vector2(
 			targetMap.Width * targetMap.TileSize / 2f,
 			targetMap.Height * targetMap.TileSize / 2f);
+		_camera.Zoom = GetCameraZoom(targetMap.Kind);
 		_lastProcessedTile = (tileX, tileY);
 		_message = string.Empty;
 		_messageTimeRemaining = 0f;
-		_randomEncounters.Reset(targetMap.RandomEncounters);
 		Logger.Info(
 			"Transitioned from map '{0}' to '{1}' at ({2},{3}) via {4}",
 			fromMapId,
@@ -522,6 +543,7 @@ public class Game1 : Game
 
 	private void OpenPartyScreen()
 	{
+		ClearEnemyHover();
 		_partyScreen = new PartyScreen(_party);
 		_partyScreen.CloseRequested += ClosePartyScreen;
 		_partyScreen.PartyChanged += SavePartyState;
@@ -553,6 +575,63 @@ public class Game1 : Game
 		_messageTimeRemaining = 4f;
 	}
 
+	private void UpdateEnemyTooltip()
+	{
+		if (_party is null || _map is null)
+		{
+			ClearEnemyHover();
+			return;
+		}
+
+		var mouse = Mouse.GetState();
+		if (mouse.X < 0 || mouse.Y < 0 || mouse.X >= GraphicsDevice.Viewport.Width || mouse.Y >= GraphicsDevice.Viewport.Height)
+		{
+			ClearEnemyHover();
+			return;
+		}
+
+		var world = _camera.ScreenToWorld(new Vector2(mouse.X, mouse.Y));
+		var enemy = _enemyController.GetActorAtWorld(world, _map.TileSize);
+		if (enemy is null)
+		{
+			ClearEnemyHover();
+			return;
+		}
+
+		if (ReferenceEquals(_hoveredEnemy, enemy))
+			return;
+
+		_hoveredEnemy = enemy;
+		var loreBonus = GetPartySkillBonus(enemy.Definition.Encounter.LoreSkill);
+		_enemyTooltipAnchor.Tooltip = EncounterKnowledge.FormatTooltip(enemy.Definition.Encounter, loreBonus);
+		_desktop.ShowTooltip(_enemyTooltipAnchor, new Point(mouse.X + 18, mouse.Y + 18));
+	}
+
+	private void ClearEnemyHover()
+	{
+		if (_hoveredEnemy is null)
+			return;
+
+		_hoveredEnemy = null;
+		_desktop.HideTooltip();
+	}
+
+	private static float GetCameraZoom(MapKind kind)
+	{
+		return kind == MapKind.Overworld ? 1.7f : 2.8f;
+	}
+
+	private int GetPartySkillBonus(Skill skill)
+	{
+		if (_party is null || _party.Members.Count == 0)
+			return 0;
+
+		var best = int.MinValue;
+		foreach (var member in _party.Members)
+			best = Math.Max(best, member.GetSkillBonus(skill));
+		return best;
+	}
+
 	private void UpdateStatusLabel()
 	{
 		if (_messageTimeRemaining > 0f && !string.IsNullOrEmpty(_message))
@@ -564,7 +643,9 @@ public class Game1 : Game
 		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
 		var locationTitle = _playerCharacter is null
 			? _title
-			: $"{_title} — {_playerCharacter.Name} ({_map.Name})";
+			: _map.Kind == MapKind.Overworld
+				? $"{_title} — {_playerCharacter.Name} | Overworld — {_map.Name}"
+				: $"{_title} — {_playerCharacter.Name} ({_map.Name})";
 		var partyText = _party is null ? string.Empty : $" | Party {_party.Members.Count}/{_party.MaxSize} | P: Party";
 		_statusLabel.Text = exit is null
 			? $"{locationTitle}{partyText}"
@@ -626,7 +707,7 @@ public class Game1 : Game
 		GraphicsDevice.Clear(Color.Black);
 
 		_spriteBatch.Begin(transformMatrix: _camera.GetViewMatrix(), samplerState: SamplerState.PointClamp);
-		_mapRenderer.Draw(_spriteBatch);
+		_mapRenderer.Draw(_spriteBatch, _enemyController.Actors);
 		_heroSprite.Draw(_spriteBatch, _heroMovement.Position, _heroMovement.Animation);
 		_spriteBatch.End();
 
