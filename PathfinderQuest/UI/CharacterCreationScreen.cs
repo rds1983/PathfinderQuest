@@ -17,8 +17,6 @@ namespace PathfinderQuest.UI
 		};
 
 		private readonly CharacterCreationState _state;
-		private readonly Action _onCancel;
-		private readonly Action<PathfinderCharacter> _onCreated;
 		private readonly CharacterAncestryStep _ancestryStep;
 		private readonly CharacterClassStep _classStep;
 		private readonly CharacterBoostsStep _boostsStep;
@@ -26,12 +24,14 @@ namespace PathfinderQuest.UI
 		private readonly CharacterReviewStep _reviewStep;
 		private int _stepIndex;
 
-		public CharacterCreationScreen(CharacterCreationState state, Action onCancel, Action<PathfinderCharacter> onCreated)
+		public CharacterCreationScreen() : this(new CharacterCreationState(PQ.Data))
+		{
+		}
+
+		private CharacterCreationScreen(CharacterCreationState state)
 		{
 			ArgumentNullException.ThrowIfNull(state);
 			_state = state;
-			_onCancel = onCancel;
-			_onCreated = onCreated;
 
 			BuildUI();
 
@@ -84,7 +84,7 @@ namespace PathfinderQuest.UI
 		{
 			if (_stepIndex == 0)
 			{
-				_onCancel?.Invoke();
+				PQ.ShowScreen(new SlotSelectScreen());
 				return;
 			}
 
@@ -134,7 +134,20 @@ namespace PathfinderQuest.UI
 						_labelError.Text = string.Join(" ", errors);
 						return;
 					}
-					_onCreated?.Invoke(_state.CreateCharacter());
+
+					var request = _state.BuildRequest();
+					var character = _state.CreateCharacter();
+					PQ.SaveSlots.Save(PQ.SelectedSlot, request);
+					PQ.LogInfo(
+						"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
+						character.Name,
+						character.Ancestry.Name,
+						character.Heritage.Name,
+						character.Class.Name,
+						character.Level,
+						character.MaxHitPoints,
+						character.ArmorClass);
+					PQ.StartSession(PQ.SelectedSlot, request, character, Array.Empty<string>());
 					break;
 			}
 		}

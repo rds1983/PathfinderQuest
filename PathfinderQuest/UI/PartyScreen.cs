@@ -10,19 +10,15 @@ namespace PathfinderQuest.UI
 		private readonly Party _party;
 		private PathfinderCharacter _selected;
 
-		public event Action CloseRequested;
-		public event Action PartyChanged;
-
-		public PartyScreen(Party party)
+		public PartyScreen()
 		{
-			ArgumentNullException.ThrowIfNull(party);
-			_party = party;
+			_party = PQ.Session.Party;
 			BuildUI();
 
 			_buttonMoveUp.Click += (_, _) => MoveSelected(-1);
 			_buttonMoveDown.Click += (_, _) => MoveSelected(1);
 			_buttonDismiss.Click += (_, _) => DismissSelected();
-			_buttonClose.Click += (_, _) => CloseRequested?.Invoke();
+			_buttonClose.Click += (_, _) => PQ.GameView.CloseOverlay();
 
 			_selected = _party.Members.Count > 0 ? _party.Members[0] : null;
 			Refresh();
@@ -142,7 +138,7 @@ namespace PathfinderQuest.UI
 			{
 				_labelStatus.Text = string.Empty;
 				Refresh();
-				PartyChanged?.Invoke();
+				PQ.Session.SavePartyState();
 			}
 		}
 
@@ -158,7 +154,7 @@ namespace PathfinderQuest.UI
 				_selected = _party.Members[0];
 				Refresh();
 				_labelStatus.Text = $"{name} has left the party.";
-				PartyChanged?.Invoke();
+				PQ.Session.SavePartyState();
 			}
 		}
 

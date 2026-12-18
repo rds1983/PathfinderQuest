@@ -1,0 +1,539 @@
+﻿using System;
+using System.Diagnostics;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+using Myra.Graphics2D;
+using Myra.Graphics2D.UI;
+using PathfinderQuest.Model;
+using PathfinderQuest.Rendering;
+
+namespace PathfinderQuest.UI
+{
+	public partial class GameView
+	{
+		private const string FirstTownMapId = "first-town";
+		private const int HeroStartTileX = 9;
+		private const int HeroStartTileY = 5;
+
+		private readonly GameSession _session;
+		private readonly string _title;
+		private readonly HashSet<string> _triggeredScriptedEncounters = new(StringComparer.Ordinal);
+		private readonly Stopwatch _stopwatch = new();
+		private readonly GameScreen _gameScreen;
+
+		private Camera2D _camera;
+		private HeroMovement _heroMovement;
+		private GameMap _map;
+		private MapEnemyController _enemyController;
+		private MapEnemyActor _hoveredEnemy;
+		private Label _enemyTooltipAnchor;
+		private Widget _overlay;
+		private string _message = string.Empty;
+		private float _messageTimeRemaining;
+		private bool _interactWasPressed;
+		private bool _partyKeyWasPressed;
+		private bool _escapeWasPressed;
+		private bool _overlayDismissWasPressed;
+		private bool _suppressExitUntilEscapeReleased;
+		private (int X, int Y) _lastProcessedTile;
+		private TimeSpan _lastUpdateTime;
+
+		public GameView()
+		{
+			_session = PQ.Session ?? throw new InvalidOperationException("No active game session.");
+			_title = PQ.Data.Settings.Title;
+
+			BuildUI();
+			AcceptsKeyboardFocus = true;
+
+			_map = PQ.Data.Maps.Single(map => map.Id == FirstTownMapId);
+			_camera = new Camera2D(PQ.GraphicsDevice.Viewport.Width, PQ.GraphicsDevice.Viewport.Height)
+			{
+				Position = new Vector2(_map.Width * _map.TileSize / 2f, _map.Height * _map.TileSize / 2f),
+				Zoom = GetCameraZoom(_map.Kind)
+			};
+			_heroMovement = new HeroMovement(_map, HeroStartTileX, HeroStartTileY);
+			_enemyController = new MapEnemyController(_map);
+			_lastProcessedTile = (HeroStartTileX, HeroStartTileY);
+			_enemyTooltipAnchor = new Label();
+
+			_gameScreen = new GameScreen
+			{
+				Camera = _camera,
+				Map = _map,
+				HeroMovement = _heroMovement,
+				HeroAtlas = PQ.HeroAtlas,
+				Enemies = _enemyController.Actors
+			};
+			_worldHost.Widgets.Add(_gameScreen);
+
+			UpdateStatusLabel();
+
+			_stopwatch.Start();
+			_lastUpdateTime = _stopwatch.Elapsed;
+
+			if (PQ.LaunchOptions.OpenParty)
+				OpenPartyScreen();
+
+			if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.EncounterId))
+			{
+				var launchEncounter = PQ.Data.Encounters.FirstOrDefault(encounter => encounter.Id == PQ.LaunchOptions.EncounterId);
+				if (launchEncounter is not null)
+					OpenEncounterScreen(launchEncounter, null);
+				else
+					PQ.LogWarn("Launch option requested unknown encounter '{0}'", PQ.LaunchOptions.EncounterId);
+			}
+		}
+
+		public override void InternalRender(RenderContext context)
+		{
+			var now = _stopwatch.Elapsed;
+			var deltaSeconds = (float)(now - _lastUpdateTime).TotalSeconds;
+			_lastUpdateTime = now;
+			if (deltaSeconds < 0f)
+				deltaSeconds = 0f;
+			if (deltaSeconds > 0.25f)
+				deltaSeconds = 0.25f;
+
+			UpdateGame(deltaSeconds);
+
+			base.InternalRender(context);
+		}
+
+		private void UpdateGame(float deltaSeconds)
+		{
+			var keyboard = Keyboard.GetState();
+			var gamePad = GamePad.GetState(PlayerIndex.One);
+
+			var partyKeyPressed = keyboard.IsKeyDown(Keys.P) || gamePad.Buttons.Y == ButtonState.Pressed;
+			var escapePressed = keyboard.IsKeyDown(Keys.Escape) || gamePad.Buttons.Back == ButtonState.Pressed;
+			var dismissPressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
+				keyboard.IsKeyDown(Keys.E) || escapePressed ||
+				gamePad.Buttons.A == ButtonState.Pressed || gamePad.Buttons.B == ButtonState.Pressed;
+
+			if (_overlay is not null)
+			{
+				if (_overlay is PartyScreen)
+				{
+					var closePressed = (partyKeyPressed && !_partyKeyWasPressed) ||
+						(escapePressed && !_escapeWasPressed);
+					if (closePressed)
+					{
+						if (escapePressed)
+							_suppressExitUntilEscapeReleased = true;
+						CloseOverlay();
+					}
+				}
+				else
+				{
+					if (dismissPressed && !_overlayDismissWasPressed)
+					{
+						if (escapePressed)
+							_suppressExitUntilEscapeReleased = true;
+						CloseOverlay();
+					}
+					_overlayDismissWasPressed = dismissPressed;
+				}
+
+				_partyKeyWasPressed = partyKeyPressed;
+				_escapeWasPressed = escapePressed;
+				return;
+			}
+
+			_overlayDismissWasPressed = dismissPressed;
+
+			if (escapePressed)
+			{
+				if (!_suppressExitUntilEscapeReleased)
+				{
+					PQ.Exit();
+					return;
+				}
+			}
+			else
+			{
+				_suppressExitUntilEscapeReleased = false;
+			}
+
+			if (partyKeyPressed && !_partyKeyWasPressed)
+			{
+				_partyKeyWasPressed = true;
+				_escapeWasPressed = escapePressed;
+				OpenPartyScreen();
+				return;
+			}
+
+			_partyKeyWasPressed = partyKeyPressed;
+			_escapeWasPressed = escapePressed;
+
+			var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
+			_heroMovement.Update(hasInput, facing, deltaSeconds);
+
+			var currentTile = (X: _heroMovement.TileX, Y: _heroMovement.TileY);
+			var transitioned = false;
+			if (currentTile != _lastProcessedTile)
+			{
+				_lastProcessedTile = currentTile;
+				transitioned = HandleTileEntry(currentTile.X, currentTile.Y);
+			}
+
+			var interactPressed = keyboard.IsKeyDown(Keys.E) || keyboard.IsKeyDown(Keys.Space) ||
+				gamePad.Buttons.A == ButtonState.Pressed;
+			if (!transitioned && interactPressed && !_interactWasPressed)
+				TryInteract();
+			_interactWasPressed = interactPressed;
+
+			if (_messageTimeRemaining > 0f)
+				_messageTimeRemaining = Math.Max(0f, _messageTimeRemaining - deltaSeconds);
+
+			UpdateStatusLabel();
+			if (_overlay is null)
+			{
+				_enemyController.Update(_heroMovement.TileX, _heroMovement.TileY, deltaSeconds);
+				var contactingEnemy = _enemyController.GetActorAt(_heroMovement.TileX, _heroMovement.TileY);
+				if (contactingEnemy is not null)
+				{
+					_enemyController.Remove(contactingEnemy);
+					OpenEncounterScreen(contactingEnemy.Definition.Encounter, null);
+				}
+				else
+				{
+					UpdateEnemyTooltip();
+				}
+			}
+		}
+
+		private bool HandleTileEntry(int tileX, int tileY)
+		{
+			var door = _map.GetDoorAt(tileX, tileY);
+			if (door is not null)
+				return TravelTo(door.TargetMap, door.TargetTileX, door.TargetTileY, $"door '{door.Id}' ({door.Label})");
+
+			var exit = _map.GetExitAt(tileX, tileY);
+			if (exit is not null)
+				return TravelTo(exit.TargetMap, exit.TargetTileX, exit.TargetTileY, $"exit '{exit.Id}' ({exit.Label})");
+
+			var mapEnemy = _enemyController.GetActorAt(tileX, tileY);
+			if (mapEnemy is not null)
+			{
+				_enemyController.Remove(mapEnemy);
+				OpenEncounterScreen(mapEnemy.Definition.Encounter, null);
+				return true;
+			}
+
+			var trigger = _map.GetTriggerAt(tileX, tileY);
+			if (trigger is not null)
+			{
+				var triggerKey = $"{_map.Id}:{trigger.Id}";
+				if (trigger.Encounter is not null && _triggeredScriptedEncounters.Add(triggerKey))
+				{
+					OpenEncounterScreen(trigger.Encounter, trigger.Message);
+					return true;
+				}
+
+				if (!string.IsNullOrWhiteSpace(trigger.Message))
+					ShowMessage(trigger.Message);
+				return true;
+			}
+
+			return false;
+		}
+
+		private bool TravelTo(GameMap targetMap, int tileX, int tileY, string via)
+		{
+			if (targetMap is null)
+			{
+				PQ.LogWarn("Cannot travel via {0}: target map reference is unresolved.", via);
+				ShowMessage("Cannot travel вЂ” destination is unknown.");
+				return false;
+			}
+
+			if (targetMap.IsSolid(tileX, tileY))
+			{
+				PQ.LogWarn("Cannot travel via {0}: target tile ({1},{2}) on map '{3}' is solid.", via, tileX, tileY, targetMap.Id);
+				ShowMessage($"Cannot enter '{targetMap.Name}' вЂ” destination is blocked.");
+				return false;
+			}
+
+			var fromMapId = _map.Id;
+			ClearEnemyHover();
+			_map = targetMap;
+			_enemyController = new MapEnemyController(targetMap);
+			_gameScreen.Map = _map;
+			_gameScreen.Enemies = _enemyController.Actors;
+			_heroMovement.Teleport(targetMap, tileX, tileY);
+			_camera.Position = new Vector2(
+				targetMap.Width * targetMap.TileSize / 2f,
+				targetMap.Height * targetMap.TileSize / 2f);
+			_camera.Zoom = GetCameraZoom(targetMap.Kind);
+			_lastProcessedTile = (tileX, tileY);
+			_message = string.Empty;
+			_messageTimeRemaining = 0f;
+			PQ.LogInfo(
+				"Transitioned from map '{0}' to '{1}' at ({2},{3}) via {4}",
+				fromMapId,
+				targetMap.Id,
+				tileX,
+				tileY,
+				via);
+			return true;
+		}
+
+		private void TryInteract()
+		{
+			if (_heroMovement.IsMoving)
+				return;
+
+			var mapLocation = _map.GetLocationAt(_heroMovement.TileX, _heroMovement.TileY);
+			if (mapLocation is not null)
+			{
+				TravelTo(mapLocation.TargetMap, mapLocation.TargetTileX, mapLocation.TargetTileY, $"location '{mapLocation.Id}' ({mapLocation.Label})");
+				return;
+			}
+
+			var (dx, dy) = FacingDelta(_heroMovement.Animation.Facing);
+			var npc = _map.GetNpcAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
+			if (npc is null)
+			{
+				var poi = _map.GetPointOfInterestAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
+				if (poi is not null)
+					ShowMessage($"{poi.Name}: {poi.Description}");
+				return;
+			}
+
+			if (string.IsNullOrWhiteSpace(npc.CompanionId))
+			{
+				if (npc.Service == NpcService.Inn)
+				{
+					OpenInnScreen(npc);
+					return;
+				}
+
+				if (npc.Service == NpcService.Shop && npc.Shop is not null)
+				{
+					OpenShopScreen(npc);
+					return;
+				}
+
+				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				return;
+			}
+
+			var party = _session.Party;
+			var definition = PQ.Data.Companions.FirstOrDefault(companion => companion.Id == npc.CompanionId);
+			if (definition is null)
+			{
+				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				return;
+			}
+
+			if (party.HasCompanion(definition.Id))
+			{
+				ShowMessage($"{npc.Name}: {npc.Dialogue}");
+				return;
+			}
+
+			if (party.IsFull)
+			{
+				ShowMessage($"The party is full ({party.MaxSize} members) вЂ” {npc.Name} cannot join.");
+				return;
+			}
+
+			var companion = CompanionBuilder.Create(PQ.Data, definition);
+			if (party.TryRecruit(companion, definition.Id))
+			{
+				ShowMessage($"{companion.Name} joins the party! \"{definition.RecruitDialogue}\"");
+				_session.SavePartyState();
+				PQ.LogInfo(
+					"Recruited companion '{0}' ({1} {2}); party {3}/{4}",
+					companion.Name,
+					companion.Ancestry.Name,
+					companion.Class.Name,
+					party.Members.Count,
+					party.MaxSize);
+			}
+		}
+
+		private void OpenPartyScreen()
+		{
+			OpenOverlay(new PartyScreen());
+		}
+
+		private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
+		{
+			OpenOverlay(new EncounterScreen(encounter, introMessage));
+			PQ.LogInfo("Encounter '{0}' started on map '{1}'", encounter.Id, _map.Id);
+		}
+
+		private void OpenInnScreen(MapNpc npc)
+		{
+			OpenOverlay(new InnScreen(npc.Name, npc.Dialogue));
+		}
+
+		private void OpenShopScreen(MapNpc npc)
+		{
+			OpenOverlay(new ShopScreen(npc.Shop));
+			PQ.LogInfo("Opened shop '{0}' at npc '{1}' on map '{2}'", npc.Shop.Id, npc.Id, _map.Id);
+		}
+
+		private void OpenOverlay(Widget overlay)
+		{
+			if (_overlay is not null)
+				return;
+
+			ClearEnemyHover();
+			overlay.HorizontalAlignment = HorizontalAlignment.Stretch;
+			overlay.VerticalAlignment = VerticalAlignment.Stretch;
+			_overlay = overlay;
+			_overlayDismissWasPressed = true;
+			Widgets.Add(overlay);
+		}
+
+		public void CloseOverlay()
+		{
+			if (_overlay is null)
+				return;
+
+			Widgets.Remove(_overlay);
+			_overlay = null;
+			ClearEnemyHover();
+			UpdateStatusLabel();
+		}
+
+		public void RestAtInn(string innName)
+		{
+			CloseOverlay();
+			ShowMessage($"You rest at {innName}'s inn. The party wakes fully refreshed.");
+			PQ.LogInfo("Rested at inn '{0}' on map '{1}'", innName, _map.Id);
+		}
+
+		private void ShowMessage(string message)
+		{
+			_message = message;
+			_messageTimeRemaining = 4f;
+		}
+
+		private void UpdateEnemyTooltip()
+		{
+			if (_map is null)
+			{
+				ClearEnemyHover();
+				return;
+			}
+
+			var mouse = Mouse.GetState();
+			if (mouse.X < 0 || mouse.Y < 0 || mouse.X >= PQ.GraphicsDevice.Viewport.Width || mouse.Y >= PQ.GraphicsDevice.Viewport.Height)
+			{
+				ClearEnemyHover();
+				return;
+			}
+
+			var world = _camera.ScreenToWorld(new Vector2(mouse.X, mouse.Y));
+			var enemy = _enemyController.GetActorAtWorld(world, _map.TileSize);
+			if (enemy is null)
+			{
+				ClearEnemyHover();
+				return;
+			}
+
+			if (ReferenceEquals(_hoveredEnemy, enemy))
+				return;
+
+			_hoveredEnemy = enemy;
+			var loreBonus = GetPartySkillBonus(enemy.Definition.Encounter.LoreSkill);
+			_enemyTooltipAnchor.Tooltip = EncounterKnowledge.FormatTooltip(enemy.Definition.Encounter, loreBonus);
+			PQ.Desktop.ShowTooltip(_enemyTooltipAnchor, new Point(mouse.X + 18, mouse.Y + 18));
+		}
+
+		private void ClearEnemyHover()
+		{
+			if (_hoveredEnemy is null)
+				return;
+
+			_hoveredEnemy = null;
+			PQ.Desktop.HideTooltip();
+		}
+
+		private static float GetCameraZoom(MapKind kind)
+		{
+			return kind == MapKind.Overworld ? 1.7f : 2.8f;
+		}
+
+		private int GetPartySkillBonus(Skill skill)
+		{
+			var party = _session.Party;
+			if (party.Members.Count == 0)
+				return 0;
+
+			var best = int.MinValue;
+			foreach (var member in party.Members)
+				best = Math.Max(best, member.GetSkillBonus(skill));
+			return best;
+		}
+
+		private void UpdateStatusLabel()
+		{
+			if (_messageTimeRemaining > 0f && !string.IsNullOrEmpty(_message))
+			{
+				_statusLabel.Text = _message;
+				return;
+			}
+
+			var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
+			var mapLocation = _map.GetLocationAt(_heroMovement.TileX, _heroMovement.TileY);
+			var player = _session.PlayerCharacter;
+			var locationTitle = _map.Kind == MapKind.Overworld
+				? $"{_title} вЂ” {player.Name} | Overworld вЂ” {_map.Name}"
+				: $"{_title} вЂ” {player.Name} ({_map.Name})";
+			var party = _session.Party;
+			var partyText = $" | Party {party.Members.Count}/{party.MaxSize} | P: Party";
+			var locationHint = mapLocation is null ? string.Empty : $" | Press /c[#FFD700]E/c[#F0EAD6]: Enter {mapLocation.Label}";
+			_statusLabel.Text = exit is null
+				? $"{locationTitle}{partyText}{locationHint}"
+				: $"{locationTitle}{partyText}{locationHint} | {exit.Label} в†’ {exit.TargetMap.Id}";
+		}
+
+		private static (int Dx, int Dy) FacingDelta(FacingDirection facing)
+		{
+			return facing switch
+			{
+				FacingDirection.Down => (0, 1),
+				FacingDirection.Left => (-1, 0),
+				FacingDirection.Right => (1, 0),
+				FacingDirection.Up => (0, -1),
+				_ => (0, 0)
+			};
+		}
+
+		private static bool TryGetRequestedFacing(KeyboardState keyboard, GamePadState gamePad, out FacingDirection facing)
+		{
+			if (keyboard.IsKeyDown(Keys.Up) || keyboard.IsKeyDown(Keys.W) || gamePad.DPad.Up == ButtonState.Pressed || gamePad.ThumbSticks.Left.Y > 0.5f)
+			{
+				facing = FacingDirection.Up;
+				return true;
+			}
+
+			if (keyboard.IsKeyDown(Keys.Down) || keyboard.IsKeyDown(Keys.S) || gamePad.DPad.Down == ButtonState.Pressed || gamePad.ThumbSticks.Left.Y < -0.5f)
+			{
+				facing = FacingDirection.Down;
+				return true;
+			}
+
+			if (keyboard.IsKeyDown(Keys.Left) || keyboard.IsKeyDown(Keys.A) || gamePad.DPad.Left == ButtonState.Pressed || gamePad.ThumbSticks.Left.X < -0.5f)
+			{
+				facing = FacingDirection.Left;
+				return true;
+			}
+
+			if (keyboard.IsKeyDown(Keys.Right) || keyboard.IsKeyDown(Keys.D) || gamePad.DPad.Right == ButtonState.Pressed || gamePad.ThumbSticks.Left.X > 0.5f)
+			{
+				facing = FacingDirection.Right;
+				return true;
+			}
+
+			facing = FacingDirection.Down;
+			return false;
+		}
+	}
+}

@@ -6,8 +6,6 @@ namespace PathfinderQuest.UI
 {
 	public partial class EncounterScreen
 	{
-		public event Action ContinueRequested;
-
 		public EncounterScreen(EncounterDefinition encounter, string introMessage)
 		{
 			ArgumentNullException.ThrowIfNull(encounter);
@@ -23,7 +21,7 @@ namespace PathfinderQuest.UI
 				enemy.Count > 1 ? $"{enemy.Count}x {enemy.Name}" : enemy.Name);
 			_labelEnemies.Text = $"Enemies: {string.Join(", ", enemies)}";
 
-			_buttonContinue.Click += (_, _) => ContinueRequested?.Invoke();
+			_buttonContinue.Click += (_, _) => PQ.GameView.CloseOverlay();
 		}
 	}
 }

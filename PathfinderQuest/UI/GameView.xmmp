@@ -1,0 +1,7 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="GameView" OutputPath="PathfinderQuest/UI" FieldsVisibility="Private" />
+  <Panel>
+    <Panel Id="_worldHost" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    <Label Id="_statusLabel" HorizontalAlignment="Left" VerticalAlignment="Top" />
+  </Panel>
+</Project>

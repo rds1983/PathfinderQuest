@@ -2,12 +2,12 @@
 using PathfinderQuest;
 
 var logger = LogManager.GetCurrentClassLogger();
-var launchOptions = GameLaunchOptions.Parse(args);
+PQ.LaunchOptions = GameLaunchOptions.Parse(args);
 
 try
 {
 	logger.Info("Pathfinder Quest starting");
-	using var game = new Game1(launchOptions);
+	using var game = new Game1();
 	game.Run();
 	logger.Info("Pathfinder Quest exited");
 }

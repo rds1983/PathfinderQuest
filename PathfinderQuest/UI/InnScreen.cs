@@ -1,20 +1,18 @@
-using System;
-
 namespace PathfinderQuest.UI
 {
 	public partial class InnScreen
 	{
-		public event Action RestRequested;
-		public event Action LeaveRequested;
+		private readonly string _innName;
 
 		public InnScreen(string title, string greeting)
 		{
 			BuildUI();
 
+			_innName = title;
 			_labelTitle.Text = title;
 			_labelGreeting.Text = greeting;
-			_buttonRest.Click += (_, _) => RestRequested?.Invoke();
-			_buttonLeave.Click += (_, _) => LeaveRequested?.Invoke();
+			_buttonRest.Click += (_, _) => PQ.GameView.RestAtInn(_innName);
+			_buttonLeave.Click += (_, _) => PQ.GameView.CloseOverlay();
 		}
 	}
 }

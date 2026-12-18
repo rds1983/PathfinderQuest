@@ -1,4 +1,3 @@
-using System;
 using Microsoft.Xna.Framework;
 using Myra.Graphics2D.UI;
 using PathfinderQuest.Model;
@@ -7,8 +6,6 @@ namespace PathfinderQuest.UI
 {
 	public partial class ShopScreen
 	{
-		public event Action LeaveRequested;
-
 		public ShopScreen(ShopDefinition shop)
 		{
 			ArgumentNullException.ThrowIfNull(shop);
@@ -35,7 +32,7 @@ namespace PathfinderQuest.UI
 				_panelWares.Widgets.Add(row);
 			}
 
-			_buttonLeave.Click += (_, _) => LeaveRequested?.Invoke();
+			_buttonLeave.Click += (_, _) => PQ.GameView.CloseOverlay();
 		}
 	}
 }
