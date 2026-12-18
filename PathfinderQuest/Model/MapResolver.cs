@@ -15,10 +15,16 @@ public static class MapResolver
 
 	public static void Resolve(IReadOnlyList<GameMap> maps, AssetManager assetManager)
 	{
+		Resolve(maps, Array.Empty<EncounterDefinition>(), assetManager);
+	}
+
+	public static void Resolve(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters, AssetManager assetManager)
+	{
 		ArgumentNullException.ThrowIfNull(maps);
+		ArgumentNullException.ThrowIfNull(encounters);
 		ArgumentNullException.ThrowIfNull(assetManager);
 
-		ResolveLinks(maps);
+		ResolveLinks(maps, encounters);
 		MapLinkValidator.Validate(maps);
 		foreach (var map in maps)
 			Resolve(map, assetManager);
@@ -26,18 +32,43 @@ public static class MapResolver
 
 	public static void ResolveLinks(IReadOnlyList<GameMap> maps)
 	{
-		ArgumentNullException.ThrowIfNull(maps);
+		ResolveLinks(maps, Array.Empty<EncounterDefinition>());
+	}
 
-		var byId = new Dictionary<string, GameMap>(StringComparer.Ordinal);
+	public static void ResolveLinks(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters)
+	{
+		ArgumentNullException.ThrowIfNull(maps);
+		ArgumentNullException.ThrowIfNull(encounters);
+
+		var mapsById = new Dictionary<string, GameMap>(StringComparer.Ordinal);
 		foreach (var map in maps)
-			byId[map.Id] = map;
+			mapsById[map.Id] = map;
+
+		var encountersById = new Dictionary<string, EncounterDefinition>(StringComparer.Ordinal);
+		foreach (var encounter in encounters)
+			encountersById[encounter.Id] = encounter;
 
 		foreach (var map in maps)
 		{
 			foreach (var exit in map.Exits)
-				exit.TargetMap = ResolveTarget(map, "exit", exit.Id, exit.TargetMap, byId);
+				exit.TargetMap = ResolveTarget(map, "exit", exit.Id, exit.TargetMap, mapsById);
 			foreach (var door in map.Doors)
-				door.TargetMap = ResolveTarget(map, "door", door.Id, door.TargetMap, byId);
+				door.TargetMap = ResolveTarget(map, "door", door.Id, door.TargetMap, mapsById);
+
+			foreach (var trigger in map.Triggers)
+			{
+				if (trigger.Encounter is not null)
+					trigger.Encounter = ResolveEncounter(map, "trigger", trigger.Id, trigger.Encounter, encountersById);
+			}
+
+			if (map.RandomEncounters is not null)
+			{
+				foreach (var entry in map.RandomEncounters.Entries)
+				{
+					var linkId = entry.Encounter is null ? string.Empty : entry.Encounter.Id;
+					entry.Encounter = ResolveEncounter(map, "random encounter", linkId, entry.Encounter, encountersById);
+				}
+			}
 		}
 	}
 
@@ -52,6 +83,17 @@ public static class MapResolver
 		return targetMap;
 	}
 
+	private static EncounterDefinition ResolveEncounter(GameMap sourceMap, string linkKind, string linkId, EncounterDefinition reference, IReadOnlyDictionary<string, EncounterDefinition> byId)
+	{
+		if (reference is null || string.IsNullOrWhiteSpace(reference.Id))
+			throw new InvalidDataException($"Map '{sourceMap.Id}' {linkKind} '{linkId}' has an empty encounter id.");
+
+		if (!byId.TryGetValue(reference.Id, out var encounter))
+			throw new InvalidDataException($"Map '{sourceMap.Id}' {linkKind} '{linkId}' references unknown encounter '{reference.Id}'.");
+
+		return encounter;
+	}
+
 	public static void Resolve(GameMap map, Func<string, TextureRegion> resolveRegion)
 	{
 		ArgumentNullException.ThrowIfNull(map);
@@ -64,13 +106,15 @@ public static class MapResolver
 			for (var x = 0; x < map.Width; x++)
 			{
 				var mapTile = map.GetTile(x, y);
-				var reference = $"{map.Tileset}:{mapTile.RegionId}";
-				mapTile.Region = resolveRegion(reference);
+				mapTile.Region = resolveRegion($"{map.Tileset}:{mapTile.RegionId}");
 			}
 		}
 
 		foreach (var mapObject in map.Objects)
 			mapObject.Region = resolveRegion($"{map.Tileset}:{mapObject.RegionId}");
+
+		foreach (var poi in map.PointsOfInterest)
+			poi.Region = resolveRegion($"{map.Tileset}:{poi.RegionId}");
 
 		foreach (var npc in map.Npcs)
 			npc.Region = resolveRegion($"{map.Tileset}:{npc.RegionId}");

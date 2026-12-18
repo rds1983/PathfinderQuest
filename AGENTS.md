@@ -28,7 +28,9 @@ Never mark a task complete or commit/push without explicit developer confirmatio
 - The player creates their main hero (full Pathfinder character creation). Companions are authored by us and found during the game.
 - Maximum party size is 4.
 - Monster diversity is a core pillar: prefer data-driven content, templates, and variants, and keep expanding the bestiary.
+- Gameplay structure/feel is inspired by Dragon Quest-style 2D JRPGs, but mechanics and monsters come from Pathfinder: use Pathfinder rules and Pathfinder monster names/types (e.g. goblin warrior, wolf, dire wolf, animated statue) rather than inventing generic fantasy monsters when a Pathfinder equivalent exists.
 - Documentation belongs in `Documentation/` (Markdown). Keep `README.md` minimal.
+- `TASKS.md` is a living roadmap, not an etched-in-stone list. The project is huge and will change often — freely add, remove, reorder, and split large tasks into smaller ones whenever useful (while still marking tasks complete only after developer confirmation).
 - Unit-test game rules and data loading in `PathfinderQuest.Tests/`.
 - If some software is required for the job and it's not installed, ask the developer to install it. Use only freeware software for such purposes.
 - Check `AGENTS.local.md` (gitignored) for machine-specific tool paths before asking for installation.

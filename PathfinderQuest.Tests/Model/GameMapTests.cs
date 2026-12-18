@@ -313,6 +313,10 @@ public sealed class GameMapTests
 			Triggers = new[]
 			{
 				new MapTrigger { Id = "note", TileX = 2, TileY = 1, Message = "A note." }
+			},
+			PointsOfInterest = new[]
+			{
+				new MapPointOfInterest { Id = "shrine", Name = "Shrine", Description = "An old shrine.", RegionId = "poi-shrine", TileX = 2, TileY = 2, Solid = true }
 			}
 		};
 
@@ -324,11 +328,13 @@ public sealed class GameMapTests
 		Assert.False(map.IsSolid(0, 2));
 		Assert.False(map.IsSolid(0, 0));
 		Assert.False(map.IsSolid(2, 1));
+		Assert.True(map.IsSolid(2, 2));
 		Assert.Equal("crate", map.GetObjectAt(1, 0).RegionId);
 		Assert.Equal("guard", map.GetNpcAt(2, 0).Id);
 		Assert.Equal("gate", map.GetExitAt(0, 2).Id);
 		Assert.Equal("inn", map.GetDoorAt(0, 0).Id);
 		Assert.Equal("note", map.GetTriggerAt(2, 1).Id);
+		Assert.Equal("shrine", map.GetPointOfInterestAt(2, 2).Id);
 	}
 
 	[Fact]
@@ -347,7 +353,7 @@ public sealed class GameMapTests
 				starts[map.Id] = (4, 5);
 		}
 
-		MapResolver.ResolveLinks(maps);
+		MapResolver.ResolveLinks(maps, LoadEncounters());
 		MapLinkValidator.Validate(maps);
 
 		foreach (var map in maps)
@@ -369,7 +375,81 @@ public sealed class GameMapTests
 				Assert.Contains((door.TileX, door.TileY), reachable);
 			foreach (var trigger in map.Triggers)
 				Assert.Contains((trigger.TileX, trigger.TileY), reachable);
+			foreach (var poi in map.PointsOfInterest)
+			{
+				var hasReachableAdjacentTile = Directions.Any(delta =>
+					reachable.Contains((poi.TileX + delta.Dx, poi.TileY + delta.Dy)));
+				Assert.True(hasReachableAdjacentTile, $"Map '{map.Id}' point of interest '{poi.Id}' has no reachable adjacent tile.");
+			}
 		}
+	}
+
+	[Fact]
+	public void ShippedOverworld_ResolvesPredefinedEncounters()
+	{
+		var maps = LoadMaps();
+		var encounters = LoadEncounters();
+		MapResolver.ResolveLinks(maps, encounters);
+
+		var overworld = maps.Single(map => map.Id == "overworld");
+		Assert.Equal(4, overworld.PointsOfInterest.Length);
+		Assert.NotNull(overworld.RandomEncounters);
+		Assert.Equal(new[] { "wilds-wolves", "road-bandits", "goblin-raiders" }, overworld.RandomEncounters.Entries.Select(e => e.Encounter.Id));
+		foreach (var entry in overworld.RandomEncounters.Entries)
+			Assert.Contains(entry.Encounter, encounters);
+
+		var trigger = overworld.GetTriggerAt(2, 3);
+		Assert.NotNull(trigger);
+		Assert.Equal("shrine-sentinel", trigger.Encounter.Id);
+		Assert.Contains(trigger.Encounter, encounters);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsInvalidRandomEncountersAndTriggerWithoutContent()
+	{
+		var map = CreateOpenMap() with
+		{
+			Triggers = new[]
+			{
+				new MapTrigger { Id = "empty", TileX = 0, TileY = 0 }
+			},
+			RandomEncounters = new MapRandomEncounterSettings
+			{
+				MinSteps = 3,
+				MaxSteps = 2,
+				Entries = new[]
+				{
+					new MapRandomEncounterEntry { Weight = 0, Encounter = new EncounterDefinition { Id = "missing" } }
+				}
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("message or encounter id", ex.Message);
+		Assert.Contains("maxSteps must be at least minSteps", ex.Message);
+		Assert.Contains("positive weight", ex.Message);
+	}
+
+	[Fact]
+	public void EnsureValid_RejectsDuplicatePointOfInterestId()
+	{
+		var map = CreateOpenMap() with
+		{
+			PointsOfInterest = new[]
+			{
+				new MapPointOfInterest { Id = "poi", Name = "POI", Description = "Desc", RegionId = "poi-shrine", TileX = 0, TileY = 0, Solid = true },
+				new MapPointOfInterest { Id = "poi", Name = "POI 2", Description = "Desc", RegionId = "poi-ruins", TileX = 1, TileY = 0, Solid = true }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => map.EnsureValid());
+		Assert.Contains("duplicate id 'poi'", ex.Message);
+	}
+
+	private static IReadOnlyList<EncounterDefinition> LoadEncounters()
+	{
+		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		return loader.LoadCategory<EncounterDefinition>("Encounters");
 	}
 
 	[Fact]

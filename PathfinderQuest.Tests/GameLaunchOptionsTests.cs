@@ -23,6 +23,17 @@ public sealed class GameLaunchOptionsTests
 	}
 
 	[Theory]
+	[InlineData("--slot", "3", "--encounter", "wilds-wolves")]
+	[InlineData("--slot", "3", "--encounter=wilds-wolves")]
+	public void Parse_EncounterArguments_SetEncounterId(params string[] args)
+	{
+		var options = GameLaunchOptions.Parse(args);
+
+		Assert.Equal(3, options.SlotIndex);
+		Assert.Equal("wilds-wolves", options.EncounterId);
+	}
+
+	[Theory]
 	[InlineData("--slot", "3", 3)]
 	[InlineData("--slot", "10", 10)]
 	[InlineData("--slot", "1", 1)]

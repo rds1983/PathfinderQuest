@@ -19,6 +19,8 @@ public sealed record GameMap
 	public MapExit[] Exits { get; init; } = Array.Empty<MapExit>();
 	public MapDoor[] Doors { get; init; } = Array.Empty<MapDoor>();
 	public MapTrigger[] Triggers { get; init; } = Array.Empty<MapTrigger>();
+	public MapPointOfInterest[] PointsOfInterest { get; init; } = Array.Empty<MapPointOfInterest>();
+	public MapRandomEncounterSettings RandomEncounters { get; init; }
 
 	public MapTile GetTile(int x, int y)
 	{
@@ -48,6 +50,12 @@ public sealed record GameMap
 				return true;
 		}
 
+		foreach (var poi in PointsOfInterest)
+		{
+			if (poi.Solid && poi.TileX == x && poi.TileY == y)
+				return true;
+		}
+
 		return false;
 	}
 
@@ -74,6 +82,11 @@ public sealed record GameMap
 	public MapTrigger GetTriggerAt(int x, int y)
 	{
 		return Triggers.FirstOrDefault(trigger => trigger.TileX == x && trigger.TileY == y);
+	}
+
+	public MapPointOfInterest GetPointOfInterestAt(int x, int y)
+	{
+		return PointsOfInterest.FirstOrDefault(poi => poi.TileX == x && poi.TileY == y);
 	}
 
 	public void EnsureValid()
@@ -166,6 +179,32 @@ public sealed record GameMap
 				errors.Add($"npc '{npc.Id}' at ({npc.TileX}, {npc.TileY}) overlaps another object or NPC.");
 		}
 
+		var poiIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var poi in PointsOfInterest)
+		{
+			if (string.IsNullOrWhiteSpace(poi.Id))
+				errors.Add("pointsOfInterest contain an empty id.");
+			else if (!poiIds.Add(poi.Id))
+				errors.Add($"pointsOfInterest contain duplicate id '{poi.Id}'.");
+			if (string.IsNullOrWhiteSpace(poi.Name))
+				errors.Add($"point of interest '{poi.Id}' has an empty name.");
+			if (string.IsNullOrWhiteSpace(poi.Description))
+				errors.Add($"point of interest '{poi.Id}' has an empty description.");
+			if (string.IsNullOrWhiteSpace(poi.RegionId))
+				errors.Add($"point of interest '{poi.Id}' has an empty region id.");
+
+			if (!IsInside(poi.TileX, poi.TileY))
+			{
+				errors.Add($"point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) is out of bounds ({Width}x{Height}).");
+				continue;
+			}
+
+			if (Tiles[poi.TileY, poi.TileX].Solid)
+				errors.Add($"point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) is placed on a solid tile.");
+			if (!occupiedTiles.Add((poi.TileX, poi.TileY)))
+				errors.Add($"point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) overlaps another object, NPC, or point of interest.");
+		}
+
 		var exitIds = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var exit in Exits)
 		{
@@ -227,8 +266,9 @@ public sealed record GameMap
 				errors.Add("triggers contain an empty id.");
 			else if (!triggerIds.Add(trigger.Id))
 				errors.Add($"triggers contain duplicate id '{trigger.Id}'.");
-			if (string.IsNullOrWhiteSpace(trigger.Message))
-				errors.Add($"trigger '{trigger.Id}' has an empty message.");
+			var hasEncounter = trigger.Encounter is not null && !string.IsNullOrWhiteSpace(trigger.Encounter.Id);
+			if (string.IsNullOrWhiteSpace(trigger.Message) && !hasEncounter)
+				errors.Add($"trigger '{trigger.Id}' must have a message or encounter id.");
 
 			if (!IsInside(trigger.TileX, trigger.TileY))
 			{
@@ -241,6 +281,26 @@ public sealed record GameMap
 			if (occupiedTiles.Contains((trigger.TileX, trigger.TileY)))
 				errors.Add($"trigger '{trigger.Id}' at ({trigger.TileX}, {trigger.TileY}) overlaps another object, NPC, exit, door, or trigger.");
 			occupiedTiles.Add((trigger.TileX, trigger.TileY));
+		}
+
+		if (RandomEncounters is not null)
+		{
+			if (RandomEncounters.MinSteps < 1)
+				errors.Add("randomEncounters.minSteps must be positive.");
+			if (RandomEncounters.MaxSteps < RandomEncounters.MinSteps)
+				errors.Add("randomEncounters.maxSteps must be at least minSteps.");
+			if (RandomEncounters.Entries is null || RandomEncounters.Entries.Length == 0)
+				errors.Add("randomEncounters.entries must contain at least one entry.");
+			else
+			{
+				foreach (var entry in RandomEncounters.Entries)
+				{
+					if (entry.Weight < 1)
+						errors.Add("randomEncounters entries must have positive weight.");
+					if (entry.Encounter is null || string.IsNullOrWhiteSpace(entry.Encounter.Id))
+						errors.Add("randomEncounters entries must have an encounter id.");
+				}
+			}
 		}
 	}
 

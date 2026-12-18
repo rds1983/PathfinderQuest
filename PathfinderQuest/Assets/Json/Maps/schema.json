@@ -211,13 +211,92 @@
 					"message": {
 						"type": "string",
 						"minLength": 1
+					},
+					"encounterId": {
+						"type": "string",
+						"minLength": 1
 					}
 				},
-				"required": ["id", "tileX", "tileY", "message"],
+				"required": ["id", "tileX", "tileY"],
+				"anyOf": [
+					{ "required": ["message"] },
+					{ "required": ["encounterId"] }
+				],
 				"additionalProperties": false
 			}
+		},
+		"pointsOfInterest": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"description": {
+						"type": "string",
+						"minLength": 1
+					},
+					"regionId": {
+						"type": "string",
+						"minLength": 1
+					},
+					"tileX": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"tileY": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"solid": {
+						"type": "boolean"
+					}
+				},
+				"required": ["id", "name", "description", "regionId", "tileX", "tileY", "solid"],
+				"additionalProperties": false
+			}
+		},
+		"randomEncounters": {
+			"type": "object",
+			"properties": {
+				"minSteps": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"maxSteps": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"entries": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"properties": {
+							"encounterId": {
+								"type": "string",
+								"minLength": 1
+							},
+							"weight": {
+								"type": "integer",
+								"minimum": 1
+							}
+						},
+						"required": ["encounterId", "weight"],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": ["minSteps", "maxSteps", "entries"],
+			"additionalProperties": false
 		}
 	},
-	"required": ["id", "name", "tileset", "tileSize", "width", "height", "tiles", "objects", "npcs", "exits", "doors", "triggers"],
+	"required": ["id", "name", "tileset", "tileSize", "width", "height", "tiles", "objects", "npcs", "exits", "doors", "triggers", "pointsOfInterest"],
 	"additionalProperties": false
 }

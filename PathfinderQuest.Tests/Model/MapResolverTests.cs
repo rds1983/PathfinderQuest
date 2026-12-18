@@ -53,13 +53,17 @@ public sealed class MapResolverTests
 			{
 				new MapObject { RegionId = "well", TileX = 0, TileY = 0, Solid = true }
 			},
+			PointsOfInterest = new[]
+			{
+				new MapPointOfInterest { Id = "shrine", Name = "Shrine", Description = "Old shrine.", RegionId = "poi-shrine", TileX = 0, TileY = 1, Solid = true }
+			},
 			Npcs = new[]
 			{
 				new MapNpc { Id = "guard", Name = "Guard", RegionId = "npc-guard", TileX = 1, TileY = 0, Dialogue = "Halt." }
 			},
 			Exits = new[]
 			{
-				new MapExit { Id = "gate", Label = "Gate", TileX = 0, TileY = 1, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
+				new MapExit { Id = "gate", Label = "Gate", TileX = 1, TileY = 1, TargetMap = new GameMap { Id = "next" }, TargetTileX = 0, TargetTileY = 0 }
 			}
 		};
 		var requestedReferences = new List<string>();
@@ -72,9 +76,56 @@ public sealed class MapResolverTests
 		});
 
 		Assert.Contains("Atlases/Tiles/test.xmat:well", requestedReferences);
+		Assert.Contains("Atlases/Tiles/test.xmat:poi-shrine", requestedReferences);
 		Assert.Contains("Atlases/Tiles/test.xmat:npc-guard", requestedReferences);
 		Assert.Same(region, map.Objects[0].Region);
+		Assert.Same(region, map.PointsOfInterest[0].Region);
 		Assert.Same(region, map.Npcs[0].Region);
+	}
+
+	[Fact]
+	public void ResolveLinks_ResolvesEncounterReferences()
+	{
+		var town = CreateMap() with
+		{
+			Id = "town",
+			Triggers = new[]
+			{
+				new MapTrigger { Id = "ambush", TileX = 0, TileY = 0, Encounter = new EncounterDefinition { Id = "ambush-encounter" } }
+			},
+			RandomEncounters = new MapRandomEncounterSettings
+			{
+				MinSteps = 1,
+				MaxSteps = 1,
+				Entries = new[]
+				{
+					new MapRandomEncounterEntry { Weight = 1, Encounter = new EncounterDefinition { Id = "random-encounter" } }
+				}
+			}
+		};
+		var ambush = new EncounterDefinition { Id = "ambush-encounter" };
+		var random = new EncounterDefinition { Id = "random-encounter" };
+
+		MapResolver.ResolveLinks(new[] { town }, new[] { ambush, random });
+
+		Assert.Same(ambush, town.Triggers[0].Encounter);
+		Assert.Same(random, town.RandomEncounters.Entries[0].Encounter);
+	}
+
+	[Fact]
+	public void ResolveLinks_UnknownEncounter_Throws()
+	{
+		var town = CreateMap() with
+		{
+			Id = "town",
+			Triggers = new[]
+			{
+				new MapTrigger { Id = "ambush", TileX = 0, TileY = 0, Encounter = new EncounterDefinition { Id = "missing" } }
+			}
+		};
+
+		var ex = Assert.Throws<InvalidDataException>(() => MapResolver.ResolveLinks(new[] { town }, Array.Empty<EncounterDefinition>()));
+		Assert.Contains("unknown encounter 'missing'", ex.Message);
 	}
 
 	[Fact]

@@ -1,0 +1,40 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Encounter",
+	"type": "object",
+	"properties": {
+		"id": {
+			"type": "string",
+			"minLength": 1
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"description": {
+			"type": "string",
+			"minLength": 1
+		},
+		"enemies": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"count": {
+						"type": "integer",
+						"minimum": 1
+					}
+				},
+				"required": ["name", "count"],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": ["id", "name", "description", "enemies"],
+	"additionalProperties": false
+}

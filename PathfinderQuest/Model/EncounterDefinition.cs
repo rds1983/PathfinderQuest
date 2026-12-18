@@ -1,0 +1,61 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace PathfinderQuest.Model;
+
+public sealed class EncounterDefinition
+{
+	public string Id { get; init; } = string.Empty;
+	public string Name { get; init; } = string.Empty;
+	public string Description { get; init; } = string.Empty;
+	public EncounterEnemy[] Enemies { get; init; } = Array.Empty<EncounterEnemy>();
+
+	public void EnsureValid()
+	{
+		var errors = new List<string>();
+		if (string.IsNullOrWhiteSpace(Id))
+			errors.Add("id must be non-empty.");
+		if (string.IsNullOrWhiteSpace(Name))
+			errors.Add("name must be non-empty.");
+		if (string.IsNullOrWhiteSpace(Description))
+			errors.Add("description must be non-empty.");
+		if (Enemies is null || Enemies.Length == 0)
+			errors.Add("enemies must contain at least one enemy.");
+		else
+		{
+			foreach (var enemy in Enemies)
+			{
+				if (string.IsNullOrWhiteSpace(enemy.Name))
+					errors.Add("enemies contain an empty name.");
+				if (enemy.Count < 1)
+					errors.Add($"enemy '{enemy.Name}' has a non-positive count.");
+			}
+		}
+
+		if (errors.Count > 0)
+			throw new InvalidDataException($"Encounter '{Id}' is invalid: {string.Join(" ", errors)}");
+	}
+}
+
+public sealed class EncounterEnemy
+{
+	public string Name { get; init; } = string.Empty;
+	public int Count { get; init; } = 1;
+}
+
+public sealed class EncounterReferenceJsonConverter : JsonConverter<EncounterDefinition>
+{
+	public override EncounterDefinition Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+	{
+		if (reader.TokenType != JsonTokenType.String)
+			throw new JsonException("An encounter reference must be an encounter id string.");
+
+		var id = reader.GetString() ?? string.Empty;
+		return new EncounterDefinition { Id = id };
+	}
+
+	public override void Write(Utf8JsonWriter writer, EncounterDefinition value, JsonSerializerOptions options)
+	{
+		writer.WriteStringValue(value?.Id ?? string.Empty);
+	}
+}

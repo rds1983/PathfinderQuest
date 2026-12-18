@@ -1,0 +1,8 @@
+{
+	"id": "road-bandits",
+	"name": "Road Bandits",
+	"description": "Two bandits step onto the road with blades drawn.",
+	"enemies": [
+		{"name": "Bandit", "count": 2}
+	]
+}

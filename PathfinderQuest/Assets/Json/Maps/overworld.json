@@ -29,6 +29,22 @@
 	"doors": [],
 	"triggers": [
 		{"id": "wilds-milestone", "tileX": 7, "tileY": 5, "message": "A weathered milestone reads: First Town — north. Wild lands await beyond."},
-		{"id": "wilds-breeze", "tileX": 8, "tileY": 3, "message": "A cool breeze carries the scent of pine and rain."}
-	]
+		{"id": "wilds-breeze", "tileX": 8, "tileY": 3, "message": "A cool breeze carries the scent of pine and rain."},
+		{"id": "shrine-awakening", "tileX": 2, "tileY": 3, "message": "The stones around the forgotten shrine begin to hum...", "encounterId": "shrine-sentinel"}
+	],
+	"pointsOfInterest": [
+		{"id": "forgotten-shrine", "name": "Forgotten Shrine", "description": "Moss-covered stones surround a weathered shrine. A faint warmth lingers in the air.", "regionId": "poi-shrine", "tileX": 2, "tileY": 2, "solid": true},
+		{"id": "old-ruins", "name": "Old Ruins", "description": "Broken columns jut from the grass, remnants of a watchtower long forgotten.", "regionId": "poi-ruins", "tileX": 11, "tileY": 5, "solid": true},
+		{"id": "abandoned-camp", "name": "Abandoned Camp", "description": "A patched tent and a cold fire pit mark where travelers once rested.", "regionId": "poi-camp", "tileX": 2, "tileY": 7, "solid": true},
+		{"id": "gloomroot-cave", "name": "Gloomroot Cave", "description": "A cold draft spills from the dark cave mouth. Something stirs in the shadows beyond.", "regionId": "poi-cave", "tileX": 12, "tileY": 2, "solid": true}
+	],
+	"randomEncounters": {
+		"minSteps": 3,
+		"maxSteps": 6,
+		"entries": [
+			{"encounterId": "wilds-wolves", "weight": 3},
+			{"encounterId": "road-bandits", "weight": 2},
+			{"encounterId": "goblin-raiders", "weight": 2}
+		]
+	}
 }

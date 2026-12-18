@@ -53,6 +53,10 @@ public class Game1 : Game
 	private bool _escapeWasPressed;
 	private bool _suppressExitUntilEscapeReleased;
 	private (int X, int Y) _lastProcessedTile;
+	private EncounterScreen _encounterScreen;
+	private bool _encounterDismissWasPressed;
+	private readonly RandomEncounterState _randomEncounters = new();
+	private readonly HashSet<string> _triggeredScriptedEncounters = new(StringComparer.Ordinal);
 
 	public Game1(GameLaunchOptions launchOptions)
 	{
@@ -96,7 +100,7 @@ public class Game1 : Game
 		Stylesheet.Current = _assetManager.LoadStylesheet("UI/styles.xmms");
 
 		// Phase 2: resolve references to runtime assets.
-		MapResolver.Resolve(gameData.Maps, _assetManager);
+		MapResolver.Resolve(gameData.Maps, gameData.Encounters, _assetManager);
 		foreach (var map in gameData.Maps)
 			Logger.Info("Loaded map '{0}' ({1}x{2}, tile size {3})", map.Name, map.Width, map.Height, map.TileSize);
 
@@ -242,6 +246,8 @@ public class Game1 : Game
 
 		_inGame = true;
 		_lastProcessedTile = (_heroMovement.TileX, _heroMovement.TileY);
+		_triggeredScriptedEncounters.Clear();
+		_randomEncounters.Reset(_map.RandomEncounters);
 		_statusLabel.Text = $"{_title} — {character.Name}";
 		_desktop.Root = _statusLabel;
 		Logger.Info(
@@ -256,6 +262,15 @@ public class Game1 : Game
 
 		if (_launchOptions.OpenParty)
 			OpenPartyScreen();
+
+		if (!string.IsNullOrWhiteSpace(_launchOptions.EncounterId))
+		{
+			var launchEncounter = _gameData.Encounters.FirstOrDefault(encounter => encounter.Id == _launchOptions.EncounterId);
+			if (launchEncounter is not null)
+				OpenEncounterScreen(launchEncounter, null);
+			else
+				Logger.Warn("Launch option requested unknown encounter '{0}'", _launchOptions.EncounterId);
+		}
 	}
 
 	protected override void Update(GameTime gameTime)
@@ -271,6 +286,27 @@ public class Game1 : Game
 
 		var partyKeyPressed = keyboard.IsKeyDown(Keys.P) || gamePad.Buttons.Y == ButtonState.Pressed;
 		var escapePressed = keyboard.IsKeyDown(Keys.Escape) || gamePad.Buttons.Back == ButtonState.Pressed;
+		var encounterDismissPressed = keyboard.IsKeyDown(Keys.Enter) || keyboard.IsKeyDown(Keys.Space) ||
+			keyboard.IsKeyDown(Keys.E) || escapePressed ||
+			gamePad.Buttons.A == ButtonState.Pressed || gamePad.Buttons.B == ButtonState.Pressed;
+
+		if (_encounterScreen is not null)
+		{
+			if (encounterDismissPressed && !_encounterDismissWasPressed)
+			{
+				if (escapePressed)
+					_suppressExitUntilEscapeReleased = true;
+				CloseEncounterScreen();
+			}
+
+			_encounterDismissWasPressed = encounterDismissPressed;
+			_partyKeyWasPressed = partyKeyPressed;
+			_escapeWasPressed = escapePressed;
+			base.Update(gameTime);
+			return;
+		}
+
+		_encounterDismissWasPressed = encounterDismissPressed;
 
 		if (_partyScreen is not null)
 		{
@@ -324,6 +360,15 @@ public class Game1 : Game
 		{
 			_lastProcessedTile = currentTile;
 			transitioned = HandleTileEntry(currentTile.X, currentTile.Y);
+			if (!transitioned)
+			{
+				var randomEncounter = _randomEncounters.Tick(_map.RandomEncounters);
+				if (randomEncounter is not null)
+				{
+					OpenEncounterScreen(randomEncounter, null);
+					transitioned = true;
+				}
+			}
 		}
 
 		var interactPressed = keyboard.IsKeyDown(Keys.E) || keyboard.IsKeyDown(Keys.Space) ||
@@ -352,9 +397,35 @@ public class Game1 : Game
 
 		var trigger = _map.GetTriggerAt(tileX, tileY);
 		if (trigger is not null)
-			ShowMessage(trigger.Message);
+		{
+			var triggerKey = $"{_map.Id}:{trigger.Id}";
+			if (trigger.Encounter is not null && _triggeredScriptedEncounters.Add(triggerKey))
+			{
+				OpenEncounterScreen(trigger.Encounter, trigger.Message);
+				return true;
+			}
+
+			if (!string.IsNullOrWhiteSpace(trigger.Message))
+				ShowMessage(trigger.Message);
+			return true;
+		}
 
 		return false;
+	}
+
+	private void OpenEncounterScreen(EncounterDefinition encounter, string introMessage)
+	{
+		_encounterScreen = new EncounterScreen(encounter, introMessage);
+		_encounterScreen.ContinueRequested += CloseEncounterScreen;
+		_desktop.Root = _encounterScreen;
+		Logger.Info("Encounter '{0}' started on map '{1}'", encounter.Id, _map.Id);
+	}
+
+	private void CloseEncounterScreen()
+	{
+		_encounterScreen = null;
+		_desktop.Root = _statusLabel;
+		UpdateStatusLabel();
 	}
 
 	private bool TravelTo(GameMap targetMap, int tileX, int tileY, string via)
@@ -383,6 +454,7 @@ public class Game1 : Game
 		_lastProcessedTile = (tileX, tileY);
 		_message = string.Empty;
 		_messageTimeRemaining = 0f;
+		_randomEncounters.Reset(targetMap.RandomEncounters);
 		Logger.Info(
 			"Transitioned from map '{0}' to '{1}' at ({2},{3}) via {4}",
 			fromMapId,
@@ -401,7 +473,12 @@ public class Game1 : Game
 		var (dx, dy) = FacingDelta(_heroMovement.Animation.Facing);
 		var npc = _map.GetNpcAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
 		if (npc is null)
+		{
+			var poi = _map.GetPointOfInterestAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
+			if (poi is not null)
+				ShowMessage($"{poi.Name}: {poi.Description}");
 			return;
+		}
 
 		if (string.IsNullOrWhiteSpace(npc.CompanionId))
 		{

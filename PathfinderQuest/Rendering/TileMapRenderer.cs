@@ -33,6 +33,13 @@ public sealed class TileMapRenderer
 					$"Map '{map.Id}' object '{mapObject.RegionId}' at ({mapObject.TileX}, {mapObject.TileY}) has no resolved region. Call MapResolver.Resolve before rendering.");
 		}
 
+		foreach (var poi in map.PointsOfInterest)
+		{
+			if (poi.Region is null)
+				throw new InvalidOperationException(
+					$"Map '{map.Id}' point of interest '{poi.Id}' at ({poi.TileX}, {poi.TileY}) has no resolved region. Call MapResolver.Resolve before rendering.");
+		}
+
 		foreach (var npc in map.Npcs)
 		{
 			if (npc.Region is null)
@@ -55,6 +62,9 @@ public sealed class TileMapRenderer
 
 		foreach (var mapObject in _map.Objects)
 			DrawRegion(spriteBatch, mapObject.Region, mapObject.TileX, mapObject.TileY, tileSize);
+
+		foreach (var poi in _map.PointsOfInterest)
+			DrawRegion(spriteBatch, poi.Region, poi.TileX, poi.TileY, tileSize);
 
 		foreach (var npc in _map.Npcs)
 			DrawRegion(spriteBatch, npc.Region, npc.TileX, npc.TileY, tileSize);

@@ -13,6 +13,7 @@ public sealed record GameData
 	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
+	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
 }
 
 public static class GameDataLoader
@@ -36,6 +37,15 @@ public static class GameDataLoader
 		var classes = loader.LoadCategory<ClassDefinition>("Classes");
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
+		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
+
+		var encounterIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var encounter in encounters)
+		{
+			encounter.EnsureValid();
+			if (!encounterIds.Add(encounter.Id))
+				throw new InvalidDataException($"Duplicate encounter id '{encounter.Id}'.");
+		}
 
 		var result = new GameData
 		{
@@ -47,7 +57,8 @@ public static class GameDataLoader
 			Feats = feats,
 			Classes = classes,
 			Skills = skills,
-			Companions = companions
+			Companions = companions,
+			Encounters = encounters
 		};
 
 		foreach (var companion in companions)

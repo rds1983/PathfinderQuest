@@ -1,8 +1,10 @@
 # Pathfinder Quest — Tasks & Roadmap
 
-Work top to bottom unless priorities change. After a task is confirmed finished, remaining tasks may be reorganized freely.
+Work top to bottom unless priorities change. After a task is confirmed finished, remaining tasks may be reorganized freely. Break large tasks into smaller ones whenever useful.
 
 `[ ]` todo · `[~]` in progress · `[x]` done (only after developer confirmation)
+
+**End goal:** a 30–40 hour main quest plus substantial side quests, with a huge Pathfinder-faithful bestiary. Gameplay structure/feel is inspired by Dragon Quest-style 2D JRPGs; rules/mechanics and monsters come from Pathfinder.
 
 ## Milestone 0 — Project Foundation
 
@@ -35,44 +37,58 @@ Goal: launch the game and walk the hero around the first town.
 ## Milestone 3 — World Exploration
 
 - [x] Map system: tile maps, triggers, doors, map transitions
-- [ ] Overworld with travel, random/scripted encounters, points of interest
-- [ ] Multiple cities and towns with interiors, shops, inns, NPCs
-- [ ] Dungeons with rooms, corridors, chests, traps, boss rooms
-- [ ] Dialogue system and NPC interaction
-- [ ] Quest system, objectives, journal
-- [ ] Inventory, equipment, loot, gold, shops
-- [ ] Save/load system
+- [x] Overworld travel, encounters, and points of interest
+  - [x] Overworld points of interest with inspectable landmarks and custom sprites
+  - [x] Data-driven encounter definitions and weighted random encounter tables
+  - [x] Scripted encounter triggers and encounter reference resolution
+  - [x] Encounter presentation screen (pre-combat) and `--encounter` test flag
+- [ ] Multiple towns and cities with enterable interiors
+  - [ ] Additional town/city maps and building interiors
+  - [ ] Shops and inns with service UI
+  - [ ] Town-specific NPCs, services, and flavor
+- [ ] Dungeons
+  - [ ] Dungeon map layouts (rooms, corridors, dead ends, doors)
+  - [ ] Chests, traps, and interactable dungeon objects
+  - [ ] Boss rooms and dungeon objectives
+- [ ] Dialogue system and NPC interaction (multi-page dialogue, choices, conditional lines)
+- [ ] Quest system, objectives, and journal
+- [ ] Inventory, equipment, loot, and gold
+- [ ] Save/load system (persist world position, quest flags, inventory, and party)
 
 ## Milestone 4 — Turn-Based Pathfinder Combat
 
-- [ ] Encounter state machine: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
-- [ ] Combat abilities, spells, consumables from JSON data
+- [ ] Combat engine core: initiative, turn order, 3-action economy, grid movement, attacks, AC, saves, damage, conditions
+- [ ] Combat abilities, spells, and consumables loaded from JSON data
 - [ ] Enemy AI profiles and action selection
 - [ ] Combat UI (Myra): turn order, action bar, target selection, combat log
-- [ ] XP, leveling, feat/spell selection
-- [ ] Victory/defeat, rewards, retreat, party defeat handling
+- [ ] XP, leveling, and feat/spell selection
+- [ ] Victory/defeat, rewards, retreat, and party defeat handling
 - [ ] Unit tests for combat rules
 
 ## Milestone 5 — Monster Diversity (Major Pillar: Huge Bestiary)
 
-Goal: hundreds of distinct enemies, not a handful.
+Goal: 200+ distinct Pathfinder monsters (growing continuously) across every creature type, not a handful. Use Pathfinder monster names, traits, and abilities.
 
 - [ ] Data-driven monster schema: id, family/type, traits, level, stats, actions, abilities, resistances/weaknesses, loot, AI, sprite, environment
-- [ ] Monster templates and variants: elite, young, swarm, template-adjusted, themed variants
-- [ ] Content pipeline and validator/tests: every monster loads, references resolve, unique ids, valid sprites, distinct names
+- [ ] Monster content pipeline and validator/tests: every monster loads, references resolve, unique ids, valid sprites, distinct names
+- [ ] Starting bestiary batch: core low-level monsters for the first regions (goblins, wolves, bandits, constructs, etc.)
 - [ ] Broad creature-type coverage: aberrations, animals, beasts, constructs, dragons, elementals, fey, fiends, giants, humanoids, magical beasts, monstrous humanoids, oozes, outsiders, plants, undead, vermin
 - [ ] Level, environment, and encounter-role spread (minions, skirmishers, brutes, casters, bosses)
+- [ ] Monster templates and variants: elite, young, swarm, template-adjusted, themed variants
 - [ ] Generated enemy sprites and visual variety (palette swaps/pixel-art variants where sensible)
-- [ ] Encounter builder using level budgets and group compositions
-- [ ] Continuous bestiary expansion tracked as recurring tasks
+- [ ] Encounter builder using Pathfinder level budgets and group compositions
+- [ ] Continuous bestiary expansion tracked as recurring tasks (aim for hundreds of distinct monsters)
 
-## Milestone 6 — Content & World Building
+## Milestone 6 — Content & World Building (30–40 Hour Target)
 
-- [ ] Main story, side quests, quest chains
-- [ ] More towns, overworld regions, and dungeons
-- [ ] More recruitable companions with personal quests
-- [ ] Boss encounters and unique monsters
-- [ ] Faction/reputation and environmental interactions (locks, secret passages, puzzles)
+Goal: a 30–40 hour main quest plus substantial optional side content.
+
+- [ ] Main story arcs/chapters with clear goals, twists, and memorable locations (target 30–40 hours total with combat and exploration)
+- [ ] Major side quests and quest chains (target 20+ side quests with rewards and world impact)
+- [ ] Content regions: multiple overworld areas, towns, wilderness, and dungeons
+- [ ] Companions: more recruitable companions with personal quests and dialogue
+- [ ] Boss encounters and unique monsters (Pathfinder-inspired)
+- [ ] Faction/reputation systems and environmental interactions (locks, secret passages, puzzles)
 
 ## Milestone 7 — Polish & Release
 
@@ -88,3 +104,4 @@ Goal: hundreds of distinct enemies, not a handful.
 - [ ] Keep `Licenses/` current for every generated/downloaded asset
 - [ ] Maintain unit test coverage for rules and data loading
 - [ ] Keep the README gameplay screenshot (`Documentation/Images/gameplay.png`) refreshed after notable visual/content changes
+- [ ] Continuously expand the Pathfinder bestiary and encounter rosters

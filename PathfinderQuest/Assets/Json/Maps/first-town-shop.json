@@ -25,5 +25,6 @@
 		{"id": "exit", "label": "Exit to First Town", "tileX": 4, "tileY": 6, "targetMapId": "first-town", "targetTileX": 14, "targetTileY": 5}
 	],
 	"doors": [],
-	"triggers": []
+	"triggers": [],
+	"pointsOfInterest": []
 }

@@ -6,6 +6,7 @@ public sealed class GameLaunchOptions
 {
 	public int SlotIndex { get; private set; }
 	public bool OpenParty { get; private set; }
+	public string EncounterId { get; private set; } = string.Empty;
 
 	public static GameLaunchOptions Parse(string[] args)
 	{
@@ -18,6 +19,19 @@ public sealed class GameLaunchOptions
 			if (args[i] == "--party")
 			{
 				options.OpenParty = true;
+				continue;
+			}
+
+			if (args[i] == "--encounter" && i + 1 < args.Length)
+			{
+				options.EncounterId = args[i + 1];
+				i++;
+				continue;
+			}
+
+			if (args[i].StartsWith("--encounter=", StringComparison.Ordinal))
+			{
+				options.EncounterId = args[i].Substring("--encounter=".Length);
 				continue;
 			}
 
