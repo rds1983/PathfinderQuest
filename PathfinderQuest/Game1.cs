@@ -44,6 +44,11 @@ public class Game1 : Game
 	private int _selectedSlot;
 	private bool _inGame;
 	private PathfinderCharacter _playerCharacter;
+	private Party _party;
+	private CharacterBuildRequest _currentBuildRequest;
+	private string _message = string.Empty;
+	private float _messageTimeRemaining;
+	private bool _interactWasPressed;
 
 	public Game1(GameLaunchOptions launchOptions)
 	{
@@ -135,7 +140,7 @@ public class Game1 : Game
 	private void ShowMainMenu()
 	{
 		var screen = new MainMenu();
-		screen.StartNewGameSelected += ShowSlotSelect;
+		screen.PlaySelected += ShowSlotSelect;
 		screen.OptionsSelected += ShowOptions;
 		screen.QuitSelected += Exit;
 		ShowScreen(screen);
@@ -164,9 +169,10 @@ public class Game1 : Game
 		{
 			try
 			{
-				var request = _slotStore.Load(slot);
-				var character = CharacterBuilder.Create(_gameData, request);
-				StartGame(character);
+				var slotData = _slotStore.LoadData(slot);
+				_currentBuildRequest = slotData.Character;
+				var character = CharacterBuilder.Create(_gameData, slotData.Character);
+				StartGame(character, slotData.Companions);
 			}
 			catch (Exception ex)
 			{
@@ -188,7 +194,8 @@ public class Game1 : Game
 
 	private void OnCharacterCreated(PathfinderCharacter character)
 	{
-		_slotStore.Save(_selectedSlot, _creationState.BuildRequest());
+		_currentBuildRequest = _creationState.BuildRequest();
+		_slotStore.Save(_selectedSlot, _currentBuildRequest);
 		Logger.Info(
 			"Created hero '{0}': {1} {2} {3}, level {4}, HP {5}, AC {6}",
 			character.Name,
@@ -198,22 +205,47 @@ public class Game1 : Game
 			character.Level,
 			character.MaxHitPoints,
 			character.ArmorClass);
-		StartGame(character);
+		StartGame(character, Array.Empty<string>());
 	}
 
-	private void StartGame(PathfinderCharacter character)
+	private void StartGame(PathfinderCharacter character, IReadOnlyList<string> companionIds)
 	{
 		_playerCharacter = character;
+		_party = new Party(_gameData.Settings.MaxPartySize);
+		_party.AddHero(character);
+
+		foreach (var companionId in companionIds)
+		{
+			var definition = _gameData.Companions.FirstOrDefault(companion => companion.Id == companionId);
+			if (definition is null)
+			{
+				Logger.Warn("Ignoring unknown companion '{0}' from save slot {1}", companionId, _selectedSlot);
+				continue;
+			}
+
+			try
+			{
+				var companion = CompanionBuilder.Create(_gameData, definition);
+				_party.TryRecruit(companion, definition.Id);
+			}
+			catch (Exception ex)
+			{
+				Logger.Error(ex, "Failed to restore companion '{0}' from save slot {1}", companionId, _selectedSlot);
+			}
+		}
+
 		_inGame = true;
 		_statusLabel.Text = $"{_title} — {character.Name}";
 		_desktop.Root = _statusLabel;
 		Logger.Info(
-			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4})",
+			"Started game in slot {0} with hero '{1}' ({2} {3}, level {4}); party {5}/{6}",
 			_selectedSlot,
 			character.Name,
 			character.Ancestry.Name,
 			character.Class.Name,
-			character.Level);
+			character.Level,
+			_party.Members.Count,
+			_party.MaxSize);
 	}
 
 	protected override void Update(GameTime gameTime)
@@ -230,16 +262,118 @@ public class Game1 : Game
 		if (gamePad.Buttons.Back == ButtonState.Pressed || keyboard.IsKeyDown(Keys.Escape))
 			Exit();
 
+		var deltaSeconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
 		var hasInput = TryGetRequestedFacing(keyboard, gamePad, out var facing);
-		_heroMovement.Update(hasInput, facing, (float)gameTime.ElapsedGameTime.TotalSeconds);
+		_heroMovement.Update(hasInput, facing, deltaSeconds);
+
+		var interactPressed = keyboard.IsKeyDown(Keys.E) || keyboard.IsKeyDown(Keys.Space) ||
+			gamePad.Buttons.A == ButtonState.Pressed;
+		if (interactPressed && !_interactWasPressed)
+			TryInteract();
+		_interactWasPressed = interactPressed;
+
+		if (_messageTimeRemaining > 0f)
+			_messageTimeRemaining = Math.Max(0f, _messageTimeRemaining - deltaSeconds);
+
+		UpdateStatusLabel();
+
+		base.Update(gameTime);
+	}
+
+	private void TryInteract()
+	{
+		if (_heroMovement.IsMoving || _party is null)
+			return;
+
+		var (dx, dy) = FacingDelta(_heroMovement.Animation.Facing);
+		var npc = _map.GetNpcAt(_heroMovement.TileX + dx, _heroMovement.TileY + dy);
+		if (npc is null)
+			return;
+
+		if (string.IsNullOrWhiteSpace(npc.CompanionId))
+		{
+			ShowMessage($"{npc.Name}: {npc.Dialogue}");
+			return;
+		}
+
+		var definition = _gameData.Companions.FirstOrDefault(companion => companion.Id == npc.CompanionId);
+		if (definition is null)
+		{
+			ShowMessage($"{npc.Name}: {npc.Dialogue}");
+			return;
+		}
+
+		if (_party.HasCompanion(definition.Id))
+		{
+			ShowMessage($"{npc.Name}: {npc.Dialogue}");
+			return;
+		}
+
+		if (_party.IsFull)
+		{
+			ShowMessage($"The party is full ({_party.MaxSize} members) — {npc.Name} cannot join.");
+			return;
+		}
+
+		var companion = CompanionBuilder.Create(_gameData, definition);
+		if (_party.TryRecruit(companion, definition.Id))
+		{
+			ShowMessage($"{companion.Name} joins the party! \"{definition.RecruitDialogue}\"");
+			SavePartyState();
+			Logger.Info(
+				"Recruited companion '{0}' ({1} {2}); party {3}/{4}",
+				companion.Name,
+				companion.Ancestry.Name,
+				companion.Class.Name,
+				_party.Members.Count,
+				_party.MaxSize);
+		}
+	}
+
+	private void SavePartyState()
+	{
+		if (_currentBuildRequest is null)
+			return;
+
+		_slotStore.Save(_selectedSlot, new SaveSlotData
+		{
+			Character = _currentBuildRequest,
+			Companions = _party.CompanionIds.OrderBy(id => id).ToArray()
+		});
+	}
+
+	private void ShowMessage(string message)
+	{
+		_message = message;
+		_messageTimeRemaining = 4f;
+	}
+
+	private void UpdateStatusLabel()
+	{
+		if (_messageTimeRemaining > 0f && !string.IsNullOrEmpty(_message))
+		{
+			_statusLabel.Text = _message;
+			return;
+		}
 
 		var exit = _map.GetExitAt(_heroMovement.TileX, _heroMovement.TileY);
 		var locationTitle = _playerCharacter is null ? _title : $"{_title} — {_playerCharacter.Name}";
+		var partyText = _party is null ? string.Empty : $" | Party {_party.Members.Count}/{_party.MaxSize}";
 		_statusLabel.Text = exit is null
-			? locationTitle
-			: $"{locationTitle} | {exit.Label} → {exit.TargetMapId}";
+			? $"{locationTitle}{partyText}"
+			: $"{locationTitle}{partyText} | {exit.Label} → {exit.TargetMapId}";
+	}
 
-		base.Update(gameTime);
+	private static (int Dx, int Dy) FacingDelta(FacingDirection facing)
+	{
+		return facing switch
+		{
+			FacingDirection.Down => (0, 1),
+			FacingDirection.Left => (-1, 0),
+			FacingDirection.Right => (1, 0),
+			FacingDirection.Up => (0, -1),
+			_ => (0, 0)
+		};
 	}
 
 	private static bool TryGetRequestedFacing(KeyboardState keyboard, GamePadState gamePad, out FacingDirection facing)

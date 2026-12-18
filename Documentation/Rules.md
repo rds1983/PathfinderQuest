@@ -71,4 +71,11 @@ Each category folder contains `schema.json` and one JSON file per definition (JS
 - Final ability scores are computed as: base 10, ancestry fixed boosts, ancestry flaws, background boosts, key ability boost, and the allocated ability points. No score may exceed 18 during character creation.
 - Trained skill choices are valid class skills, distinct, correct count, and not the background's trained skill.
 
+## Companions & Party
+
+- Companions are authored definitions in `Assets/Json/Companions/` (`CompanionDefinition`: `id`, `name`, `title`, `description`, `recruitDialogue`, and `build` holding the same fields as `CharacterBuildRequest` without `name`). Their builds are validated by `CharacterBuilder` at load time; `CompanionBuilder.Create(gameData, companion)` creates a character using the companion's name.
+- `Party` holds the hero plus recruited companions up to `GameSettings.MaxPartySize` (4). Each companion can be recruited once; `IsFull` blocks further recruits.
+- Town NPCs may carry an optional `companionId`. Standing adjacent to that NPC while facing them and pressing **E / Space / gamepad A** triggers recruitment (if the slot is unused and the party is not full); otherwise a message is shown.
+- Recruited companion IDs are persisted with the hero in the save slot (`SaveSlotData`: `character` + `companions`) and restored when loading the slot. Legacy slots containing only the character object still load with an empty companion list.
+
 The created character starts at level 1 with the background's trained skill and skill feat plus the chosen class-trained skills. The creation UI shows the point sources from each choice (ancestry fixed boosts/flaws and free points, background boosts, class key ability boost, and the 4 free points) and allocates ability points with +/- controls per attribute.

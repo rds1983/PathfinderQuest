@@ -72,6 +72,48 @@ public sealed class SaveSlotStoreTests : IDisposable
 	}
 
 	[Fact]
+	public void SaveAndLoadData_RoundTripsRecruitedCompanions()
+	{
+		var store = new SaveSlotStore(_directory);
+		var slotData = new SaveSlotData
+		{
+			Character = new CharacterBuildRequest { Name = "Aria", KeyAbility = Ability.Intelligence },
+			Companions = new[] { "brann-ironfoot", "pip-quickfingers" }
+		};
+
+		store.Save(7, slotData);
+		var loaded = store.LoadData(7);
+
+		Assert.Equal("Aria", loaded.Character.Name);
+		Assert.Equal(slotData.Companions, loaded.Companions);
+	}
+
+	[Fact]
+	public void LoadData_LegacyCharacterOnlyFormat_ReturnsNoCompanions()
+	{
+		Directory.CreateDirectory(_directory);
+		const string legacyJson = """
+			{
+				"name": "Old Hero",
+				"ancestryId": "human",
+				"heritageId": "human-skilled",
+				"backgroundId": "acolyte",
+				"classId": "wizard",
+				"keyAbility": "intelligence",
+				"abilityBoosts": { "strength": 2, "dexterity": 2, "constitution": 1, "charisma": 1 },
+				"trainedSkills": ["arcana", "crafting"]
+			}
+			""";
+		File.WriteAllText(Path.Combine(_directory, "slot-6.json"), legacyJson);
+		var store = new SaveSlotStore(_directory);
+
+		var data = store.LoadData(6);
+
+		Assert.Equal("Old Hero", data.Character.Name);
+		Assert.Empty(data.Companions);
+	}
+
+	[Fact]
 	public void Save_OverwritesExistingSlot()
 	{
 		var store = new SaveSlotStore(_directory);
@@ -107,6 +149,6 @@ public sealed class SaveSlotStoreTests : IDisposable
 		File.WriteAllText(Path.Combine(_directory, "slot-5.json"), "{ not json");
 		var store = new SaveSlotStore(_directory);
 
-		Assert.Throws<JsonException>(() => store.Load(5));
+		Assert.ThrowsAny<JsonException>(() => store.Load(5));
 	}
 }

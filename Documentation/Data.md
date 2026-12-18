@@ -29,10 +29,10 @@ Behavior:
 ## Categories
 
 - `Config/` — game-wide settings (`GameSettings`: `title`, `maxPartySize`).
-- `Ancestries/`, `Heritages/`, `Backgrounds/`, `Feats/`, `Classes/`, `Skills/` — Pathfinder-style character rules definitions (see [Rules.md](Rules.md)); `Skills/` holds a `SkillDefinition` per skill (`skill` enum id, `description`).
+- `Ancestries/`, `Heritages/`, `Backgrounds/`, `Feats/`, `Classes/`, `Skills/`, `Companions/` — Pathfinder-style character rules definitions (see [Rules.md](Rules.md)); `Skills/` holds a `SkillDefinition` per skill (`skill` enum id, `description`); `Companions/` holds authored `CompanionDefinition`s (stats in `build`, which is validated like a player character build).
 - `Maps/` — tile maps for towns, the overworld, and dungeons (`GameMap`): `id`, `name`, `tileset` (path relative to `Assets/Binary` to a Myra `.xmat` texture atlas), `tileSize`, `width`, `height`, and `tiles` — a rectangular `MapTile[,]` (height × width; ragged JSON rows are rejected by `MapTileGridJsonConverter`). Each JSON cell is a `[regionId, solid]` pair; `MapTile` holds `RegionId` (string from JSON), `Solid` (bool from JSON), and `Region` (`TextureRegion`, populated by phase 2). Maps may also define:
   - `objects` — props placed on tiles (`regionId`, `tileX`, `tileY`, `solid`); solid objects block movement, non-solid ones don't (same atlas as tiles; `Region` populated by phase 2).
-  - `npcs` — town NPCs (`id`, `name`, `regionId`, `tileX`, `tileY`, `dialogue`); NPC tiles always block movement (`Region` populated by phase 2).
+  - `npcs` — town NPCs (`id`, `name`, `regionId`, `tileX`, `tileY`, `dialogue`, optional `companionId` referencing a companion definition that can be recruited); NPC tiles always block movement (`Region` populated by phase 2).
   - `exits` — map exits (`id`, `label`, `tileX`, `tileY`, `targetMapId`, `targetTileX`, `targetTileY`); the exit tile must be walkable and free of solid objects/NPCs.
 
   `GameMap.EnsureValid()` checks dimensions, region ids, entity bounds, solid-tile placement, overlaps, and unique NPC/exit ids. `GameMap.IsSolid(x, y)` combines solid tiles, solid objects, and NPCs (out-of-bounds is solid).

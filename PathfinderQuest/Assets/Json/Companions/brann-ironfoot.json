@@ -1,0 +1,24 @@
+{
+	"id": "brann-ironfoot",
+	"name": "Brann Ironfoot",
+	"title": "Dwarf Fighter",
+	"description": "A sturdy dwarf warrior from the mountain holds, steady in the front line.",
+	"recruitDialogue": "A dwarf's axe is yours if you'll have me at your side.",
+	"build": {
+		"ancestryId": "dwarf",
+		"heritageId": "dwarf-forge",
+		"backgroundId": "warrior",
+		"classId": "fighter",
+		"keyAbility": "strength",
+		"abilityBoosts": {
+			"strength": 2,
+			"constitution": 1,
+			"dexterity": 1
+		},
+		"trainedSkills": [
+			"intimidation",
+			"stealth",
+			"survival"
+		]
+	}
+}

@@ -105,6 +105,10 @@
 					"dialogue": {
 						"type": "string",
 						"minLength": 1
+					},
+					"companionId": {
+						"type": "string",
+						"minLength": 1
 					}
 				},
 				"required": ["id", "name", "regionId", "tileX", "tileY", "dialogue"],

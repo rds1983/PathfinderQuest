@@ -85,7 +85,7 @@ public sealed class GameMapTests
 		Assert.False(town.IsSolid(1, 5));
 
 		Assert.Equal(5, town.Objects.Length);
-		Assert.Equal(4, town.Npcs.Length);
+		Assert.Equal(7, town.Npcs.Length);
 		var exit = Assert.Single(town.Exits);
 		Assert.Equal("south-road", exit.Id);
 		Assert.Equal("South Road", exit.Label);
@@ -98,6 +98,10 @@ public sealed class GameMapTests
 		Assert.True(town.IsSolid(8, 10));
 		Assert.False(town.IsSolid(9, 11));
 		Assert.Null(town.GetNpcAt(0, 0));
+		Assert.Equal("brann-ironfoot", town.GetNpcAt(8, 4).CompanionId);
+		Assert.Equal("pip-quickfingers", town.GetNpcAt(12, 8).CompanionId);
+		Assert.Equal("elowen-dawnlight", town.GetNpcAt(8, 7).CompanionId);
+		Assert.Equal(string.Empty, town.GetNpcAt(5, 7).CompanionId);
 
 		town.EnsureValid();
 	}

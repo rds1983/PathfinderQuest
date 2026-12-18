@@ -11,6 +11,7 @@ public sealed class MapNpc
 	public required int TileX { get; init; }
 	public required int TileY { get; init; }
 	public required string Dialogue { get; init; }
+	public string CompanionId { get; init; } = string.Empty;
 
 	[JsonIgnore]
 	public TextureRegion Region { get; set; }

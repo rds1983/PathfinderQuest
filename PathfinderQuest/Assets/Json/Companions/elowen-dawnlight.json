@@ -1,0 +1,25 @@
+{
+	"id": "elowen-dawnlight",
+	"name": "Elowen Dawnlight",
+	"title": "Human Cleric",
+	"description": "A kind healer who follows the light and tends to the wounded.",
+	"recruitDialogue": "May the dawn guide us both. I will lend my prayers to your journey.",
+	"build": {
+		"ancestryId": "human",
+		"heritageId": "human-versatile",
+		"backgroundId": "acolyte",
+		"classId": "cleric",
+		"keyAbility": "wisdom",
+		"abilityBoosts": {
+			"wisdom": 2,
+			"constitution": 2,
+			"charisma": 1,
+			"strength": 1
+		},
+		"trainedSkills": [
+			"diplomacy",
+			"medicine",
+			"nature"
+		]
+	}
+}

@@ -13,6 +13,7 @@ public sealed record GameData
 	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
 	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
+	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
 }
 
 public static class GameDataLoader
@@ -35,8 +36,9 @@ public static class GameDataLoader
 		var feats = loader.LoadCategory<FeatDefinition>("Feats");
 		var classes = loader.LoadCategory<ClassDefinition>("Classes");
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
+		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
 
-		return new GameData
+		var result = new GameData
 		{
 			Settings = settings[0],
 			Maps = maps,
@@ -45,7 +47,32 @@ public static class GameDataLoader
 			Backgrounds = backgrounds,
 			Feats = feats,
 			Classes = classes,
-			Skills = skills
+			Skills = skills,
+			Companions = companions
 		};
+
+		foreach (var companion in companions)
+		{
+			var errors = CharacterBuilder.Validate(result, CompanionBuilder.BuildRequest(companion));
+			if (errors.Count > 0)
+				throw new InvalidDataException($"Companion '{companion.Id}' is invalid: {string.Join(" ", errors)}");
+		}
+
+		foreach (var map in maps)
+		{
+			var seenCompanions = new HashSet<string>(StringComparer.Ordinal);
+			foreach (var npc in map.Npcs)
+			{
+				if (string.IsNullOrWhiteSpace(npc.CompanionId))
+					continue;
+
+				if (!companions.Any(companion => companion.Id == npc.CompanionId))
+					throw new InvalidDataException($"Map '{map.Id}' npc '{npc.Id}' references unknown companion '{npc.CompanionId}'.");
+				if (!seenCompanions.Add(npc.CompanionId))
+					throw new InvalidDataException($"Map '{map.Id}' places companion '{npc.CompanionId}' more than once.");
+			}
+		}
+
+		return result;
 	}
 }

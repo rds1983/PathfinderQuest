@@ -25,6 +25,12 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(17, data.Skills.Count);
 		var acrobatics = data.Skills.Single(s => s.Skill == Skill.Acrobatics);
 		Assert.False(string.IsNullOrWhiteSpace(acrobatics.Description));
+		Assert.Equal(3, data.Companions.Count);
+		foreach (var companion in data.Companions)
+			Assert.Equal(companion.Name, CompanionBuilder.BuildRequest(companion).Name);
+		Assert.Contains(town.Npcs, npc => npc.CompanionId == "brann-ironfoot");
+		Assert.Contains(town.Npcs, npc => npc.CompanionId == "pip-quickfingers");
+		Assert.Contains(town.Npcs, npc => npc.CompanionId == "elowen-dawnlight");
 
 		var dwarf = data.Ancestries.Single(a => a.Id == "dwarf");
 		Assert.Equal(10, dwarf.HitPoints);
