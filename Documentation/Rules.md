@@ -168,3 +168,19 @@ A profile controls action selection:
 - When no action is in range, the AI spends an action moving toward the primary target and tries to stop at `preferredRangeTiles` (capped by its maximum offensive range), choosing a reachable cell via `CombatEngine.GetReachableCells`.
 - If `retreatBelowHitPointPercent` is reached (current HP percentage at or below the threshold), the AI prioritizes moving away from all living enemies to the safest reachable cell before falling back to an in-range action or stopping instead of approaching.
 - Profiles are validated at load time for valid enums, ranges, weights, duplicate ability ids, at least one action source, and references to loaded `Abilities/` definitions.
+
+## Encounter Builder
+
+`EncounterBuilder` (`PathfinderQuest/Model/Encounters/EncounterBuilder.cs`) builds balanced encounters from the loaded bestiary using party-level XP budgets and role-based group compositions.
+
+- **XP budget:** `EncounterBuilder.GetExperienceBudget(partyLevel, partySize, danger)` = per-character multiplier × party level × party size. Per-character multipliers are Easy 15, Moderate 30, Hard 50, Deadly 75, Impossible 100 (e.g. a 1st-level party of 4 has budgets 60 / 120 / 200 / 300 / 400 XP).
+- **Options (`EncounterBuildOptions`):** `PartyLevel` (1–25), `PartySize` (1–10), `Danger`, `Composition`, optional `Environment` substring filter (case-insensitive against monster `environment`), `MaxEnemyCount` (1–25, default 6), optional `MinMonsterLevel`/`MaxMonsterLevel` (default `partyLevel - 2` to `partyLevel + 2`), `AllowUniqueBosses` (unique bosses such as `morvane` are excluded unless true), optional `LoreSkill`, `Id`, `Name`, and `Description`.
+- **Compositions:** role slots guide group makeup and are filled in order while budget and enemy capacity allow:
+  - `Mixed`: brute/skirmisher/guardian, minion/skirmisher, controller/caster, skirmisher/minion.
+  - `Horde`: minion, minion, skirmisher, minion/skirmisher.
+  - `Warband`: brute, skirmisher, caster/controller, minion/skirmisher.
+  - `Ambush`: skirmisher, skirmisher/controller, caster/controller.
+  - `Boss`: boss/guardian, minion/skirmisher, skirmisher/minion, caster/controller.
+  - `Pack`: prefers animal/vermin/magical-beast/dragon monsters when available; skirmisher/brute, skirmisher/minion, brute/skirmisher, skirmisher.
+- **Selection:** competitive selections are weighted toward monsters closer to the party level and toward variety (already-used monsters get lower weight). A pick adds up to 3 minions, up to 2 skirmishers, or 1 of other roles (swarms are always 1), limited by remaining budget and `MaxEnemyCount`. Duplicate picks merge into one enemy group. After the role slots, eligible composition roles can fill remaining budget/capacity; if no composition role fits but the filter has candidates, the builder falls back to any affordable candidate. If no monster matches the filters/budget, `Build` throws `InvalidOperationException`.
+- **Result:** returns a fully populated `EncounterDefinition` with `Enemies` (`MonsterId`, `Monster`, `Name`, `Count`), derived `Experience` (sum of count × monster XP), summed `Gold`, unique merged loot in `RewardItemIds`/`RewardItems`, inferred `LoreSkill` (Nature for animal/vermin/plant/fey, Religion for undead, Society for humanoid/giant/monstrous humanoid, Arcana otherwise), and valid data for `EncounterCombatFactory.Create`. Template-generated variants in `GameData.Monsters` are eligible candidates like any other monster.
