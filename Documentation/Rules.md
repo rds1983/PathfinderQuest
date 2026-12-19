@@ -82,6 +82,18 @@ Each category folder contains `schema.json` and one JSON file per definition (JS
 
 The created character starts at level 1 with the background's trained skill and skill feat plus the chosen class-trained skills. The creation UI shows the point sources from each choice (ancestry fixed boosts/flaws and free points, background boosts, class key ability boost, and the 4 free points) and allocates ability points with +/- controls per attribute.
 
+## Experience, Leveling, and Choices
+
+Level progression lives in `Assets/Json/Progression/progression.json` (`LevelProgressionDefinition`). Each level entry defines the XP threshold (`experience`) and the number of pending feat choices (`featChoices`) and ability/spell choices (`abilityChoices`) granted on reaching that level. `ProgressionRules.AwardExperience` adds XP to a `PathfinderCharacter`, advances its `Level` to the highest threshold reached, and accumulates pending choice counts.
+
+- Winning a normal encounter awards its `experience` value to every current party member. Debug `--fightWith` previews do not award XP.
+- `ProgressionRules.GetNextLevelExperience` and `GetLevelForExperience` expose thresholds for UI/status display.
+- `PathfinderCharacter.TryChooseFeat(feat)` consumes one pending feat choice and adds a feat not already owned (the background feat is already known).
+- `PathfinderCharacter.TryChooseAbility(ability)` consumes one pending ability/spell choice and adds a non-consumable ability not already known; known class abilities and selected abilities combine into `PathfinderCharacter.Abilities`, which `Combatant.FromCharacter` copies for combat.
+- Leveling scales all level-dependent values (HP, defense/AC, saves, perception, skill proficiency bonuses) because those calculations use the character's current `Level`.
+- Progression is persisted in saves: the hero's level, XP, pending choices, selected feats, and selected abilities live in the `character` object; companion progression is stored in `companionProgress` entries keyed by companion id and restored on load. Legacy saves default to level 1, 0 XP, no pending choices, and no selected extras.
+- After returning from a victorious battle (or loading a save with pending choices), the Level Up screen prompts each party member with pending choices to select feats and abilities/spells before continuing.
+
 ## Combat Rules (Core)
 
 The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is rules-only so far: combat abilities/spells, enemy AI, combat UI, and monster stat blocks are separate roadmap tasks. The combat UI is positionless: grid cells/movement are not shown in battle, and encounter fights use `CombatEngine` with `isPositionless: true`, where attack/ability range checks are ignored and movement is disabled. The grid movement core remains available for rules tests and future battlefield gameplay.

@@ -11,6 +11,7 @@ public sealed record GameData
 	public required IReadOnlyList<BackgroundDefinition> Backgrounds { get; init; }
 	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
 	public required IReadOnlyList<ClassDefinition> Classes { get; init; }
+	public required LevelProgressionDefinition Progression { get; init; }
 	public required IReadOnlyList<CombatAbilityDefinition> Abilities { get; init; }
 	public required IReadOnlyList<EnemyAiProfileDefinition> AiProfiles { get; init; }
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
@@ -41,6 +42,11 @@ public static class GameDataLoader
 		var backgrounds = loader.LoadCategory<BackgroundDefinition>("Backgrounds");
 		var feats = loader.LoadCategory<FeatDefinition>("Feats");
 		var classes = loader.LoadCategory<ClassDefinition>("Classes");
+		var progressionList = loader.LoadCategory<LevelProgressionDefinition>("Progression");
+		if (progressionList.Count != 1)
+			throw new InvalidDataException($"Expected exactly one Progression data file, found {progressionList.Count}.");
+		var progression = progressionList[0];
+		progression.EnsureValid();
 		var abilities = loader.LoadCategory<CombatAbilityDefinition>("Abilities");
 		var aiProfiles = loader.LoadCategory<EnemyAiProfileDefinition>("AiProfiles");
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
@@ -142,6 +148,7 @@ public static class GameDataLoader
 			Backgrounds = backgrounds,
 			Feats = feats,
 			Classes = classes,
+			Progression = progression,
 			Abilities = abilities,
 			AiProfiles = aiProfiles,
 			Skills = skills,

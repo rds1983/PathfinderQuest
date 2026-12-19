@@ -10,6 +10,7 @@ public sealed class EncounterDefinition
 	public string Description { get; init; } = string.Empty;
 	public DangerLevel Danger { get; init; } = DangerLevel.Moderate;
 	public Skill LoreSkill { get; init; } = Skill.Society;
+	public int Experience { get; init; }
 	public EncounterEnemy[] Enemies { get; init; } = Array.Empty<EncounterEnemy>();
 
 	public void EnsureValid()
@@ -25,6 +26,8 @@ public sealed class EncounterDefinition
 			errors.Add("danger must be a valid danger level.");
 		if (!Enum.IsDefined(typeof(Skill), LoreSkill))
 			errors.Add("loreSkill must be a valid skill.");
+		if (Experience < 0)
+			errors.Add("experience cannot be negative.");
 		if (Enemies is null || Enemies.Length == 0)
 			errors.Add("enemies must contain at least one enemy.");
 		else

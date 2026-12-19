@@ -127,7 +127,7 @@ public sealed class Combatant
 			SpellAttackBonus = spellAttackBonus,
 			SpellSaveDC = 10 + spellAttackBonus,
 			Attacks = new[] { BuildCharacterAttack(character) },
-			Abilities = character.Class.Abilities,
+			Abilities = character.Abilities,
 			X = x,
 			Y = y
 		};

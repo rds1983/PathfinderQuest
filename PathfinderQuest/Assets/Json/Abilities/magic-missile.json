@@ -1,0 +1,13 @@
+{
+	"id": "magic-missile",
+	"name": "Magic Missile",
+	"description": "Unerring darts of arcane force streak toward a foe.",
+	"kind": "spell",
+	"actionCost": 1,
+	"target": "enemy",
+	"resolution": "automatic",
+	"rangeTiles": 6,
+	"damageDice": "1d4",
+	"damageBonus": 1,
+	"damageType": "force"
+}

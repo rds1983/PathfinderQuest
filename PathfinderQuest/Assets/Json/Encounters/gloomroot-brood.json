@@ -3,6 +3,7 @@
 	"name": "Gloomroot Brood",
 	"description": "Giant spiders descend from the ceiling of the upper chamber, mandibles clicking in the dark.",
 	"danger": "hard",
+	"experience": 140,
 	"loreSkill": "nature",
 	"enemies": [
 		{

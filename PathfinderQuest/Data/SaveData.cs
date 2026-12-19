@@ -2,6 +2,15 @@ using PathfinderQuest.Model;
 
 namespace PathfinderQuest.Data;
 
+public sealed record CompanionProgressEntry(
+	string OwnerId,
+	int Level,
+	int ExperiencePoints,
+	int PendingFeatChoices,
+	int PendingAbilityChoices,
+	FeatDefinition[] Feats,
+	CombatAbilityDefinition[] Abilities);
+
 public sealed record SaveData
 {
 	public const string HeroOwnerId = EquipmentEntry.HeroOwnerId;
@@ -18,4 +27,5 @@ public sealed record SaveData
 	public string[] OpenedLootPoints { get; init; } = Array.Empty<string>();
 	public EquipmentEntry[] Equipment { get; init; } = Array.Empty<EquipmentEntry>();
 	public QuestEntry[] Quests { get; init; } = Array.Empty<QuestEntry>();
+	public CompanionProgressEntry[] CompanionProgress { get; init; } = Array.Empty<CompanionProgressEntry>();
 }

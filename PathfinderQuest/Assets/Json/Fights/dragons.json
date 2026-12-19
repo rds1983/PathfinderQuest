@@ -3,6 +3,7 @@
 	"name": "Dragon Flight",
 	"description": "Two young dragons descend with wings spread and eyes burning.",
 	"danger": "deadly",
+	"experience": 300,
 	"loreSkill": "arcana",
 	"enemies": [
 		{ "name": "Young Red Dragon", "count": 1 },

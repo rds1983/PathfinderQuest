@@ -154,15 +154,18 @@ namespace PathfinderQuest.UI
 
 			if (PQ.LaunchFight is not null)
 			{
-				BeginCombat(PQ.LaunchFight, null);
+				BeginCombat(PQ.LaunchFight, null, awardRewards: false);
 				PQ.LogInfo("Opened launch fight set '{0}'", PQ.LaunchFight.Id);
 			}
+
+			if (_overlay is null && ReferenceEquals(PQ.Desktop.Root, this))
+				OpenPendingLevelUp();
 		}
 
-		private void BeginCombat(EncounterDefinition encounter, string introMessage)
+		private void BeginCombat(EncounterDefinition encounter, string introMessage, bool awardRewards = true)
 		{
 			var engine = EncounterCombatFactory.Create(encounter, PQ.Party.Members, PQ.Data);
-			PQ.Desktop.Root = new CombatScreen(encounter, introMessage, engine, this);
+			PQ.Desktop.Root = new CombatScreen(encounter, introMessage, engine, this, awardRewards);
 		}
 
 		internal void ResumeAfterCombat()
@@ -172,6 +175,16 @@ namespace PathfinderQuest.UI
 			ClearEnemyHover();
 			_lastUpdateTime = _stopwatch.Elapsed;
 			UpdateStatusLabel();
+			OpenPendingLevelUp();
+		}
+
+		private void OpenPendingLevelUp()
+		{
+			if (_overlay is not null || PQ.Party is null)
+				return;
+
+			if (PQ.Party.Members.Any(member => member.PendingFeatChoices > 0 || member.PendingAbilityChoices > 0))
+				OpenOverlay(new LevelUpScreen());
 		}
 
 		public override void InternalRender(RenderContext context)
@@ -271,6 +284,15 @@ namespace PathfinderQuest.UI
 							CloseOverlay();
 						}
 					}
+				}
+				else if (_overlay is LevelUpScreen)
+				{
+					_partyKeyWasPressed = partyKeyPressed;
+					_journalKeyWasPressed = journalKeyPressed;
+					_saveKeyWasPressed = saveKeyPressed;
+					_escapeWasPressed = escapePressed;
+					_overlayDismissWasPressed = dismissPressed;
+					return;
 				}
 				else
 				{
@@ -873,6 +895,28 @@ namespace PathfinderQuest.UI
 				? Array.Empty<ItemEntry>()
 				: PQ.Inventory.Items.Select(entry => new ItemEntry(entry.Item, entry.Count)).ToArray();
 
+			var companionProgress = new List<CompanionProgressEntry>();
+			if (party is not null)
+			{
+				for (var i = 1; i < party.Members.Count; i++)
+				{
+					var ownerId = i - 1 < party.CompanionIds.Count ? party.CompanionIds[i - 1] : string.Empty;
+					if (string.IsNullOrWhiteSpace(ownerId))
+						continue;
+					var member = party.Members[i];
+					companionProgress.Add(new CompanionProgressEntry(
+						ownerId,
+						member.Level,
+						member.ExperiencePoints,
+						member.PendingFeatChoices,
+						member.PendingAbilityChoices,
+						member.Feats
+							.Where(feat => !string.Equals(feat.Id, member.Background.SkillFeatId, StringComparison.Ordinal))
+							.ToArray(),
+						member.SelectedAbilities.ToArray()));
+				}
+			}
+
 			return new SaveData
 			{
 				Character = PQ.PlayerCharacter,
@@ -885,7 +929,8 @@ namespace PathfinderQuest.UI
 				Facing = _heroMovement.Animation.Facing,
 				OpenedLootPoints = _openedLootPoints.OrderBy(point => point, StringComparer.Ordinal).ToArray(),
 				Equipment = equipment.ToArray(),
-				Quests = quests.ToArray()
+				Quests = quests.ToArray(),
+				CompanionProgress = companionProgress.ToArray()
 			};
 		}
 

@@ -1,0 +1,14 @@
+{
+	"levels": [
+		{ "level": 1, "experience": 0, "featChoices": 0, "abilityChoices": 0 },
+		{ "level": 2, "experience": 100, "featChoices": 1, "abilityChoices": 1 },
+		{ "level": 3, "experience": 300, "featChoices": 0, "abilityChoices": 1 },
+		{ "level": 4, "experience": 600, "featChoices": 1, "abilityChoices": 1 },
+		{ "level": 5, "experience": 1000, "featChoices": 0, "abilityChoices": 1 },
+		{ "level": 6, "experience": 1500, "featChoices": 1, "abilityChoices": 1 },
+		{ "level": 7, "experience": 2100, "featChoices": 0, "abilityChoices": 0 },
+		{ "level": 8, "experience": 2800, "featChoices": 1, "abilityChoices": 0 },
+		{ "level": 9, "experience": 3600, "featChoices": 0, "abilityChoices": 0 },
+		{ "level": 10, "experience": 4500, "featChoices": 1, "abilityChoices": 0 }
+	]
+}

@@ -3,6 +3,12 @@ namespace PathfinderQuest.Model;
 public sealed class PathfinderCharacter
 {
 	private readonly Dictionary<EquipmentSlot, ItemDefinition> _equipment = new();
+	private readonly List<FeatDefinition> _feats = new();
+	private readonly List<CombatAbilityDefinition> _selectedAbilities = new();
+	private int _level = 1;
+	private int _experiencePoints;
+	private int _pendingFeatChoices;
+	private int _pendingAbilityChoices;
 
 	public required string Name { get; init; }
 	public required AncestryDefinition Ancestry { get; init; }
@@ -11,9 +17,24 @@ public sealed class PathfinderCharacter
 	public required ClassDefinition Class { get; init; }
 	public required Ability KeyAbility { get; init; }
 	public required AbilityScores AbilityScores { get; init; }
-	public required int Level { get; init; }
+	public required int Level { get => _level; init => _level = value; }
 	public required IReadOnlyDictionary<Skill, ProficiencyRank> SkillProficiencies { get; init; }
-	public required IReadOnlyList<FeatDefinition> Feats { get; init; }
+	public required IReadOnlyList<FeatDefinition> Feats
+	{
+		get => _feats;
+		init
+		{
+			_feats.Clear();
+			if (value is not null)
+				_feats.AddRange(value);
+		}
+	}
+
+	public int ExperiencePoints => _experiencePoints;
+	public int PendingFeatChoices => _pendingFeatChoices;
+	public int PendingAbilityChoices => _pendingAbilityChoices;
+	public IReadOnlyList<CombatAbilityDefinition> SelectedAbilities => _selectedAbilities;
+	public IReadOnlyList<CombatAbilityDefinition> Abilities => Class.Abilities.Concat(_selectedAbilities).Distinct().ToArray();
 
 	public IReadOnlyDictionary<EquipmentSlot, ItemDefinition> Equipment => _equipment;
 
@@ -50,6 +71,39 @@ public sealed class PathfinderCharacter
 		return abilityModifier + proficiencyBonus;
 	}
 
+	public bool CanChooseFeat(FeatDefinition feat)
+	{
+		return feat is not null && _pendingFeatChoices > 0 && !_feats.Contains(feat);
+	}
+
+	public bool TryChooseFeat(FeatDefinition feat)
+	{
+		if (!CanChooseFeat(feat))
+			return false;
+
+		_feats.Add(feat);
+		_pendingFeatChoices--;
+		return true;
+	}
+
+	public bool CanChooseAbility(CombatAbilityDefinition ability)
+	{
+		return ability is not null
+			&& ability.Kind != CombatAbilityKind.Consumable
+			&& _pendingAbilityChoices > 0
+			&& !Abilities.Contains(ability);
+	}
+
+	public bool TryChooseAbility(CombatAbilityDefinition ability)
+	{
+		if (!CanChooseAbility(ability))
+			return false;
+
+		_selectedAbilities.Add(ability);
+		_pendingAbilityChoices--;
+		return true;
+	}
+
 	public bool CanEquip(ItemDefinition item)
 	{
 		return item is not null && item.Slot != EquipmentSlot.None;
@@ -79,5 +133,48 @@ public sealed class PathfinderCharacter
 	public void ClearEquipment()
 	{
 		_equipment.Clear();
+	}
+
+	internal void AdvanceProgression(int level, int experiencePoints, int featChoices, int abilityChoices)
+	{
+		_level = level;
+		_experiencePoints = experiencePoints;
+		_pendingFeatChoices += featChoices;
+		_pendingAbilityChoices += abilityChoices;
+	}
+
+	internal void RestoreProgression(
+		int level,
+		int experiencePoints,
+		int pendingFeatChoices,
+		int pendingAbilityChoices,
+		IEnumerable<FeatDefinition> feats,
+		IEnumerable<CombatAbilityDefinition> abilities)
+	{
+		if (level < 1)
+			throw new ArgumentOutOfRangeException(nameof(level));
+		if (experiencePoints < 0)
+			throw new ArgumentOutOfRangeException(nameof(experiencePoints));
+		if (pendingFeatChoices < 0)
+			throw new ArgumentOutOfRangeException(nameof(pendingFeatChoices));
+		if (pendingAbilityChoices < 0)
+			throw new ArgumentOutOfRangeException(nameof(pendingAbilityChoices));
+
+		_level = level;
+		_experiencePoints = experiencePoints;
+		_pendingFeatChoices = pendingFeatChoices;
+		_pendingAbilityChoices = pendingAbilityChoices;
+
+		foreach (var feat in feats ?? Array.Empty<FeatDefinition>())
+		{
+			if (feat is not null && !_feats.Contains(feat))
+				_feats.Add(feat);
+		}
+
+		foreach (var ability in abilities ?? Array.Empty<CombatAbilityDefinition>())
+		{
+			if (ability is not null && ability.Kind != CombatAbilityKind.Consumable && !Abilities.Contains(ability))
+				_selectedAbilities.Add(ability);
+		}
 	}
 }

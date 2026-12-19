@@ -3,6 +3,7 @@
 	"name": "Shrine Sentinel",
 	"description": "The moss-covered statue shudders to life, its stone eyes glowing.",
 	"danger": "deadly",
+	"experience": 90,
 	"loreSkill": "arcana",
 	"enemies": [
 		{"name": "Animated Statue", "count": 1}

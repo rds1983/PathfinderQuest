@@ -154,6 +154,57 @@ public sealed class SaveStoreTests : IDisposable
 	}
 
 	[Fact]
+	public void SaveAndLoad_RoundTripsProgressionAndLeaderRewards()
+	{
+		var data = LoadData();
+		var store = new SaveStore(_directory);
+		var hero = CreateCharacter(data, "Aria");
+		ProgressionRules.AwardExperience(hero, data.Progression, 120);
+		var heroFeat = data.Feats.First(candidate => !hero.Feats.Contains(candidate));
+		var heroAbility = data.Abilities.First(candidate => candidate.Kind != CombatAbilityKind.Consumable && !hero.Abilities.Contains(candidate));
+		Assert.True(hero.TryChooseFeat(heroFeat));
+		Assert.True(hero.TryChooseAbility(heroAbility));
+
+		var companionFeat = data.Feats.First(candidate => candidate.Id == "fleet");
+		var companionAbility = data.Abilities.Single(candidate => candidate.Id == "magic-missile");
+		var snapshot = new SaveData
+		{
+			Character = hero,
+			Companions = new[] { "brann-ironfoot" },
+			CompanionProgress = new[]
+			{
+				new CompanionProgressEntry(
+					"brann-ironfoot",
+					2,
+					150,
+					1,
+					0,
+					new[] { companionFeat },
+					new[] { companionAbility })
+			}
+		};
+
+		store.Save("Progress Save", snapshot);
+		var loaded = store.LoadData("Progress Save", data);
+
+		Assert.Equal(2, loaded.Character.Level);
+		Assert.Equal(120, loaded.Character.ExperiencePoints);
+		Assert.Equal(0, loaded.Character.PendingFeatChoices);
+		Assert.Equal(0, loaded.Character.PendingAbilityChoices);
+		Assert.Contains(heroFeat, loaded.Character.Feats);
+		Assert.Same(heroAbility, loaded.Character.SelectedAbilities.Single());
+
+		var entry = Assert.Single(loaded.CompanionProgress);
+		Assert.Equal("brann-ironfoot", entry.OwnerId);
+		Assert.Equal(2, entry.Level);
+		Assert.Equal(150, entry.ExperiencePoints);
+		Assert.Equal(1, entry.PendingFeatChoices);
+		Assert.Equal(0, entry.PendingAbilityChoices);
+		Assert.Same(companionFeat, Assert.Single(entry.Feats));
+		Assert.Same(companionAbility, Assert.Single(entry.Abilities));
+	}
+
+	[Fact]
 	public void LoadData_LegacyCharacterOnlyFormat_ReturnsDefaults()
 	{
 		var data = LoadData();

@@ -3,6 +3,7 @@
 	"name": "Cave Troll",
 	"description": "A hulking troll lumbers out of the brush, dragging a heavy club. It looks far beyond your party.",
 	"danger": "impossible",
+	"experience": 150,
 	"loreSkill": "nature",
 	"enemies": [
 		{"name": "Troll", "count": 1}

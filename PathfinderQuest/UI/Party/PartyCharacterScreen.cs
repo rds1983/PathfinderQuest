@@ -30,6 +30,7 @@ namespace PathfinderQuest.UI
 			_tabControl.Items.Add(new TabItem { Text = "Overview", Content = BuildOverview() });
 			_tabControl.Items.Add(new TabItem { Text = "Attributes", Content = BuildAttributes() });
 			_tabControl.Items.Add(new TabItem { Text = "Skills", Content = BuildSkills() });
+			_tabControl.Items.Add(new TabItem { Text = "Abilities", Content = BuildAbilities() });
 			_tabControl.Items.Add(new TabItem { Text = "Feats", Content = BuildFeats() });
 			_tabControl.SelectedIndex = 0;
 		}
@@ -40,6 +41,11 @@ namespace PathfinderQuest.UI
 			AddSection(panel, "Identity");
 			AddRow(panel, "Ancestry", $"{_character.Ancestry.Name} ({_character.Heritage.Name})");
 			AddRow(panel, "Class", $"{_character.Class.Name} — Level {_character.Level}");
+			AddRow(panel, "Experience", $"{_character.ExperiencePoints} XP");
+			var pending = _character.PendingFeatChoices > 0 || _character.PendingAbilityChoices > 0
+				? $"{_character.PendingFeatChoices} feat, {_character.PendingAbilityChoices} ability/spell"
+				: "None";
+			AddRow(panel, "Pending Choices", pending);
 			AddRow(panel, "Background", _character.Background.Name);
 			AddRow(panel, "Key Ability", _character.KeyAbility.ToString());
 
@@ -143,6 +149,29 @@ namespace PathfinderQuest.UI
 			columns.Widgets.Add(right);
 			root.Widgets.Add(columns);
 			return root;
+		}
+
+		private Widget BuildAbilities()
+		{
+			var panel = new VerticalStackPanel { Spacing = 8, Width = 1180 };
+			AddSection(panel, "Abilities & Spells");
+			foreach (var ability in _character.Abilities.OrderBy(ability => ability.Name, StringComparer.Ordinal))
+			{
+				panel.Widgets.Add(new Label
+				{
+					Text = $"{ability.Name} — {ability.Kind} ({ability.ActionCost} action{(ability.ActionCost == 1 ? "" : "s")})",
+					TextColor = Color.Gold
+				});
+				panel.Widgets.Add(new Label
+				{
+					Text = ability.Description,
+					Wrap = true,
+					Width = 1180,
+					TextColor = Color.LightGray
+				});
+			}
+
+			return panel;
 		}
 
 		private Widget BuildFeats()

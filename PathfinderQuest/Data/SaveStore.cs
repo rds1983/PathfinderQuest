@@ -72,6 +72,7 @@ public sealed class SaveStore
 		var openedLoot = ReadStringArray(root, "openedLootPoints");
 		var equipment = ReadEquipment(root, data);
 		var quests = ReadQuests(root, data);
+		var companionProgress = ReadCompanionProgress(root, data);
 
 		return new SaveData
 		{
@@ -86,7 +87,8 @@ public sealed class SaveStore
 			Facing = world.Facing,
 			OpenedLootPoints = openedLoot,
 			Equipment = equipment,
-			Quests = quests
+			Quests = quests,
+			CompanionProgress = companionProgress
 		};
 	}
 
@@ -160,6 +162,22 @@ public sealed class SaveStore
 		}
 		writer.WriteEndArray();
 
+		writer.WritePropertyName("companionProgress");
+		writer.WriteStartArray();
+		foreach (var entry in data.CompanionProgress ?? Array.Empty<CompanionProgressEntry>())
+		{
+			writer.WriteStartObject();
+			writer.WriteString("ownerId", entry.OwnerId);
+			writer.WriteNumber("level", entry.Level);
+			writer.WriteNumber("experiencePoints", entry.ExperiencePoints);
+			writer.WriteNumber("pendingFeatChoices", entry.PendingFeatChoices);
+			writer.WriteNumber("pendingAbilityChoices", entry.PendingAbilityChoices);
+			WriteStringArray(writer, "selectedFeats", entry.Feats?.Select(feat => feat.Id).ToArray() ?? Array.Empty<string>());
+			WriteStringArray(writer, "selectedAbilities", entry.Abilities?.Select(ability => ability.Id).ToArray() ?? Array.Empty<string>());
+			writer.WriteEndObject();
+		}
+		writer.WriteEndArray();
+
 		writer.WriteEndObject();
 	}
 
@@ -193,6 +211,22 @@ public sealed class SaveStore
 		foreach (var skill in GetChosenTrainedSkills(character))
 			writer.WriteStringValue(ToCamelCase(skill));
 		writer.WriteEndArray();
+
+		writer.WriteNumber("level", character.Level);
+		writer.WriteNumber("experiencePoints", character.ExperiencePoints);
+		writer.WriteNumber("pendingFeatChoices", character.PendingFeatChoices);
+		writer.WriteNumber("pendingAbilityChoices", character.PendingAbilityChoices);
+		WriteStringArray(
+			writer,
+			"selectedFeats",
+			character.Feats
+				.Where(feat => !string.Equals(feat.Id, character.Background.SkillFeatId, StringComparison.Ordinal))
+				.Select(feat => feat.Id)
+				.ToArray());
+		WriteStringArray(
+			writer,
+			"selectedAbilities",
+			character.SelectedAbilities.Select(ability => ability.Id).ToArray());
 		writer.WriteEndObject();
 	}
 
@@ -235,7 +269,7 @@ public sealed class SaveStore
 			}
 		}
 
-		return CharacterBuilder.Create(
+		var character = CharacterBuilder.Create(
 			data,
 			name,
 			ancestryId,
@@ -245,6 +279,29 @@ public sealed class SaveStore
 			keyAbility,
 			abilityBoosts,
 			trainedSkills);
+
+		var level = ReadOptionalInt(element, "level", 1);
+		var experiencePoints = ReadOptionalInt(element, "experiencePoints", 0);
+		var pendingFeatChoices = ReadOptionalInt(element, "pendingFeatChoices", 0);
+		var pendingAbilityChoices = ReadOptionalInt(element, "pendingAbilityChoices", 0);
+		if (level < 1 || experiencePoints < 0 || pendingFeatChoices < 0 || pendingAbilityChoices < 0)
+			throw new JsonException("Character progression values are out of range.");
+
+		var selectedFeats = ReadStringArray(element, "selectedFeats")
+			.Select(id => ResolveFeat(data, id))
+			.ToArray();
+		var selectedAbilities = ReadStringArray(element, "selectedAbilities")
+			.Select(id => ResolveAbility(data, id))
+			.ToArray();
+
+		character.RestoreProgression(
+			level,
+			experiencePoints,
+			pendingFeatChoices,
+			pendingAbilityChoices,
+			selectedFeats,
+			selectedAbilities);
+		return character;
 	}
 
 	private static ItemEntry[] ReadItems(JsonElement root, GameData data)
@@ -344,6 +401,64 @@ public sealed class SaveStore
 			throw new InvalidDataException($"Save file world position ({tileX},{tileY}) is invalid on map '{mapId}'.");
 		var facing = ParseEnum<FacingDirection>(GetRequiredString(element, "facing"), "facing");
 		return (mapId, tileX, tileY, facing);
+	}
+
+	private static CompanionProgressEntry[] ReadCompanionProgress(JsonElement root, GameData data)
+	{
+		if (!TryGetProperty(root, "companionProgress", out var element) || element.ValueKind == JsonValueKind.Null)
+			return Array.Empty<CompanionProgressEntry>();
+		if (element.ValueKind != JsonValueKind.Array)
+			throw new JsonException("Save file companionProgress must be an array.");
+
+		var entries = new List<CompanionProgressEntry>();
+		var seenOwners = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var item in element.EnumerateArray())
+		{
+			if (item.ValueKind != JsonValueKind.Object)
+				throw new JsonException("Save file companionProgress entries must be objects.");
+			var ownerId = GetRequiredString(item, "ownerId");
+			if (!seenOwners.Add(ownerId))
+				throw new JsonException($"Duplicate companionProgress owner '{ownerId}'.");
+
+			var level = ReadOptionalInt(item, "level", 1);
+			var experiencePoints = ReadOptionalInt(item, "experiencePoints", 0);
+			var pendingFeatChoices = ReadOptionalInt(item, "pendingFeatChoices", 0);
+			var pendingAbilityChoices = ReadOptionalInt(item, "pendingAbilityChoices", 0);
+			if (level < 1 || experiencePoints < 0 || pendingFeatChoices < 0 || pendingAbilityChoices < 0)
+				throw new JsonException($"Companion progress for '{ownerId}' has out-of-range values.");
+
+			var feats = ReadStringArray(item, "selectedFeats")
+				.Select(id => ResolveFeat(data, id))
+				.ToArray();
+			var abilities = ReadStringArray(item, "selectedAbilities")
+				.Select(id => ResolveAbility(data, id))
+				.ToArray();
+			entries.Add(new CompanionProgressEntry(
+				ownerId,
+				level,
+				experiencePoints,
+				pendingFeatChoices,
+				pendingAbilityChoices,
+				feats,
+				abilities));
+		}
+
+		return entries.ToArray();
+	}
+
+	private static FeatDefinition ResolveFeat(GameData data, string featId)
+	{
+		return data.Feats.FirstOrDefault(feat => feat.Id == featId)
+			?? throw new InvalidDataException($"Save file references unknown feat '{featId}'.");
+	}
+
+	private static CombatAbilityDefinition ResolveAbility(GameData data, string abilityId)
+	{
+		var ability = data.Abilities.FirstOrDefault(candidate => candidate.Id == abilityId)
+			?? throw new InvalidDataException($"Save file references unknown ability '{abilityId}'.");
+		if (ability.Kind == CombatAbilityKind.Consumable)
+			throw new InvalidDataException($"Save file cannot select consumable ability '{abilityId}'.");
+		return ability;
 	}
 
 	private static DateTime ReadSavedAt(JsonElement root, string path)

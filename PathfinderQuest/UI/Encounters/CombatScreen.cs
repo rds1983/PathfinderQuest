@@ -33,6 +33,7 @@ namespace PathfinderQuest.UI
 		private readonly EncounterDefinition _encounter;
 		private readonly CombatEngine _engine;
 		private readonly GameView _returnTo;
+		private readonly bool _awardRewards;
 		private readonly InitiativeRibbon _ribbon;
 		private readonly CombatLog _log;
 		private readonly CombatBattlefield _battlefield;
@@ -43,6 +44,7 @@ namespace PathfinderQuest.UI
 		private ItemDefinition _pendingConsumable;
 		private string _targetPrompt = string.Empty;
 		private bool _outcomeLogged;
+		private bool _rewardsProcessed;
 		private KeyboardState _previousKeyboardState;
 		private FlowPhase _phase;
 		private float _phaseTimer;
@@ -51,7 +53,7 @@ namespace PathfinderQuest.UI
 		internal CombatEngine Engine => _engine;
 		internal bool IsTargeting => _mode != UiActionMode.None;
 
-		public CombatScreen(EncounterDefinition encounter, string introMessage, CombatEngine engine, GameView returnTo)
+		public CombatScreen(EncounterDefinition encounter, string introMessage, CombatEngine engine, GameView returnTo, bool awardRewards = true)
 		{
 			ArgumentNullException.ThrowIfNull(encounter);
 			ArgumentNullException.ThrowIfNull(engine);
@@ -59,12 +61,13 @@ namespace PathfinderQuest.UI
 			_encounter = encounter;
 			_engine = engine;
 			_returnTo = returnTo;
+			_awardRewards = awardRewards;
 			BuildUI();
 
 			HorizontalAlignment = HorizontalAlignment.Stretch;
 			VerticalAlignment = VerticalAlignment.Stretch;
 			_labelHeader.Top = 14;
-			_buttonContinue.Click += (_, _) => _returnTo.ResumeAfterCombat();
+			_buttonContinue.Click += (_, _) => FinishCombat();
 
 			_ribbon = new InitiativeRibbon(_engine);
 			_log = new CombatLog { Left = InitiativeRibbon.RibbonWidth + 10 };
@@ -544,7 +547,7 @@ namespace PathfinderQuest.UI
 				return;
 			}
 
-			_labelHeader.Text = $"{_encounter.Name} — Round {_engine.Round} — {active.Name} ({_engine.ActionsRemaining}/3 actions)";
+			_labelHeader.Text = $"{_encounter.Name} — Round {_engine.Round} — {active.Name}";
 		}
 
 		private void UpdateResult()
@@ -575,6 +578,37 @@ namespace PathfinderQuest.UI
 			_log.AddLine(_engine.Outcome == CombatOutcome.Victory
 				? "Victory! The enemies are defeated."
 				: "Defeat... The party has fallen.");
+			AwardExperienceIfNeeded();
+		}
+
+		private void AwardExperienceIfNeeded()
+		{
+			if (!_awardRewards || _rewardsProcessed || _engine.Outcome != CombatOutcome.Victory)
+				return;
+
+			_rewardsProcessed = true;
+			var experience = _encounter.Experience;
+			if (experience <= 0)
+				return;
+
+			_log.AddLine($"The party gains {experience} XP.");
+			foreach (var member in PQ.Party.Members)
+			{
+				var result = ProgressionRules.AwardExperience(member, PQ.Data.Progression, experience);
+				if (result.NewLevel <= result.OldLevel)
+					continue;
+
+				_log.AddLine($"{member.Name} reaches level {result.NewLevel}!");
+				if (member.PendingFeatChoices > 0 || member.PendingAbilityChoices > 0)
+					_log.AddLine($"{member.Name} can choose new feats and abilities.");
+			}
+		}
+
+		private void FinishCombat()
+		{
+			if (_awardRewards && _engine.Outcome == CombatOutcome.Victory)
+				PQ.SaveGameState();
+			_returnTo.ResumeAfterCombat();
 		}
 	}
 }

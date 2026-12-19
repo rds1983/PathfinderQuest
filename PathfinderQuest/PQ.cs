@@ -112,6 +112,24 @@ public static class PQ
 
 		Party = party;
 
+		foreach (var entry in data.CompanionProgress ?? Array.Empty<CompanionProgressEntry>())
+		{
+			var index = party.CompanionIds.ToList().IndexOf(entry.OwnerId);
+			if (index < 0)
+			{
+				Logger.Warn("Ignoring progression for unknown party companion '{0}' in save '{1}'", entry.OwnerId, normalizedName);
+				continue;
+			}
+
+			party.Members[index + 1].RestoreProgression(
+				entry.Level,
+				entry.ExperiencePoints,
+				entry.PendingFeatChoices,
+				entry.PendingAbilityChoices,
+				entry.Feats,
+				entry.Abilities);
+		}
+
 		var questLog = new QuestLog();
 		if (data.Quests is { Length: > 0 })
 		{

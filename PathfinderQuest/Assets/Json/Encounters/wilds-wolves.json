@@ -3,6 +3,7 @@
 	"name": "Hungry Wolves",
 	"description": "A pair of wolves emerges from the treeline, a dire wolf prowling behind them.",
 	"danger": "moderate",
+	"experience": 70,
 	"loreSkill": "nature",
 	"enemies": [
 		{"name": "Wolf", "count": 2},

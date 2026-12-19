@@ -16,8 +16,10 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(4, data.Settings.MaxPartySize);
 		Assert.Equal(150, data.Settings.StartingGold);
 		Assert.Equal(14, data.Items.Count);
-		Assert.Equal(6, data.Abilities.Count);
+		Assert.Equal(8, data.Abilities.Count);
 		Assert.Equal(3, data.AiProfiles.Count);
+		Assert.Equal(10, data.Progression.Levels.Length);
+		Assert.Equal(100, data.Progression.Levels[1].Experience);
 		Assert.Equal(12, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
@@ -74,6 +76,7 @@ public sealed class GameDataLoaderTests
 		Assert.Equal("wren-child", data.Maps.Single(m => m.Id == "millbrook").GetNpcAt(13, 9).DialogueScript.Id);
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
 		Assert.Equal("Hungry Wolves", wolves.Name);
+		Assert.Equal(70, wolves.Experience);
 		Assert.Equal(DangerLevel.Moderate, wolves.Danger);
 		Assert.Equal(Skill.Nature, wolves.LoreSkill);
 		Assert.Equal(2, wolves.Enemies.Length);
@@ -116,7 +119,7 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(4, data.Ancestries.Count);
 		Assert.Equal(8, data.Heritages.Count);
 		Assert.Equal(4, data.Backgrounds.Count);
-		Assert.Equal(4, data.Feats.Count);
+		Assert.Equal(8, data.Feats.Count);
 		Assert.Equal(5, data.Classes.Count);
 		Assert.Equal(17, data.Skills.Count);
 		var acrobatics = data.Skills.Single(s => s.Skill == Skill.Acrobatics);

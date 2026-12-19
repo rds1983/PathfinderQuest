@@ -3,6 +3,7 @@
 	"name": "Wolf Pack",
 	"description": "Hungry wolves circle from the treeline with a dire wolf prowling behind them.",
 	"danger": "moderate",
+	"experience": 70,
 	"loreSkill": "nature",
 	"enemies": [
 		{ "name": "Wolf", "count": 2 },

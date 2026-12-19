@@ -1,0 +1,14 @@
+{
+	"id": "ray-of-frost",
+	"name": "Ray of Frost",
+	"description": "A beam of biting cold leaps from your fingertip.",
+	"kind": "spell",
+	"actionCost": 1,
+	"target": "enemy",
+	"resolution": "attack",
+	"attackKind": "spell",
+	"rangeTiles": 5,
+	"damageDice": "1d4",
+	"damageBonus": 1,
+	"damageType": "cold"
+}

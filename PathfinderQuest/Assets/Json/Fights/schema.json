@@ -19,6 +19,10 @@
 			"type": "string",
 			"enum": ["easy", "moderate", "hard", "deadly", "impossible"]
 		},
+		"experience": {
+			"type": "integer",
+			"minimum": 0
+		},
 		"loreSkill": {
 			"type": "string",
 			"enum": [
