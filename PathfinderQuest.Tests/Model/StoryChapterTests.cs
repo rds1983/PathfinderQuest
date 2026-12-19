@@ -54,6 +54,34 @@ public sealed class StoryChapterTests
 	}
 
 	[Fact]
+	public void Chapter1_MillbrookArrivalSceneStartsTempleBlessingWhenQuestActive()
+	{
+		var data = LoadData();
+		var millbrook = data.Maps.Single(map => map.Id == "millbrook");
+		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
+		var temple = data.Quests.Single(quest => quest.Id == "temple-blessing");
+		var scene = data.Scripts.Single(candidate => candidate.Id == "millbrook-arrival");
+		var state = new StoryState();
+		var log = new QuestLog();
+
+		Assert.Equal(SceneTriggerKind.MapEntered, scene.Trigger.Kind);
+		Assert.Same(millbrook, scene.Trigger.Map);
+		Assert.Null(SceneTriggerMatcher.FindNextScene(data.Scripts, state, log, SceneTriggerKind.MapEntered, millbrook));
+
+		Assert.True(log.StartQuest(trouble));
+		Assert.Same(scene, SceneTriggerMatcher.FindNextScene(data.Scripts, state, log, SceneTriggerKind.MapEntered, millbrook));
+
+		var runner = new ScriptedSceneRunner(scene, state, log);
+		Assert.Equal(2, runner.VisualStepCount);
+		runner.SkipToEnd();
+		Assert.True(runner.IsComplete);
+		Assert.True(log.IsActive(temple));
+		Assert.Contains("'The Temple's Blessing' started", log.DrainNotifications());
+		Assert.True(state.HasPlayedScene("millbrook-arrival"));
+		Assert.Null(SceneTriggerMatcher.FindNextScene(data.Scripts, state, log, SceneTriggerKind.MapEntered, millbrook));
+	}
+
+	[Fact]
 	public void Companions_AreIntroducedAcrossTheJourneyNotAllInFirstTown()
 	{
 		var data = LoadData();

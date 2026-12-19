@@ -1,11 +1,40 @@
 {
 	"id": "trouble-in-the-wilds",
 	"name": "Trouble in the Wilds",
-	"description": "Elder Marlow warned of wolves, goblin raiders, and strange lights near Gloomroot Cave. Millbrook lies far to the east, and the cave's upper chamber must be cleared.",
+	"description": "Elder Marlow warned of wolves, goblin raiders, and strange lights near Gloomroot Cave. Travel to Millbrook, seek the blessing of the Dawn at its temple, clear the brood in Gloomroot Cave, examine the rune, and report back to Elder Marlow.",
 	"startAutomatically": false,
 	"objectives": [
-		{"id": "reach-millbrook", "description": "Travel east to Millbrook.", "type": "visitMap", "targetMapId": "millbrook"},
-		{"id": "confront-brood", "description": "Confront the Gloomroot Brood in the upper chamber of Gloomroot Cave.", "type": "confrontEncounter", "targetEncounterId": "gloomroot-brood"},
-		{"id": "return-first-town", "description": "Return to First Town to report to Elder Marlow.", "type": "visitMap", "targetMapId": "first-town"}
+		{
+			"id": "reach-millbrook",
+			"description": "Travel east to Millbrook.",
+			"type": "visitMap",
+			"targetMapId": "millbrook"
+		},
+		{
+			"id": "visit-temple",
+			"description": "Seek the blessing of the Dawn at Millbrook's Temple.",
+			"type": "visitMap",
+			"targetMapId": "millbrook-temple"
+		},
+		{
+			"id": "confront-brood",
+			"description": "Confront the Gloomroot Brood in the upper chamber of Gloomroot Cave.",
+			"type": "confrontEncounter",
+			"targetEncounterId": "gloomroot-brood"
+		},
+		{
+			"id": "inspect-rune",
+			"description": "Examine the carved rune tablet in Gloomroot Cave.",
+			"type": "inspectPointOfInterest",
+			"targetMapId": "gloomroot-cave",
+			"targetPointOfInterestId": "gloomroot-rune"
+		},
+		{
+			"id": "report-marlow",
+			"description": "Return to Elder Marlow in First Town and report what you found.",
+			"type": "talkToNpc",
+			"targetMapId": "first-town",
+			"targetNpcId": "elder"
+		}
 	]
 }

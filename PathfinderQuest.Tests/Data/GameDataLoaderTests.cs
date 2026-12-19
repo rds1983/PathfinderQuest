@@ -61,10 +61,14 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(4, data.Quests.Count);
 		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
 		Assert.False(trouble.StartAutomatically);
-		Assert.Equal(3, trouble.Objectives.Length);
+		Assert.Equal(5, trouble.Objectives.Length);
 		Assert.Same(data.Maps.Single(map => map.Id == "millbrook"), trouble.Objectives[0].TargetMap);
-		Assert.Same(data.Encounters.Single(encounter => encounter.Id == "gloomroot-brood"), trouble.Objectives[1].TargetEncounter);
-		Assert.Same(data.Maps.Single(map => map.Id == "first-town"), trouble.Objectives[2].TargetMap);
+		Assert.Same(data.Maps.Single(map => map.Id == "millbrook-temple"), trouble.Objectives[1].TargetMap);
+		Assert.Same(data.Encounters.Single(encounter => encounter.Id == "gloomroot-brood"), trouble.Objectives[2].TargetEncounter);
+		Assert.Same(data.Maps.Single(map => map.Id == "gloomroot-cave"), trouble.Objectives[3].TargetMap);
+		Assert.Equal("gloomroot-rune", trouble.Objectives[3].TargetPointOfInterest.Id);
+		Assert.Same(town, trouble.Objectives[4].TargetMap);
+		Assert.Equal("elder", trouble.Objectives[4].TargetNpc.Id);
 		var talk = data.Quests.Single(quest => quest.Id == "talk-to-elder-marlow");
 		Assert.True(talk.StartAutomatically);
 		Assert.Same(trouble, Assert.Single(talk.Unlocks));

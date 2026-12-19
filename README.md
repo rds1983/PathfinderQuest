@@ -32,9 +32,9 @@ Full docs live in [Documentation/](Documentation/). Start with [TASKS.md](TASKS.
 <!-- CODE_METRICS_START -->
 | Project | .cs files | Lines | Non-blank lines | Size (KB) |
 | --- | ---: | ---: | ---: | ---: |
-| `PathfinderQuest` | 138 | 15998 | 13979 | 473.3 |
-| `PathfinderQuest.Tests` | 35 | 6416 | 5580 | 209.7 |
-| **Total** | **173** | **22414** | **19559** | **683.0** |
+| `PathfinderQuest` | 138 | 16010 | 13990 | 473.5 |
+| `PathfinderQuest.Tests` | 35 | 6469 | 5627 | 212.4 |
+| **Total** | **173** | **22479** | **19617** | **685.9** |
 <!-- CODE_METRICS_END -->
 
 ## License

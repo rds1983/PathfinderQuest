@@ -1,0 +1,32 @@
+{
+	"id": "millbrook-arrival",
+	"name": "Arrival in Millbrook",
+	"description": "First arrival in Millbrook during Chapter 1; points the party toward the Temple of the Dawn.",
+	"oneShot": true,
+	"trigger": {
+		"kind": "mapEntered",
+		"mapId": "millbrook"
+	},
+	"conditions": [
+		{
+			"kind": "questActive",
+			"questId": "trouble-in-the-wilds"
+		}
+	],
+	"steps": [
+		{
+			"kind": "narration",
+			"text": "The mill wheel turns slowly as the road opens into Millbrook. The smell of fresh bread mingles with river water and woodsmoke."
+		},
+		{
+			"kind": "dialogue",
+			"speaker": "Marla the Baker",
+			"portraitId": "portrait-baker",
+			"text": "Fresh off the road? You look tired. The Temple of the Dawn stands past the square — Priestess Elara will bless you and set your feet straight."
+		},
+		{
+			"kind": "startQuest",
+			"questId": "temple-blessing"
+		}
+	]
+}

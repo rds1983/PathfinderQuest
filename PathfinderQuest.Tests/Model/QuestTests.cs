@@ -11,7 +11,11 @@ public sealed class QuestTests
 		var data = LoadData();
 		var quest = data.Quests.Single(q => q.Id == "trouble-in-the-wilds");
 		var millbrook = data.Maps.Single(m => m.Id == "millbrook");
+		var temple = data.Maps.Single(m => m.Id == "millbrook-temple");
+		var cave = data.Maps.Single(m => m.Id == "gloomroot-cave");
+		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
 		var firstTown = data.Maps.Single(m => m.Id == "first-town");
+		var elder = firstTown.GetNpcAt(10, 6);
 		var brood = data.Encounters.Single(e => e.Id == "gloomroot-brood");
 		var log = new QuestLog();
 
@@ -28,21 +32,30 @@ public sealed class QuestTests
 		Assert.Single(reachUpdates);
 		Assert.Contains("Objective complete", reachUpdates[0], StringComparison.Ordinal);
 		Assert.Equal(1, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal("visit-temple", log.GetCurrentObjective(quest).Id);
+
+		Assert.Empty(log.NotifyMapEntered(cave));
+		Assert.NotEmpty(log.NotifyMapEntered(temple));
+		Assert.Equal(2, log.GetCompletedObjectiveCount(quest));
 		Assert.Equal("confront-brood", log.GetCurrentObjective(quest).Id);
 
 		Assert.Empty(log.NotifyMapEntered(firstTown));
 		var broodUpdates = log.NotifyEncounterConfronted(brood);
 		Assert.Single(broodUpdates);
-		Assert.Equal(2, log.GetCompletedObjectiveCount(quest));
-		Assert.Equal("return-first-town", log.GetCurrentObjective(quest).Id);
+		Assert.Equal(3, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal("inspect-rune", log.GetCurrentObjective(quest).Id);
 
-		var finalUpdates = log.NotifyMapEntered(firstTown);
+		Assert.NotEmpty(log.NotifyPointOfInterestInspected(cave, rune));
+		Assert.Equal(4, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal("report-marlow", log.GetCurrentObjective(quest).Id);
+
+		var finalUpdates = log.NotifyNpcTalked(firstTown, elder);
 		Assert.Contains(finalUpdates, update => update.Contains("Quest complete", StringComparison.Ordinal));
 		Assert.True(log.IsCompleted(quest));
 		Assert.False(log.IsActive(quest));
 		Assert.Empty(log.ActiveQuests);
 		Assert.Single(log.CompletedQuests);
-		Assert.Equal(3, log.GetCompletedObjectiveCount(quest));
+		Assert.Equal(5, log.GetCompletedObjectiveCount(quest));
 		Assert.Null(log.GetCurrentObjective(quest));
 	}
 
@@ -78,7 +91,7 @@ public sealed class QuestTests
 
 		Assert.True(log.IsActive(trouble));
 		Assert.Equal(1, log.GetCompletedObjectiveCount(trouble));
-		Assert.Equal("confront-brood", log.GetCurrentObjective(trouble).Id);
+		Assert.Equal("visit-temple", log.GetCurrentObjective(trouble).Id);
 		Assert.True(log.IsCompleted(temple));
 		Assert.False(log.IsActive(temple));
 		Assert.Equal(1, log.GetCompletedObjectiveCount(temple));

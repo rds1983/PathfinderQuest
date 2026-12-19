@@ -506,6 +506,18 @@ namespace PathfinderQuest.UI
 			}
 			PQ.SaveGameState();
 
+			var mapScene = SceneTriggerMatcher.FindNextScene(
+				PQ.Data.Scripts,
+				PQ.StoryState,
+				PQ.QuestLog,
+				SceneTriggerKind.MapEntered,
+				targetMap);
+			if (mapScene is not null)
+			{
+				PQ.ShowScreen(new SceneScreen(mapScene, this));
+				return true;
+			}
+
 			return true;
 		}
 

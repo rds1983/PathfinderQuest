@@ -19,6 +19,8 @@ public sealed class ScriptedSceneDataTests
 			SceneStepKind.Narration,
 			SceneStepKind.Narration,
 			SceneStepKind.Dialogue,
+			SceneStepKind.Dialogue,
+			SceneStepKind.Dialogue,
 			SceneStepKind.Narration,
 			SceneStepKind.SetFlag
 		}, intro.Steps.Select(step => step.Kind));
@@ -26,6 +28,8 @@ public sealed class ScriptedSceneDataTests
 		Assert.Equal("Elder Marlow", dialogue.Speaker);
 		Assert.Equal("portrait-elder", dialogue.PortraitId);
 		Assert.False(string.IsNullOrWhiteSpace(dialogue.Text));
+		Assert.Contains("adventurer", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
+		Assert.Contains("Eastmarch", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
 		Assert.Equal("chapter1-intro-seen", intro.Steps[^1].FlagId);
 		Assert.True(intro.Steps[^1].FlagValue);
 	}
