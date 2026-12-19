@@ -1,0 +1,64 @@
+{
+	"id": "pale-herald",
+	"name": "Pale Herald",
+	"description": "The Hollow King's foremost voice: an ancient wraith who offers the desperate the easy path and calls it wisdom.",
+	"family": "Wraith",
+	"type": "undead",
+	"level": 7,
+	"maxHitPoints": 55,
+	"armorClass": 18,
+	"fortitude": 6,
+	"reflex": 8,
+	"will": 7,
+	"initiativeModifier": 5,
+	"speedFeet": 30,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"hollow court",
+		"herald"
+	],
+	"attacks": [
+		{
+			"name": "Herald's Touch",
+			"attackBonus": 9,
+			"damageDice": "1d8",
+			"damageBonus": 5,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 10
+		}
+	],
+	"gold": 20,
+	"experience": 170,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-pale-herald",
+	"environment": "Hollow Deep"
+}

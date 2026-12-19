@@ -1,0 +1,65 @@
+{
+	"id": "morvane",
+	"name": "Morvane, the Hollow King",
+	"description": "The mortal sorcerer-king who tried to steal creation's Light and became a deathless tyrant; not a god, only a hollow hunger bound beneath the Gloomroot Hills.",
+	"family": "Hollow King",
+	"type": "undead",
+	"level": 9,
+	"maxHitPoints": 95,
+	"armorClass": 20,
+	"fortitude": 9,
+	"reflex": 7,
+	"will": 8,
+	"initiativeModifier": 3,
+	"speedFeet": 25,
+	"meleeAttackBonus": 10,
+	"rangedAttackBonus": 10,
+	"spellAttackBonus": 10,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"hollow king",
+		"tyrant",
+		"unique"
+	],
+	"attacks": [
+		{
+			"name": "Hollow Scepter",
+			"attackBonus": 10,
+			"damageDice": "1d10",
+			"damageBonus": 5,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike",
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 15
+		}
+	],
+	"gold": 0,
+	"experience": 350,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-morvane",
+	"environment": "Hollow Deep final battle"
+}

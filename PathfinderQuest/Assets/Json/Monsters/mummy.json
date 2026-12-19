@@ -1,0 +1,58 @@
+{
+	"id": "mummy",
+	"name": "Mummy",
+	"description": "A wrapped tomb guardian of the Old Sanctum, preserved by ancient rites and not yet willing to remain at rest.",
+	"family": "Mummy",
+	"type": "undead",
+	"level": 5,
+	"maxHitPoints": 45,
+	"armorClass": 17,
+	"fortitude": 7,
+	"reflex": 3,
+	"will": 4,
+	"initiativeModifier": 1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"tomb guardian"
+	],
+	"attacks": [
+		{
+			"name": "Tomb Fist",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "slashing",
+			"value": 3
+		},
+		{
+			"damageType": "piercing",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 10
+		}
+	],
+	"gold": 25,
+	"experience": 110,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-mummy",
+	"environment": "Old Sanctum and eastern crypts"
+}

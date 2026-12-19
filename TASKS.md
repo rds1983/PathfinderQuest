@@ -91,7 +91,7 @@ Goal: implement the Pathfinder bestiary described in `Documentation/Lore/07-best
 - [x] Priority 2 lore-listed monsters: sacred-site guardians and the waking dead
 - [x] Priority 3 lore-listed monsters: the Ironpeaks and Ironhold
 - [x] Priority 4 lore-listed monsters: the Sylvanwood and Silvanor
-- [ ] Priority 5 lore-listed monsters: Alden, the Crownlands, and the Hollow Deep
+- [x] Priority 5 lore-listed monsters: Alden, the Crownlands, and the Hollow Deep
 - [ ] Priority 6 lore-listed monsters: the Blighted North and wider world
 - [ ] Level, environment, and encounter-role spread across the lore-listed monsters (minions, skirmishers, brutes, casters, bosses)
 - [ ] Monster templates and variants listed in the lore doc: elite, young, ancient, blighted, skeletal, swarm

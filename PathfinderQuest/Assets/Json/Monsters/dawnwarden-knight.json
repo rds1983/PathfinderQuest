@@ -1,0 +1,48 @@
+{
+	"id": "dawnwarden-knight",
+	"name": "Dawnwarden Knight",
+	"description": "A lawful knight of the Dawnwardens, oath-bound and armored, following orders that may yet prove just or tragic.",
+	"family": "Human",
+	"type": "humanoid",
+	"level": 4,
+	"maxHitPoints": 34,
+	"armorClass": 18,
+	"fortitude": 6,
+	"reflex": 4,
+	"will": 4,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"dawnwarden",
+		"lawful"
+	],
+	"attacks": [
+		{
+			"name": "Longsword",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike",
+		"demoralize"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 20,
+	"experience": 80,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-dawnwarden-knight",
+	"environment": "Alden and the Old Sanctum"
+}

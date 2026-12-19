@@ -1,0 +1,55 @@
+{
+	"id": "ghast",
+	"name": "Ghast",
+	"description": "An elite, ravenous ghoul that hunts with cunning and smells of old graves and carrion.",
+	"family": "Ghoul",
+	"type": "undead",
+	"level": 4,
+	"maxHitPoints": 28,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 6,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"feral",
+		"elite"
+	],
+	"attacks": [
+		{
+			"name": "Claws",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 70,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-ghast",
+	"environment": "Lower catacombs"
+}

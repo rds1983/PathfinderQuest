@@ -1,0 +1,47 @@
+{
+	"id": "zealot",
+	"name": "Zealot",
+	"description": "A fierce Ward-Crown zealot in red and gold, certain that any sacrifice will be forgiven if Alden survives.",
+	"family": "Human",
+	"type": "humanoid",
+	"level": 3,
+	"maxHitPoints": 24,
+	"armorClass": 15,
+	"fortitude": 4,
+	"reflex": 4,
+	"will": 4,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"ward-crown cell",
+		"zealot"
+	],
+	"attacks": [
+		{
+			"name": "Mace",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 10,
+	"experience": 50,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-zealot",
+	"environment": "Hidden seal-draining cells"
+}

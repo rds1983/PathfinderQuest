@@ -1,0 +1,62 @@
+{
+	"id": "graveknight",
+	"name": "Graveknight",
+	"description": "A Hollow Court champion in blackened armor, bound to the Hollow King by a stolen oath.",
+	"family": "Graveknight",
+	"type": "undead",
+	"level": 7,
+	"maxHitPoints": 65,
+	"armorClass": 20,
+	"fortitude": 8,
+	"reflex": 5,
+	"will": 6,
+	"initiativeModifier": 3,
+	"speedFeet": 25,
+	"meleeAttackBonus": 10,
+	"rangedAttackBonus": 10,
+	"spellAttackBonus": 10,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"hollow court",
+		"champion"
+	],
+	"attacks": [
+		{
+			"name": "Grave Blade",
+			"attackBonus": 10,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike",
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 10
+		}
+	],
+	"gold": 40,
+	"experience": 180,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-graveknight",
+	"environment": "Hollow Deep and Hollow Court"
+}

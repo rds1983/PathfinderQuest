@@ -56,6 +56,11 @@ def draw_weapon(d, kind, size, color, accent):
         R(d, wx, top + 2, 1, 12, WHITE)
         R(d, wx - 2, top + 14, 6, 2, accent)
         R(d, wx, top + 16, 2, 4, BROWN)
+    elif kind == "dagger":
+        R(d, wx, top + 10, 2, 7, color)
+        R(d, wx, top + 10, 1, 7, WHITE)
+        R(d, wx - 2, top + 17, 5, 1, accent)
+        R(d, wx, top + 18, 2, 3, BROWN)
     elif kind == "scimitar":
         for i in range(6):
             R(d, wx - 2 + (5 - i) // 2, top + i * 2, 3, 2, color)
@@ -1119,6 +1124,73 @@ def giant_bear(img, body, dark, belly, eye, blighted=False):
         R(d, 5, 12, 2, 2, "#8b5ec9")
 
 
+def mummy(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    R(d, 10, 25, 5, 4, "#9a8464")
+    R(d, 18, 25, 5, 4, "#9a8464")
+    R(d, 9, 14, 14, 11, "#cdbb8d")
+    R(d, 6, 15, 3, 9, "#bfa97f")
+    R(d, 23, 15, 3, 9, "#bfa97f")
+    R(d, 10, 5, 12, 9, "#d8c69c")
+    R(d, 9, 7, 2, 5, "#bfa97f")
+    R(d, 21, 7, 2, 5, "#bfa97f")
+    for y in (17, 20, 23):
+        R(d, 9, y, 14, 1, "#8a7656")
+    for y in (7, 10, 12):
+        R(d, 10, y, 12, 1, "#b6a07a")
+    R(d, 10, 22, 5, 1, "#8a7656")
+    R(d, 17, 16, 5, 1, "#8a7656")
+    R(d, 11, 8, 3, 2, "#ffd23f")
+    R(d, 18, 8, 3, 2, "#ffd23f")
+    R(d, 14, 11, 3, 1, "#59452e")
+    R(d, 4, 20, 2, 5, "#cdbb8d")
+    R(d, 26, 19, 2, 5, "#cdbb8d")
+    R(d, 3, 24, 2, 2, "#bfa97f")
+    R(d, 27, 23, 2, 2, "#bfa97f")
+
+
+def morvane(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 24)
+    # tattered dark robe
+    R(d, 8, 12, 16, 13, "#2c2840")
+    R(d, 5, 18, 22, 8, "#211d30")
+    R(d, 4, 25, 24, 3, "#171425")
+    for i, x in enumerate(range(4, 29, 3)):
+        R(d, x, 27, 3, 2 if i % 2 else 3, "#4b3a72")
+    R(d, 3, 14, 4, 8, "#2c2840")
+    R(d, 25, 14, 4, 8, "#2c2840")
+    R(d, 3, 21, 4, 3, "#c7b59b")
+    R(d, 25, 21, 4, 3, "#c7b59b")
+    R(d, 11, 7, 10, 8, "#c7b59b")
+    R(d, 12, 11, 8, 4, "#9d8c78")
+    R(d, 13, 9, 2, 2, "#c48bff")
+    R(d, 17, 9, 2, 2, "#c48bff")
+    R(d, 15, 12, 2, 2, "#5a5070")
+    # hollow crown
+    R(d, 9, 4, 14, 3, "#8a7a5a")
+    for cx in (8, 12, 16, 20, 23):
+        R(d, cx, 1, 2, 4, "#8a7a5a")
+        R(d, cx, 1, 2, 1, "#c48bff")
+    R(d, 14, 4, 4, 2, "#c48bff")
+    # scepter
+    R(d, 27, 7, 2, 21, "#6b563c")
+    R(d, 26, 4, 4, 4, "#3e3358")
+    R(d, 27, 3, 2, 2, "#c48bff")
+    R(d, 25, 24, 6, 2, "#8a7a5a")
+
+
+def pale_herald(img):
+    spirit(img, "#8aa3b5", "#d5e8ef", "#b8f4ff", size="tall", crown=True, horns=True,
+           crown_color="#d8e2e8")
+    d = ImageDraw.Draw(img)
+    R(d, 3, 6, 2, 21, "#aab6c2")
+    R(d, 2, 4, 4, 4, "#c7e8f0")
+    R(d, 3, 3, 2, 2, "#ffffff")
+    R(d, 2, 24, 4, 2, "#7f93a5")
+
+
 def draw_monster(img, mid):
     d = ImageDraw.Draw(img)
     # Humanoids
@@ -1289,6 +1361,44 @@ def draw_monster(img, mid):
         boar(img, "#64546b", "#372e3f", "#8f8198", "#d08bff", blighted=True)
     elif mid == "banshee":
         banshee(img)
+
+    # Alden / Crownlands / Hollow Deep
+    elif mid == "brigand":
+        biped(img, "#d0a078", "#7a4b3e", "#332a2c", "#9c3f42", size="normal",
+              weapon="axe", hair="#3a2a22", belt=BROWN)
+    elif mid == "highwayman":
+        biped(img, "#d0a078", "#313a55", "#262a3d", "#b8873f", size="normal",
+              weapon="bow", weapon_color=LEATHER, hood="#28324a", cape="#39445f", belt=BROWN)
+    elif mid == "cultist":
+        biped(img, "#d6b49a", "#4c3a60", "#2c2638", "#d6a33f", size="normal",
+              weapon="dagger", hood="#3c2d50", magic="#e8b94a", belt="#4b3b50")
+    elif mid == "zealot":
+        biped(img, "#d0a078", "#a8433f", "#3a3138", "#e2b34f", size="normal",
+              weapon="maul", armor=True, helmet="#caa34a", belt=BROWN)
+    elif mid == "dawnwarden-knight":
+        biped(img, "#cfa07a", "#8b95a3", "#3d4a68", "#d6a33f", size="normal",
+              weapon="sword", armor=True, helmet="#9aa4b2", shield="#3f5d92",
+              cape="#3d5a8c", eye="#26364f", belt=BROWN)
+    elif mid == "ghast":
+        biped(img, "#9aa6a0", "#42435a", "#292b3a", "#7a2534", size="normal",
+              claws=True, eye="#ff5540", zombie=True, hunched=True, belt="#3a3348")
+    elif mid == "vampire-spawn":
+        biped(img, "#c7c2cf", "#4b2738", "#221c2d", "#9c2f45", size="normal",
+              claws=True, eye="#ff4f4f", hair="#1f1b28", belt="#2d2435")
+    elif mid == "revenant":
+        biped(img, BONE, "#55606b", "#37404b", "#4f8a8a", size="normal",
+              skull=True, armor=True, weapon="sword", cape="#324350", eye="#8fe6d8",
+              helmet="#6b7782")
+    elif mid == "mummy":
+        mummy(img)
+    elif mid == "graveknight":
+        biped(img, "#b9b3c4", "#28273b", "#181725", "#8a6aa8", size="big",
+              armor=True, helmet="#3a3852", horns=True, cape="#3a2548", eye="#c48bff",
+              weapon="sword", weapon_color="#a7a4b8", belt="#2b2438")
+    elif mid == "pale-herald":
+        pale_herald(img)
+    elif mid == "morvane":
+        morvane(img)
 
     # Constructs / elementals / gargoyle
     elif mid == "animated-statue":

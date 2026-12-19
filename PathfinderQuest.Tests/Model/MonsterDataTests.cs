@@ -22,7 +22,9 @@ public sealed class MonsterDataTests
 		"giant-wasp", "giant-mantis", "giant-leech", "bat-swarm", "dryad", "nymph",
 		"grig", "pixie", "sprite", "satyr", "treant", "assassin-vine",
 		"shambling-mound", "will-o-wisp", "giant-bear", "giant-boar", "blighted-bear",
-		"blighted-boar", "banshee"
+		"blighted-boar", "banshee",
+		"brigand", "highwayman", "cultist", "zealot", "dawnwarden-knight", "ghast",
+		"vampire-spawn", "revenant", "mummy", "graveknight", "pale-herald", "morvane"
 	};
 
 	[Fact]

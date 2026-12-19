@@ -1,0 +1,58 @@
+{
+	"id": "revenant",
+	"name": "Revenant",
+	"description": "A betrayed seal-warden risen to keep one last vow, its eyes fixed on an old wrong.",
+	"family": "Revenant",
+	"type": "undead",
+	"level": 4,
+	"maxHitPoints": 36,
+	"armorClass": 17,
+	"fortitude": 6,
+	"reflex": 4,
+	"will": 5,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"oathbound"
+	],
+	"attacks": [
+		{
+			"name": "Vengeful Blade",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 15,
+	"experience": 85,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-revenant",
+	"environment": "Betrayed seal-warden tomb"
+}

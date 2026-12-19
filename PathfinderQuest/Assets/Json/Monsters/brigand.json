@@ -1,0 +1,44 @@
+{
+	"id": "brigand",
+	"name": "Brigand",
+	"description": "A hard-bitten road robber in a patched cloak, more dangerous than the desperate bandits of the frontier.",
+	"family": "Human",
+	"type": "humanoid",
+	"level": 2,
+	"maxHitPoints": 20,
+	"armorClass": 15,
+	"fortitude": 4,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"raider"
+	],
+	"attacks": [
+		{
+			"name": "Cutlass",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 12,
+	"experience": 35,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-brigand",
+	"environment": "Crown roads and refugee camps"
+}

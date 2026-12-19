@@ -1,0 +1,47 @@
+{
+	"id": "highwayman",
+	"name": "Highwayman",
+	"description": "A hooded crossbowman who watches the Crown roads from a ridge and picks off the unwary.",
+	"family": "Human",
+	"type": "humanoid",
+	"level": 3,
+	"maxHitPoints": 24,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"raider",
+		"archer"
+	],
+	"attacks": [
+		{
+			"name": "Crossbow",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 6
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 15,
+	"experience": 45,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-highwayman",
+	"environment": "Crown roads and refugee camps"
+}

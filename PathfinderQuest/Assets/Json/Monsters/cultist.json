@@ -1,0 +1,46 @@
+{
+	"id": "cultist",
+	"name": "Cultist",
+	"description": "A frightened believer in the Ward-Crown's salvation, carrying a ritual dagger for a seal-draining cell.",
+	"family": "Human",
+	"type": "humanoid",
+	"level": 2,
+	"maxHitPoints": 16,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"ward-crown cell"
+	],
+	"attacks": [
+		{
+			"name": "Ritual Dagger",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 6,
+	"experience": 30,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-cultist",
+	"environment": "Hidden seal-draining cells"
+}
