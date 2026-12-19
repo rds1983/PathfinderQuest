@@ -99,11 +99,10 @@ public sealed class GameScreen : Widget
 	{
 		var time = (float)DateTime.UtcNow.TimeOfDay.TotalSeconds;
 		var pulse = (MathF.Sin(time * 4.5f) + 1f) * 0.5f;
-		var bob = MathF.Sin(time * 3.2f) * tileSize * 0.05f;
-		var markerWorldPosition = targetWorldPosition + new Vector2(tileSize * 0.18f, -tileSize * 0.7f + bob);
+		var markerWorldPosition = targetWorldPosition + new Vector2(tileSize * 0.18f, -tileSize * 0.7f);
 		var screen = Camera.WorldToScreen(markerWorldPosition);
 		var baseSize = tileSize * 0.64f * Camera.Zoom;
-		var size = (int)MathF.Ceiling(baseSize * (1f + pulse * 0.1f));
+		var size = (int)MathF.Ceiling(baseSize);
 		var destination = new Rectangle(
 			(int)MathF.Round(screen.X),
 			(int)MathF.Round(screen.Y),
