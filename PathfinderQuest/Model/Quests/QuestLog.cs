@@ -5,9 +5,17 @@ public sealed class QuestLog
 	private readonly List<QuestDefinition> _active = new();
 	private readonly List<QuestDefinition> _completed = new();
 	private readonly Dictionary<string, int> _completedObjectiveCounts = new(StringComparer.Ordinal);
+	private readonly List<string> _pendingNotifications = new();
 
 	public IReadOnlyList<QuestDefinition> ActiveQuests => _active;
 	public IReadOnlyList<QuestDefinition> CompletedQuests => _completed;
+
+	public IReadOnlyList<string> DrainNotifications()
+	{
+		var result = _pendingNotifications.ToArray();
+		_pendingNotifications.Clear();
+		return result;
+	}
 
 	public bool StartQuest(QuestDefinition quest)
 	{
@@ -17,6 +25,7 @@ public sealed class QuestLog
 
 		_active.Add(quest);
 		_completedObjectiveCounts[quest.Id] = 0;
+		_pendingNotifications.Add($"'{quest.Name}' started");
 		return true;
 	}
 
@@ -29,6 +38,8 @@ public sealed class QuestLog
 		_active.Remove(quest);
 		_completed.Add(quest);
 		_completedObjectiveCounts[quest.Id] = quest.Objectives.Length;
+		_pendingNotifications.Add($"'{quest.Name}' finished");
+		UnlockFollowUps(quest);
 		return true;
 	}
 
@@ -117,6 +128,27 @@ public sealed class QuestLog
 		return updates;
 	}
 
+	public IReadOnlyList<string> NotifyNpcTalked(GameMap map, MapNpc npc)
+	{
+		var updates = new List<string>();
+		if (map is null || npc is null)
+			return updates;
+
+		foreach (var quest in _active.ToArray())
+		{
+			var objective = GetCurrentObjective(quest);
+			if (objective is not null
+				&& objective.Type == QuestObjectiveType.TalkToNpc
+				&& ReferenceEquals(objective.TargetMap, map)
+				&& ReferenceEquals(objective.TargetNpc, npc))
+			{
+				Advance(quest, objective, updates);
+			}
+		}
+
+		return updates;
+	}
+
 	private void Advance(QuestDefinition quest, QuestObjective objective, List<string> updates)
 	{
 		var completedCount = GetCompletedObjectiveCount(quest) + 1;
@@ -128,6 +160,18 @@ public sealed class QuestLog
 			_active.Remove(quest);
 			_completed.Add(quest);
 			updates.Add($"Quest complete: {quest.Name}");
+			_pendingNotifications.Add($"'{quest.Name}' finished");
+			UnlockFollowUps(quest);
 		}
+		else
+		{
+			_pendingNotifications.Add($"'{objective.Description.TrimEnd('.')}' finished");
+		}
+	}
+
+	private void UnlockFollowUps(QuestDefinition quest)
+	{
+		foreach (var followUp in quest.Unlocks ?? Array.Empty<QuestDefinition>())
+			StartQuest(followUp);
 	}
 }

@@ -106,6 +106,61 @@ public sealed class ScriptedSceneRunnerTests
 	}
 
 	[Fact]
+	public void SceneTriggerMatcher_FindsOneShotNewGameSceneUntilPlayed()
+	{
+		var data = LoadData();
+		var state = new StoryState();
+		var log = new QuestLog();
+
+		var scene = SceneTriggerMatcher.FindNextScene(data.Scripts, state, log, SceneTriggerKind.NewGame);
+		Assert.NotNull(scene);
+		Assert.Equal("chapter1-intro", scene.Id);
+
+		state.MarkScenePlayed(scene.Id);
+		Assert.Null(SceneTriggerMatcher.FindNextScene(data.Scripts, state, log, SceneTriggerKind.NewGame));
+	}
+
+	[Fact]
+	public void SceneTriggerMatcher_RespectsConditionsAndMapQuestTriggers()
+	{
+		var data = LoadData();
+		var map = data.Maps.Single(candidate => candidate.Id == "millbrook");
+		var quest = data.Quests.Single(candidate => candidate.Id == "temple-blessing");
+		var scene = new ScriptedSceneDefinition
+		{
+			Id = "conditional-scene",
+			Name = "Conditional",
+			OneShot = false,
+			Trigger = new SceneTriggerDefinition { Kind = SceneTriggerKind.MapEntered, MapId = map.Id, Map = map },
+			Conditions = new[]
+			{
+				new SceneConditionDefinition { Kind = SceneConditionKind.Flag, FlagId = "ready", FlagValue = true }
+			},
+			Steps = new[] { new SceneStepDefinition { Kind = SceneStepKind.Narration, Text = "Ready." } }
+		};
+		var scenes = new[] { scene };
+		var state = new StoryState();
+		var log = new QuestLog();
+
+		Assert.Null(SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, map));
+		state.SetFlag("ready", true);
+		Assert.Same(scene, SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, map));
+		Assert.Null(SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, data.Maps.Single(candidate => candidate.Id == "first-town")));
+
+		var questScene = new ScriptedSceneDefinition
+		{
+			Id = "quest-scene",
+			Name = "Quest",
+			Trigger = new SceneTriggerDefinition { Kind = SceneTriggerKind.QuestCompleted, QuestId = quest.Id, Quest = quest },
+			Steps = new[] { new SceneStepDefinition { Kind = SceneStepKind.Narration, Text = "Done." } }
+		};
+		Assert.Null(SceneTriggerMatcher.FindNextScene(new[] { questScene }, state, log, SceneTriggerKind.QuestCompleted, quest: quest));
+		log.StartQuest(quest);
+		log.CompleteQuest(quest);
+		Assert.Same(questScene, SceneTriggerMatcher.FindNextScene(new[] { questScene }, state, log, SceneTriggerKind.QuestCompleted, quest: quest));
+	}
+
+	[Fact]
 	public void StoryState_ConditionsCheckFlagsAndQuestStates()
 	{
 		var data = LoadData();

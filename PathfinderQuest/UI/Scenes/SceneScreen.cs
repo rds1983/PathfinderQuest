@@ -140,6 +140,7 @@ namespace PathfinderQuest.UI
 				return;
 			_finished = true;
 			PQ.ShowScreen(_returnTo);
+			PQ.SaveGameState();
 		}
 	}
 }

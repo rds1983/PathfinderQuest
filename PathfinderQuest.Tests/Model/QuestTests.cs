@@ -145,6 +145,51 @@ public sealed class QuestTests
 		Assert.Contains("unknown encounter 'missing'", ex.Message, StringComparison.Ordinal);
 	}
 
+	[Fact]
+	public void InitialQuest_OnlyTalkWithElderMarlowAutoStartsAndUnlocksTrouble()
+	{
+		var data = LoadData();
+		var autoQuest = Assert.Single(data.Quests, quest => quest.StartAutomatically);
+		Assert.Equal("talk-to-elder-marlow", autoQuest.Id);
+		Assert.Equal("Talk with Elder Marlow", autoQuest.Name);
+		Assert.Equal("trouble-in-the-wilds", Assert.Single(autoQuest.Unlocks).Id);
+
+		var firstTown = data.Maps.Single(map => map.Id == "first-town");
+		var objective = Assert.Single(autoQuest.Objectives);
+		Assert.Equal(QuestObjectiveType.TalkToNpc, objective.Type);
+		Assert.Same(firstTown, objective.TargetMap);
+		Assert.Same(firstTown.GetNpcAt(10, 6), objective.TargetNpc);
+	}
+
+	[Fact]
+	public void QuestLog_TalkToNpc_CompletesQuestUnlocksNextAndQueuesNotifications()
+	{
+		var data = LoadData();
+		var talk = data.Quests.Single(quest => quest.Id == "talk-to-elder-marlow");
+		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
+		var firstTown = data.Maps.Single(map => map.Id == "first-town");
+		var elder = firstTown.GetNpcAt(10, 6);
+		var stranger = firstTown.GetNpcAt(6, 8);
+		var log = new QuestLog();
+
+		Assert.True(log.StartQuest(talk));
+		var started = log.DrainNotifications();
+		Assert.Equal(new[] { "'Talk with Elder Marlow' started" }, started);
+
+		Assert.Empty(log.NotifyNpcTalked(firstTown, stranger));
+		Assert.True(log.IsActive(talk));
+
+		var updates = log.NotifyNpcTalked(firstTown, elder);
+		Assert.Contains(updates, update => update.Contains("Quest complete", StringComparison.Ordinal));
+		Assert.True(log.IsCompleted(talk));
+		Assert.True(log.IsActive(trouble));
+		var notifications = log.DrainNotifications();
+		Assert.Equal(2, notifications.Count);
+		Assert.Contains("'Talk with Elder Marlow' finished", notifications);
+		Assert.Contains("'Trouble in the Wilds' started", notifications);
+		Assert.Empty(log.DrainNotifications());
+	}
+
 	private static GameData LoadData()
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));

@@ -2,7 +2,7 @@
 	"id": "the-dimming-light",
 	"name": "The Dimming Light",
 	"description": "Elder Marlow's old stories and the blue light in Gloomroot Cave point to older vigils. Investigate the Old Watchtower and the Forgotten Shrine, and bring word of what is happening to the seals to Priestess Elara.",
-	"startAutomatically": true,
+	"startAutomatically": false,
 	"objectives": [
 		{
 			"id": "visit-old-watchtower",

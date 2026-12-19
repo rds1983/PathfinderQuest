@@ -173,6 +173,12 @@ public static class PQ
 		var view = new GameView();
 		ShowScreen(view);
 		view.OpenLaunchOverlays();
+		if (!RestoredFromSave)
+		{
+			var intro = SceneTriggerMatcher.FindNextScene(Data.Scripts, StoryState, QuestLog, SceneTriggerKind.NewGame);
+			if (intro is not null)
+				ShowScreen(new SceneScreen(intro, view));
+		}
 	}
 
 	public static void SaveGameState()

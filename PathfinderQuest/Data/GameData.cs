@@ -239,11 +239,25 @@ public static class GameDataLoader
 		}
 
 		var questIds = new HashSet<string>(StringComparer.Ordinal);
+		var questsById = new Dictionary<string, QuestDefinition>(StringComparer.Ordinal);
 		foreach (var quest in quests)
 		{
 			if (!questIds.Add(quest.Id))
 				throw new InvalidDataException($"Duplicate quest id '{quest.Id}'.");
 			quest.EnsureValid(maps, encounters);
+			questsById[quest.Id] = quest;
+		}
+
+		foreach (var quest in quests)
+		{
+			var unlocks = new List<QuestDefinition>();
+			foreach (var unlockId in quest.UnlocksQuestIds)
+			{
+				if (!questsById.TryGetValue(unlockId, out var unlockedQuest))
+					throw new InvalidDataException($"Quest '{quest.Id}' references unknown unlock quest '{unlockId}'.");
+				unlocks.Add(unlockedQuest);
+			}
+			quest.Unlocks = unlocks.ToArray();
 		}
 
 		var scriptIds = new HashSet<string>(StringComparer.Ordinal);

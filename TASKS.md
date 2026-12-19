@@ -110,7 +110,7 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
     - [x] Scripted scene engine data schema/loader: data-driven scenes (`Scripts/`), validator/tests covering narration, dialogue/portraits, conditions, flags, and one-shot triggers
     - [x] Scripted scene runtime: full-screen Myra `SceneScreen` widget with narration/portraits, keyboard/click advancing (and skip/continue), returning to exploration
     - [x] Story state persistence: save/load story flags and one-shot scene/trigger history; support starting/completing quests from scenes
-    - [ ] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and First Town hook, then place the party in First Town ready to begin
+    - [x] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and First Town hook, then place the party in First Town ready to begin
     - [ ] Chapter 1 quest flow: clear end-to-end journey through Elder Marlow's opening quest, Millbrook and Temple of the Dawn, Gloomroot Rune, Gloomroot Brood, and return to Elder Marlow with explicit chapter completion; companion join beats (Elowen in First Town, Brann in Millbrook) and encounters balanced for the expected party size
     - [ ] Chapter 1 outro scene: play on completing the chapter and unlock/start Chapter 2 instead of auto-starting every chapter from the beginning
     - [ ] Chapter 1 end-to-end verification: character creation → intro → quest chain → outro, plus save/load and visual screenshot smoke test

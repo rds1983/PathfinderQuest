@@ -8,6 +8,9 @@ public sealed class QuestDefinition
 	public string Name { get; init; } = string.Empty;
 	public string Description { get; init; } = string.Empty;
 	public bool StartAutomatically { get; init; }
+	public string[] UnlocksQuestIds { get; init; } = Array.Empty<string>();
+	[JsonIgnore]
+	public QuestDefinition[] Unlocks { get; internal set; } = Array.Empty<QuestDefinition>();
 	public QuestObjective[] Objectives { get; init; } = Array.Empty<QuestObjective>();
 
 	public void EnsureValid(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters)
@@ -22,6 +25,21 @@ public sealed class QuestDefinition
 			errors.Add("name must be non-empty.");
 		if (string.IsNullOrWhiteSpace(Description))
 			errors.Add("description must be non-empty.");
+		if (UnlocksQuestIds is null)
+			errors.Add("unlocksQuestIds cannot be null.");
+		else
+		{
+			var unlockIds = new HashSet<string>(StringComparer.Ordinal);
+			foreach (var unlockId in UnlocksQuestIds)
+			{
+				if (string.IsNullOrWhiteSpace(unlockId))
+					errors.Add("unlocksQuestIds cannot contain an empty quest id.");
+				else if (string.Equals(unlockId, Id, StringComparison.Ordinal))
+					errors.Add($"quest '{Id}' cannot unlock itself.");
+				else if (!unlockIds.Add(unlockId))
+					errors.Add($"unlocksQuestIds contains duplicate quest id '{unlockId}'.");
+			}
+		}
 		if (Objectives is null || Objectives.Length == 0)
 			errors.Add("objectives must contain at least one objective.");
 		else
@@ -61,6 +79,28 @@ public sealed class QuestDefinition
 					else
 						objective.TargetEncounter = target;
 				}
+				else if (objective.Type == QuestObjectiveType.TalkToNpc)
+				{
+					var targetMap = maps.FirstOrDefault(map => map.Id == objective.TargetMap?.Id);
+					if (targetMap is null)
+					{
+						errors.Add($"objective '{objective.Id}' references unknown map '{objective.TargetMap?.Id}'.");
+					}
+					else
+					{
+						objective.TargetMap = targetMap;
+						if (string.IsNullOrWhiteSpace(objective.TargetNpcId))
+							errors.Add($"objective '{objective.Id}' requires targetNpcId.");
+						else
+						{
+							var targetNpc = targetMap.Npcs.FirstOrDefault(npc => npc.Id == objective.TargetNpcId);
+							if (targetNpc is null)
+								errors.Add($"objective '{objective.Id}' references unknown npc '{objective.TargetNpcId}' on map '{targetMap.Id}'.");
+							else
+								objective.TargetNpc = targetNpc;
+						}
+					}
+				}
 			}
 		}
 
@@ -82,4 +122,10 @@ public sealed class QuestObjective
 	[JsonPropertyName("targetEncounterId")]
 	[JsonConverter(typeof(EncounterReferenceJsonConverter))]
 	public EncounterDefinition TargetEncounter { get; set; }
+
+	[JsonPropertyName("targetNpcId")]
+	public string TargetNpcId { get; init; } = string.Empty;
+
+	[JsonIgnore]
+	public MapNpc TargetNpc { get; set; }
 }

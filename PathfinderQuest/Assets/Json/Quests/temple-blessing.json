@@ -2,7 +2,7 @@
 	"id": "temple-blessing",
 	"name": "The Temple's Blessing",
 	"description": "The Temple of the Dawn in Millbrook offers blessings to road-weary travelers. Seek out its priestess.",
-	"startAutomatically": true,
+	"startAutomatically": false,
 	"objectives": [
 		{"id": "visit-temple", "description": "Visit the Temple of the Dawn in Millbrook.", "type": "visitMap", "targetMapId": "millbrook-temple"}
 	]

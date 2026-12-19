@@ -1,0 +1,16 @@
+{
+	"id": "talk-to-elder-marlow",
+	"name": "Talk with Elder Marlow",
+	"description": "First Town's elder has asked to see you. Speak with Elder Marlow before you head out into the wilds.",
+	"startAutomatically": true,
+	"unlocksQuestIds": ["trouble-in-the-wilds"],
+	"objectives": [
+		{
+			"id": "talk-marlow",
+			"description": "Talk with Elder Marlow in First Town.",
+			"type": "talkToNpc",
+			"targetMapId": "first-town",
+			"targetNpcId": "elder"
+		}
+	]
+}

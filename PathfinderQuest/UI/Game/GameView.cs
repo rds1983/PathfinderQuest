@@ -20,6 +20,7 @@ namespace PathfinderQuest.UI
 		private readonly string _title;
 		private readonly Stopwatch _stopwatch = new();
 		private readonly GameScreen _gameScreen;
+		private readonly QuestNotificationsWidget _questNotifications;
 
 		private Camera2D _camera;
 		private HeroMovement _heroMovement;
@@ -49,6 +50,8 @@ namespace PathfinderQuest.UI
 			_title = PQ.Data.Settings.Title;
 
 			BuildUI();
+			_questNotifications = new QuestNotificationsWidget();
+			Widgets.Add(_questNotifications);
 			AcceptsKeyboardFocus = true;
 
 			_map = PQ.Data.Maps.FirstOrDefault(map => map.Id == PQ.PendingMapId)
@@ -102,7 +105,6 @@ namespace PathfinderQuest.UI
 			{
 				foreach (var update in initialQuestUpdates)
 					PQ.LogInfo("{0}", update);
-				ShowMessage(initialQuestUpdates[^1]);
 			}
 		}
 
@@ -197,8 +199,21 @@ namespace PathfinderQuest.UI
 				deltaSeconds = 0.25f;
 
 			UpdateGame(deltaSeconds);
+			if (_overlay is null)
+			{
+				_questNotifications.Update(deltaSeconds);
+				FlushQuestNotifications();
+			}
 
 			base.InternalRender(context);
+		}
+
+		private void FlushQuestNotifications()
+		{
+			if (PQ.QuestLog is null)
+				return;
+			foreach (var notification in PQ.QuestLog.DrainNotifications())
+				_questNotifications.Enqueue(notification);
 		}
 
 		private void UpdateGame(float deltaSeconds)
@@ -488,7 +503,6 @@ namespace PathfinderQuest.UI
 			{
 				foreach (var update in questUpdates)
 					PQ.LogInfo("{0}", update);
-				ShowMessage(questUpdates[^1]);
 			}
 			PQ.SaveGameState();
 
@@ -569,6 +583,8 @@ namespace PathfinderQuest.UI
 
 		private void InteractWithNpc(MapNpc npc)
 		{
+			AdvanceTalkQuests(npc);
+
 			if (string.IsNullOrWhiteSpace(npc.CompanionId))
 			{
 				if (npc.Service == NpcService.Inn)
@@ -634,6 +650,15 @@ namespace PathfinderQuest.UI
 			}
 		}
 
+		private void AdvanceTalkQuests(MapNpc npc)
+		{
+			var questUpdates = PQ.QuestLog?.NotifyNpcTalked(_map, npc);
+			if (questUpdates is null)
+				return;
+			foreach (var update in questUpdates)
+				PQ.LogInfo("{0}", update);
+		}
+
 		private void OpenPartyScreen()
 		{
 			OpenOverlay(new PartyScreen());
@@ -669,7 +694,6 @@ namespace PathfinderQuest.UI
 			{
 				foreach (var update in questUpdates)
 					PQ.LogInfo("{0}", update);
-				ShowMessage(questUpdates[^1]);
 			}
 			PQ.SaveGameState();
 

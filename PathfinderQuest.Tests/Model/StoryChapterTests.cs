@@ -12,7 +12,7 @@ public sealed class StoryChapterTests
 		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues, data.Items);
 
 		var quest = data.Quests.Single(candidate => candidate.Id == "the-dimming-light");
-		Assert.True(quest.StartAutomatically);
+		Assert.False(quest.StartAutomatically);
 		Assert.Equal(4, quest.Objectives.Length);
 
 		var overworld = data.Maps.Single(map => map.Id == "overworld");
