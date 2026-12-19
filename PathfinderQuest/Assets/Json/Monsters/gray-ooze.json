@@ -4,6 +4,7 @@
 	"description": "A creeping grey ooze that coats stone in blight-tainted water and dissolves metal.",
 	"family": "Ooze",
 	"type": "ooze",
+	"role": "brute",
 	"level": 2,
 	"maxHitPoints": 18,
 	"armorClass": 10,

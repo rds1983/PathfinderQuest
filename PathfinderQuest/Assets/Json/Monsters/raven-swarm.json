@@ -4,6 +4,7 @@
 	"description": "A black cloud of ravens that gathers around old towers and disturbed barrows, wheeling and diving as one.",
 	"family": "Raven",
 	"type": "animal",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 16,
 	"armorClass": 13,

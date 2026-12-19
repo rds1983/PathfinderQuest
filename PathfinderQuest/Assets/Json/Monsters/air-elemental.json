@@ -4,6 +4,7 @@
 	"description": "A whistling column of pale wind with eyes like summer lightning, quick and hard to pin down.",
 	"family": "Elemental",
 	"type": "elemental",
+	"role": "skirmisher",
 	"level": 4,
 	"maxHitPoints": 26,
 	"armorClass": 17,

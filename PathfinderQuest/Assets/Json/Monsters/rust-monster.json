@@ -4,6 +4,7 @@
 	"description": "A harmless-looking insect that smells iron in the dark and devours a miner's tools and armor.",
 	"family": "Rust Monster",
 	"type": "aberration",
+	"role": "skirmisher",
 	"level": 3,
 	"maxHitPoints": 24,
 	"armorClass": 16,

@@ -4,6 +4,7 @@
 	"description": "An older blue dragon with lightning-crackled horns and a hoard of desert glass and old coins.",
 	"family": "Dragon",
 	"type": "dragon",
+	"role": "boss",
 	"level": 8,
 	"maxHitPoints": 80,
 	"armorClass": 20,

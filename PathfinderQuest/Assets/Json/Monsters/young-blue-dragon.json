@@ -4,6 +4,7 @@
 	"description": "A young blue dragon whose hide crackles with stale lightning.",
 	"family": "Dragon",
 	"type": "dragon",
+	"role": "brute",
 	"level": 6,
 	"maxHitPoints": 50,
 	"armorClass": 18,

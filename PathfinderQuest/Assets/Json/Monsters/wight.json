@@ -4,6 +4,7 @@
 	"description": "A grave-bound warrior whose cold will animates old armor and drags the living toward the dark.",
 	"family": "Wight",
 	"type": "undead",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 28,
 	"armorClass": 17,

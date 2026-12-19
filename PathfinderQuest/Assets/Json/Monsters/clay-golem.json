@@ -4,6 +4,7 @@
 	"description": "An old workshop guardian shaped from river clay and fired hard, still carrying out a forgotten order.",
 	"family": "Golem",
 	"type": "construct",
+	"role": "guardian",
 	"level": 4,
 	"maxHitPoints": 38,
 	"armorClass": 16,

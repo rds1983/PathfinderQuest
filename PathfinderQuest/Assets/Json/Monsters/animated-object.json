@@ -4,6 +4,7 @@
 	"description": "A shrine brazier, door, or broken furnishing that stirs to life when old light leaks into the stones.",
 	"family": "Construct",
 	"type": "construct",
+	"role": "guardian",
 	"level": 1,
 	"maxHitPoints": 18,
 	"armorClass": 14,

@@ -4,6 +4,7 @@
 	"description": "A tiny, shapeshifting outsider that delights in mischief and fear; not a deity or a servant of one.",
 	"family": "Fiend",
 	"type": "fiend",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 11,
 	"armorClass": 15,

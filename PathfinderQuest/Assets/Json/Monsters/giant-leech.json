@@ -4,6 +4,7 @@
 	"description": "A bloated river leech that waits in still water for a careless ankle or wagon wheel.",
 	"family": "Leech",
 	"type": "vermin",
+	"role": "skirmisher",
 	"level": 1,
 	"maxHitPoints": 15,
 	"armorClass": 12,

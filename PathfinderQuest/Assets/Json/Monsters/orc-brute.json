@@ -4,6 +4,7 @@
 	"description": "A scarred orc champion who leads the war band through the mountain passes.",
 	"family": "Orc",
 	"type": "humanoid",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 32,
 	"armorClass": 15,

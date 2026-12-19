@@ -4,6 +4,7 @@
 	"description": "A shambling corpse of a Blight victim, slow but hard to put down without a sharp edge.",
 	"family": "Zombie",
 	"type": "undead",
+	"role": "brute",
 	"level": 1,
 	"maxHitPoints": 18,
 	"armorClass": 12,

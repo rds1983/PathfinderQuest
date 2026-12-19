@@ -4,6 +4,7 @@
 	"description": "A crawling mass of small spiders that boils out of webs and fissures in old stone.",
 	"family": "Spider",
 	"type": "vermin",
+	"role": "minion",
 	"level": 3,
 	"maxHitPoints": 22,
 	"armorClass": 14,

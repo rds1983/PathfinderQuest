@@ -4,6 +4,7 @@
 	"description": "A surging shape of river and spring water that answers an old ward or a broken oath.",
 	"family": "Elemental",
 	"type": "elemental",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 36,
 	"armorClass": 14,

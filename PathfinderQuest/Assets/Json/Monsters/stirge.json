@@ -4,6 +4,7 @@
 	"description": "A mosquito-like cave bloodsucker that swarms toward warm blood in the dark.",
 	"family": "Stirge",
 	"type": "vermin",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 6,
 	"armorClass": 13,

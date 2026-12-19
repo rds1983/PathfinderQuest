@@ -4,6 +4,7 @@
 	"description": "A wrapped tomb guardian of the Old Sanctum, preserved by ancient rites and not yet willing to remain at rest.",
 	"family": "Mummy",
 	"type": "undead",
+	"role": "guardian",
 	"level": 5,
 	"maxHitPoints": 45,
 	"armorClass": 17,

@@ -4,6 +4,7 @@
 	"description": "A cat-sized rat with a foul temper, common around granaries and old drains.",
 	"family": "Rat",
 	"type": "animal",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 7,
 	"armorClass": 12,

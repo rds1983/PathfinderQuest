@@ -4,6 +4,7 @@
 	"description": "A Blight-touched boar driven mad by growths of violet fungus and a burning fever.",
 	"family": "Blighted Boar",
 	"type": "animal",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 34,
 	"armorClass": 14,

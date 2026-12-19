@@ -4,6 +4,7 @@
 	"description": "A heaped horror of swamp grass, mud, and pale roots animated by the forest's sickened magic.",
 	"family": "Mound",
 	"type": "plant",
+	"role": "brute",
 	"level": 5,
 	"maxHitPoints": 50,
 	"armorClass": 15,

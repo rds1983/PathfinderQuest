@@ -4,6 +4,7 @@
 	"description": "A sullen, shambling low outsider driven by hunger; a creature of an old breach, never an object of worship.",
 	"family": "Fiend",
 	"type": "fiend",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 18,
 	"armorClass": 14,

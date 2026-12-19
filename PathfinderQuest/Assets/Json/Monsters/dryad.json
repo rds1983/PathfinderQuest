@@ -4,6 +4,7 @@
 	"description": "A gentle fey bound to a grove tree that is now sick with the Blight; her sorrow and fury are both real.",
 	"family": "Dryad",
 	"type": "fey",
+	"role": "caster",
 	"level": 3,
 	"maxHitPoints": 24,
 	"armorClass": 14,

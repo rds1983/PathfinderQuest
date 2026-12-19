@@ -4,6 +4,7 @@
 	"description": "A thumb-sized winged fey sparkling with harmless mischief until her arrows start to sting.",
 	"family": "Pixie",
 	"type": "fey",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 12,
 	"armorClass": 15,

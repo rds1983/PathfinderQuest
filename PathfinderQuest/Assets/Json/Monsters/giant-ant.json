@@ -4,6 +4,7 @@
 	"description": "A dog-sized worker ant from the deep tunnels, swift in numbers and relentless around its nest.",
 	"family": "Ant",
 	"type": "vermin",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 10,
 	"armorClass": 13,

@@ -120,6 +120,21 @@ public sealed class MonsterDataTests
 	}
 
 	[Fact]
+	public void Bestiary_HasLevelEnvironmentAndRoleSpread()
+	{
+		var data = LoadData();
+
+		Assert.All(Enumerable.Range(1, 9), level => Assert.Contains(data.Monsters, monster => monster.Level == level));
+		Assert.All(data.Monsters, monster => Assert.True(Enum.IsDefined(typeof(MonsterRole), monster.Role)));
+		foreach (var role in Enum.GetValues<MonsterRole>())
+			Assert.Contains(data.Monsters, monster => monster.Role == role);
+
+		Assert.True(data.Monsters.Select(monster => monster.Environment).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 20);
+		foreach (var region in new[] { "Eastmarch", "Gloomroot", "Ironpeaks", "Sylvanwood", "Silvanor", "Alden", "Hollow Deep", "Blighted North" })
+			Assert.Contains(data.Monsters, monster => monster.Environment.Contains(region, StringComparison.OrdinalIgnoreCase));
+	}
+
+	[Fact]
 	public void EncounterExperience_IsDerivedFromMonsterRewards()
 	{
 		var data = LoadData();

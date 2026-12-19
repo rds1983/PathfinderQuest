@@ -4,6 +4,7 @@
 	"description": "A silent, watchful owl with a wingspan to rival a doorway; it is usually a guardian of quiet places rather than a foe.",
 	"family": "Owl",
 	"type": "animal",
+	"role": "guardian",
 	"level": 2,
 	"maxHitPoints": 18,
 	"armorClass": 14,

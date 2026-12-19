@@ -4,6 +4,7 @@
 	"description": "A churning cloud of twilight bats that pours out of a hollow tree or ruined belfry.",
 	"family": "Bat",
 	"type": "animal",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 18,
 	"armorClass": 14,

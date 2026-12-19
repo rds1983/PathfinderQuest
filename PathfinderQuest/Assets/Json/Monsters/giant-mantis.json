@@ -4,6 +4,7 @@
 	"description": "A tall green mantis that waits motionless in thickets before striking with scythe-like forelimbs.",
 	"family": "Mantis",
 	"type": "vermin",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 28,
 	"armorClass": 16,

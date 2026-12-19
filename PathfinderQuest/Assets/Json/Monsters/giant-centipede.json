@@ -4,6 +4,7 @@
 	"description": "A pale, many-legged vermin that skitters out of cracks in cave walls.",
 	"family": "Centipede",
 	"type": "vermin",
+	"role": "skirmisher",
 	"level": 1,
 	"maxHitPoints": 12,
 	"armorClass": 12,

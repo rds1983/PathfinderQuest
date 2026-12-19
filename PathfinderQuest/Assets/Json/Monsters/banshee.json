@@ -4,6 +4,7 @@
 	"description": "A mourning shade of Silvanor's ruins whose wail carries the grief of a broken oath.",
 	"family": "Banshee",
 	"type": "undead",
+	"role": "controller",
 	"level": 5,
 	"maxHitPoints": 40,
 	"armorClass": 17,

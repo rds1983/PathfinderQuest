@@ -4,6 +4,7 @@
 	"description": "A restless spirit that hurls small objects and slams doors to drive the living from a haunted place.",
 	"family": "Poltergeist",
 	"type": "undead",
+	"role": "controller",
 	"level": 1,
 	"maxHitPoints": 10,
 	"armorClass": 13,

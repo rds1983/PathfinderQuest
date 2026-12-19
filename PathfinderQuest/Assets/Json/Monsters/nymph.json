@@ -4,6 +4,7 @@
 	"description": "A radiant river fey of Silvanor's glades whose beauty and presence test the hearts of visitors.",
 	"family": "Nymph",
 	"type": "fey",
+	"role": "caster",
 	"level": 4,
 	"maxHitPoints": 26,
 	"armorClass": 15,

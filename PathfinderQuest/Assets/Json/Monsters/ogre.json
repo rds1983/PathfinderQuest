@@ -4,6 +4,7 @@
 	"description": "A huge, slow-witted mountain raider with a club as thick as a fence post.",
 	"family": "Ogre",
 	"type": "giant",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 35,
 	"armorClass": 14,

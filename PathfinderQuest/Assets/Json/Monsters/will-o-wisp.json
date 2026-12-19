@@ -4,6 +4,7 @@
 	"description": "A cold, bobbing light that lures travellers off the path near barrows and blighted groves; its glow mocks the Dawnseals.",
 	"family": "Will-o'-Wisp",
 	"type": "aberration",
+	"role": "controller",
 	"level": 3,
 	"maxHitPoints": 20,
 	"armorClass": 17,

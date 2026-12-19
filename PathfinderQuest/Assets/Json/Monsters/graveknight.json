@@ -4,6 +4,7 @@
 	"description": "A Hollow Court champion in blackened armor, bound to the Hollow King by a stolen oath.",
 	"family": "Graveknight",
 	"type": "undead",
+	"role": "boss",
 	"level": 7,
 	"maxHitPoints": 65,
 	"armorClass": 20,

@@ -4,6 +4,7 @@
 	"description": "A leathery cave bat with a wingspan wider than a cart.",
 	"family": "Bat",
 	"type": "animal",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 11,
 	"armorClass": 13,

@@ -4,6 +4,7 @@
 	"description": "A hulking cave troll driven down from the hills by the Blight. Its wounds knit quickly unless seared by fire.",
 	"family": "Troll",
 	"type": "giant",
+	"role": "brute",
 	"level": 5,
 	"maxHitPoints": 55,
 	"armorClass": 16,

@@ -4,6 +4,7 @@
 	"description": "A huge, black, clever beast that hunts the wild paths and enjoys frightening travellers out of their wits.",
 	"family": "Barghest",
 	"type": "magicalBeast",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 35,
 	"armorClass": 16,

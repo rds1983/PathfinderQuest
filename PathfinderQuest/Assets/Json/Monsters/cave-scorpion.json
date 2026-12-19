@@ -4,6 +4,7 @@
 	"description": "A carapaced cave scorpion whose heavy pincers can break a shield arm.",
 	"family": "Scorpion",
 	"type": "vermin",
+	"role": "brute",
 	"level": 2,
 	"maxHitPoints": 20,
 	"armorClass": 15,

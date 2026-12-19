@@ -4,6 +4,7 @@
 	"description": "A two-legged flying dragon-kin with a scorpion sting in its tail and a temper that suits the high passes.",
 	"family": "Wyvern",
 	"type": "dragon",
+	"role": "skirmisher",
 	"level": 6,
 	"maxHitPoints": 55,
 	"armorClass": 18,

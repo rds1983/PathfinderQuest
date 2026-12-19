@@ -4,6 +4,7 @@
 	"description": "A mound of living stone and soil raised by the disturbance around the Anvil Vigil.",
 	"family": "Elemental",
 	"type": "elemental",
+	"role": "guardian",
 	"level": 4,
 	"maxHitPoints": 35,
 	"armorClass": 16,

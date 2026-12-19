@@ -4,6 +4,7 @@
 	"description": "A towering guardian carved from grey mountain stone, slow to wake and terrible when it moves.",
 	"family": "Golem",
 	"type": "construct",
+	"role": "guardian",
 	"level": 5,
 	"maxHitPoints": 50,
 	"armorClass": 18,

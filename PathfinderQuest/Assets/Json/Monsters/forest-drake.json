@@ -4,6 +4,7 @@
 	"description": "A lithe, moss-green drake of the wild mountains, curious and territorial rather than truly evil.",
 	"family": "Drake",
 	"type": "dragon",
+	"role": "skirmisher",
 	"level": 4,
 	"maxHitPoints": 38,
 	"armorClass": 16,

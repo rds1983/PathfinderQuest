@@ -4,6 +4,7 @@
 	"description": "A whispering, formless undead born of a broken mind; its touch unravels sanity and memory.",
 	"family": "Allip",
 	"type": "undead",
+	"role": "controller",
 	"level": 4,
 	"maxHitPoints": 30,
 	"armorClass": 15,

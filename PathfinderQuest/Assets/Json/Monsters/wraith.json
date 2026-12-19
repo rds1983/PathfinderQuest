@@ -4,6 +4,7 @@
 	"description": "An ancient, hateful wraith that serves as a scout and herald for the Hollow Court.",
 	"family": "Wraith",
 	"type": "undead",
+	"role": "skirmisher",
 	"level": 4,
 	"maxHitPoints": 26,
 	"armorClass": 16,

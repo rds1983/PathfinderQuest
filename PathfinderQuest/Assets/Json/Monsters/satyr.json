@@ -4,6 +4,7 @@
 	"description": "A goat-legged woodland fey who loves music and mischief in equal measure; he is no friend of the Hollow Court.",
 	"family": "Satyr",
 	"type": "fey",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 18,
 	"armorClass": 14,

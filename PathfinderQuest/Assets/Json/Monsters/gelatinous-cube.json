@@ -4,6 +4,7 @@
 	"description": "A nearly invisible block of digestive jelly that slowly scours old vaults clean of anything it can dissolve.",
 	"family": "Ooze",
 	"type": "ooze",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 40,
 	"armorClass": 10,

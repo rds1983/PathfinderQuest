@@ -4,6 +4,7 @@
 	"description": "A squeaking carpet of rats that pours from granary cracks and ruin walls, gnawing everything in reach.",
 	"family": "Rat",
 	"type": "animal",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 18,
 	"armorClass": 13,

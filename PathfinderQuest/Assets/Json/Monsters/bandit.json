@@ -4,6 +4,7 @@
 	"description": "A road thief with a chipped blade and a desperate reason to be on the Winding Road.",
 	"family": "Human",
 	"type": "humanoid",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 16,
 	"armorClass": 14,

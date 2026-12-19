@@ -4,6 +4,7 @@
 	"description": "A cold, translucent shade left behind where the weakened seals let the dead slip free.",
 	"family": "Specter",
 	"type": "undead",
+	"role": "skirmisher",
 	"level": 3,
 	"maxHitPoints": 20,
 	"armorClass": 15,

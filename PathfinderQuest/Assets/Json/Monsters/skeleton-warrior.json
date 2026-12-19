@@ -4,6 +4,7 @@
 	"description": "An armored skeleton that still remembers how to hold a line.",
 	"family": "Skeleton",
 	"type": "undead",
+	"role": "brute",
 	"level": 2,
 	"maxHitPoints": 14,
 	"armorClass": 15,

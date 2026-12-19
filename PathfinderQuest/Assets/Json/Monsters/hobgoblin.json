@@ -4,6 +4,7 @@
 	"description": "A tall, disciplined goblinoid commander in scavenged mail, keeping the raiders in line.",
 	"family": "Goblinoid",
 	"type": "humanoid",
+	"role": "brute",
 	"level": 2,
 	"maxHitPoints": 20,
 	"armorClass": 16,

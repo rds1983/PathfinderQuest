@@ -4,6 +4,7 @@
 	"description": "An elite, ravenous ghoul that hunts with cunning and smells of old graves and carrion.",
 	"family": "Ghoul",
 	"type": "undead",
+	"role": "skirmisher",
 	"level": 4,
 	"maxHitPoints": 28,
 	"armorClass": 16,

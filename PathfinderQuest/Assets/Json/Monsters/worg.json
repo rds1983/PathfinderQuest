@@ -4,6 +4,7 @@
 	"description": "A gaunt, intelligent wolf with a voice like gravel that hunts alongside orcs and goblins.",
 	"family": "Worg",
 	"type": "magicalBeast",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 20,
 	"armorClass": 14,

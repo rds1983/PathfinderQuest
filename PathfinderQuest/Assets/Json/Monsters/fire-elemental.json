@@ -4,6 +4,7 @@
 	"description": "A living tongue of flame raised from an old shrine's fire; creation's fire, not a god.",
 	"family": "Elemental",
 	"type": "elemental",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 32,
 	"armorClass": 15,

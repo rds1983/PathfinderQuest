@@ -4,6 +4,7 @@
 	"description": "A grim, grey-skinned deep dwarf from the tunnels beneath the Ironpeaks, wary of surface folk and quick to strike first.",
 	"family": "Deep Dwarf",
 	"type": "humanoid",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 20,
 	"armorClass": 16,

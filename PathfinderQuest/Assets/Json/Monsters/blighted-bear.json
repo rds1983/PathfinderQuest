@@ -4,6 +4,7 @@
 	"description": "A bear warped by Blight-sickness: grey-green fur, glowing purple growths, and a ceaseless, pained hunger.",
 	"family": "Blighted Bear",
 	"type": "animal",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 44,
 	"armorClass": 15,

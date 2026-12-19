@@ -4,6 +4,7 @@
 	"description": "A frightened believer in the Ward-Crown's salvation, carrying a ritual dagger for a seal-draining cell.",
 	"family": "Human",
 	"type": "humanoid",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 16,
 	"armorClass": 14,

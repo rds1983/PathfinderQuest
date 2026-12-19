@@ -4,6 +4,7 @@
 	"description": "A moss-covered stone sentinel of the Shrine of the First Vow, awakened to test those who approach.",
 	"family": "Construct",
 	"type": "construct",
+	"role": "guardian",
 	"level": 3,
 	"maxHitPoints": 32,
 	"armorClass": 17,

@@ -4,6 +4,7 @@
 	"description": "A tiny cricket-bodied fey with a fiddle and a wicked grin, always eager to lead travellers in circles.",
 	"family": "Grig",
 	"type": "fey",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 10,
 	"armorClass": 14,

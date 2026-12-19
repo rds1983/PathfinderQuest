@@ -4,6 +4,7 @@
 	"description": "A feathered serpent of the wider wilderness, wise and watchful, neither god nor servant of a pantheon.",
 	"family": "Couatl",
 	"type": "magicalBeast",
+	"role": "guardian",
 	"level": 6,
 	"maxHitPoints": 48,
 	"armorClass": 18,

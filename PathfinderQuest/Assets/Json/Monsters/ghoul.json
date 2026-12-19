@@ -4,6 +4,7 @@
 	"description": "A feral, hungry undead that hunts in the dark tunnels where the Hollow Court's shadow reaches.",
 	"family": "Ghoul",
 	"type": "undead",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 14,
 	"armorClass": 15,

@@ -4,6 +4,7 @@
 	"description": "A living patch of darkness that slips from the old ruins and drains the warmth from living things.",
 	"family": "Shadow",
 	"type": "undead",
+	"role": "controller",
 	"level": 3,
 	"maxHitPoints": 14,
 	"armorClass": 14,

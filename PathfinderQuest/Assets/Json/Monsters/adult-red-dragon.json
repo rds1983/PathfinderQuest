@@ -4,6 +4,7 @@
 	"description": "An older red dragon whose scorched scales and burning gaze command the high mountains.",
 	"family": "Dragon",
 	"type": "dragon",
+	"role": "boss",
 	"level": 8,
 	"maxHitPoints": 85,
 	"armorClass": 20,

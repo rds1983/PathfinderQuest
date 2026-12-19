@@ -4,6 +4,7 @@
 	"description": "A steady-eyed goblinoid archer who peppers enemies from the rear of a warband.",
 	"family": "Goblinoid",
 	"type": "humanoid",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 15,
 	"armorClass": 15,

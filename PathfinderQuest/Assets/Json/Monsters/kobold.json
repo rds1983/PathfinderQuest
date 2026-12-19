@@ -4,6 +4,7 @@
 	"description": "A small, scaly tunnel-dweller with a spear and a talent for scavenging.",
 	"family": "Kobold",
 	"type": "humanoid",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 8,
 	"armorClass": 14,

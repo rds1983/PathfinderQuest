@@ -4,6 +4,7 @@
 	"description": "A hand-sized wasp grown to the size of a hound, nesting in the blighted flowers along Sylvanwood clearings.",
 	"family": "Wasp",
 	"type": "vermin",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 14,
 	"armorClass": 15,

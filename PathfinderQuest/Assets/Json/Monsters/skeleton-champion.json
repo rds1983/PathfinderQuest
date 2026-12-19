@@ -4,6 +4,7 @@
 	"description": "The armored remains of an old Vigil guardian, still gripping a blade as it rises from its crypt.",
 	"family": "Skeleton",
 	"type": "undead",
+	"role": "guardian",
 	"level": 4,
 	"maxHitPoints": 32,
 	"armorClass": 17,

@@ -22,6 +22,17 @@ public enum MonsterType
 	Vermin
 }
 
+public enum MonsterRole
+{
+	Minion,
+	Skirmisher,
+	Brute,
+	Caster,
+	Controller,
+	Guardian,
+	Boss
+}
+
 public sealed class MonsterDamageAdjustment
 {
 	public string DamageType { get; init; } = string.Empty;
@@ -45,6 +56,7 @@ public sealed class MonsterDefinition
 	public string Description { get; init; } = string.Empty;
 	public string Family { get; init; } = string.Empty;
 	public MonsterType Type { get; init; } = MonsterType.Animal;
+	public MonsterRole Role { get; init; } = MonsterRole.Skirmisher;
 	public int Level { get; init; } = 1;
 	public int MaxHitPoints { get; init; } = 1;
 	public int ArmorClass { get; init; } = 10;
@@ -91,6 +103,8 @@ public sealed class MonsterDefinition
 			errors.Add("family must be non-empty.");
 		if (!Enum.IsDefined(typeof(MonsterType), Type))
 			errors.Add("type must be a valid monster type.");
+		if (!Enum.IsDefined(typeof(MonsterRole), Role))
+			errors.Add("role must be a valid monster role.");
 		if (Level < 0 || Level > 25)
 			errors.Add("level must be between 0 and 25.");
 		if (MaxHitPoints < 1)

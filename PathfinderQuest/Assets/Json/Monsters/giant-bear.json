@@ -4,6 +4,7 @@
 	"description": "A huge forest bear foraging the deep woods; hungry and dangerous, but no creature of the Blight.",
 	"family": "Bear",
 	"type": "animal",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 42,
 	"armorClass": 15,

@@ -4,6 +4,7 @@
 	"description": "A bristled boar the size of a cart, quick to charge anything that crosses its wallow.",
 	"family": "Boar",
 	"type": "animal",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 32,
 	"armorClass": 14,

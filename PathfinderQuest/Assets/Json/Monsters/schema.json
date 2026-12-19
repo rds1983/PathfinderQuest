@@ -15,6 +15,10 @@
         "plant", "undead", "vermin"
       ]
     },
+    "role": {
+      "type": "string",
+      "enum": ["minion", "skirmisher", "brute", "caster", "controller", "guardian", "boss"]
+    },
     "level": { "type": "integer", "minimum": 0, "maximum": 25 },
     "maxHitPoints": { "type": "integer", "minimum": 1 },
     "armorClass": { "type": "integer", "minimum": 1 },
@@ -82,7 +86,7 @@
     }
   },
   "required": [
-    "id", "name", "description", "family", "type", "level", "maxHitPoints",
+    "id", "name", "description", "family", "type", "role", "level", "maxHitPoints",
     "armorClass", "fortitude", "reflex", "will", "initiativeModifier", "speedFeet",
     "meleeAttackBonus", "rangedAttackBonus", "spellAttackBonus", "spellSaveDc",
     "traits", "attacks", "abilityIds", "resistances", "weaknesses", "gold",

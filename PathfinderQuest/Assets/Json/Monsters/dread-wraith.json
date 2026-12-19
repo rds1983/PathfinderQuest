@@ -4,6 +4,7 @@
 	"description": "A tall, ancient wraith whose cold presence snuffs candles and makes the air taste of old graves.",
 	"family": "Wraith",
 	"type": "undead",
+	"role": "skirmisher",
 	"level": 5,
 	"maxHitPoints": 38,
 	"armorClass": 17,

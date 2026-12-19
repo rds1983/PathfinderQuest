@@ -4,6 +4,7 @@
 	"description": "An empty suit of ancient armor that still keeps its post, powered by the old wards of the Westwatch.",
 	"family": "Construct",
 	"type": "construct",
+	"role": "guardian",
 	"level": 2,
 	"maxHitPoints": 24,
 	"armorClass": 16,

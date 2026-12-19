@@ -4,6 +4,7 @@
 	"description": "A scrawny, bad-tempered bird-lizard whose touch stiffens flesh and scares off sensible miners.",
 	"family": "Cockatrice",
 	"type": "magicalBeast",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 16,
 	"armorClass": 14,

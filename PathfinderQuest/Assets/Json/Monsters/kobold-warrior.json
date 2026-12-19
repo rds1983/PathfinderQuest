@@ -4,6 +4,7 @@
 	"description": "A kobold fighter in a mismatched helmet, braver in a pack than alone.",
 	"family": "Kobold",
 	"type": "humanoid",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 11,
 	"armorClass": 15,

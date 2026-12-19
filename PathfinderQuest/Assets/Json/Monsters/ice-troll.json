@@ -4,6 +4,7 @@
 	"description": "A frost-covered troll whose skin steams in the cold and whose wounds knit unless burned with fire.",
 	"family": "Ice Troll",
 	"type": "giant",
+	"role": "brute",
 	"level": 6,
 	"maxHitPoints": 70,
 	"armorClass": 17,

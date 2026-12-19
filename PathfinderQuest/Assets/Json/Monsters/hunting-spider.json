@@ -4,6 +4,7 @@
 	"description": "A swift, venom-touched spider that stalks the lower tunnels of Gloomroot.",
 	"family": "Spider",
 	"type": "vermin",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 14,
 	"armorClass": 15,

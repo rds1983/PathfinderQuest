@@ -4,6 +4,7 @@
 	"description": "A hooded crossbowman who watches the Crown roads from a ridge and picks off the unwary.",
 	"family": "Human",
 	"type": "humanoid",
+	"role": "skirmisher",
 	"level": 3,
 	"maxHitPoints": 24,
 	"armorClass": 16,

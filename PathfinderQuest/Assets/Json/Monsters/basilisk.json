@@ -4,6 +4,7 @@
 	"description": "A heavy, eight-legged lizard whose stone-gaze turns the careless to statues.",
 	"family": "Basilisk",
 	"type": "magicalBeast",
+	"role": "brute",
 	"level": 5,
 	"maxHitPoints": 36,
 	"armorClass": 17,

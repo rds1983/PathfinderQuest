@@ -4,6 +4,7 @@
 	"description": "A small leaf-cloaked fey who defends the old paths with darts and a high, clear laugh.",
 	"family": "Sprite",
 	"type": "fey",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 9,
 	"armorClass": 14,

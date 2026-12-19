@@ -4,6 +4,7 @@
 	"description": "A cold-hearted spellcaster of the frozen north, wrapped in blue-grey furs and carrying a staff of ice.",
 	"family": "Winter Witch",
 	"type": "humanoid",
+	"role": "caster",
 	"level": 6,
 	"maxHitPoints": 40,
 	"armorClass": 16,

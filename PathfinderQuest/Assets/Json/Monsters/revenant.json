@@ -4,6 +4,7 @@
 	"description": "A betrayed seal-warden risen to keep one last vow, its eyes fixed on an old wrong.",
 	"family": "Revenant",
 	"type": "undead",
+	"role": "guardian",
 	"level": 4,
 	"maxHitPoints": 36,
 	"armorClass": 17,

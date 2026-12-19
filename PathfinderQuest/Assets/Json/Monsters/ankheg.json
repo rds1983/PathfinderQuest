@@ -4,6 +4,7 @@
 	"description": "A burrowing, insectile predator that breaks through old mine galleries from below.",
 	"family": "Ankheg",
 	"type": "magicalBeast",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 30,
 	"armorClass": 16,

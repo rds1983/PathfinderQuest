@@ -4,6 +4,7 @@
 	"description": "A lean grey wolf of the Eastmarch woods, bold from the failing game and the spreading Blight.",
 	"family": "Canine",
 	"type": "animal",
+	"role": "skirmisher",
 	"level": 1,
 	"maxHitPoints": 12,
 	"armorClass": 13,

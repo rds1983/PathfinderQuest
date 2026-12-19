@@ -4,6 +4,7 @@
 	"description": "A mountain-pass raider with a notched axe, driven south by the Blight and scarce game.",
 	"family": "Orc",
 	"type": "humanoid",
+	"role": "brute",
 	"level": 1,
 	"maxHitPoints": 18,
 	"armorClass": 14,

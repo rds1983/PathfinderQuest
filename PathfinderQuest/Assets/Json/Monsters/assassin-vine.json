@@ -4,6 +4,7 @@
 	"description": "A creeping mass of flowering vines that strangles first and blooms later.",
 	"family": "Vine",
 	"type": "plant",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 32,
 	"armorClass": 16,

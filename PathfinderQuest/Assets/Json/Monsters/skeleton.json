@@ -4,6 +4,7 @@
 	"description": "A dry-boned skeleton stirred from its rest by the weakening seals.",
 	"family": "Skeleton",
 	"type": "undead",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 8,
 	"armorClass": 13,

@@ -4,6 +4,7 @@
 	"description": "A dark-scaled drake that hunts by twilight and carries the Hollow Court's cold shadow in its wake.",
 	"family": "Drake",
 	"type": "dragon",
+	"role": "skirmisher",
 	"level": 5,
 	"maxHitPoints": 44,
 	"armorClass": 17,

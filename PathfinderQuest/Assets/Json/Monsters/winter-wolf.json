@@ -4,6 +4,7 @@
 	"description": "A great white wolf with frost on its breath and a hunter's patience on the frozen roads.",
 	"family": "Winter Wolf",
 	"type": "magicalBeast",
+	"role": "skirmisher",
 	"level": 5,
 	"maxHitPoints": 42,
 	"armorClass": 16,

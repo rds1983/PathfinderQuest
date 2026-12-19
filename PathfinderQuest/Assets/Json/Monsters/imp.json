@@ -4,6 +4,7 @@
 	"description": "A small, sly outsider from an old breach; it is a creature, never a god, and it trades in whispers and cruel bargains.",
 	"family": "Fiend",
 	"type": "fiend",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 10,
 	"armorClass": 14,

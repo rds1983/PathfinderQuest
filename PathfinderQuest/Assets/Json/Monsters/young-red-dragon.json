@@ -4,6 +4,7 @@
 	"description": "A young red dragon with scales like banked coals and a roar that shakes the hills.",
 	"family": "Dragon",
 	"type": "dragon",
+	"role": "brute",
 	"level": 6,
 	"maxHitPoints": 55,
 	"armorClass": 18,

@@ -4,6 +4,7 @@
 	"description": "A broad, slow giant of the northern hills, wrapped in stitched furs and carrying a tree-limb club.",
 	"family": "Hill Giant",
 	"type": "giant",
+	"role": "brute",
 	"level": 6,
 	"maxHitPoints": 70,
 	"armorClass": 17,

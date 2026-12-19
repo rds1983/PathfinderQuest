@@ -4,6 +4,7 @@
 	"description": "A hard-bitten road robber in a patched cloak, more dangerous than the desperate bandits of the frontier.",
 	"family": "Human",
 	"type": "humanoid",
+	"role": "skirmisher",
 	"level": 2,
 	"maxHitPoints": 20,
 	"armorClass": 15,

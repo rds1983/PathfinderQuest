@@ -4,6 +4,7 @@
 	"description": "A hunger-driven undead left behind by an older vampire's bite, not yet a vampire in its own right.",
 	"family": "Vampire",
 	"type": "undead",
+	"role": "skirmisher",
 	"level": 4,
 	"maxHitPoints": 30,
 	"armorClass": 16,

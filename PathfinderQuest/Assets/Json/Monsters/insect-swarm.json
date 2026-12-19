@@ -4,6 +4,7 @@
 	"description": "A humming cloud of beetles, flies, and biting midges that rises from stagnant water and forgotten tombs.",
 	"family": "Insect",
 	"type": "vermin",
+	"role": "minion",
 	"level": 2,
 	"maxHitPoints": 16,
 	"armorClass": 14,

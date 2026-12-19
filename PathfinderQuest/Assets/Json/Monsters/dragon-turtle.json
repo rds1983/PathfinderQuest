@@ -4,6 +4,7 @@
 	"description": "A colossal sea-and-river turtle with a dragon's head and a shell like an island; a creature of ancient legend.",
 	"family": "Dragon Turtle",
 	"type": "dragon",
+	"role": "boss",
 	"level": 9,
 	"maxHitPoints": 100,
 	"armorClass": 22,

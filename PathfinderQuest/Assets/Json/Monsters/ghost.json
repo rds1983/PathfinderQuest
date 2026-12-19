@@ -4,6 +4,7 @@
 	"description": "A lingering soul with an unfinished task, bound to an old watchtower or shrine by grief rather than malice.",
 	"family": "Ghost",
 	"type": "undead",
+	"role": "controller",
 	"level": 3,
 	"maxHitPoints": 22,
 	"armorClass": 14,

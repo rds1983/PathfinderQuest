@@ -4,6 +4,7 @@
 	"description": "A hard-eyed duergar overseer who drives miners and raiders alike with whip and hammer.",
 	"family": "Deep Dwarf",
 	"type": "humanoid",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 28,
 	"armorClass": 17,

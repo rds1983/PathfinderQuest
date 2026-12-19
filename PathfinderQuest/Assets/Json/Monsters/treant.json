@@ -4,6 +4,7 @@
 	"description": "An ancient tree guardian whose bark face has watched Silvanor for centuries; it can be a steadfast ally or a terrible foe.",
 	"family": "Treant",
 	"type": "plant",
+	"role": "guardian",
 	"level": 6,
 	"maxHitPoints": 65,
 	"armorClass": 17,

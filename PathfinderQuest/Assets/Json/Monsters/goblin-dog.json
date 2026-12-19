@@ -4,6 +4,7 @@
 	"description": "A mangy, sharp-toothed hound that runs with goblin war bands.",
 	"family": "Goblinoid",
 	"type": "animal",
+	"role": "minion",
 	"level": 1,
 	"maxHitPoints": 9,
 	"armorClass": 13,

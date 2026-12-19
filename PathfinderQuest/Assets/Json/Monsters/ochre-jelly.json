@@ -4,6 +4,7 @@
 	"description": "A quivering yellow-brown mass of hungry ooze that splits when struck and creeps through cracks in the old vaults.",
 	"family": "Ooze",
 	"type": "ooze",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 36,
 	"armorClass": 11,

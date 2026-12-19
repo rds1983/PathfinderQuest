@@ -4,6 +4,7 @@
 	"description": "The Hollow King's foremost voice: an ancient wraith who offers the desperate the easy path and calls it wisdom.",
 	"family": "Wraith",
 	"type": "undead",
+	"role": "boss",
 	"level": 7,
 	"maxHitPoints": 55,
 	"armorClass": 18,

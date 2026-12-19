@@ -4,6 +4,7 @@
 	"description": "A towering blue-skinned frost giant in rime-crusted mail, carrying an axe of ancient ice.",
 	"family": "Frost Giant",
 	"type": "giant",
+	"role": "brute",
 	"level": 8,
 	"maxHitPoints": 85,
 	"armorClass": 19,

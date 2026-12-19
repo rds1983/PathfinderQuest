@@ -4,6 +4,7 @@
 	"description": "The mortal sorcerer-king who tried to steal creation's Light and became a deathless tyrant; not a god, only a hollow hunger bound beneath the Gloomroot Hills.",
 	"family": "Hollow King",
 	"type": "undead",
+	"role": "boss",
 	"level": 9,
 	"maxHitPoints": 95,
 	"armorClass": 20,

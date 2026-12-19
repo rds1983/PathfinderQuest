@@ -4,6 +4,7 @@
 	"description": "A three-armed burrower from the deep rock, drawn by the scent of metal and old vaults.",
 	"family": "Xorn",
 	"type": "outsider",
+	"role": "brute",
 	"level": 5,
 	"maxHitPoints": 42,
 	"armorClass": 18,

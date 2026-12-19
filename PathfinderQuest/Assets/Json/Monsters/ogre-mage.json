@@ -4,6 +4,7 @@
 	"description": "A towering ogre touched by wild magic, wielding a club in one hand and blue fire in the other.",
 	"family": "Ogre",
 	"type": "giant",
+	"role": "caster",
 	"level": 5,
 	"maxHitPoints": 44,
 	"armorClass": 16,

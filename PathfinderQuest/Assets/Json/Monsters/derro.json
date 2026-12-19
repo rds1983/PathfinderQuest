@@ -4,6 +4,7 @@
 	"description": "A pale, unsettling deep-dweller with a hooked spear and a crooked grin.",
 	"family": "Derro",
 	"type": "monstrousHumanoid",
+	"role": "skirmisher",
 	"level": 3,
 	"maxHitPoints": 24,
 	"armorClass": 16,

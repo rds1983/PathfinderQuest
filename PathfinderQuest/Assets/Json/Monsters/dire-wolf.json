@@ -4,6 +4,7 @@
 	"description": "A huge shaggy dire wolf that leads the frontier packs.",
 	"family": "Canine",
 	"type": "animal",
+	"role": "brute",
 	"level": 2,
 	"maxHitPoints": 22,
 	"armorClass": 15,

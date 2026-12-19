@@ -4,6 +4,7 @@
 	"description": "A fierce Ward-Crown zealot in red and gold, certain that any sacrifice will be forgiven if Alden survives.",
 	"family": "Human",
 	"type": "humanoid",
+	"role": "brute",
 	"level": 3,
 	"maxHitPoints": 24,
 	"armorClass": 15,

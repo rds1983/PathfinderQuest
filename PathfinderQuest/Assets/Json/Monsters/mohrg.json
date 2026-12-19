@@ -4,6 +4,7 @@
 	"description": "A murderous undead horror with a lashing tongue and a cage of ribs full of hungry dead.",
 	"family": "Mohrg",
 	"type": "undead",
+	"role": "brute",
 	"level": 6,
 	"maxHitPoints": 55,
 	"armorClass": 18,

@@ -4,6 +4,7 @@
 	"description": "A lawful knight of the Dawnwardens, oath-bound and armored, following orders that may yet prove just or tragic.",
 	"family": "Human",
 	"type": "humanoid",
+	"role": "brute",
 	"level": 4,
 	"maxHitPoints": 34,
 	"armorClass": 18,

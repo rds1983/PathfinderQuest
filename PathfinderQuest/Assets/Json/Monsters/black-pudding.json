@@ -4,6 +4,7 @@
 	"description": "A pool of tar-black jelly that eats stone, wood, and steel with awful patience.",
 	"family": "Ooze",
 	"type": "ooze",
+	"role": "brute",
 	"level": 6,
 	"maxHitPoints": 55,
 	"armorClass": 12,
