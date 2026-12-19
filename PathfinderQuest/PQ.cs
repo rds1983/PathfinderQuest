@@ -147,6 +147,7 @@ public static class PQ
 		}
 		QuestLog = questLog;
 		StoryState = new StoryState();
+		StoryState.RestoreState(data.StoryFlags, data.PlayedScenes, data.TriggeredTriggers);
 
 		var inventory = new Inventory(data.Gold);
 		foreach (var entry in data.Items ?? Array.Empty<ItemEntry>())

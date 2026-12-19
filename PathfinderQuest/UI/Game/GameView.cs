@@ -18,7 +18,6 @@ namespace PathfinderQuest.UI
 		private const int HeroStartTileY = 5;
 
 		private readonly string _title;
-		private readonly HashSet<string> _triggeredScriptedEncounters = new(StringComparer.Ordinal);
 		private readonly Stopwatch _stopwatch = new();
 		private readonly GameScreen _gameScreen;
 
@@ -431,8 +430,9 @@ namespace PathfinderQuest.UI
 			if (trigger is not null)
 			{
 				var triggerKey = $"{_map.Id}:{trigger.Id}";
-				if (trigger.Encounter is not null && _triggeredScriptedEncounters.Add(triggerKey))
+				if (trigger.Encounter is not null && !PQ.StoryState.HasTriggered(triggerKey))
 				{
+					PQ.StoryState.MarkTriggered(triggerKey);
 					OpenEncounterScreen(trigger.Encounter, trigger.Message);
 					return true;
 				}
@@ -928,6 +928,9 @@ namespace PathfinderQuest.UI
 				TileY = _heroMovement.TileY,
 				Facing = _heroMovement.Animation.Facing,
 				OpenedLootPoints = _openedLootPoints.OrderBy(point => point, StringComparer.Ordinal).ToArray(),
+				StoryFlags = PQ.StoryState?.Flags.OrderBy(flag => flag, StringComparer.Ordinal).ToArray() ?? Array.Empty<string>(),
+				PlayedScenes = PQ.StoryState?.PlayedScenes.OrderBy(scene => scene, StringComparer.Ordinal).ToArray() ?? Array.Empty<string>(),
+				TriggeredTriggers = PQ.StoryState?.TriggeredTriggers.OrderBy(trigger => trigger, StringComparer.Ordinal).ToArray() ?? Array.Empty<string>(),
 				Equipment = equipment.ToArray(),
 				Quests = quests.ToArray(),
 				CompanionProgress = companionProgress.ToArray()

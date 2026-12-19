@@ -90,6 +90,9 @@ public sealed class SaveStoreTests : IDisposable
 			TileY = 10,
 			Facing = FacingDirection.Left,
 			OpenedLootPoints = new[] { "gloomroot-cave:gloomroot-west-chest" },
+			StoryFlags = new[] { "chapter1-intro-seen", "westwatch-seal-awake" },
+			PlayedScenes = new[] { "chapter1-intro" },
+			TriggeredTriggers = new[] { "overworld:shrine-awakening" },
 			Equipment = new[]
 			{
 				new EquipmentEntry(SaveData.HeroOwnerId, EquipmentSlot.Armor, leatherArmor),
@@ -116,6 +119,9 @@ public sealed class SaveStoreTests : IDisposable
 		Assert.Equal(10, loaded.TileY);
 		Assert.Equal(FacingDirection.Left, loaded.Facing);
 		Assert.Equal(snapshot.OpenedLootPoints, loaded.OpenedLootPoints);
+		Assert.Equal(snapshot.StoryFlags, loaded.StoryFlags);
+		Assert.Equal(snapshot.PlayedScenes, loaded.PlayedScenes);
+		Assert.Equal(snapshot.TriggeredTriggers, loaded.TriggeredTriggers);
 		Assert.Equal(2, loaded.Equipment.Length);
 		Assert.Same(leatherArmor, loaded.Equipment.Single(entry => entry.OwnerId == SaveData.HeroOwnerId).Item);
 		Assert.Same(dagger, loaded.Equipment.Single(entry => entry.OwnerId == "brann-ironfoot").Item);
@@ -236,6 +242,9 @@ public sealed class SaveStoreTests : IDisposable
 		Assert.Equal(5, loaded.TileY);
 		Assert.Equal(FacingDirection.Down, loaded.Facing);
 		Assert.Empty(loaded.OpenedLootPoints);
+		Assert.Empty(loaded.StoryFlags);
+		Assert.Empty(loaded.PlayedScenes);
+		Assert.Empty(loaded.TriggeredTriggers);
 		Assert.Empty(loaded.Equipment);
 		Assert.Empty(loaded.Quests);
 	}

@@ -70,6 +70,9 @@ public sealed class SaveStore
 		var items = ReadItems(root, data);
 		var world = ReadWorld(root, data);
 		var openedLoot = ReadStringArray(root, "openedLootPoints");
+		var storyFlags = ReadStringArray(root, "storyFlags");
+		var playedScenes = ReadStringArray(root, "playedScenes");
+		var triggeredTriggers = ReadStringArray(root, "triggeredTriggers");
 		var equipment = ReadEquipment(root, data);
 		var quests = ReadQuests(root, data);
 		var companionProgress = ReadCompanionProgress(root, data);
@@ -86,6 +89,9 @@ public sealed class SaveStore
 			TileY = world.TileY,
 			Facing = world.Facing,
 			OpenedLootPoints = openedLoot,
+			StoryFlags = storyFlags,
+			PlayedScenes = playedScenes,
+			TriggeredTriggers = triggeredTriggers,
 			Equipment = equipment,
 			Quests = quests,
 			CompanionProgress = companionProgress
@@ -137,6 +143,9 @@ public sealed class SaveStore
 		writer.WriteEndObject();
 
 		WriteStringArray(writer, "openedLootPoints", data.OpenedLootPoints);
+		WriteStringArray(writer, "storyFlags", data.StoryFlags);
+		WriteStringArray(writer, "playedScenes", data.PlayedScenes);
+		WriteStringArray(writer, "triggeredTriggers", data.TriggeredTriggers);
 
 		writer.WritePropertyName("equipment");
 		writer.WriteStartArray();

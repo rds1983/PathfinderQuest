@@ -87,6 +87,25 @@ public sealed class ScriptedSceneRunnerTests
 	}
 
 	[Fact]
+	public void StoryState_RestoreStateRestoresFlagsScenesAndTriggeredHistory()
+	{
+		var original = new StoryState();
+		original.SetFlag("chapter1-intro-seen", true);
+		original.MarkScenePlayed("chapter1-intro");
+		original.MarkTriggered("overworld:shrine-awakening");
+
+		var restored = new StoryState();
+		restored.RestoreState(original.Flags, original.PlayedScenes, original.TriggeredTriggers);
+
+		Assert.True(restored.GetFlag("chapter1-intro-seen"));
+		Assert.True(restored.HasPlayedScene("chapter1-intro"));
+		Assert.True(restored.HasTriggered("overworld:shrine-awakening"));
+		Assert.Equal(original.Flags, restored.Flags);
+		Assert.Equal(original.PlayedScenes, restored.PlayedScenes);
+		Assert.Equal(original.TriggeredTriggers, restored.TriggeredTriggers);
+	}
+
+	[Fact]
 	public void StoryState_ConditionsCheckFlagsAndQuestStates()
 	{
 		var data = LoadData();

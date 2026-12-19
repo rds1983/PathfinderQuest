@@ -4,9 +4,11 @@ public sealed class StoryState
 {
 	private readonly HashSet<string> _flags = new(StringComparer.Ordinal);
 	private readonly HashSet<string> _playedScenes = new(StringComparer.Ordinal);
+	private readonly HashSet<string> _triggeredTriggers = new(StringComparer.Ordinal);
 
 	public IReadOnlyCollection<string> Flags => _flags;
 	public IReadOnlyCollection<string> PlayedScenes => _playedScenes;
+	public IReadOnlyCollection<string> TriggeredTriggers => _triggeredTriggers;
 
 	public bool GetFlag(string flagId)
 	{
@@ -35,10 +37,23 @@ public sealed class StoryState
 		_playedScenes.Add(sceneId);
 	}
 
-	public void RestoreState(IEnumerable<string> flags, IEnumerable<string> playedScenes)
+	public bool HasTriggered(string triggerKey)
+	{
+		ArgumentException.ThrowIfNullOrWhiteSpace(triggerKey);
+		return _triggeredTriggers.Contains(triggerKey);
+	}
+
+	public void MarkTriggered(string triggerKey)
+	{
+		ArgumentException.ThrowIfNullOrWhiteSpace(triggerKey);
+		_triggeredTriggers.Add(triggerKey);
+	}
+
+	public void RestoreState(IEnumerable<string> flags, IEnumerable<string> playedScenes, IEnumerable<string> triggeredTriggers = null)
 	{
 		_flags.Clear();
 		_playedScenes.Clear();
+		_triggeredTriggers.Clear();
 		if (flags is not null)
 		{
 			foreach (var flag in flags)
@@ -53,6 +68,14 @@ public sealed class StoryState
 			{
 				if (!string.IsNullOrWhiteSpace(sceneId))
 					_playedScenes.Add(sceneId);
+			}
+		}
+		if (triggeredTriggers is not null)
+		{
+			foreach (var triggerKey in triggeredTriggers)
+			{
+				if (!string.IsNullOrWhiteSpace(triggerKey))
+					_triggeredTriggers.Add(triggerKey);
 			}
 		}
 	}

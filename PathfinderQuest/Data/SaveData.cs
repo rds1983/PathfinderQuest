@@ -25,6 +25,9 @@ public sealed record SaveData
 	public int TileY { get; init; } = 5;
 	public FacingDirection Facing { get; init; } = FacingDirection.Down;
 	public string[] OpenedLootPoints { get; init; } = Array.Empty<string>();
+	public string[] StoryFlags { get; init; } = Array.Empty<string>();
+	public string[] PlayedScenes { get; init; } = Array.Empty<string>();
+	public string[] TriggeredTriggers { get; init; } = Array.Empty<string>();
 	public EquipmentEntry[] Equipment { get; init; } = Array.Empty<EquipmentEntry>();
 	public QuestEntry[] Quests { get; init; } = Array.Empty<QuestEntry>();
 	public CompanionProgressEntry[] CompanionProgress { get; init; } = Array.Empty<CompanionProgressEntry>();
