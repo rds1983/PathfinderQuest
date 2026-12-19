@@ -111,7 +111,8 @@ namespace PathfinderQuest.UI
 				}
 
 				entry.FadeInElapsed += deltaSeconds;
-				if (!entry.Moving)
+				var isTop = i == 0;
+				if (isTop && !entry.Moving && entry.FadeInElapsed >= FadeInSeconds)
 					entry.TimeRemaining -= deltaSeconds;
 				if (entry.TimeRemaining <= 0f)
 				{
@@ -122,7 +123,9 @@ namespace PathfinderQuest.UI
 				}
 
 				var fadeIn = SmoothStep(Math.Clamp(entry.FadeInElapsed / FadeInSeconds, 0f, 1f));
-				var fadeOut = SmoothStep(Math.Clamp(entry.TimeRemaining / FadeSeconds, 0f, 1f));
+				var fadeOut = isTop
+					? SmoothStep(Math.Clamp(entry.TimeRemaining / FadeSeconds, 0f, 1f))
+					: 1f;
 				entry.Panel.Opacity = Math.Min(fadeIn, fadeOut);
 			}
 
