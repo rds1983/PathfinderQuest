@@ -26,6 +26,7 @@ public static class PQ
 	public static PathfinderCharacter PlayerCharacter { get; set; }
 	public static Party Party { get; set; }
 	public static QuestLog QuestLog { get; set; }
+	public static StoryState StoryState { get; set; } = new();
 	public static Inventory Inventory { get; set; }
 	public static EncounterDefinition LaunchFight { get; set; }
 	public static string PendingMapId { get; set; } = "first-town";
@@ -145,6 +146,7 @@ public static class PQ
 			}
 		}
 		QuestLog = questLog;
+		StoryState = new StoryState();
 
 		var inventory = new Inventory(data.Gold);
 		foreach (var entry in data.Items ?? Array.Empty<ItemEntry>())

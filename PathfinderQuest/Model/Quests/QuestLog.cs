@@ -20,6 +20,18 @@ public sealed class QuestLog
 		return true;
 	}
 
+	public bool CompleteQuest(QuestDefinition quest)
+	{
+		ArgumentNullException.ThrowIfNull(quest);
+		if (_completed.Contains(quest))
+			return false;
+
+		_active.Remove(quest);
+		_completed.Add(quest);
+		_completedObjectiveCounts[quest.Id] = quest.Objectives.Length;
+		return true;
+	}
+
 	public void RestoreQuest(QuestDefinition quest, int completedObjectives, bool isCompleted)
 	{
 		ArgumentNullException.ThrowIfNull(quest);

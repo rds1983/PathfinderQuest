@@ -33,10 +33,10 @@ public sealed class SceneTriggerDefinition
 	public string QuestId { get; init; } = string.Empty;
 
 	[JsonIgnore]
-	public GameMap Map { get; internal set; }
+	public GameMap Map { get; set; }
 
 	[JsonIgnore]
-	public QuestDefinition Quest { get; internal set; }
+	public QuestDefinition Quest { get; set; }
 
 	public void EnsureValid()
 	{
@@ -60,7 +60,7 @@ public sealed class SceneConditionDefinition
 	public string QuestId { get; init; } = string.Empty;
 
 	[JsonIgnore]
-	public QuestDefinition Quest { get; internal set; }
+	public QuestDefinition Quest { get; set; }
 
 	public void EnsureValid()
 	{
@@ -87,7 +87,7 @@ public sealed class SceneStepDefinition
 	public string QuestId { get; init; } = string.Empty;
 
 	[JsonIgnore]
-	public QuestDefinition Quest { get; internal set; }
+	public QuestDefinition Quest { get; set; }
 
 	public void EnsureValid()
 	{

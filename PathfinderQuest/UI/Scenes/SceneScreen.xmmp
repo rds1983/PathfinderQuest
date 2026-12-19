@@ -1,0 +1,20 @@
+<Project>
+  <Project.ExportOptions Namespace="PathfinderQuest.UI" Class="SceneScreen" OutputPath="PathfinderQuest/UI/Scenes" FieldsVisibility="Private" />
+  <Panel Background="#0E1220" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+    <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="18" Width="1280">
+      <Label Id="_labelTitle" HorizontalAlignment="Center" TextColor="Gold" />
+      <Image Id="_portrait" Width="192" Height="192" HorizontalAlignment="Center" />
+      <Label Id="_labelSpeaker" HorizontalAlignment="Center" TextColor="Gold" />
+      <Label Id="_labelText" HorizontalAlignment="Center" Wrap="True" Width="1150" />
+      <Label Id="_labelPage" HorizontalAlignment="Center" />
+      <HorizontalStackPanel HorizontalAlignment="Center" Spacing="16">
+        <Button Id="_buttonContinue">
+          <Label Text="Continue" />
+        </Button>
+        <Button Id="_buttonSkip">
+          <Label Text="Skip Scene" />
+        </Button>
+      </HorizontalStackPanel>
+    </VerticalStackPanel>
+  </Panel>
+</Project>

@@ -107,8 +107,8 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
 
 - [ ] Main story arcs/chapters with clear goals, twists, and memorable locations (target 30–40 hours total with combat and exploration)
   - [ ] Chapter 1 — Trouble in the Wilds: fully playable opening chapter
-    - [ ] Scripted scene engine data schema/loader: data-driven scenes (`Scripts/`), validator/tests covering narration, dialogue/portraits, conditions, flags, and one-shot triggers
-    - [ ] Scripted scene runtime: full-screen Myra `SceneScreen` widget with narration/portraits, keyboard/click advancing (and skip/continue), returning to exploration
+    - [x] Scripted scene engine data schema/loader: data-driven scenes (`Scripts/`), validator/tests covering narration, dialogue/portraits, conditions, flags, and one-shot triggers
+    - [x] Scripted scene runtime: full-screen Myra `SceneScreen` widget with narration/portraits, keyboard/click advancing (and skip/continue), returning to exploration
     - [ ] Story state persistence: save/load story flags and one-shot scene/trigger history; support starting/completing quests from scenes
     - [ ] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and First Town hook, then place the party in First Town ready to begin
     - [ ] Chapter 1 quest flow: clear end-to-end journey through Elder Marlow's opening quest, Millbrook and Temple of the Dawn, Gloomroot Rune, Gloomroot Brood, and return to Elder Marlow with explicit chapter completion; companion join beats (Elowen in First Town, Brann in Millbrook) and encounters balanced for the expected party size

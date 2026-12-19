@@ -1,0 +1,122 @@
+using PathfinderQuest.Data;
+using PathfinderQuest.Model;
+
+namespace PathfinderQuest.Tests.Model;
+
+public sealed class ScriptedSceneRunnerTests
+{
+	[Fact]
+	public void Runner_PlaysShippedIntroVisualStepsAndSetsFlagAtEnd()
+	{
+		var data = LoadData();
+		var intro = data.Scripts.Single(scene => scene.Id == "chapter1-intro");
+		var state = new StoryState();
+		var runner = new ScriptedSceneRunner(intro, state);
+
+		Assert.Equal(4, runner.VisualStepCount);
+		Assert.Equal(1, runner.CurrentVisualNumber);
+		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
+		Assert.False(state.GetFlag("chapter1-intro-seen"));
+		Assert.False(state.HasPlayedScene("chapter1-intro"));
+
+		Assert.True(runner.Advance());
+		Assert.Equal(2, runner.CurrentVisualNumber);
+		Assert.True(runner.Advance());
+		Assert.Equal(3, runner.CurrentVisualNumber);
+		Assert.Equal(SceneStepKind.Dialogue, runner.CurrentVisualStep.Kind);
+		Assert.Equal("Elder Marlow", runner.CurrentVisualStep.Speaker);
+		Assert.True(runner.Advance());
+		Assert.Equal(4, runner.CurrentVisualNumber);
+		Assert.False(runner.IsComplete);
+		Assert.True(runner.Advance());
+
+		Assert.True(runner.IsComplete);
+		Assert.Null(runner.CurrentVisualStep);
+		Assert.True(state.GetFlag("chapter1-intro-seen"));
+		Assert.True(state.HasPlayedScene("chapter1-intro"));
+		Assert.False(runner.Advance());
+	}
+
+	[Fact]
+	public void Runner_ExecutesNonVisualStepsBetweenPagesAndOnSkip()
+	{
+		var data = LoadData();
+		var quest = data.Quests.Single(candidate => candidate.Id == "trouble-in-the-wilds");
+		var scene = new ScriptedSceneDefinition
+		{
+			Id = "runner-test",
+			Name = "Runner Test",
+			Trigger = new SceneTriggerDefinition { Kind = SceneTriggerKind.Manual },
+			Steps = new[]
+			{
+				new SceneStepDefinition { Kind = SceneStepKind.Narration, Text = "One." },
+				new SceneStepDefinition { Kind = SceneStepKind.SetFlag, FlagId = "before-dialogue", FlagValue = true },
+				new SceneStepDefinition { Kind = SceneStepKind.Dialogue, Speaker = "Elder", PortraitId = "portrait-elder", Text = "Two." },
+				new SceneStepDefinition { Kind = SceneStepKind.StartQuest, QuestId = quest.Id, Quest = quest },
+				new SceneStepDefinition { Kind = SceneStepKind.Narration, Text = "Three." },
+				new SceneStepDefinition { Kind = SceneStepKind.CompleteQuest, QuestId = quest.Id, Quest = quest }
+			}
+		};
+
+		var state = new StoryState();
+		var questLog = new QuestLog();
+		var runner = new ScriptedSceneRunner(scene, state, questLog);
+
+		Assert.Equal(3, runner.VisualStepCount);
+		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
+		runner.Advance();
+		Assert.Equal(SceneStepKind.Dialogue, runner.CurrentVisualStep.Kind);
+		Assert.True(state.GetFlag("before-dialogue"));
+		Assert.False(questLog.IsActive(quest));
+		runner.Advance();
+		Assert.Equal(3, runner.CurrentVisualNumber);
+		Assert.True(questLog.IsActive(quest));
+		runner.Advance();
+		Assert.True(runner.IsComplete);
+		Assert.True(questLog.IsCompleted(quest));
+		Assert.True(state.HasPlayedScene("runner-test"));
+
+		var skipState = new StoryState();
+		var skipLog = new QuestLog();
+		var skipRunner = new ScriptedSceneRunner(scene, skipState, skipLog);
+		skipRunner.SkipToEnd();
+		Assert.True(skipRunner.IsComplete);
+		Assert.True(skipState.GetFlag("before-dialogue"));
+		Assert.True(skipState.HasPlayedScene("runner-test"));
+		Assert.True(skipLog.IsCompleted(quest));
+	}
+
+	[Fact]
+	public void StoryState_ConditionsCheckFlagsAndQuestStates()
+	{
+		var data = LoadData();
+		var quest = data.Quests.Single(candidate => candidate.Id == "trouble-in-the-wilds");
+		var state = new StoryState();
+		var log = new QuestLog();
+		var activeConditions = new[]
+		{
+			new SceneConditionDefinition { Kind = SceneConditionKind.Flag, FlagId = "chapter1-intro-seen", FlagValue = true },
+			new SceneConditionDefinition { Kind = SceneConditionKind.QuestActive, Quest = quest }
+		};
+		var completedConditions = new[]
+		{
+			new SceneConditionDefinition { Kind = SceneConditionKind.Flag, FlagId = "chapter1-intro-seen", FlagValue = true },
+			new SceneConditionDefinition { Kind = SceneConditionKind.QuestCompleted, Quest = quest }
+		};
+
+		Assert.False(state.AreConditionsMet(activeConditions, log));
+		state.SetFlag("chapter1-intro-seen", true);
+		log.StartQuest(quest);
+		Assert.True(state.AreConditionsMet(activeConditions, log));
+		Assert.False(state.AreConditionsMet(completedConditions, log));
+		log.CompleteQuest(quest);
+		Assert.False(state.AreConditionsMet(activeConditions, log));
+		Assert.True(state.AreConditionsMet(completedConditions, log));
+	}
+
+	private static GameData LoadData()
+	{
+		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
+		return GameDataLoader.Load(loader);
+	}
+}
