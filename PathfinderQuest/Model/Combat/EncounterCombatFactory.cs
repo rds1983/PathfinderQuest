@@ -35,6 +35,7 @@ public static class EncounterCombatFactory
 		var enemyIndex = 0;
 		foreach (var enemyGroup in encounter.Enemies)
 		{
+			var monster = ResolveMonster(encounter, enemyGroup, data);
 			for (var count = 0; count < enemyGroup.Count; count++)
 			{
 				var column = enemyIndex / rowSpan;
@@ -42,7 +43,7 @@ public static class EncounterCombatFactory
 				var y = 1 + enemyIndex % rowSpan;
 				if (x <= gridWidth / 2 - 1)
 					throw new InvalidDataException($"Encounter '{encounter.Id}' contains more enemies than the combat grid can fit.");
-				combatants.Add(CreateEnemy(encounter, enemyGroup.Name, enemyIndex, data, x, y));
+				combatants.Add(CreateEnemy(encounter, monster, enemyIndex, x, y));
 				enemyIndex++;
 			}
 		}
@@ -50,145 +51,56 @@ public static class EncounterCombatFactory
 		return new CombatEngine(combatants, random ?? new Random(), gridWidth, gridHeight, isPositionless: true);
 	}
 
-	private static Combatant CreateEnemy(EncounterDefinition encounter, string enemyName, int index, GameData data, int x, int y)
+	private static MonsterDefinition ResolveMonster(EncounterDefinition encounter, EncounterEnemy enemyGroup, GameData data)
 	{
-		var maxHitPoints = encounter.Danger switch
+		var monster = enemyGroup.Monster;
+		if (monster is null && !string.IsNullOrWhiteSpace(enemyGroup.MonsterId))
 		{
-			DangerLevel.Easy => 12,
-			DangerLevel.Moderate => 15,
-			DangerLevel.Hard => 22,
-			DangerLevel.Deadly => 30,
-			DangerLevel.Impossible => 45,
-			_ => 15
-		};
-		var armorClass = encounter.Danger switch
-		{
-			DangerLevel.Easy => 13,
-			DangerLevel.Moderate => 14,
-			DangerLevel.Hard => 15,
-			DangerLevel.Deadly => 17,
-			DangerLevel.Impossible => 18,
-			_ => 14
-		};
-		var attackBonus = encounter.Danger switch
-		{
-			DangerLevel.Easy => 4,
-			DangerLevel.Moderate => 5,
-			DangerLevel.Hard => 6,
-			DangerLevel.Deadly => 7,
-			DangerLevel.Impossible => 8,
-			_ => 5
-		};
-		var damageDice = "1d6";
-		var damageBonus = 1;
-		var damageType = "slashing";
-		var profileId = "skirmisher";
-		var abilityIds = new List<string>();
-		var lowerName = enemyName.ToLowerInvariant();
+			monster = data.Monsters.FirstOrDefault(candidate => string.Equals(candidate.Id, enemyGroup.MonsterId, StringComparison.Ordinal));
+			if (monster is null)
+				throw new InvalidDataException($"Encounter '{encounter.Id}' references unknown monster '{enemyGroup.MonsterId}'.");
+		}
+		if (monster is null)
+			monster = data.Monsters.FirstOrDefault(candidate => string.Equals(candidate.Name, enemyGroup.Name, StringComparison.OrdinalIgnoreCase));
+		if (monster is null)
+			throw new InvalidDataException($"Encounter '{encounter.Id}' enemy '{enemyGroup.Name}' has no matching monster definition.");
+		return monster;
+	}
 
-		if (lowerName.Contains("dire"))
-		{
-			maxHitPoints += 6;
-			attackBonus += 1;
-			damageDice = "1d8";
-			damageBonus = 2;
-			damageType = "piercing";
-			profileId = "brute";
-		}
-		else if (lowerName.Contains("wolf"))
-		{
-			damageType = "piercing";
-		}
-		else if (lowerName.Contains("bandit"))
-		{
-			damageDice = "1d8";
-		}
-		else if (lowerName.Contains("spider"))
-		{
-			maxHitPoints += 2;
-			damageType = "piercing";
-		}
-		else if (lowerName.Contains("skeleton"))
-		{
-			maxHitPoints = Math.Max(12, maxHitPoints - 4);
-			damageType = "slashing";
-		}
-		else if (lowerName.Contains("zombie"))
-		{
-			maxHitPoints += 4;
-			damageBonus = 2;
-			damageType = "bludgeoning";
-		}
-		else if (lowerName.Contains("dragon"))
-		{
-			maxHitPoints = Math.Max(maxHitPoints, 45);
-			armorClass = Math.Max(armorClass, 17);
-			attackBonus = Math.Max(attackBonus, 8);
-			damageDice = "1d10";
-			damageBonus = 4;
-			damageType = "slashing";
-			profileId = "brute";
-			abilityIds.Add("power-strike");
-		}
-		else if (lowerName.Contains("troll"))
-		{
-			maxHitPoints = 55;
-			armorClass = 16;
-			attackBonus = 7;
-			damageDice = "1d10";
-			damageBonus = 4;
-			damageType = "bludgeoning";
-			profileId = "brute";
-			abilityIds.Add("power-strike");
-		}
-		else if (lowerName.Contains("statue") || lowerName.Contains("sentinel"))
-		{
-			maxHitPoints = 32;
-			armorClass = 17;
-			attackBonus = 6;
-			damageDice = "1d8";
-			damageBonus = 3;
-			damageType = "bludgeoning";
-			profileId = "brute";
-			abilityIds.Add("power-strike");
-		}
-
-		var abilities = abilityIds
-			.Select(id => data.Abilities.FirstOrDefault(ability => string.Equals(ability.Id, id, StringComparison.Ordinal)))
-			.Where(ability => ability is not null)
-			.ToArray();
-		var profile = data.AiProfiles.FirstOrDefault(candidate => string.Equals(candidate.Id, profileId, StringComparison.Ordinal))
-			?? data.AiProfiles.FirstOrDefault();
-
+	private static Combatant CreateEnemy(EncounterDefinition encounter, MonsterDefinition monster, int index, int x, int y)
+	{
 		return new Combatant
 		{
 			Id = $"enemy:{encounter.Id}:{index}",
-			Name = enemyName,
+			Name = monster.Name,
 			Team = CombatTeam.Enemies,
-			MaxHitPoints = maxHitPoints,
-			ArmorClass = armorClass,
-			Fortitude = 3,
-			Reflex = 3,
-			Will = 3,
-			InitiativeModifier = 2,
-			SpeedFeet = 25,
-			MeleeAttackBonus = attackBonus,
-			RangedAttackBonus = attackBonus,
-			SpellAttackBonus = attackBonus,
-			SpellSaveDC = 10 + attackBonus,
-			Attacks = new[]
-			{
-				new CombatAttack
+			MaxHitPoints = monster.MaxHitPoints,
+			ArmorClass = monster.ArmorClass,
+			Fortitude = monster.Fortitude,
+			Reflex = monster.Reflex,
+			Will = monster.Will,
+			InitiativeModifier = monster.InitiativeModifier,
+			SpeedFeet = monster.SpeedFeet,
+			MeleeAttackBonus = monster.MeleeAttackBonus,
+			RangedAttackBonus = monster.RangedAttackBonus,
+			SpellAttackBonus = monster.SpellAttackBonus,
+			SpellSaveDC = monster.SpellSaveDC,
+			Attacks = monster.Attacks
+				.Select(attack => new CombatAttack
 				{
-					Name = lowerName.Contains("wolf") || lowerName.Contains("spider") ? "Bite" : "Strike",
-					AttackBonus = attackBonus,
-					DamageDice = damageDice,
-					DamageBonus = damageBonus,
-					DamageType = damageType
-				}
-			},
-			Abilities = abilities,
-			AiProfile = profile,
+					Name = attack.Name,
+					AttackBonus = attack.AttackBonus,
+					DamageDice = attack.DamageDice,
+					DamageBonus = attack.DamageBonus,
+					DamageType = attack.DamageType,
+					ReachTiles = attack.ReachTiles
+				})
+				.ToArray(),
+			Abilities = monster.Abilities,
+			Resistances = monster.Resistances,
+			Weaknesses = monster.Weaknesses,
+			SpriteId = monster.SpriteId,
+			AiProfile = monster.AiProfile,
 			X = x,
 			Y = y
 		};

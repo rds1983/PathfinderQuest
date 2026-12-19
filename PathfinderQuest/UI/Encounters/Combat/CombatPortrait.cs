@@ -31,7 +31,7 @@ namespace PathfinderQuest.UI
 
 			if (combatant.Team == CombatTeam.Enemies
 				&& PQ.BattleAtlas is not null
-				&& PQ.BattleAtlas.Regions.TryGetValue(GetEnemyRegionId(combatant.Name), out var enemyRegion))
+				&& PQ.BattleAtlas.Regions.TryGetValue(GetEnemyRegionId(combatant), out var enemyRegion))
 			{
 				return enemyRegion;
 			}
@@ -41,9 +41,12 @@ namespace PathfinderQuest.UI
 			return null;
 		}
 
-		private static string GetEnemyRegionId(string name)
+		private static string GetEnemyRegionId(Combatant combatant)
 		{
-			var lower = name.ToLowerInvariant();
+			if (!string.IsNullOrWhiteSpace(combatant.SpriteId))
+				return combatant.SpriteId;
+
+			var lower = combatant.Name.ToLowerInvariant();
 			if (lower.Contains("wolf"))
 				return "enemy-wolf";
 			if (lower.Contains("spider"))

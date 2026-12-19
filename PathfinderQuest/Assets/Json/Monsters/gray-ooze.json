@@ -1,0 +1,51 @@
+{
+	"id": "gray-ooze",
+	"name": "Gray Ooze",
+	"description": "A creeping grey ooze that coats stone in blight-tainted water and dissolves metal.",
+	"family": "Ooze",
+	"type": "ooze",
+	"level": 2,
+	"maxHitPoints": 18,
+	"armorClass": 10,
+	"fortitude": 5,
+	"reflex": 1,
+	"will": 1,
+	"initiativeModifier": -1,
+	"speedFeet": 15,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"ooze",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "acid",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "slashing",
+			"value": 2
+		},
+		{
+			"damageType": "piercing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 35,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-spider",
+	"environment": "Old drains and mine seepage"
+}

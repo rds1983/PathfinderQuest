@@ -1,0 +1,42 @@
+{
+	"id": "giant-spider",
+	"name": "Giant Spider",
+	"description": "A dog-sized hunting spider that nests around the warm blue light in Gloomroot Cave.",
+	"family": "Spider",
+	"type": "vermin",
+	"level": 2,
+	"maxHitPoints": 17,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 5,
+	"will": 1,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"spider"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 70,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Gloomroot Cave and deep thickets"
+}

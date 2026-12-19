@@ -81,19 +81,19 @@ All lore and story documents live in `Documentation/Lore/`. The world uses a sta
 - [x] Side quest hooks and regional conflicts
 - [x] Story-driven bestiary priorities: which monsters and creature types belong in each region/story arc (informs Milestone 5)
 
-## Milestone 5 — Monster Diversity (Major Pillar: Huge Bestiary)
+## Milestone 5 — Monster Bestiary (Story-Driven)
 
-Goal: 200+ distinct Pathfinder monsters (growing continuously) across every creature type, not a handful. Use Pathfinder monster names, traits, and abilities.
+Goal: implement the Pathfinder bestiary described in `Documentation/Lore/07-bestiary-priorities.md` — only the monsters listed there, worked through in lore priority order (no arbitrary 200+ quota). Use Pathfinder monster names, traits, and abilities.
 
-- [ ] Data-driven monster schema: id, family/type, traits, level, stats, actions, abilities, resistances/weaknesses, loot, AI, sprite, environment
-- [ ] Monster content pipeline and validator/tests: every monster loads, references resolve, unique ids, valid sprites, distinct names
-- [ ] Starting bestiary batch: core low-level monsters for the first regions (goblins, wolves, bandits, constructs, etc.)
-- [ ] Broad creature-type coverage: aberrations, animals, beasts, constructs, dragons, elementals, fey, fiends, giants, humanoids, magical beasts, monstrous humanoids, oozes, outsiders, plants, undead, vermin
-- [ ] Level, environment, and encounter-role spread (minions, skirmishers, brutes, casters, bosses)
-- [ ] Monster templates and variants: elite, young, swarm, template-adjusted, themed variants
+- [x] Data-driven monster schema: id, family/type, traits, level, stats, actions, abilities, resistances/weaknesses, loot, XP reward, AI, sprite, environment
+- [x] Monster content pipeline and validator/tests: every monster loads, references resolve, unique ids/names, valid sprites
+- [x] Starting bestiary batch: Priority 1 Eastmarch entries from `07-bestiary-priorities.md`, plus the monsters needed by existing fights (Skeleton Warrior, Zombie, Young Red/Blue Dragon)
+- [ ] Remaining Priority 2–6 lore-listed monsters in regional batches, covering the Pathfinder creature types represented in the lore list
+- [ ] Level, environment, and encounter-role spread across the lore-listed monsters (minions, skirmishers, brutes, casters, bosses)
+- [ ] Monster templates and variants listed in the lore doc: elite, young, ancient, blighted, skeletal, swarm
 - [ ] Generated enemy sprites and visual variety (palette swaps/pixel-art variants where sensible)
 - [ ] Encounter builder using Pathfinder level budgets and group compositions
-- [ ] Continuous bestiary expansion tracked as recurring tasks (aim for hundreds of distinct monsters)
+- [ ] Keep `TASKS.md` and the Lore bestiary priorities synchronized as entries are added
 
 ## Milestone 6 — Content & World Building (30–40 Hour Target)
 
@@ -122,4 +122,4 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
 - [ ] Keep `Licenses/` current for every generated/downloaded asset
 - [ ] Maintain unit test coverage for rules and data loading
 - [ ] Keep the README gameplay screenshot (`Documentation/Images/gameplay.png`) refreshed after notable visual/content changes
-- [ ] Continuously expand the Pathfinder bestiary and encounter rosters
+- [ ] Continuously add story-listed monsters and encounter rosters only from `Documentation/Lore/07-bestiary-priorities.md`, keeping `TASKS.md` synchronized

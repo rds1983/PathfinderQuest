@@ -1,0 +1,42 @@
+{
+	"id": "wolf",
+	"name": "Wolf",
+	"description": "A lean grey wolf of the Eastmarch woods, bold from the failing game and the spreading Blight.",
+	"family": "Canine",
+	"type": "animal",
+	"level": 1,
+	"maxHitPoints": 12,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 35,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"pack hunter"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 20,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-wolf",
+	"environment": "Eastmarch woods and hills"
+}

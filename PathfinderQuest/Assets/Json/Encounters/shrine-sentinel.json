@@ -3,11 +3,16 @@
 	"name": "Shrine Sentinel",
 	"description": "The moss-covered statue shudders to life, its stone eyes glowing.",
 	"danger": "deadly",
-	"experience": 90,
 	"gold": 40,
-	"rewardItemIds": ["healing-potion"],
+	"rewardItemIds": [
+		"healing-potion"
+	],
 	"loreSkill": "arcana",
 	"enemies": [
-		{"name": "Animated Statue", "count": 1}
+		{
+			"name": "Animated Statue",
+			"count": 1,
+			"monsterId": "animated-statue"
+		}
 	]
 }

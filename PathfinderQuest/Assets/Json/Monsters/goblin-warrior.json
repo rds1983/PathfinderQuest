@@ -1,0 +1,44 @@
+{
+	"id": "goblin-warrior",
+	"name": "Goblin Warrior",
+	"description": "A wiry goblin raider with a notched scimitar, hungry and cornered by the Blight.",
+	"family": "Goblinoid",
+	"type": "humanoid",
+	"level": 1,
+	"maxHitPoints": 15,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"goblinoid",
+		"raider"
+	],
+	"attacks": [
+		{
+			"name": "Scimitar",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 3,
+	"experience": 25,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-goblin",
+	"environment": "Eastmarch roads and Gloomroot Cave"
+}

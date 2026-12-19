@@ -19,10 +19,6 @@
 			"type": "string",
 			"enum": ["easy", "moderate", "hard", "deadly", "impossible"]
 		},
-		"experience": {
-			"type": "integer",
-			"minimum": 0
-		},
 		"gold": {
 			"type": "integer",
 			"minimum": 0
@@ -63,6 +59,10 @@
 				"type": "object",
 				"properties": {
 					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"monsterId": {
 						"type": "string",
 						"minLength": 1
 					},

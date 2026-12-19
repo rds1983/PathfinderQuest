@@ -1,0 +1,53 @@
+{
+	"id": "animated-statue",
+	"name": "Animated Statue",
+	"description": "A moss-covered stone sentinel of the Shrine of the First Vow, awakened to test those who approach.",
+	"family": "Construct",
+	"type": "construct",
+	"level": 3,
+	"maxHitPoints": 32,
+	"armorClass": 17,
+	"fortitude": 5,
+	"reflex": 2,
+	"will": 4,
+	"initiativeModifier": -1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"construct",
+		"guardian"
+	],
+	"attacks": [
+		{
+			"name": "Stone Fist",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 15,
+	"experience": 90,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-statue",
+	"environment": "Shrine of the First Vow and old ruins"
+}

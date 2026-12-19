@@ -1,0 +1,60 @@
+{
+	"id": "shadow",
+	"name": "Shadow",
+	"description": "A living patch of darkness that slips from the old ruins and drains the warmth from living things.",
+	"family": "Shadow",
+	"type": "undead",
+	"level": 3,
+	"maxHitPoints": 14,
+	"armorClass": 14,
+	"fortitude": 2,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal"
+	],
+	"attacks": [
+		{
+			"name": "Shadow Touch",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 50,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Old Ruins and hollow darkness"
+}

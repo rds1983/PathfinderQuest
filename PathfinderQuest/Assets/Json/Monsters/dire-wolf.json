@@ -1,0 +1,42 @@
+{
+	"id": "dire-wolf",
+	"name": "Dire Wolf",
+	"description": "A huge shaggy dire wolf that leads the frontier packs.",
+	"family": "Canine",
+	"type": "animal",
+	"level": 2,
+	"maxHitPoints": 22,
+	"armorClass": 15,
+	"fortitude": 4,
+	"reflex": 5,
+	"will": 2,
+	"initiativeModifier": 3,
+	"speedFeet": 35,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"pack leader"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-wolf",
+	"environment": "Eastmarch woods and hills"
+}

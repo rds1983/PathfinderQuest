@@ -1,0 +1,51 @@
+{
+	"id": "troll",
+	"name": "Troll",
+	"description": "A hulking cave troll driven down from the hills by the Blight. Its wounds knit quickly unless seared by fire.",
+	"family": "Troll",
+	"type": "giant",
+	"level": 5,
+	"maxHitPoints": 55,
+	"armorClass": 16,
+	"fortitude": 6,
+	"reflex": 3,
+	"will": 2,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"giant",
+		"cave troll"
+	],
+	"attacks": [
+		{
+			"name": "Club",
+			"attackBonus": 7,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 25,
+	"experience": 150,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-troll",
+	"environment": "Gloomroot Hills and mountain passes"
+}

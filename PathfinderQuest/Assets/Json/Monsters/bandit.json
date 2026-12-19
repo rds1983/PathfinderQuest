@@ -1,0 +1,44 @@
+{
+	"id": "bandit",
+	"name": "Bandit",
+	"description": "A road thief with a chipped blade and a desperate reason to be on the Winding Road.",
+	"family": "Human",
+	"type": "humanoid",
+	"level": 1,
+	"maxHitPoints": 16,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"raider"
+	],
+	"attacks": [
+		{
+			"name": "Longsword",
+			"attackBonus": 5,
+			"damageDice": "1d8",
+			"damageBonus": 1,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 8,
+	"experience": 20,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Winding Road and abandoned camps"
+}

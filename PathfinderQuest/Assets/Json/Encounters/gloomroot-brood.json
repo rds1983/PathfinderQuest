@@ -3,14 +3,17 @@
 	"name": "Gloomroot Brood",
 	"description": "Giant spiders descend from the ceiling of the upper chamber, mandibles clicking in the dark.",
 	"danger": "hard",
-	"experience": 140,
 	"gold": 75,
-	"rewardItemIds": ["healing-potion", "hemp-rope"],
+	"rewardItemIds": [
+		"healing-potion",
+		"hemp-rope"
+	],
 	"loreSkill": "nature",
 	"enemies": [
 		{
 			"name": "Giant Spider",
-			"count": 2
+			"count": 2,
+			"monsterId": "giant-spider"
 		}
 	]
 }

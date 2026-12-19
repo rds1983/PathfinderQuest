@@ -1,0 +1,52 @@
+{
+	"id": "zombie",
+	"name": "Zombie",
+	"description": "A shambling corpse of a Blight victim, slow but hard to put down without a sharp edge.",
+	"family": "Zombie",
+	"type": "undead",
+	"level": 1,
+	"maxHitPoints": 18,
+	"armorClass": 12,
+	"fortitude": 4,
+	"reflex": 2,
+	"will": 1,
+	"initiativeModifier": 0,
+	"speedFeet": 20,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 20,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-bandit",
+	"environment": "Blighted farms and Gloomroot Cave"
+}

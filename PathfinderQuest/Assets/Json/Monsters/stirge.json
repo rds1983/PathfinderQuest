@@ -1,0 +1,42 @@
+{
+	"id": "stirge",
+	"name": "Stirge",
+	"description": "A mosquito-like cave bloodsucker that swarms toward warm blood in the dark.",
+	"family": "Stirge",
+	"type": "vermin",
+	"level": 1,
+	"maxHitPoints": 6,
+	"armorClass": 13,
+	"fortitude": 1,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"flyer"
+	],
+	"attacks": [
+		{
+			"name": "Proboscis",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 10,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Cave rookeries and swamps"
+}

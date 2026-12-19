@@ -16,6 +16,7 @@ public sealed record GameData
 	public required IReadOnlyList<EnemyAiProfileDefinition> AiProfiles { get; init; }
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
+	public required IReadOnlyList<MonsterDefinition> Monsters { get; init; }
 	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
 	public required IReadOnlyList<ItemDefinition> Items { get; init; }
 	public required IReadOnlyList<ShopDefinition> Shops { get; init; }
@@ -51,6 +52,7 @@ public static class GameDataLoader
 		var aiProfiles = loader.LoadCategory<EnemyAiProfileDefinition>("AiProfiles");
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
+		var monsters = loader.LoadCategory<MonsterDefinition>("Monsters");
 		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
 		var items = loader.LoadCategory<ItemDefinition>("Items");
 		var shops = loader.LoadCategory<ShopDefinition>("Shops");
@@ -76,16 +78,29 @@ public static class GameDataLoader
 		}
 
 		var aiProfileIds = new HashSet<string>(StringComparer.Ordinal);
+		var aiProfilesById = new Dictionary<string, EnemyAiProfileDefinition>(StringComparer.Ordinal);
 		foreach (var profile in aiProfiles)
 		{
 			profile.EnsureValid();
 			if (!aiProfileIds.Add(profile.Id))
 				throw new InvalidDataException($"Duplicate enemy AI profile id '{profile.Id}'.");
+			aiProfilesById[profile.Id] = profile;
 			foreach (var abilityWeight in profile.AbilityWeights)
 			{
 				if (!abilitiesById.ContainsKey(abilityWeight.AbilityId))
 					throw new InvalidDataException($"Enemy AI profile '{profile.Id}' references unknown ability '{abilityWeight.AbilityId}'.");
 			}
+		}
+
+		var monsterIds = new HashSet<string>(StringComparer.Ordinal);
+		var monsterNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		foreach (var monster in monsters)
+		{
+			monster.EnsureValid();
+			if (!monsterIds.Add(monster.Id))
+				throw new InvalidDataException($"Duplicate monster id '{monster.Id}'.");
+			if (!monsterNames.Add(monster.Name))
+				throw new InvalidDataException($"Duplicate monster name '{monster.Name}'.");
 		}
 
 		foreach (var characterClass in classes)
@@ -117,6 +132,31 @@ public static class GameDataLoader
 			}
 		}
 
+		foreach (var monster in monsters)
+		{
+			var monsterAbilities = new List<CombatAbilityDefinition>();
+			foreach (var abilityId in monster.AbilityIds)
+			{
+				if (!abilitiesById.TryGetValue(abilityId, out var ability))
+					throw new InvalidDataException($"Monster '{monster.Id}' references unknown ability '{abilityId}'.");
+				monsterAbilities.Add(ability);
+			}
+			monster.Abilities = monsterAbilities.ToArray();
+
+			if (!aiProfilesById.TryGetValue(monster.AiProfileId, out var aiProfile))
+				throw new InvalidDataException($"Monster '{monster.Id}' references unknown AI profile '{monster.AiProfileId}'.");
+			monster.AiProfile = aiProfile;
+
+			var lootItems = new List<ItemDefinition>();
+			foreach (var itemId in monster.LootItemIds)
+			{
+				if (!itemsById.TryGetValue(itemId, out var lootItem))
+					throw new InvalidDataException($"Monster '{monster.Id}' references unknown loot item '{itemId}'.");
+				lootItems.Add(lootItem);
+			}
+			monster.LootItems = lootItems.ToArray();
+		}
+
 		foreach (var encounter in encounters)
 		{
 			var rewardItems = new List<ItemDefinition>();
@@ -127,6 +167,25 @@ public static class GameDataLoader
 				rewardItems.Add(rewardItem);
 			}
 			encounter.RewardItems = rewardItems.ToArray();
+
+			foreach (var enemyGroup in encounter.Enemies)
+			{
+				MonsterDefinition monster = null;
+				if (!string.IsNullOrWhiteSpace(enemyGroup.MonsterId))
+				{
+					if (!monsterIds.Contains(enemyGroup.MonsterId))
+						throw new InvalidDataException($"Encounter '{encounter.Id}' references unknown monster '{enemyGroup.MonsterId}'.");
+					monster = monsters.Single(candidate => string.Equals(candidate.Id, enemyGroup.MonsterId, StringComparison.Ordinal));
+				}
+				else
+				{
+					monster = monsters.FirstOrDefault(candidate => string.Equals(candidate.Name, enemyGroup.Name, StringComparison.OrdinalIgnoreCase));
+				}
+
+				if (monster is null)
+					throw new InvalidDataException($"Encounter '{encounter.Id}' enemy '{enemyGroup.Name}' has no matching monster definition.");
+				enemyGroup.Monster = monster;
+			}
 		}
 
 		var shopIds = new HashSet<string>(StringComparer.Ordinal);
@@ -167,6 +226,7 @@ public static class GameDataLoader
 			AiProfiles = aiProfiles,
 			Skills = skills,
 			Companions = companions,
+			Monsters = monsters,
 			Encounters = encounters,
 			Items = items,
 			Shops = shops,

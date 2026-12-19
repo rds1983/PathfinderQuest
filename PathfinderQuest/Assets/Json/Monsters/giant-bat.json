@@ -1,0 +1,42 @@
+{
+	"id": "giant-bat",
+	"name": "Giant Bat",
+	"description": "A leathery cave bat with a wingspan wider than a cart.",
+	"family": "Bat",
+	"type": "animal",
+	"level": 1,
+	"maxHitPoints": 11,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 5,
+	"will": 1,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"flyer"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Gloomroot Cave and old roofs"
+}

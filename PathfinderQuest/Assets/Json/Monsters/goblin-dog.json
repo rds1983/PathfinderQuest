@@ -1,0 +1,42 @@
+{
+	"id": "goblin-dog",
+	"name": "Goblin Dog",
+	"description": "A mangy, sharp-toothed hound that runs with goblin war bands.",
+	"family": "Goblinoid",
+	"type": "animal",
+	"level": 1,
+	"maxHitPoints": 9,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 40,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"goblinoid ally"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 10,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-goblin",
+	"environment": "Goblin camps and cave mouths"
+}

@@ -1,0 +1,51 @@
+{
+	"id": "young-blue-dragon",
+	"name": "Young Blue Dragon",
+	"description": "A young blue dragon whose hide crackles with stale lightning.",
+	"family": "Dragon",
+	"type": "dragon",
+	"level": 6,
+	"maxHitPoints": 50,
+	"armorClass": 18,
+	"fortitude": 7,
+	"reflex": 6,
+	"will": 5,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 17,
+	"traits": [
+		"dragon",
+		"lightning"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 9,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "lightning",
+			"value": 5
+		}
+	],
+	"weaknesses": [],
+	"gold": 50,
+	"experience": 150,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-troll",
+	"environment": "Dragon flight over the mountains"
+}

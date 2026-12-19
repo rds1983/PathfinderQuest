@@ -1,0 +1,56 @@
+{
+	"id": "skeleton",
+	"name": "Skeleton",
+	"description": "A dry-boned skeleton stirred from its rest by the weakening seals.",
+	"family": "Skeleton",
+	"type": "undead",
+	"level": 1,
+	"maxHitPoints": 8,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Rusty Blade",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 10,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Restless graveyards and ruins"
+}

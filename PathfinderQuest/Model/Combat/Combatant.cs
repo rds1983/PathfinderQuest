@@ -31,6 +31,9 @@ public sealed class Combatant
 	public int SpellSaveDC { get; init; } = 10;
 	public IReadOnlyList<CombatAttack> Attacks { get; init; } = Array.Empty<CombatAttack>();
 	public IReadOnlyList<CombatAbilityDefinition> Abilities { get; init; } = Array.Empty<CombatAbilityDefinition>();
+	public IReadOnlyList<MonsterDamageAdjustment> Resistances { get; init; } = Array.Empty<MonsterDamageAdjustment>();
+	public IReadOnlyList<MonsterDamageAdjustment> Weaknesses { get; init; } = Array.Empty<MonsterDamageAdjustment>();
+	public string SpriteId { get; init; } = string.Empty;
 	public EnemyAiProfileDefinition AiProfile { get; init; }
 	public int X { get; set; }
 	public int Y { get; set; }

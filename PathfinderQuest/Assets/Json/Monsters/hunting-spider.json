@@ -1,0 +1,42 @@
+{
+	"id": "hunting-spider",
+	"name": "Hunting Spider",
+	"description": "A swift, venom-touched spider that stalks the lower tunnels of Gloomroot.",
+	"family": "Spider",
+	"type": "vermin",
+	"level": 2,
+	"maxHitPoints": 14,
+	"armorClass": 15,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 1,
+	"initiativeModifier": 4,
+	"speedFeet": 40,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"spider"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 50,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Gloomroot Cave lower tunnels"
+}

@@ -123,7 +123,7 @@ public sealed class CombatEngine
 			damage = Math.Max(0, RollDamage(chosenAttack) - attacker.GetConditionValue(CombatCondition.Enfeebled));
 			if (check.Degree == CombatDegreeOfSuccess.CriticalSuccess)
 				damage *= 2;
-			target.TakeDamage(damage);
+			damage = ApplyDamageWithType(target, damage, chosenAttack.DamageType);
 			UpdateOutcome();
 		}
 
@@ -178,6 +178,36 @@ public sealed class CombatEngine
 		ArgumentNullException.ThrowIfNull(target);
 		target.TakeDamage(amount);
 		UpdateOutcome();
+	}
+
+	public int CalculateDamage(Combatant target, int amount, string damageType)
+	{
+		ArgumentNullException.ThrowIfNull(target);
+		if (amount < 0)
+			throw new ArgumentOutOfRangeException(nameof(amount));
+
+		var adjusted = amount;
+		if (!string.IsNullOrWhiteSpace(damageType))
+		{
+			foreach (var weakness in target.Weaknesses)
+			{
+				if (string.Equals(weakness.DamageType, damageType, StringComparison.OrdinalIgnoreCase))
+					adjusted += weakness.Value;
+			}
+			foreach (var resistance in target.Resistances)
+			{
+				if (string.Equals(resistance.DamageType, damageType, StringComparison.OrdinalIgnoreCase))
+					adjusted = Math.Max(0, adjusted - resistance.Value);
+			}
+		}
+		return adjusted;
+	}
+
+	private int ApplyDamageWithType(Combatant target, int amount, string damageType)
+	{
+		var adjusted = CalculateDamage(target, amount, damageType);
+		target.TakeDamage(adjusted);
+		return adjusted;
 	}
 
 	public void ApplyCondition(Combatant target, CombatCondition condition, int value = 1)
@@ -418,7 +448,7 @@ public sealed class CombatEngine
 							damage = Math.Max(0, damage - caster.GetConditionValue(CombatCondition.Enfeebled));
 						if (check.Degree == CombatDegreeOfSuccess.CriticalSuccess)
 							damage *= 2;
-						target.TakeDamage(damage);
+						damage = ApplyDamageWithType(target, damage, ability.DamageType);
 					}
 
 					appliedConditions.AddRange(ApplyAbilityConditions(target, ability));
@@ -439,7 +469,7 @@ public sealed class CombatEngine
 						CombatDegreeOfSuccess.Failure => fullDamage,
 						_ => fullDamage * 2
 					};
-					target.TakeDamage(damage);
+					damage = ApplyDamageWithType(target, damage, ability.DamageType);
 				}
 				if (check.Degree == CombatDegreeOfSuccess.Failure || check.Degree == CombatDegreeOfSuccess.CriticalFailure)
 					appliedConditions.AddRange(ApplyAbilityConditions(target, ability));
@@ -456,7 +486,7 @@ public sealed class CombatEngine
 				if (!string.IsNullOrWhiteSpace(ability.DamageDice))
 				{
 					damage = Math.Max(0, RollDice(ability.DamageDice, $"ability '{ability.Id}'") + ability.DamageBonus);
-					target.TakeDamage(damage);
+					damage = ApplyDamageWithType(target, damage, ability.DamageType);
 				}
 				appliedConditions.AddRange(ApplyAbilityConditions(target, ability));
 				UpdateOutcome();

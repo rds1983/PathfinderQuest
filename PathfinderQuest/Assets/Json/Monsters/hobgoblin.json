@@ -1,0 +1,46 @@
+{
+	"id": "hobgoblin",
+	"name": "Hobgoblin",
+	"description": "A tall, disciplined goblinoid commander in scavenged mail, keeping the raiders in line.",
+	"family": "Goblinoid",
+	"type": "humanoid",
+	"level": 2,
+	"maxHitPoints": 20,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"goblinoid",
+		"commander"
+	],
+	"attacks": [
+		{
+			"name": "Longsword",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 8,
+	"experience": 30,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-goblin",
+	"environment": "Goblin camps and Eastmarch roads"
+}

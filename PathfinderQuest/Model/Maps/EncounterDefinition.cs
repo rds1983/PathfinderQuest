@@ -10,7 +10,12 @@ public sealed class EncounterDefinition
 	public string Description { get; init; } = string.Empty;
 	public DangerLevel Danger { get; init; } = DangerLevel.Moderate;
 	public Skill LoreSkill { get; init; } = Skill.Society;
-	public int Experience { get; init; }
+
+	[JsonIgnore]
+	public int Experience => Enemies is null
+		? 0
+		: Enemies.Sum(enemy => enemy.Count * (enemy.Monster?.Experience ?? 0));
+
 	public int Gold { get; init; }
 	public string[] RewardItemIds { get; init; } = Array.Empty<string>();
 
@@ -32,8 +37,6 @@ public sealed class EncounterDefinition
 			errors.Add("danger must be a valid danger level.");
 		if (!Enum.IsDefined(typeof(Skill), LoreSkill))
 			errors.Add("loreSkill must be a valid skill.");
-		if (Experience < 0)
-			errors.Add("experience cannot be negative.");
 		if (Gold < 0)
 			errors.Add("gold cannot be negative.");
 		if (RewardItemIds is null)
@@ -56,6 +59,8 @@ public sealed class EncounterDefinition
 					errors.Add("enemies contain an empty name.");
 				if (enemy.Count < 1)
 					errors.Add($"enemy '{enemy.Name}' has a non-positive count.");
+				if (enemy.MonsterId is not null && enemy.MonsterId.Any(char.IsWhiteSpace))
+					errors.Add($"enemy '{enemy.Name}' has an invalid monsterId.");
 			}
 		}
 
@@ -67,7 +72,11 @@ public sealed class EncounterDefinition
 public sealed class EncounterEnemy
 {
 	public string Name { get; init; } = string.Empty;
+	public string MonsterId { get; init; } = string.Empty;
 	public int Count { get; init; } = 1;
+
+	[JsonIgnore]
+	public MonsterDefinition Monster { get; internal set; }
 }
 
 public sealed class EncounterReferenceJsonConverter : JsonConverter<EncounterDefinition>

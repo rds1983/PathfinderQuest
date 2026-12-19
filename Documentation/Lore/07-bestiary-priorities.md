@@ -7,7 +7,7 @@ The bestiary expansion (Milestone 5) exists to serve the story: **first** popula
 - Use Pathfinder monster names, families, and traits. Where the same name has multiple stat blocks, start with the low-level version and add elite/young/blighted variants later.
 - Build a core pathfinder bestiary set first for the opening Eastmarch, then expand region by region.
 - Target **roles** in every region: minions, skirmishers, brutes, casters/controllers, guardians, and bosses.
-- Use templates and variants (young, elite, blighted, ancient, swarm) to reach 200+ distinct entries without inventing a new creature for every slot.
+- Use templates and variants (young, elite, blighted, ancient, swarm) from the lists below rather than inventing extra monsters; the bestiary is limited to the story-listed monsters in this document.
 - Monsters introduced early should still make sense when the story later visits the Ironpeaks, Sylvanwood, Alden, and the Blighted North.
 
 ## Priority 1 — Eastmarch Wilds and Gloomroot Cave (Opening)
@@ -147,15 +147,15 @@ Future arcs and optional high-fantasy expansion after the first main story.
 | Winter Witch / Ice Troll variants | Blighted North | Regional variants of familiar brutes. |
 | Elementals (fire, water, air, earth) | Old shrines and elemental sites | Manifestations of creation's order, not gods; summoned/awakened by magic. |
 | Fiends / Outsiders (low-level, few) | Rare old breaches / corrupted sites | If used, treat them as creatures from outside the natural order — never gods, never objects of worship. Keep rare; the story's evil is mortal choice and the Hollow King, not a demon pantheon. |
-| Couatl / Barghest / Worg / other magical beasts | Wider world wilderness | Broad creature-type coverage for Milestone 5's 200+ roster. |
+| Couatl / Barghest / Worg / other magical beasts | Wider world wilderness | Broad creature-type coverage for the listed regions. |
 | Oozes (Gelatinous Cube, Ochre Jelly, Black Pudding) | Deep sewers / old vaults | Higher-level ooze variety after Gray Ooze. |
 | Swarms (bat, rat, spider, insect) | Caves, granaries, ruins | Cheap, readable low-level threat variety and template targets. |
-| Templates: elite, young, ancient, blighted, skeletal, swarm | Every region | Official Pathfinder-style templates to multiply the bestiary into 200+ distinct entries with meaningful story and mechanical differences. |
+| Templates: elite, young, ancient, blighted, skeletal, swarm | Every region | Official Pathfinder-style templates for the listed monsters, with meaningful story and mechanical differences. |
 
 ## Bestiary Expansion Phases
 
-1. **Core opening set (30–40 entries):** wolves, goblinoids, bandits, cave monsters, spiders, vermin, low undead, animated statue/armor, cave troll, plus basic variants. Enough to run the entire Eastmarch vertical slice.
-2. **Ironpeaks and Sylvanwood (~40 entries):** constructs, deep dwellers, mountain beasts, fey, plants, forest vermin, undead lieutenants.
-3. **Alden and Hollow Deep (~30 entries):** urban antagonists, crypt undead, Hollow Court elites, unique bosses.
-4. **Blighted North and wider world (~60+ entries):** giants, drakes/dragons, elementals, oozes, swarm variants, magical beasts, rare outsiders, and broader creature-type coverage.
-5. **Continuous expansion to 200+:** add 2–5 distinct Pathfinder monsters or templated variants per bestiary task, including different roles, levels, regions, traits, actions, resistances, loot, AI profiles, and sprites. Keep lore notes attached so every monster feels like part of the One's world, not a random encounter table.
+1. **Core opening set:** wolves, goblinoids, bandits, cave monsters, spiders, vermin, low undead, animated statue/armor, cave troll, plus basic variants. Enough to run the entire Eastmarch vertical slice.
+2. **Ironpeaks and Sylvanwood:** constructs, deep dwellers, mountain beasts, fey, plants, forest vermin, undead lieutenants.
+3. **Alden and Hollow Deep:** urban antagonists, crypt undead, Hollow Court elites, unique bosses.
+4. **Blighted North and wider world:** giants, drakes/dragons, elementals, oozes, swarm variants, magical beasts, rare outsiders, and broader creature-type coverage for the listed regions.
+5. **Remaining lore-listed entries:** add the remaining monsters and templated variants from the lists above in regional batches, with distinct roles, levels, traits, actions, resistances/weaknesses, loot, AI profiles, and sprites. Keep lore notes attached so every monster feels like part of the One's world; do not add monsters outside this document.

@@ -1,0 +1,56 @@
+{
+	"id": "young-red-dragon",
+	"name": "Young Red Dragon",
+	"description": "A young red dragon with scales like banked coals and a roar that shakes the hills.",
+	"family": "Dragon",
+	"type": "dragon",
+	"level": 6,
+	"maxHitPoints": 55,
+	"armorClass": 18,
+	"fortitude": 7,
+	"reflex": 5,
+	"will": 6,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 17,
+	"traits": [
+		"dragon",
+		"fire"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 9,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"gold": 50,
+	"experience": 150,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-troll",
+	"environment": "Dragon flight over the mountains"
+}

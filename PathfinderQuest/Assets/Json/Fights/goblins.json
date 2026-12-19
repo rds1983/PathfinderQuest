@@ -3,9 +3,12 @@
 	"name": "Goblin War Band",
 	"description": "A pack of goblin warriors spills out from the brush, weapons raised.",
 	"danger": "moderate",
-	"experience": 60,
 	"loreSkill": "society",
 	"enemies": [
-		{ "name": "Goblin Warrior", "count": 3 }
+		{
+			"name": "Goblin Warrior",
+			"count": 3,
+			"monsterId": "goblin-warrior"
+		}
 	]
 }

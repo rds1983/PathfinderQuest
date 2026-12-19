@@ -1,0 +1,44 @@
+{
+	"id": "hobgoblin-archer",
+	"name": "Hobgoblin Archer",
+	"description": "A steady-eyed goblinoid archer who peppers enemies from the rear of a warband.",
+	"family": "Goblinoid",
+	"type": "humanoid",
+	"level": 2,
+	"maxHitPoints": 15,
+	"armorClass": 15,
+	"fortitude": 3,
+	"reflex": 5,
+	"will": 1,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"goblinoid",
+		"archer"
+	],
+	"attacks": [
+		{
+			"name": "Longbow",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 6
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 8,
+	"experience": 30,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-goblin",
+	"environment": "Goblin camps and Eastmarch roads"
+}

@@ -1,0 +1,42 @@
+{
+	"id": "ghoul",
+	"name": "Ghoul",
+	"description": "A feral, hungry undead that hunts in the dark tunnels where the Hollow Court's shadow reaches.",
+	"family": "Ghoul",
+	"type": "undead",
+	"level": 2,
+	"maxHitPoints": 14,
+	"armorClass": 15,
+	"fortitude": 3,
+	"reflex": 5,
+	"will": 2,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"feral"
+	],
+	"attacks": [
+		{
+			"name": "Claws",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 35,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Cave depths and northern barrows"
+}

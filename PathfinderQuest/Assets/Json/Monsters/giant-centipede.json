@@ -1,0 +1,42 @@
+{
+	"id": "giant-centipede",
+	"name": "Giant Centipede",
+	"description": "A pale, many-legged vermin that skitters out of cracks in cave walls.",
+	"family": "Centipede",
+	"type": "vermin",
+	"level": 1,
+	"maxHitPoints": 12,
+	"armorClass": 12,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"cave dweller"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Cave tunnels and old drains"
+}

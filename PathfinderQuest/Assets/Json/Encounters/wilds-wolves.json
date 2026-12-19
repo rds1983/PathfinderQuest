@@ -3,12 +3,21 @@
 	"name": "Hungry Wolves",
 	"description": "A pair of wolves emerges from the treeline, a dire wolf prowling behind them.",
 	"danger": "moderate",
-	"experience": 70,
 	"gold": 15,
-	"rewardItemIds": ["rations"],
+	"rewardItemIds": [
+		"rations"
+	],
 	"loreSkill": "nature",
 	"enemies": [
-		{"name": "Wolf", "count": 2},
-		{"name": "Dire Wolf", "count": 1}
+		{
+			"name": "Wolf",
+			"count": 2,
+			"monsterId": "wolf"
+		},
+		{
+			"name": "Dire Wolf",
+			"count": 1,
+			"monsterId": "dire-wolf"
+		}
 	]
 }

@@ -1,0 +1,61 @@
+{
+	"id": "wraith",
+	"name": "Wraith",
+	"description": "An ancient, hateful wraith that serves as a scout and herald for the Hollow Court.",
+	"family": "Wraith",
+	"type": "undead",
+	"level": 4,
+	"maxHitPoints": 26,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"hollow court"
+	],
+	"attacks": [
+		{
+			"name": "Life-Draining Touch",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 10,
+	"experience": 70,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Seal sites and the Hollow Deep"
+}

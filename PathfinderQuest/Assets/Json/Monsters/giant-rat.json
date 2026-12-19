@@ -1,0 +1,42 @@
+{
+	"id": "giant-rat",
+	"name": "Giant Rat",
+	"description": "A cat-sized rat with a foul temper, common around granaries and old drains.",
+	"family": "Rat",
+	"type": "animal",
+	"level": 1,
+	"maxHitPoints": 7,
+	"armorClass": 12,
+	"fortitude": 1,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 3,
+	"rangedAttackBonus": 3,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"minion"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 3,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 8,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Drains, cellars, and granaries"
+}

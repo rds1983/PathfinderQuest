@@ -86,7 +86,7 @@ The created character starts at level 1 with the background's trained skill and 
 
 Level progression lives in `Assets/Json/Progression/progression.json` (`LevelProgressionDefinition`). Each level entry defines the XP threshold (`experience`) and the number of pending feat choices (`featChoices`) and ability/spell choices (`abilityChoices`) granted on reaching that level. `ProgressionRules.AwardExperience` adds XP to a `PathfinderCharacter`, advances its `Level` to the highest threshold reached, and accumulates pending choice counts.
 
-- Winning a normal encounter awards its `experience` value to every current party member. Debug `--fightWith` previews do not award XP.
+- Winning a normal encounter awards its derived XP (`EncounterDefinition.Experience`, the sum of each enemy count × that monster's `experience` reward) to every current party member. Debug `--fightWith` previews do not award XP.
 - `ProgressionRules.GetNextLevelExperience` and `GetLevelForExperience` expose thresholds for UI/status display.
 - `PathfinderCharacter.TryChooseFeat(feat)` consumes one pending feat choice and adds a feat not already owned (the background feat is already known).
 - `PathfinderCharacter.TryChooseAbility(ability)` consumes one pending ability/spell choice and adds a non-consumable ability not already known; known class abilities and selected abilities combine into `PathfinderCharacter.Abilities`, which `Combatant.FromCharacter` copies for combat.
@@ -96,17 +96,18 @@ Level progression lives in `Assets/Json/Progression/progression.json` (`LevelPro
 
 ## Victory, Rewards, Retreat, and Defeat
 
-- **Victory:** when all enemies are defeated, a normal encounter awards its `experience` XP to every party member, adds its `gold` to the shared inventory, and adds its `rewardItemIds` items to the shared inventory. Rewards and progression are saved when leaving the victory results screen. Debug `--fightWith` fight sets do not award rewards.
+- **Victory:** when all enemies are defeated, a normal encounter awards its derived XP (sum of enemy count × monster `experience` rewards) to every party member, adds its `gold` to the shared inventory, and adds its `rewardItemIds` items to the shared inventory. Rewards and progression are saved when leaving the victory results screen. Debug `--fightWith` fight sets do not award rewards.
 - **Retreat:** the player can choose **Retreat** (`R`) during their turn; the combat ends with `CombatOutcome.Retreated`, awards no XP/gold/items, and returns to the world with the party intact.
 - **Defeat:** when all party members fall, no rewards are granted and the results screen offers **Load Last Save** (reloads the current named save from disk, restoring the pre-encounter state) or **Main Menu**. Esc cannot dismiss combat result screens.
 
 ## Combat Rules (Core)
 
-The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is rules-only so far: combat abilities/spells, enemy AI, combat UI, and monster stat blocks are separate roadmap tasks. The combat UI is positionless: grid cells/movement are not shown in battle, and encounter fights use `CombatEngine` with `isPositionless: true`, where attack/ability range checks are ignored and movement is disabled. The grid movement core remains available for rules tests and future battlefield gameplay.
+The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. Combat abilities/spells, enemy AI, combat UI, monster stat blocks (`Monsters/`), and rewards are implemented. The combat UI is positionless: grid cells/movement are not shown in battle, and encounter fights use `CombatEngine` with `isPositionless: true`, where attack/ability range checks are ignored and movement is disabled. The grid movement core remains available for rules tests and future battlefield gameplay.
 
 ### Combatants and initiative
 
-- `Combatant` is the runtime combat state: team (`Party`/`Enemies`), HP, AC, Fortitude/Reflex/Will, Initiative modifier, speed, attacks, grid position, conditions, and current initiative result.
+- `Combatant` is the runtime combat state: team (`Party`/`Enemies`), HP, AC, Fortitude/Reflex/Will, Initiative modifier, speed, attacks, grid position, conditions, resistances/weaknesses, enemy sprite id, and current initiative result.
+- Encounter enemies are built from `MonsterDefinition` entries in `Assets/Json/Monsters/` (resolved through `EncounterEnemy.Monster` or `monsterId`/name fallback for `--fightWith` sets): HP, AC, saves, initiative modifier, speed, attack bonuses, spell DC, attacks, abilities, AI profile, resistances/weaknesses, and `spriteId` come from the monster data. The combat factory no longer derives enemy stats from encounter danger level.
 - `Combatant.FromCharacter(character, team, x, y)` derives a combatant from a `PathfinderCharacter`:
   - HP, AC, saves, Perception (used as initiative modifier), and ancestry speed come from the character.
   - Melee attack bonus = Strength modifier + trained proficiency bonus (`level + 2`). Equipped weapon attacks parse `ItemDefinition.Damage` (e.g. `"1d8 slashing"` → dice `1d8`, type `slashing`) and add the Strength modifier to damage. Without a weapon the combatant uses `Fist` (`1d4`, `bludgeoning`).
@@ -126,6 +127,7 @@ The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is ru
 - Attacks compare `d20 + attack modifier` against effective AC. The first attack in a turn has no penalty; each subsequent attack that turn has a −5 multi-attack penalty (−5, then −10). A hit deals damage; a critical hit doubles the damage total.
 - Saves use `RollSave(combatant, save, DC)` with the combatant's Fortitude, Reflex, or Will bonus and the same degree-of-success rules. The result is returned to the caller (spells/abilities will apply its effects).
 - `ApplyDamage` reduces HP to a minimum of 0; defeated combatants stop taking turns. The engine reports `Victory` when all enemies are defeated and `Defeat` when the party has no living combatants.
+- **Damage types, weaknesses, and resistances:** `CombatEngine.CalculateDamage(target, amount, damageType)` adds matching weakness values to the damage, then subtracts matching resistance values (minimum 0). Matching ignores case and applies to basic strikes and damaging abilities. `TryStrike` and ability results report the adjusted damage actually applied. Monster definitions may declare multiple resistance/weakness entries (e.g. skeletons resist piercing/slashing but are weak to bludgeoning).
 
 ### Conditions
 

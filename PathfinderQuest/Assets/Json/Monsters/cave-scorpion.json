@@ -1,0 +1,42 @@
+{
+	"id": "cave-scorpion",
+	"name": "Cave Scorpion",
+	"description": "A carapaced cave scorpion whose heavy pincers can break a shield arm.",
+	"family": "Scorpion",
+	"type": "vermin",
+	"level": 2,
+	"maxHitPoints": 20,
+	"armorClass": 15,
+	"fortitude": 4,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"cave dweller"
+	],
+	"attacks": [
+		{
+			"name": "Pincer",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 35,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-spider",
+	"environment": "Cave crawlways and iron mines"
+}

@@ -3,10 +3,17 @@
 	"name": "Restless Dead",
 	"description": "Skeletal warriors and a shambling corpse rise from the dark earth.",
 	"danger": "hard",
-	"experience": 140,
 	"loreSkill": "religion",
 	"enemies": [
-		{ "name": "Skeleton Warrior", "count": 2 },
-		{ "name": "Zombie", "count": 1 }
+		{
+			"name": "Skeleton Warrior",
+			"count": 2,
+			"monsterId": "skeleton-warrior"
+		},
+		{
+			"name": "Zombie",
+			"count": 1,
+			"monsterId": "zombie"
+		}
 	]
 }
