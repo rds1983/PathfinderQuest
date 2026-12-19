@@ -291,11 +291,11 @@
 	"npcs": [
 		{
 			"id": "shopkeeper",
-			"name": "Merchant Bree",
+			"name": "Bree Thistlewick",
 			"regionId": "npc-merchant",
 			"tileX": 4,
 			"tileY": 2,
-			"dialogue": "Welcome to Bree's Goods! Travel light and travel prepared — see anything you like?",
+			"dialogue": "Welcome to Bree's Goods! Travel light and travel prepared — and leave a pocket for second breakfast.",
 			"service": "shop",
 			"shopId": "bree-goods"
 		}

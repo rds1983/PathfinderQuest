@@ -69,6 +69,11 @@ public sealed class GameDataLoaderTests
 		Assert.Equal("gloomroot-rune", trouble.Objectives[3].TargetPointOfInterest.Id);
 		Assert.Same(town, trouble.Objectives[4].TargetMap);
 		Assert.Equal("elder", trouble.Objectives[4].TargetNpc.Id);
+		Assert.Same(town, trouble.GiverMap);
+		Assert.Same(trouble.Objectives[4].TargetNpc, trouble.GiverNpc);
+		Assert.False(string.IsNullOrWhiteSpace(trouble.GiverCompletedLine));
+		Assert.False(string.IsNullOrWhiteSpace(trouble.GiverIdleLine));
+		Assert.All(trouble.Objectives, objective => Assert.False(string.IsNullOrWhiteSpace(objective.GiverLine)));
 		var talk = data.Quests.Single(quest => quest.Id == "talk-to-elder-marlow");
 		Assert.True(talk.StartAutomatically);
 		Assert.Same(trouble, Assert.Single(talk.Unlocks));
@@ -114,7 +119,7 @@ public sealed class GameDataLoaderTests
 		var shopMap = data.Maps.Single(m => m.Id == "hearthglen-shop");
 		var breeNpc = shopMap.GetNpcAt(4, 2);
 		Assert.NotNull(breeNpc);
-		Assert.Equal("Merchant Bree", breeNpc.Name);
+		Assert.Equal("Bree Thistlewick", breeNpc.Name);
 		Assert.Equal(NpcService.Shop, breeNpc.Service);
 		Assert.Same(breeShop, breeNpc.Shop);
 		Assert.Null(town.GetNpcAt(12, 9));

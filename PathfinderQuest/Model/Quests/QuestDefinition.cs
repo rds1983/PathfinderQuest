@@ -11,6 +11,23 @@ public sealed class QuestDefinition
 	public string[] UnlocksQuestIds { get; init; } = Array.Empty<string>();
 	[JsonIgnore]
 	public QuestDefinition[] Unlocks { get; internal set; } = Array.Empty<QuestDefinition>();
+
+	[JsonPropertyName("giverMapId")]
+	[JsonConverter(typeof(MapReferenceJsonConverter))]
+	public GameMap GiverMap { get; set; }
+
+	[JsonPropertyName("giverNpcId")]
+	public string GiverNpcId { get; init; } = string.Empty;
+
+	[JsonIgnore]
+	public MapNpc GiverNpc { get; set; }
+
+	[JsonPropertyName("giverCompletedLine")]
+	public string GiverCompletedLine { get; init; } = string.Empty;
+
+	[JsonPropertyName("giverIdleLine")]
+	public string GiverIdleLine { get; init; } = string.Empty;
+
 	public QuestObjective[] Objectives { get; init; } = Array.Empty<QuestObjective>();
 
 	public void EnsureValid(IReadOnlyList<GameMap> maps, IReadOnlyList<EncounterDefinition> encounters)
@@ -40,6 +57,30 @@ public sealed class QuestDefinition
 					errors.Add($"unlocksQuestIds contains duplicate quest id '{unlockId}'.");
 			}
 		}
+		var hasGiverMap = !string.IsNullOrWhiteSpace(GiverMap?.Id);
+		var hasGiverNpc = !string.IsNullOrWhiteSpace(GiverNpcId);
+		if (hasGiverMap != hasGiverNpc)
+		{
+			errors.Add("giverMapId and giverNpcId must be provided together.");
+		}
+		else if (hasGiverMap)
+		{
+			var giverMap = maps.FirstOrDefault(map => map.Id == GiverMap.Id);
+			if (giverMap is null)
+			{
+				errors.Add($"references unknown giver map '{GiverMap.Id}'.");
+			}
+			else
+			{
+				GiverMap = giverMap;
+				var giverNpc = giverMap.Npcs.FirstOrDefault(npc => npc.Id == GiverNpcId);
+				if (giverNpc is null)
+					errors.Add($"references unknown giver npc '{GiverNpcId}' on map '{giverMap.Id}'.");
+				else
+					GiverNpc = giverNpc;
+			}
+		}
+
 		if (Objectives is null || Objectives.Length == 0)
 			errors.Add("objectives must contain at least one objective.");
 		else
@@ -57,6 +98,8 @@ public sealed class QuestDefinition
 					errors.Add($"duplicate objective id '{objective.Id}'.");
 				if (string.IsNullOrWhiteSpace(objective.Description))
 					errors.Add($"objective '{objective.Id}' has an empty description.");
+				if (!string.IsNullOrEmpty(objective.GiverLine) && string.IsNullOrWhiteSpace(objective.GiverLine))
+					errors.Add($"objective '{objective.Id}' has an empty giverLine.");
 				if (!Enum.IsDefined(typeof(QuestObjectiveType), objective.Type))
 				{
 					errors.Add($"objective '{objective.Id}' has invalid type '{objective.Type}'.");
@@ -156,4 +199,7 @@ public sealed class QuestObjective
 
 	[JsonIgnore]
 	public MapPointOfInterest TargetPointOfInterest { get; set; }
+
+	[JsonPropertyName("giverLine")]
+	public string GiverLine { get; init; } = string.Empty;
 }

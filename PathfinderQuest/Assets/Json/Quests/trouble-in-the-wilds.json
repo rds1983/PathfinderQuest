@@ -1,40 +1,49 @@
 {
 	"id": "trouble-in-the-wilds",
 	"name": "Trouble in the Wilds",
-	"description": "Elder Marlow has asked for your help. Travel to Millbrook, seek the blessing of the Dawn at its temple, clear the Gloomroot Brood from the cave, examine the rune, and report back to Elder Marlow in Hearthglen.",
+	"description": "Elder Marlow has asked for your help. Travel east through the halfling villages to Millbrook, seek the blessing of the Dawn at its temple, clear the Gloomroot Brood from the cave, examine the rune, and report back to him in Hearthglen.",
 	"startAutomatically": false,
+	"giverMapId": "hearthglen",
+	"giverNpcId": "elder",
+	"giverCompletedLine": "So the brood is dead and the rune is read. You've done Hearthglen a great service, adventurer. Rest a while — word of this will travel.",
+	"giverIdleLine": "The road is safer thanks to you. Safe travels, friend — and mind the hedgerows.",
 	"objectives": [
 		{
 			"id": "reach-millbrook",
 			"description": "Travel east to Millbrook.",
 			"type": "visitMap",
-			"targetMapId": "millbrook"
+			"targetMapId": "millbrook",
+			"giverLine": "Millbrook lies east along the Winding Road. Keep to the road and mind the hedgerows — goblins have been bold."
 		},
 		{
 			"id": "visit-temple",
 			"description": "Seek the blessing of the Dawn at Millbrook's Temple.",
 			"type": "visitMap",
-			"targetMapId": "millbrook-temple"
+			"targetMapId": "millbrook-temple",
+			"giverLine": "The Temple of the Dawn stands in Millbrook. Priestess Elara will bless your road if anyone can."
 		},
 		{
 			"id": "confront-brood",
 			"description": "Confront the Gloomroot Brood in the upper chamber of Gloomroot Cave.",
 			"type": "confrontEncounter",
-			"targetEncounterId": "gloomroot-brood"
+			"targetEncounterId": "gloomroot-brood",
+			"giverLine": "The Gloomroot Brood nests in the cave's upper chamber. Tread carefully in there."
 		},
 		{
 			"id": "inspect-rune",
 			"description": "Examine the carved rune tablet in Gloomroot Cave.",
 			"type": "inspectPointOfInterest",
 			"targetMapId": "gloomroot-cave",
-			"targetPointOfInterestId": "gloomroot-rune"
+			"targetPointOfInterestId": "gloomroot-rune",
+			"giverLine": "Clear the brood first, then search the cave for whatever is making those lights."
 		},
 		{
 			"id": "report-marlow",
 			"description": "Return to Elder Marlow in Hearthglen and report what you found.",
 			"type": "talkToNpc",
 			"targetMapId": "hearthglen",
-			"targetNpcId": "elder"
+			"targetNpcId": "elder",
+			"giverLine": "You're back. Come, tell me what you found in Gloomroot Cave."
 		}
 	]
 }

@@ -5,8 +5,6 @@ public enum QuestMarkerKind
 	Npc,
 	PointOfInterest,
 	Location,
-	Door,
-	Exit,
 	Enemy
 }
 
@@ -36,7 +34,8 @@ public static class QuestMarkerResolver
 					}
 					else
 					{
-						AddTravelMarkers(map, objective.TargetMap, markers, seen);
+						AddLocationMarkers(map, objective.TargetMap, markers, seen);
+						AddParentLocationMarkers(map, objective.TargetMap, markers, seen);
 					}
 					break;
 
@@ -53,7 +52,8 @@ public static class QuestMarkerResolver
 					}
 					else
 					{
-						AddTravelMarkers(map, objective.TargetMap, markers, seen);
+						AddLocationMarkers(map, objective.TargetMap, markers, seen);
+						AddParentLocationMarkers(map, objective.TargetMap, markers, seen);
 					}
 					break;
 
@@ -71,12 +71,14 @@ public static class QuestMarkerResolver
 					{
 						var encounterMap = allMaps.FirstOrDefault(candidate =>
 							candidate.Enemies.Any(enemy => ReferenceEquals(enemy.Encounter, objective.TargetEncounter)));
-						AddTravelMarkers(map, encounterMap, markers, seen);
+						AddLocationMarkers(map, encounterMap, markers, seen);
+						AddParentLocationMarkers(map, encounterMap, markers, seen);
 					}
 					break;
 
 				case QuestObjectiveType.VisitMap:
-					AddTravelMarkers(map, objective.TargetMap, markers, seen);
+					AddLocationMarkers(map, objective.TargetMap, markers, seen);
+					AddParentLocationMarkers(map, objective.TargetMap, markers, seen);
 					break;
 			}
 		}
@@ -84,64 +86,27 @@ public static class QuestMarkerResolver
 		return markers;
 	}
 
-	private static void AddTravelMarkers(GameMap map, GameMap targetMap, List<QuestMarker> markers, HashSet<string> seen)
+	private static void AddLocationMarkers(GameMap map, GameMap targetMap, List<QuestMarker> markers, HashSet<string> seen)
 	{
 		if (targetMap is null || ReferenceEquals(targetMap, map))
 			return;
 
-		var added = AddDirectMarkers(map, targetMap, markers, seen);
-		if (!added && targetMap.Kind == MapKind.Interior)
-		{
-			foreach (var parent in targetMap.Exits
-				.Select(exit => exit.TargetMap)
-				.Where(parent => parent is not null && !ReferenceEquals(parent, targetMap))
-				.Distinct())
-			{
-				if (AddDirectMarkers(map, parent, markers, seen))
-				{
-					added = true;
-					break;
-				}
-			}
-		}
-
-		if (added)
-			return;
-
-		if (map.Kind == MapKind.Town)
-		{
-			foreach (var exit in map.Exits.Where(exit => exit.TargetMap is not null && exit.TargetMap.Kind == MapKind.Overworld))
-				AddMarker(markers, seen, QuestMarkerKind.Exit, exit.Id, exit.TileX, exit.TileY);
-		}
-		else if (map.Kind == MapKind.Interior)
-		{
-			foreach (var exit in map.Exits)
-				AddMarker(markers, seen, QuestMarkerKind.Exit, exit.Id, exit.TileX, exit.TileY);
-		}
+		foreach (var location in map.Locations.Where(location => ReferenceEquals(location.TargetMap, targetMap)))
+			AddMarker(markers, seen, QuestMarkerKind.Location, location.Id, location.TileX, location.TileY);
 	}
 
-	private static bool AddDirectMarkers(GameMap map, GameMap targetMap, List<QuestMarker> markers, HashSet<string> seen)
+	private static void AddParentLocationMarkers(GameMap map, GameMap targetMap, List<QuestMarker> markers, HashSet<string> seen)
 	{
-		var added = false;
-		foreach (var location in map.Locations.Where(location => ReferenceEquals(location.TargetMap, targetMap)))
-		{
-			AddMarker(markers, seen, QuestMarkerKind.Location, location.Id, location.TileX, location.TileY);
-			added = true;
-		}
+		if (targetMap is null || targetMap.Kind != MapKind.Interior)
+			return;
 
-		foreach (var door in map.Doors.Where(door => ReferenceEquals(door.TargetMap, targetMap)))
+		foreach (var parent in targetMap.Exits
+			.Select(exit => exit.TargetMap)
+			.Where(parent => parent is not null && !ReferenceEquals(parent, targetMap))
+			.Distinct())
 		{
-			AddMarker(markers, seen, QuestMarkerKind.Door, door.Id, door.TileX, door.TileY);
-			added = true;
+			AddLocationMarkers(map, parent, markers, seen);
 		}
-
-		foreach (var exit in map.Exits.Where(exit => ReferenceEquals(exit.TargetMap, targetMap)))
-		{
-			AddMarker(markers, seen, QuestMarkerKind.Exit, exit.Id, exit.TileX, exit.TileY);
-			added = true;
-		}
-
-		return added;
 	}
 
 	private static void AddMarker(

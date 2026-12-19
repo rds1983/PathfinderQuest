@@ -45,7 +45,7 @@ Evil has no anti-god and no equal opposite to the One. The world's darkness come
 - **Humans** are adaptable and ambitious, the most numerous people of the Kingdom of Alden. They build villages and cities, marry early, and carry old stories about the Binding. Their weakness is impatience and the belief that any cost is acceptable if the cause is urgent.
 - **Dwarves** dwell in the **Ironpeaks** in great stone holds such as **Ironhold**. They value oath, craft, memory, and plain speech. An oath is a boundary of the self; breaking one wounds a dwarf as surely as a blade. Dwarves honour their ancestors with songs and carved names, but worship only the One.
 - **Elves** of the **Sylvanwood** live long lives in the wooded seat of **Silvanor**. They remember the Binding more vividly than other peoples and keep the oldest songs of the First Dawn. Their patience can look like coldness; their grief runs deep and slowly.
-- **Halflings** live in the river valleys around Hearthglen and Millbrook, in comfortable burrows and busy households. They are practical, cheerful, curious, and hard to frighten for long. Their communities keep the roads fed and know everyone's business in the most companionable way.
+- **Halflings** are the heart of the Eastmarch, the green river country west of the Ironpeaks. They live in round-doored burrows and cottage warrens along the Wending, tending gardens, mills, bakeries, and taverns. Meals mark the day as much as hours — first and second breakfast, elevenses, luncheon, afternoon tea, dinner, and supper — and hospitality is close to sacred: no guest leaves a halfling table hungry. They are practical, cheerful, curious, and hard to frighten for long; their villages keep careful ledgers, songs, and tall tales about their neighbours, and their quiet stubbornness shows when their homes are threatened. Most families in Hearthglen and Millbrook are halflings, with human, dwarven, and traveling neighbours among them. Some halflings, like Pip Quickfingers of Riverbend, take to the road.
 - Other peoples — giants, fey, dragons, and stranger things — exist in the wider world. Some are neighbours, some are dangers, and some are driven from their homes by the Blight. The One made them all; how they answer the Dawn is their own story.
 
 ## Calendar and Year
@@ -54,7 +54,7 @@ Years are counted from the first dawn of creation: **Dawning Reckoning (D.R.)**.
 
 - The year has four seasons and twelve months of thirty days, named simply after the turning of the year (Firstmarch, Planting, Highsun, Reaping, Emberfall, Longnight, and so on).
 - The **Dawning** is the spring festival; the **Vigil** is the autumn remembrance of the Binding.
-- Hearthglen was founded about a century ago (12 D.R.). Millbrook is older (18 D.R.), and its Temple of the Dawn has stood since 22 D.R.
+- Halfling river families founded Millbrook in 18 D.R. and Hearthglen in 12 D.R.; Millbrook's Temple of the Dawn has stood since 22 D.R., the one faith shared by halflings and their neighbours.
 - The **Westwatch Ruins** near Hearthglen are older still: they predate the Dawning Reckoning and are what remains of the old Westwatch watchtower built in the years after the Binding.
 
 ## Common Sayings

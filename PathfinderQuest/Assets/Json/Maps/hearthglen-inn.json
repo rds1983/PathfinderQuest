@@ -291,11 +291,11 @@
 	"npcs": [
 		{
 			"id": "innkeeper",
-			"name": "Innkeeper Rowan",
+			"name": "Rowan Puddifoot",
 			"regionId": "npc-villager",
 			"tileX": 4,
 			"tileY": 2,
-			"dialogue": "Welcome to the Gilded Hearth! A warm bed and a hot meal await when the roads grow dark.",
+			"dialogue": "Welcome to the Gilded Hearth! A warm bed and a hot meal await when the roads grow dark. No guest leaves a halfling table hungry.",
 			"service": "inn"
 		}
 	],

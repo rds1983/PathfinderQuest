@@ -13,7 +13,7 @@ public sealed class ScriptedSceneRunnerTests
 		var state = new StoryState();
 		var runner = new ScriptedSceneRunner(intro, state);
 
-		Assert.Equal(3, runner.VisualStepCount);
+		Assert.Equal(2, runner.VisualStepCount);
 		Assert.Equal(1, runner.CurrentVisualNumber);
 		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
 		Assert.False(state.GetFlag("chapter1-intro-seen"));
@@ -21,9 +21,6 @@ public sealed class ScriptedSceneRunnerTests
 
 		Assert.True(runner.Advance());
 		Assert.Equal(2, runner.CurrentVisualNumber);
-		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
-		Assert.True(runner.Advance());
-		Assert.Equal(3, runner.CurrentVisualNumber);
 		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
 		Assert.False(runner.IsComplete);
 		Assert.True(runner.Advance());

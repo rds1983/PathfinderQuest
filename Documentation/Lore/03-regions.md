@@ -2,20 +2,19 @@
 
 ## The Eastmarch (Opening Region)
 
-The **Eastmarch** is the kingdom's western frontier: rolling fields, thick pine and oak woods, meandering rivers, and the low, old **Gloomroot Hills**. The road between the frontier villages is called the **Winding Road**, though locals usually just call it "the south road" or "the east road."
+The **Eastmarch** is the kingdom's western frontier: rolling fields, thick pine and oak woods, meandering rivers, and the low, old **Gloomroot Hills**. It is **halfling country** — the river valleys along the Wending are home to round-doored burrows, cottage warrens, garden plots, mills, bakeries, and inns kept by halfling families. Halflings here measure the day by meals and gatherings as much as by bells: first and second breakfast, elevenses, afternoon tea, and a supper table that never turns a guest away. Their villages keep ledgers and tall tales, mind each other's hedgerows, and greet travellers with warm bread and a keen eye for news. The road between the frontier villages is called the **Winding Road**, though locals usually just call it "the south road" or "the east road."
 
 The Eastmarch is where the current game begins:
 
 ### Hearthglen
 
-A frontier village of about a hundred years, set at the edge of the wilds. It has fields, a pond, an inn, a small shop, and a handful of families who remember when the road was safer.
+A halfling frontier village of about a hundred years, set at the edge of the wilds. Its lanes are lined with round-doored burrows and cottages, neat garden plots, lantern posts, and a busy notice board. It has fields, a pond, an inn, a shop, and a handful of halfling families who remember when the road was safer.
 
-- **Gilded Hearth Inn** — warm beds and hot meals; innkeeper Rowan.
-- **Bree's Goods** — supplies, tools, and simple equipment; merchant Bree.
-- **Marlow House** — Elder Marlow's home; he is usually found outside by the notice board.
-- **Town Hall** — Hearthglen's small civic hall, staffed by Clerk Aldric.
-- **Elder Marlow** — Hearthglen's storyteller and keeper of old local lore. He knows that Hearthglen was founded near older places and that the Westwatch Ruins to the south were once a watchtower.
-- **Residents:** guard Tomas, Mira the villager, Fisher Barley (who watches the pond and the east road), and **Elowen Dawnlight** (a young cleric staying with the village before returning to Millbrook; the village's only recruitable companion). Brann Ironfoot and Pip Quickfingers are met later on the journey, not in Hearthglen.
+- **Gilded Hearth Inn** — warm beds, hot meals, and a table no guest leaves hungry; innkeeper Rowan Puddifoot.
+- **Bree's Goods** — supplies, tools, and simple equipment — and a pocket for second breakfast; merchant Bree Thistlewick.
+- **Marlow House** — home of Elder Marlow, Hearthglen's storyteller and keeper of old local lore. He knows that Hearthglen was founded near older places and that the Westwatch Ruins to the south were once a watchtower.
+- **Town Hall** — Hearthglen's small civic hall, staffed by Clerk Aldric Pennywhistle.
+- **Residents:** gate guard Tomas Burrows, Mira Tansy, Fisher Barley (who watches the pond and the east road), and **Elowen Dawnlight** (a young human cleric of the Dawn staying with the halfling village before returning to Millbrook; the village's only recruitable companion). Brann Ironfoot and Pip Quickfingers are met later on the journey, not in Hearthglen.
 - **Game map:** `hearthglen`, with the local notice board warning of wolves, goblin raiders, and strange lights near Gloomroot Cave. The interior maps `hearthglen-inn`, `hearthglen-shop`, `hearthglen-house`, and `hearthglen-hall` cover the inn, Bree's Goods, Marlow House, and the Town Hall.
 
 ### Hearthglen Wilds (Overworld)
@@ -28,13 +27,13 @@ The overland route around Hearthglen and Millbrook. It contains the **Shrine of 
 
 ### Millbrook
 
-A busy river village east of Hearthglen, built around the **Wending River** and its mill wheel. Millbrook is larger and older than Hearthglen and feels more connected to the wider kingdom.
+A busy halfling river town east of Hearthglen, built around the **Wending River** and its mill wheel. Its lanes of round doors, flower boxes, and lantern light make it feel larger and older than Hearthglen and more connected to the wider kingdom — though the halfling habit of stopping for a proper meal still sets the pace.
 
-- **The Copper Kettle Inn** — warm beds, hotter stew, and local gossip; innkeeper Tessa.
+- **The Copper Kettle Inn** — warm beds, hotter stew, and local gossip; innkeeper Tessa Copperkettle.
 - **Temple of the Dawn** — a pale-gold stone temple with a Dawn Bell, a pilgrim lamp, and a table for the poor. **Priestess Elara** serves the One there and offers blessings to travellers.
-- **Miller's House** — **Miller Hob**, whose family has kept the river wheel turning for generations.
+- **Miller's House** — **Hob Millworth**, whose halfling family has kept the river wheel turning for generations.
 - **Millbrook Storehouse** — a plain stone storehouse near the temple; crates and barrels of grain fill its shelves.
-- **Residents:** **Marla the Baker** (famous loaves), her child **Wren** (who once saw a huge troll near Gloomroot Cave), **Brann Ironfoot** (a dwarven fighter from Ironhold, found near the Copper Kettle before he joins the party for Gloomroot Cave), and the village watchman.
+- **Residents:** **Marla Oatley** (baker of famous loaves), her child **Wren Oatley** (who once saw a huge troll near Gloomroot Cave), **Brann Ironfoot** (a dwarven fighter from Ironhold, found near the Copper Kettle before he joins the party for Gloomroot Cave), and the halfling watchman Tobin Bramble.
 - **Game map:** `millbrook` and its interiors (`millbrook-inn`, `millbrook-temple`, `millbrook-house`, `millbrook-storehouse`).
 
 ### Gloomroot Cave and the Gloomroot Hills

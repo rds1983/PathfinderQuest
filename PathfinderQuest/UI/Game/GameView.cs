@@ -93,6 +93,9 @@ namespace PathfinderQuest.UI
 				Enemies = _enemyController.Actors,
 				QuestMarkerRegion = PQ.BattleAtlas is not null && PQ.BattleAtlas.Regions.TryGetValue("quest-marker", out var markerRegion)
 					? markerRegion
+					: null,
+				QuestMarkerGlowRegion = PQ.BattleAtlas is not null && PQ.BattleAtlas.Regions.TryGetValue("quest-marker-glow", out var glowRegion)
+					? glowRegion
 					: null
 			};
 			_worldHost.Widgets.Add(_gameScreen);
@@ -606,7 +609,7 @@ namespace PathfinderQuest.UI
 
 		private void InteractWithNpc(MapNpc npc)
 		{
-			AdvanceTalkQuests(npc);
+			var completedQuests = AdvanceTalkQuests(npc);
 
 			if (string.IsNullOrWhiteSpace(npc.CompanionId))
 			{
@@ -628,7 +631,7 @@ namespace PathfinderQuest.UI
 					return;
 				}
 
-				ShowNpcDialogue(npc);
+				ShowNpcDialogue(npc, completedQuests);
 				return;
 			}
 
@@ -710,13 +713,17 @@ namespace PathfinderQuest.UI
 				party.MaxSize);
 		}
 
-		private void AdvanceTalkQuests(MapNpc npc)
+		private QuestDefinition[] AdvanceTalkQuests(MapNpc npc)
 		{
+			var before = PQ.QuestLog?.ActiveQuests.ToArray() ?? Array.Empty<QuestDefinition>();
 			var questUpdates = PQ.QuestLog?.NotifyNpcTalked(_map, npc);
 			if (questUpdates is null)
-				return;
+				return Array.Empty<QuestDefinition>();
 			foreach (var update in questUpdates)
 				PQ.LogInfo("{0}", update);
+			if (PQ.QuestLog is null)
+				return Array.Empty<QuestDefinition>();
+			return before.Where(quest => PQ.QuestLog.IsCompleted(quest)).ToArray();
 		}
 
 		private void OpenPartyScreen()
@@ -777,8 +784,42 @@ namespace PathfinderQuest.UI
 			OpenOverlay(new TempleScreen(npc.Name, npc.Dialogue));
 		}
 
-		private void ShowNpcDialogue(MapNpc npc)
+		private void ShowNpcDialogue(MapNpc npc, IReadOnlyList<QuestDefinition> completedQuests = null)
 		{
+			if (PQ.QuestLog is not null)
+			{
+				var completedGiver = completedQuests?.FirstOrDefault(quest =>
+					ReferenceEquals(quest.GiverMap, _map) && ReferenceEquals(quest.GiverNpc, npc));
+				if (completedGiver is null && completedQuests is { Count: > 0 } && npc.DialogueScript is not null)
+				{
+					OpenOverlay(new DialogueScreen(npc.DialogueScript));
+					PQ.LogInfo("Opened dialogue '{0}' at npc '{1}' on map '{2}'", npc.DialogueScript.Id, npc.Id, _map.Id);
+					return;
+				}
+
+				var response = QuestGiverDialogueResolver.Resolve(_map, npc, PQ.QuestLog, completedQuests);
+				if (response is not null)
+				{
+					var portraitId = npc.DialogueScript?.Lines?.FirstOrDefault()?.PortraitId ?? string.Empty;
+					var dialogue = new DialogueDefinition
+					{
+						Id = $"{npc.Id}-quest-state",
+						Lines = new[]
+						{
+							new DialogueLine
+							{
+								Speaker = npc.Name,
+								PortraitId = portraitId,
+								Text = response.Text
+							}
+						}
+					};
+					OpenOverlay(new DialogueScreen(dialogue));
+					PQ.LogInfo("Opened quest-state dialogue for '{0}' at map '{1}'", npc.Id, _map.Id);
+					return;
+				}
+			}
+
 			if (npc.DialogueScript is not null)
 			{
 				OpenOverlay(new DialogueScreen(npc.DialogueScript));

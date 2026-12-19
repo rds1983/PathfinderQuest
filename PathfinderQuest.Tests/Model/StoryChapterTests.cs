@@ -126,6 +126,33 @@ public sealed class StoryChapterTests
 	}
 
 	[Fact]
+	public void Chapter1_HalflingCultureAndNamesArePresentInTheOpening()
+	{
+		var data = LoadData();
+		var intro = data.Scripts.Single(scene => scene.Id == "chapter1-intro");
+		Assert.Contains(intro.Steps, step => step.Text != null && step.Text.Contains("halfling", StringComparison.OrdinalIgnoreCase));
+		var elder = data.Dialogues.Single(dialogue => dialogue.Id == "elder-marlow");
+		Assert.Contains(elder.Lines, line => line.Text.Contains("halfling", StringComparison.OrdinalIgnoreCase));
+		var arrival = data.Scripts.Single(scene => scene.Id == "millbrook-arrival");
+		Assert.Contains(arrival.Steps, step => step.Text != null && step.Text.Contains("halfling", StringComparison.OrdinalIgnoreCase));
+
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
+		var millbrook = data.Maps.Single(map => map.Id == "millbrook");
+		var hearthglenNames = hearthglen.Npcs.Select(npc => npc.Name).ToArray();
+		Assert.Contains("Mira Tansy", hearthglenNames);
+		Assert.Contains("Tomas Burrows", hearthglenNames);
+		Assert.Contains("Fisher Barley", hearthglenNames);
+		var millbrookNames = millbrook.Npcs.Select(npc => npc.Name).ToArray();
+		Assert.Contains("Marla Oatley", millbrookNames);
+		Assert.Contains("Wren Oatley", millbrookNames);
+		Assert.Contains("Tobin Bramble", millbrookNames);
+		Assert.Equal("Bree Thistlewick", data.Maps.Single(map => map.Id == "hearthglen-shop").Npcs.Single().Name);
+		Assert.Equal("Rowan Puddifoot", data.Maps.Single(map => map.Id == "hearthglen-inn").Npcs.Single().Name);
+		Assert.Equal("Tessa Copperkettle", data.Maps.Single(map => map.Id == "millbrook-inn").Npcs.Single().Name);
+		Assert.Equal("Hob Millworth", data.Maps.Single(map => map.Id == "millbrook-house").Npcs.Single().Name);
+	}
+
+	[Fact]
 	public void Companions_AreIntroducedAcrossTheJourneyNotAllInHearthglen()
 	{
 		var data = LoadData();

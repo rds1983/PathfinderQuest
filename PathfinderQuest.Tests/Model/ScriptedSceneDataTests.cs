@@ -18,12 +18,12 @@ public sealed class ScriptedSceneDataTests
 		{
 			SceneStepKind.Narration,
 			SceneStepKind.Narration,
-			SceneStepKind.Narration,
 			SceneStepKind.SetFlag
 		}, intro.Steps.Select(step => step.Kind));
 		Assert.Contains("adventurer", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
 		Assert.Contains("Eastmarch", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
-		Assert.Contains("Elder Marlow", intro.Steps[2].Text, StringComparison.Ordinal);
+		Assert.Contains("halfling", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
+		Assert.Contains("Elder Marlow", intro.Steps[1].Text, StringComparison.Ordinal);
 		Assert.Equal("chapter1-intro-seen", intro.Steps[^1].FlagId);
 		Assert.True(intro.Steps[^1].FlagValue);
 	}

@@ -226,16 +226,15 @@ public sealed class QuestTests
 		Assert.Equal((10, 6), (marker.TileX, marker.TileY));
 
 		log.NotifyNpcTalked(hearthglen, elder);
-		Assert.Contains(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps), m => m.Kind == QuestMarkerKind.Exit && m.TargetId == "south-road");
+		Assert.Empty(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps));
 		Assert.Contains(QuestMarkerResolver.Resolve(overworld, log, data.Maps), m => m.Kind == QuestMarkerKind.Location && m.TargetId == "millbrook");
 
 		log.NotifyMapEntered(millbrook);
 		Assert.Contains(QuestMarkerResolver.Resolve(overworld, log, data.Maps), m => m.Kind == QuestMarkerKind.Location && m.TargetId == "millbrook");
-		var templeDoor = QuestMarkerResolver.Resolve(millbrook, log, data.Maps);
-		Assert.Contains(templeDoor, m => m.Kind == QuestMarkerKind.Door && m.TargetId == "millbrook-temple-door");
+		Assert.Empty(QuestMarkerResolver.Resolve(millbrook, log, data.Maps));
 
 		log.NotifyMapEntered(temple);
-		Assert.Contains(QuestMarkerResolver.Resolve(temple, log, data.Maps), m => m.Kind == QuestMarkerKind.Exit);
+		Assert.Empty(QuestMarkerResolver.Resolve(temple, log, data.Maps));
 		var broodMarker = QuestMarkerResolver.Resolve(cave, log, data.Maps);
 		Assert.Contains(broodMarker, m => m.Kind == QuestMarkerKind.Enemy && m.TargetId == "gloomroot-brood");
 
@@ -246,13 +245,50 @@ public sealed class QuestTests
 		Assert.Equal((10, 2), (runeMarker.TileX, runeMarker.TileY));
 
 		log.NotifyPointOfInterestInspected(cave, rune);
-		Assert.Contains(QuestMarkerResolver.Resolve(cave, log, data.Maps), m => m.Kind == QuestMarkerKind.Exit);
+		Assert.Empty(QuestMarkerResolver.Resolve(cave, log, data.Maps));
 		var elderMarker = Assert.Single(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps));
 		Assert.Equal(QuestMarkerKind.Npc, elderMarker.Kind);
 		Assert.Equal("elder", elderMarker.TargetId);
 
 		log.NotifyNpcTalked(hearthglen, elder);
 		Assert.Empty(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps));
+	}
+
+	[Fact]
+	public void QuestGiverDialogue_ChangesWithProgressAndCompletion()
+	{
+		var data = LoadData();
+		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues, data.Items);
+		var talk = data.Quests.Single(quest => quest.Id == "talk-to-elder-marlow");
+		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
+		var millbrook = data.Maps.Single(map => map.Id == "millbrook");
+		var temple = data.Maps.Single(map => map.Id == "millbrook-temple");
+		var cave = data.Maps.Single(map => map.Id == "gloomroot-cave");
+		var elder = hearthglen.GetNpcAt(10, 6);
+		var fisher = hearthglen.GetNpcAt(6, 8);
+		var brood = data.Encounters.Single(encounter => encounter.Id == "gloomroot-brood");
+		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
+		var log = new QuestLog();
+
+		Assert.Null(QuestGiverDialogueResolver.Resolve(hearthglen, elder, log));
+		Assert.True(log.StartQuest(talk));
+		log.NotifyNpcTalked(hearthglen, elder);
+
+		Assert.Equal(trouble.Objectives[0].GiverLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log).Text);
+		log.NotifyMapEntered(millbrook);
+		Assert.Equal(trouble.Objectives[1].GiverLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log).Text);
+		log.NotifyMapEntered(temple);
+		Assert.Equal(trouble.Objectives[2].GiverLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log).Text);
+		log.NotifyEncounterConfronted(brood);
+		Assert.Equal(trouble.Objectives[3].GiverLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log).Text);
+		log.NotifyPointOfInterestInspected(cave, rune);
+		Assert.Equal(trouble.Objectives[4].GiverLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log).Text);
+
+		log.NotifyNpcTalked(hearthglen, elder);
+		Assert.Equal(trouble.GiverCompletedLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log, new[] { trouble }).Text);
+		Assert.Equal(trouble.GiverIdleLine, QuestGiverDialogueResolver.Resolve(hearthglen, elder, log).Text);
+		Assert.Null(QuestGiverDialogueResolver.Resolve(hearthglen, fisher, log));
 	}
 
 	[Fact]

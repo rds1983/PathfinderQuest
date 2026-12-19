@@ -291,7 +291,7 @@
 	"npcs": [
 		{
 			"id": "millbrook-miller",
-			"name": "Miller Hob",
+			"name": "Hob Millworth",
 			"regionId": "npc-villager",
 			"tileX": 4,
 			"tileY": 2,

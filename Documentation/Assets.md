@@ -87,7 +87,7 @@ Every `MonsterDefinition` has a unique 32×32 pixel-art sprite in `Source/Images
 
 - Individual regions can also be addressed by Myra with the `"<atlas>.xmat:<region-id>"` syntax (e.g., `MyraAssets.LoadTextureRegion("Atlases/Tiles/placeholder-tiles.xmat:grass")`).
 
-Quest-target indicators use the generated `quest-marker` pixel-art exclamation sprite from the tile atlas, drawn by `GameScreen` above active quest NPCs, points of interest, encounter enemies, and route targets.
+Quest-target indicators use the generated `quest-marker` pixel-art exclamation sprite and its soft `quest-marker-glow` halo from the tile atlas, drawn by `GameScreen` above active quest NPCs, points of interest, encounter enemies, and overworld location targets with a pulsing glow and gentle bob.
 
 ## UI Stylesheet
 

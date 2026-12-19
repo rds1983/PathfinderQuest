@@ -1045,19 +1045,19 @@
 	"npcs": [
 		{
 			"id": "villager",
-			"name": "Mira the Villager",
+			"name": "Mira Tansy",
 			"regionId": "npc-villager",
 			"tileX": 5,
 			"tileY": 7,
-			"dialogue": "Fresh air from the fields today, isn't it?"
+			"dialogue": "Fresh air from the fields today, isn't it? I've already had first and second breakfast, so I'm ready for anything."
 		},
 		{
 			"id": "guard",
-			"name": "Gate Guard Tomas",
+			"name": "Tomas Burrows",
 			"regionId": "npc-guard",
 			"tileX": 8,
 			"tileY": 10,
-			"dialogue": "The south road leads out of town. Stay safe out there."
+			"dialogue": "The south road leads out of town. Keep to the lantern posts after dusk — the hedgerows all look alike in the dark."
 		},
 		{
 			"id": "elder",
@@ -1065,7 +1065,7 @@
 			"regionId": "npc-elder",
 			"tileX": 10,
 			"tileY": 6,
-			"dialogue": "Hearthglen has stood for a century. Rest at the inn if you need it.",
+			"dialogue": "Hearthglen has stood for a century. Rest at the Gilded Hearth if you need it.",
 			"dialogueId": "elder-marlow"
 		},
 		{
@@ -1142,14 +1142,14 @@
 			"id": "south-milestone",
 			"tileX": 9,
 			"tileY": 9,
-			"message": "The south road leaves Hearthglen and winds into the wilds."
+			"message": "The south road leaves Hearthglen and slips between halfling garden walls into the wilds."
 		}
 	],
 	"pointsOfInterest": [
 		{
 			"id": "hearthglen-notice-board",
 			"name": "Hearthglen Notice Board",
-			"description": "Weathered notices call for adventurers: strange lights near Gloomroot Cave, and wolves harrying the eastern road.",
+			"description": "Neighboring halfling families pin notes here: a call for adventurers to look into strange lights near Gloomroot Cave, and warnings about wolves on the eastern road.",
 			"regionId": "sign",
 			"tileX": 11,
 			"tileY": 6,

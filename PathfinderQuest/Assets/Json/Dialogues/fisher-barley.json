@@ -1,9 +1,8 @@
 {
 	"id": "fisher-barley",
 	"lines": [
-		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "The pond's quiet today — not a nibble in an hour."},
-		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "If you head east toward Millbrook, mind the goblins along the road. They've been braver since the cave lights started."},
-		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "Wolves in the fields, goblins on the east road, and a troll near Gloomroot Cave. Best travel in company."},
-		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "If you pass Millbrook, tell Marla her bread smells better than the river fish."}
+		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "The pond's quiet today — not a nibble in an hour. The fish always go still when the land is uneasy."},
+		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "If you head east toward Millbrook, best walk in company. Halflings don't wander the hedgerows alone when the lamps burn late."},
+		{"speaker": "Fisher Barley", "portraitId": "portrait-fisher", "text": "Tell Marla Oatley in Millbrook her bread smells better than river fish — and that's saying something, for a halfling."}
 	]
 }

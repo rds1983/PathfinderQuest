@@ -1039,23 +1039,23 @@
 	"npcs": [
 		{
 			"id": "millbrook-guard",
-			"name": "Millbrook Watchman",
+			"name": "Tobin Bramble",
 			"regionId": "npc-guard",
 			"tileX": 8,
 			"tileY": 10,
-			"dialogue": "Welcome to Millbrook. The Copper Kettle serves the best stew on this side of the river."
+			"dialogue": "Welcome to Millbrook, friend. If the mill wheel stops, the whole town turns out asking Hob Millworth why."
 		},
 		{
 			"id": "millbrook-villager",
-			"name": "Marla the Baker",
+			"name": "Marla Oatley",
 			"regionId": "npc-villager",
 			"tileX": 12,
 			"tileY": 5,
-			"dialogue": "Fresh loaves in the morning, and the mill wheel never stops turning."
+			"dialogue": "Fresh loaves in the morning, and the mill wheel never stops turning. A halfling table is never empty for long."
 		},
 		{
 			"id": "child-wren",
-			"name": "Wren the Child",
+			"name": "Wren Oatley",
 			"regionId": "npc-villager",
 			"tileX": 13,
 			"tileY": 9,
@@ -1136,14 +1136,14 @@
 			"id": "millbrook-welcome",
 			"tileX": 9,
 			"tileY": 9,
-			"message": "The creak of the mill wheel and the smell of fresh bread welcome you to Millbrook."
+			"message": "The creak of the mill wheel and the smell of fresh bread welcome you to Millbrook, where round doors and lantern light line the lanes."
 		}
 	],
 	"pointsOfInterest": [
 		{
 			"id": "millbrook-notice-board",
 			"name": "Millbrook Notice Board",
-			"description": "Notices offer a reward for clearing goblin raiders from the eastern road and warn travelers to avoid the cave troll near Gloomroot Cave.",
+			"description": "Halfling notices offer a reward for clearing goblin raiders from the eastern road and warn travelers to avoid the cave troll near Gloomroot Cave.",
 			"regionId": "sign",
 			"tileX": 11,
 			"tileY": 5,

@@ -28,7 +28,7 @@ These appear in the current vertical slice and early side quests.
 | Stirge | Cave rookery | Low-level bloodsucker; good cave swarm pressure. |
 | Giant Centipede | Cave tunnels | Vermin ambusher; introduces poison/condition pressure. |
 | Cave Scorpion | Cave crawl / iron mines | Brute vermin with sting; later shared with Ironpeaks. |
-| Giant Rat | Hearthglen drains / Millbrook cellars | Minion vermin; easy early encounters. |
+| Giant Rat | Hearthglen burrows / Millbrook cellars | Minion vermin; easy early encounters. |
 | Gray Ooze | Old drains / mine seepage | Ooze hazard; ties to blight-tainted water. |
 | Cave Troll (implemented as `troll`, "Troll") | Gloomroot Hills / road | Brute; suffering from the Blight, driven down to the road. |
 | Animated Statue | Shrine of the First Vow (Shrine Sentinel) | Construct guardian of the First Vow; tests the party's intent. |

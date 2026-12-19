@@ -25,6 +25,22 @@
 				"minLength": 1
 			}
 		},
+		"giverMapId": {
+			"type": "string",
+			"minLength": 1
+		},
+		"giverNpcId": {
+			"type": "string",
+			"minLength": 1
+		},
+		"giverCompletedLine": {
+			"type": "string",
+			"minLength": 1
+		},
+		"giverIdleLine": {
+			"type": "string",
+			"minLength": 1
+		},
 		"objectives": {
 			"type": "array",
 			"minItems": 1,
@@ -56,6 +72,10 @@
 						"minLength": 1
 					},
 					"targetPointOfInterestId": {
+						"type": "string",
+						"minLength": 1
+					},
+					"giverLine": {
 						"type": "string",
 						"minLength": 1
 					}

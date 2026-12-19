@@ -16,13 +16,13 @@
 	"steps": [
 		{
 			"kind": "narration",
-			"text": "The mill wheel turns slowly as the road opens into Millbrook. The smell of fresh bread mingles with river water and woodsmoke."
+			"text": "The mill wheel turns slowly as the road opens into Millbrook, a halfling river town of round doors, flower boxes, and warm lantern light. The smell of fresh bread mingles with river water and woodsmoke."
 		},
 		{
 			"kind": "dialogue",
-			"speaker": "Marla the Baker",
+			"speaker": "Marla Oatley",
 			"portraitId": "portrait-baker",
-			"text": "Fresh off the road? You look tired. The Temple of the Dawn stands past the square — Priestess Elara will bless you and set your feet straight."
+			"text": "Fresh off the road? You look like you could use a proper halfling breakfast. The Temple of the Dawn stands past the square — Priestess Elara will bless you and set your feet straight."
 		},
 		{
 			"kind": "startQuest",

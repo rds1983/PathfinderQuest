@@ -291,11 +291,11 @@
 	"npcs": [
 		{
 			"id": "clerk",
-			"name": "Clerk Aldric",
+			"name": "Aldric Pennywhistle",
 			"regionId": "npc-guard",
 			"tileX": 4,
 			"tileY": 2,
-			"dialogue": "The town ledger is closed for now, but Hearthglen welcomes honest travelers."
+			"dialogue": "The town ledger is closed for now, but Hearthglen welcomes honest travelers — and their appetites."
 		}
 	],
 	"exits": [

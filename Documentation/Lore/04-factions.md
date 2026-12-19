@@ -37,10 +37,10 @@ The prison realm of **Morvane, the Hollow King**, beneath the Gloomroot Hills. I
 
 ## The Free Peoples
 
-- **Hearthglen and Millbrook:** farmers, millers, fishers, bakers, shopkeepers, and innfolk. They bear the first costs of the Blight and give the story its human texture. Elder Marlow and Priestess Elara are their local voices.
+- **Hearthglen and Millbrook:** halfling river communities of farmers, millers, fishers, bakers, shopkeepers, and innfolk. They bear the first costs of the Blight and give the story its human texture through their round-doored homes, generous tables, ledgers, and local stories. Elder Marlow and Priestess Elara are their local voices.
 - **Ironhold (dwarves):** proud, oath-bound, and practical. The Anvil Vigil is their sacred trust; the dwarven council is divided between keeping the old oath and accepting the Regent's engineers and their promises of security.
 - **Silvanor (elves):** long-memory keepers of the Binding. Their lorekeepers hold the **Vigil Hymn** and know what the Hollow King truly is. They distrust the human Crown and are slow to aid outsiders, but they will not let the Grove Seal fall.
-- **The River Halflings:** the halfling communities around the Wending, including Pip's home village of **Riverbend**. They keep the mills and taverns supplied, care for their neighbours, and often see what grand lords overlook.
+- **The River Halflings:** the halfling communities of the Eastmarch along the Wending, including Hearthglen, Millbrook, and Pip's home village of **Riverbend**. They are the region's majority people, known for round-door burrows, garden plots, abundant tables, keen ledgers, oral history, and stubborn courage. They keep the mills and taverns supplied, care for their neighbours, and often see what grand lords overlook.
 - **The Blight refugees:** displaced families from the north and the frontier. Their need makes Corvin's promise tempting and gives the party concrete chances to show what the Dawn faith means in practice.
 
 ## What the Factions Disagree About

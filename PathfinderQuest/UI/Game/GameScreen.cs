@@ -18,6 +18,7 @@ public sealed class GameScreen : Widget
 	public HeroMovement HeroMovement { get; set; }
 	public IReadOnlyList<MapEnemyActor> Enemies { get; set; } = Array.Empty<MapEnemyActor>();
 	public TextureRegion QuestMarkerRegion { get; set; }
+	public TextureRegion QuestMarkerGlowRegion { get; set; }
 
 	public TextureRegionAtlas HeroAtlas
 	{
@@ -96,15 +97,39 @@ public sealed class GameScreen : Widget
 
 	private void DrawQuestMarker(RenderContext context, Vector2 targetWorldPosition, int tileSize)
 	{
-		var markerWorldPosition = targetWorldPosition + new Vector2(tileSize * 0.18f, -tileSize * 0.7f);
+		var time = (float)DateTime.UtcNow.TimeOfDay.TotalSeconds;
+		var pulse = (MathF.Sin(time * 4.5f) + 1f) * 0.5f;
+		var bob = MathF.Sin(time * 3.2f) * tileSize * 0.05f;
+		var markerWorldPosition = targetWorldPosition + new Vector2(tileSize * 0.18f, -tileSize * 0.7f + bob);
 		var screen = Camera.WorldToScreen(markerWorldPosition);
-		var size = (int)MathF.Ceiling(tileSize * 0.64f * Camera.Zoom);
+		var baseSize = tileSize * 0.64f * Camera.Zoom;
+		var size = (int)MathF.Ceiling(baseSize * (1f + pulse * 0.1f));
 		var destination = new Rectangle(
 			(int)MathF.Round(screen.X),
 			(int)MathF.Round(screen.Y),
 			size,
 			size);
-		context.Draw(QuestMarkerRegion.Texture, destination, QuestMarkerRegion.Bounds, Color.White, textureFiltering: TextureFiltering.Nearest);
+
+		if (QuestMarkerGlowRegion is not null)
+		{
+			var glowSize = (int)MathF.Ceiling(baseSize * (1.5f + pulse * 0.7f));
+			var glowCenter = new Vector2(screen.X + baseSize * 0.5f, screen.Y + baseSize * 0.5f);
+			var glowDestination = new Rectangle(
+				(int)MathF.Round(glowCenter.X - glowSize * 0.5f),
+				(int)MathF.Round(glowCenter.Y - glowSize * 0.5f),
+				glowSize,
+				glowSize);
+			var glowColor = Color.White * (0.35f + pulse * 0.45f);
+			context.Draw(
+				QuestMarkerGlowRegion.Texture,
+				glowDestination,
+				QuestMarkerGlowRegion.Bounds,
+				glowColor,
+				textureFiltering: TextureFiltering.Nearest);
+		}
+
+		var tint = Color.Lerp(new Color(255, 230, 140), Color.White, pulse);
+		context.Draw(QuestMarkerRegion.Texture, destination, QuestMarkerRegion.Bounds, tint, textureFiltering: TextureFiltering.Nearest);
 	}
 
 	private void DrawRegion(RenderContext context, TextureRegion region, Vector2 worldPosition, int tileSize)

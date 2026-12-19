@@ -1447,11 +1447,11 @@
 	"npcs": [
 		{
 			"id": "traveler",
-			"name": "Traveler Orin",
+			"name": "Orin Farfoot",
 			"regionId": "npc-villager",
 			"tileX": 6,
 			"tileY": 6,
-			"dialogue": "Millbrook lies far to the east along this road. Watch for wolves and worse on the way."
+			"dialogue": "Millbrook lies far to the east along this road. Watch for wolves and worse on the way — even halflings don't wander these hedgerows alone."
 		}
 	],
 	"exits": [],
