@@ -1,0 +1,44 @@
+{
+	"id": "kobold-warrior",
+	"name": "Kobold Warrior",
+	"description": "A kobold fighter in a mismatched helmet, braver in a pack than alone.",
+	"family": "Kobold",
+	"type": "humanoid",
+	"level": 1,
+	"maxHitPoints": 11,
+	"armorClass": 15,
+	"fortitude": 2,
+	"reflex": 5,
+	"will": 1,
+	"initiativeModifier": 3,
+	"speedFeet": 25,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"kobold",
+		"warrior"
+	],
+	"attacks": [
+		{
+			"name": "Short Sword",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 4,
+	"experience": 15,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-kobold-warrior",
+	"environment": "Ironpeaks mine tunnels"
+}

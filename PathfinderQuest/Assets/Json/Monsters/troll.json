@@ -46,6 +46,6 @@
 		"rations"
 	],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-troll",
+	"spriteId": "monster-troll",
 	"environment": "Gloomroot Hills and mountain passes"
 }

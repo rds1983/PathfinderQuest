@@ -1,0 +1,42 @@
+{
+	"id": "giant-ant",
+	"name": "Giant Ant",
+	"description": "A dog-sized worker ant from the deep tunnels, swift in numbers and relentless around its nest.",
+	"family": "Ant",
+	"type": "vermin",
+	"level": 1,
+	"maxHitPoints": 10,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 3,
+	"rangedAttackBonus": 3,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"insect"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 3,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-giant-ant",
+	"environment": "Ironpeaks lower tunnels"
+}

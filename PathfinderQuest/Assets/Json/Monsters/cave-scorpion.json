@@ -37,6 +37,6 @@
 	"experience": 35,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-cave-scorpion",
 	"environment": "Cave crawlways and iron mines"
 }

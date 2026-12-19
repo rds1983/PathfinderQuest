@@ -48,6 +48,6 @@
 	"experience": 60,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-statue",
+	"spriteId": "monster-gargoyle",
 	"environment": "Old roofs, ruins, Ironpeaks, and sanctums"
 }

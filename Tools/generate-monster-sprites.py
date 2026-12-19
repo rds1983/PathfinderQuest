@@ -1,0 +1,995 @@
+"""Generate unique 32x32 monster sprites into PathfinderQuest/Assets/Source/Images/Tiles/placeholder-tiles.
+
+Run from the repository root:
+    python Tools/generate-monster-sprites.py
+Then regenerate atlases with:
+    Tools\\generate-atlases.bat
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "PathfinderQuest" / "Assets" / "Source" / "Images" / "Tiles" / "placeholder-tiles"
+
+SHADOW = "#151a30"
+SHADOW_LIGHT = "#202744"
+WHITE = "#e8e4d4"
+BONE = "#d8cfae"
+DARK = "#20233a"
+GOLD = "#e8b94a"
+SILVER = "#b9c2cf"
+BROWN = "#7a5638"
+LEATHER = "#8a5a35"
+BLACK = "#11131f"
+
+
+def R(d, x, y, w, h, c):
+    d.rectangle((x, y, x + w - 1, y + h - 1), fill=c)
+
+
+def shadow(d, w=18):
+    R(d, (32 - w) // 2, 29, w, 2, SHADOW)
+    R(d, (32 - w) // 2 + 2, 30, w - 4, 1, SHADOW_LIGHT)
+
+
+def eyes(d, x1, x2, y, color, size=2):
+    R(d, x1, y, size, size, color)
+    R(d, x2, y, size, size, color)
+
+
+def draw_weapon(d, kind, size, color, accent):
+    if kind == "none":
+        return
+    if size == "small":
+        wx, top, bot = 24, 8, 25
+    elif size == "normal":
+        wx, top, bot = 26, 6, 25
+    elif size == "dwarf":
+        wx, top, bot = 25, 7, 25
+    elif size == "big":
+        wx, top, bot = 27, 4, 26
+    else:
+        wx, top, bot = 28, 4, 27
+
+    if kind == "sword":
+        R(d, wx, top + 2, 2, 12, color)
+        R(d, wx, top + 2, 1, 12, WHITE)
+        R(d, wx - 2, top + 14, 6, 2, accent)
+        R(d, wx, top + 16, 2, 4, BROWN)
+    elif kind == "scimitar":
+        for i in range(6):
+            R(d, wx - 2 + (5 - i) // 2, top + i * 2, 3, 2, color)
+            if i < 4:
+                R(d, wx - 1 + (5 - i) // 2, top + i * 2, 1, 2, WHITE)
+        R(d, wx - 3, top + 12, 4, 2, accent)
+        R(d, wx - 3, top + 14, 2, 4, BROWN)
+    elif kind == "axe":
+        R(d, wx, top + 4, 2, 18, BROWN)
+        R(d, wx - 4, top + 4, 5, 6, color)
+        R(d, wx - 4, top + 4, 1, 6, WHITE)
+        R(d, wx - 4, top + 8, 4, 2, color)
+    elif kind == "greataxe":
+        R(d, wx - 1, top + 2, 3, 22, BROWN)
+        R(d, wx - 7, top + 3, 8, 9, color)
+        R(d, wx - 7, top + 3, 2, 9, WHITE)
+        R(d, wx - 7, top + 9, 7, 3, color)
+        R(d, wx - 3, top + 12, 3, 3, accent)
+    elif kind == "club":
+        R(d, wx, top + 6, 3, 16, BROWN)
+        R(d, wx - 2, top + 2, 7, 7, "#6b4a30")
+        R(d, wx - 1, top + 1, 5, 2, "#8a6240")
+        R(d, wx + 1, top + 5, 2, 2, accent)
+    elif kind == "maul":
+        R(d, wx, top + 5, 3, 19, BROWN)
+        R(d, wx - 4, top + 1, 9, 7, color)
+        R(d, wx - 4, top + 1, 9, 2, WHITE)
+        R(d, wx, top + 7, 2, 2, accent)
+    elif kind == "spear":
+        R(d, wx, top + 6, 2, 20, BROWN)
+        R(d, wx - 1, top + 2, 4, 4, color)
+        R(d, wx, top, 2, 3, WHITE)
+    elif kind == "bow":
+        R(d, wx, top + 4, 2, 14, BROWN)
+        R(d, wx - 2, top + 2, 2, 3, BROWN)
+        R(d, wx - 2, top + 17, 2, 3, BROWN)
+        R(d, wx + 2, top + 2, 1, 18, WHITE)
+        R(d, wx - 5, top + 9, 7, 1, accent)
+        R(d, wx - 6, top + 8, 2, 3, color)
+    elif kind == "staff":
+        R(d, wx, top + 4, 2, 21, BROWN)
+        R(d, wx - 1, top + 1, 4, 4, color)
+        R(d, wx, top, 2, 2, WHITE)
+
+
+def head_basics(d, hx, hy, hw, skin, eye_color, head, beard=None, helmet=None, hood=None,
+                crown=False, horns=False, ears=False, tusks=False, skull=False, hair=None):
+    if hood is not None:
+        R(d, hx - 2, hy - 2, hw + 4, 6, hood)
+        R(d, hx - 2, hy + 2, 2, 8, hood)
+        R(d, hx + hw, hy + 2, 2, 8, hood)
+        R(d, hx, hy, hw, 8, BLACK)
+    elif skull:
+        R(d, hx + 1, hy, hw - 2, 8, BONE)
+        R(d, hx, hy + 2, hw, 6, BONE)
+        R(d, hx + 2, hy + 3, 2, 2, BLACK)
+        R(d, hx + hw - 4, hy + 3, 2, 2, BLACK)
+        R(d, hx + hw // 2 - 1, hy + 5, 2, 1, BLACK)
+        for tx in (hx + 2, hx + 5, hx + hw - 5, hx + hw - 2):
+            R(d, tx, hy + 7, 1, 1, BLACK)
+    else:
+        R(d, hx, hy, hw, 9, skin)
+        R(d, hx - 1, hy + 1, 1, 6, skin)
+        R(d, hx + hw, hy + 1, 1, 6, skin)
+        if ears:
+            R(d, hx - 4, hy + 3, 3, 3, skin)
+            R(d, hx + hw + 1, hy + 3, 3, 3, skin)
+            R(d, hx - 4, hy + 5, 3, 2, "#3d6a35")
+            R(d, hx + hw + 1, hy + 5, 3, 2, "#3d6a35")
+        if head == "orc":
+            R(d, hx + 1, hy + 6, 2, 2, WHITE)
+            R(d, hx + hw - 3, hy + 6, 2, 2, WHITE)
+            R(d, hx - 2, hy + 2, 2, 3, skin)
+            R(d, hx + hw, hy + 2, 2, 3, skin)
+        if head == "kobold":
+            R(d, hx + hw - 2, hy + 4, 4, 4, skin)
+            R(d, hx + 1, hy - 2, 2, 3, "#d7b35a")
+            R(d, hx + hw - 3, hy - 2, 2, 3, "#d7b35a")
+        if head == "dwarf":
+            R(d, hx + 1, hy - 1, hw - 2, 2, skin)
+        eyes(d, hx + 2, hx + hw - 4, hy + 3, eye_color)
+        R(d, hx + 2, hy + 6, hw - 4, 1, "#3b2a25")
+        if tusks:
+            R(d, hx + 3, hy + 7, 2, 2, WHITE)
+            R(d, hx + hw - 5, hy + 7, 2, 2, WHITE)
+        if beard is not None:
+            R(d, hx + 1, hy + 5, hw - 2, 5, beard)
+            R(d, hx + 3, hy + 9, hw - 6, 3, beard)
+            R(d, hx + 5, hy + 11, hw - 10, 2, beard)
+    if helmet is not None:
+        R(d, hx - 1, hy - 2, hw + 2, 4, helmet)
+        R(d, hx - 1, hy - 2, hw + 2, 1, WHITE)
+        R(d, hx, hy + 1, 2, 5, helmet)
+        R(d, hx + hw - 2, hy + 1, 2, 5, helmet)
+    if crown:
+        R(d, hx - 1, hy - 3, hw + 2, 2, GOLD)
+        for cx in (hx - 1, hx + 3, hx + hw // 2, hx + hw - 4, hx + hw):
+            R(d, cx, hy - 5, 2, 3, GOLD)
+        R(d, hx + hw // 2, hy - 2, 2, 2, "#d44b3f")
+    if horns:
+        R(d, hx, hy - 4, 2, 4, BONE)
+        R(d, hx + hw - 2, hy - 4, 2, 4, BONE)
+        R(d, hx - 2, hy - 5, 2, 2, BONE)
+        R(d, hx + hw, hy - 5, 2, 2, BONE)
+    if hair is not None and not skull and helmet is None and hood is None:
+        R(d, hx, hy - 1, hw, 2, hair)
+        R(d, hx - 1, hy, 1, 3, hair)
+        R(d, hx + hw, hy, 1, 3, hair)
+
+
+def biped(img, skin, cloth, legs, accent, *, size="normal", head="human", eye="#ffd23f",
+          weapon="sword", weapon_color=SILVER, shield=None, cape=None, beard=None,
+          helmet=None, hood=None, crown=False, horns=False, ears=False, tusks=False,
+          skull=False, ribs=False, claws=False, armor=False, belt=LEATHER, hair=None,
+          zombie=False, hunched=False, magic=None):
+    d = ImageDraw.Draw(img)
+    if size == "small":
+        shadow(d, 14)
+        hx, hy, hw, hh = 10, 8, 12, 9
+        tx, ty, tw, th = 10, 17, 12, 8
+        leg_y, leg_h = 25, 4
+        leg_l, leg_r = (11, 4), (18, 4)
+        arm_y, arm_h = 18, 6
+        arm_l, arm_r = 7, 23
+    elif size == "dwarf":
+        shadow(d, 20)
+        hx, hy, hw, hh = 10, 6, 12, 9
+        tx, ty, tw, th = 8, 14, 16, 10
+        leg_y, leg_h = 24, 5
+        leg_l, leg_r = (9, 6), (18, 5)
+        arm_y, arm_h = 15, 9
+        arm_l, arm_r = 5, 24
+    elif size == "big":
+        shadow(d, 24)
+        hx, hy, hw, hh = 11, 3, 10, 9
+        tx, ty, tw, th = 7, 12, 18, 12
+        leg_y, leg_h = 24, 5
+        leg_l, leg_r = (8, 6), (18, 6)
+        arm_y, arm_h = 13, 10
+        arm_l, arm_r = 3, 25
+    elif size == "giant":
+        shadow(d, 26)
+        hx, hy, hw, hh = 11, 2, 10, 9
+        tx, ty, tw, th = 6, 11, 20, 13
+        leg_y, leg_h = 24, 5
+        leg_l, leg_r = (7, 7), (18, 7)
+        arm_y, arm_h = 12, 11
+        arm_l, arm_r = 2, 26
+    else:
+        shadow(d, 18)
+        hx, hy, hw, hh = 10, 5, 12, 9
+        tx, ty, tw, th = 9, 14, 14, 11
+        leg_y, leg_h = 25, 4
+        leg_l, leg_r = (10, 5), (18, 5)
+        arm_y, arm_h = 15, 9
+        arm_l, arm_r = 6, 23
+
+    if cape is not None:
+        R(d, tx - 2, ty - 1, tw + 4, 14, cape)
+        R(d, tx - 1, ty + 12, tw + 2, 3, cape)
+    if magic is not None:
+        R(d, arm_l - 3, arm_y + 2, 5, 5, magic)
+        R(d, arm_l - 2, arm_y + 1, 3, 7, magic)
+        R(d, arm_l - 1, arm_y + 3, 1, 3, WHITE)
+
+    # legs
+    R(d, leg_l[0], leg_y, leg_l[1], leg_h, legs)
+    R(d, leg_r[0], leg_y, leg_r[1], leg_h, legs)
+    R(d, leg_l[0], leg_y + leg_h - 1, leg_l[1], 1, DARK)
+    R(d, leg_r[0], leg_y + leg_h - 1, leg_r[1], 1, DARK)
+
+    # torso
+    R(d, tx, ty, tw, th, cloth)
+    if armor:
+        R(d, tx, ty, tw, 3, accent)
+        R(d, tx, ty + 3, 2, th - 3, accent)
+        R(d, tx + tw - 2, ty + 3, 2, th - 3, accent)
+        R(d, tx + 2, ty + 5, tw - 4, 1, WHITE if cloth == SILVER else accent)
+    elif ribs:
+        R(d, tx + 2, ty + 1, tw - 4, 1, BONE)
+        R(d, tx + 2, ty + 4, tw - 4, 1, BONE)
+        R(d, tx + 2, ty + 7, tw - 4, 1, BONE)
+        R(d, tx + tw // 2 - 1, ty, 2, th, BONE)
+    else:
+        R(d, tx + 1, ty + 2, tw - 2, 2, accent)
+    R(d, tx, ty + th - 2, tw, 2, belt)
+    if belt is not None:
+        R(d, tx + tw // 2 - 1, ty + th - 2, 2, 2, GOLD)
+
+    # arms
+    if zombie:
+        R(d, arm_l - 2, arm_y + 2, arm_l + 4, 3, cloth)
+        R(d, arm_r, arm_y + 2, 32 - arm_r, 3, cloth)
+        R(d, arm_l - 3, arm_y + 2, 3, 3, skin)
+        R(d, arm_r + (32 - arm_r) - 3, arm_y + 2, 3, 3, skin)
+    else:
+        R(d, arm_l, arm_y, 3, arm_h, cloth)
+        R(d, arm_r + (0 if size in ("big", "giant") else 0), arm_y, 3, arm_h, cloth)
+        hand_y = arm_y + arm_h - 2
+        R(d, arm_l, hand_y, 2, 3, skin)
+        R(d, arm_r + 1, hand_y, 2, 3, skin)
+        if claws:
+            R(d, arm_l - 2, hand_y + 2, 3, 2, BONE)
+            R(d, arm_r + 2, hand_y + 2, 3, 2, BONE)
+            R(d, arm_l - 2, hand_y + 1, 1, 3, BONE)
+            R(d, arm_r + 4, hand_y + 1, 1, 3, BONE)
+
+    # head
+    if zombie:
+        hy += 1
+    if hunched:
+        hy += 2
+    if skull:
+        R(d, hx + 2, hy + 8, hw - 4, 2, BONE)
+    head_basics(d, hx, hy, hw, skin, eye, head, beard, helmet, hood, crown, horns, ears,
+                tusks, skull, hair=hair)
+
+    if shield is not None:
+        R(d, arm_l - 2, arm_y, 6, 9, shield)
+        R(d, arm_l - 1, arm_y + 1, 4, 7, accent)
+        R(d, arm_l, arm_y + 4, 2, 2, GOLD)
+
+    draw_weapon(d, weapon, size, weapon_color, accent)
+
+
+def spirit(img, color, glow, eye, *, size="normal", crown=False, horns=False, crown_color=GOLD,
+           objects=False):
+    d = ImageDraw.Draw(img)
+    if size == "small":
+        shadow(d, 10)
+        top, hx, hw, bottom = 10, 11, 10, 26
+    elif size == "tall":
+        shadow(d, 16)
+        top, hx, hw, bottom = 3, 10, 12, 27
+    else:
+        shadow(d, 14)
+        top, hx, hw, bottom = 6, 10, 12, 27
+    R(d, hx + 2, top, hw - 4, 3, color)
+    R(d, hx, top + 2, hw, 8, color)
+    R(d, hx - 2, top + 9, hw + 4, 8, color)
+    R(d, hx - 4, top + 15, hw + 8, 6, color)
+    for i, x in enumerate(range(hx - 4, hx + hw + 4, 2)):
+        R(d, x, bottom, 2, 3 if i % 2 == 0 else 2, color if i % 2 == 0 else glow)
+    R(d, hx - 5, top + 11, 3, 6, glow)
+    R(d, hx + hw + 2, top + 11, 3, 6, glow)
+    R(d, hx + 2, top + 4, hw - 4, 5, BLACK)
+    eyes(d, hx + 3, hx + hw - 5, top + 6, eye)
+    R(d, hx + 1, top + 15, hw - 2, 1, glow)
+    if crown:
+        R(d, hx, top - 2, hw, 2, crown_color)
+        for cx in (hx, hx + 3, hx + hw // 2, hx + hw - 4, hx + hw - 2):
+            R(d, cx, top - 4, 2, 2, crown_color)
+    if horns:
+        R(d, hx, top - 3, 2, 4, glow)
+        R(d, hx + hw - 2, top - 3, 2, 4, glow)
+    if objects:
+        for ox, oy, c in ((3, 12, BROWN), (24, 9, SILVER), (26, 19, "#8a6240")):
+            R(d, ox, oy, 4, 4, c)
+            R(d, ox + 1, oy + 1, 2, 2, WHITE)
+
+
+def quadruped(img, body, dark, belly, eye, *, size="normal", ears="point", tail="bushy",
+              fangs=False, mane=None, snout=None):
+    d = ImageDraw.Draw(img)
+    if size == "small":
+        shadow(d, 16)
+        bx, by, bw, bh = 10, 18, 14, 7
+        legs_y = 25
+        head_x, head_y, hw, hh = 5, 15, 8, 7
+    elif size == "large":
+        shadow(d, 22)
+        bx, by, bw, bh = 7, 13, 20, 10
+        legs_y = 23
+        head_x, head_y, hw, hh = 2, 11, 10, 8
+    else:
+        shadow(d, 18)
+        bx, by, bw, bh = 8, 15, 17, 8
+        legs_y = 23
+        head_x, head_y, hw, hh = 4, 13, 9, 7
+    # tail
+    if tail == "bushy":
+        R(d, bx + bw - 1, by - 1, 4, 3, dark)
+        R(d, bx + bw + 2, by - 3, 2, 5, dark)
+    elif tail == "thin":
+        R(d, bx + bw, by + 1, 6, 1, dark)
+        R(d, bx + bw + 5, by, 2, 2, dark)
+    else:
+        R(d, bx + bw - 1, by + 1, 4, 2, dark)
+    # body
+    R(d, bx, by, bw, bh, body)
+    R(d, bx + 2, by + bh - 2, bw - 4, 2, belly)
+    if mane is not None:
+        R(d, bx, by - 2, bw // 2, 3, mane)
+        R(d, bx + 1, by - 3, 3, 2, mane)
+    # legs
+    for lx in (bx + 1, bx + 4, bx + bw - 7, bx + bw - 4):
+        R(d, lx, legs_y, 3, 29 - legs_y, dark)
+    # head
+    R(d, head_x, head_y, hw, hh, body)
+    if snout:
+        R(d, head_x + hw - 1, head_y + 3, 4, 4, snout)
+        R(d, head_x + hw + 2, head_y + 4, 1, 1, BLACK)
+    else:
+        R(d, head_x + hw - 1, head_y + 3, 3, 3, dark)
+    if ears == "point":
+        R(d, head_x + 1, head_y - 3, 2, 4, body)
+        R(d, head_x + hw - 3, head_y - 3, 2, 4, body)
+    elif ears == "round":
+        R(d, head_x, head_y - 2, 3, 3, body)
+        R(d, head_x + hw - 3, head_y - 2, 3, 3, body)
+    eyes(d, head_x + 4, head_x + hw - 3, head_y + 2, eye, 2)
+    if fangs:
+        R(d, head_x + hw + 1, head_y + 6, 1, 2, WHITE)
+        R(d, head_x + hw - 3, head_y + 6, 1, 2, WHITE)
+    R(d, head_x + 2, head_y + 5, hw - 4, 1, BLACK)
+
+
+def spider(img, body, dark, eye, *, size="normal", mark=None):
+    d = ImageDraw.Draw(img)
+    if size == "small":
+        shadow(d, 16)
+        cx, cy, bw, bh = 11, 16, 12, 8
+    else:
+        shadow(d, 20)
+        cx, cy, bw, bh = 10, 14, 14, 10
+    # legs
+    for side in (-1, 1):
+        for i in range(4):
+            sx = cx + bw // 2 + side * (2 + i * 2)
+            sy = cy + 3 + i * 2
+            ex = sx + side * (4 + (i % 2))
+            ey = sy - 5 + (i % 2) * 4
+            d.line((sx, sy, ex, ey), fill=dark, width=2)
+            d.line((ex, ey, ex + side * 2, 29), fill=dark, width=1)
+    # abdomen
+    R(d, cx + 2, cy + 2, bw, bh - 1, body)
+    R(d, cx + 8, cy + 4, 6, bh - 4, dark)
+    R(d, cx + 4, cy + 4, bw - 8, 2, dark)
+    if mark:
+        R(d, cx + bw - 4, cy + 5, 2, 3, mark)
+    # thorax + head
+    R(d, cx - 4, cy + 3, 7, bh - 3, dark)
+    R(d, cx - 6, cy + 4, 4, bh - 5, body)
+    eyes(d, cx - 6, cx - 3, cy + 5, eye, 2)
+    R(d, cx - 5, cy + bh, 1, 3, WHITE)
+    R(d, cx - 2, cy + bh, 1, 3, WHITE)
+
+
+def bat(img, body, dark, eye):
+    d = ImageDraw.Draw(img)
+    shadow(d, 14)
+    # wings
+    R(d, 4, 12, 8, 3, dark)
+    R(d, 2, 15, 7, 4, body)
+    R(d, 5, 18, 5, 2, dark)
+    R(d, 20, 12, 8, 3, dark)
+    R(d, 23, 15, 7, 4, body)
+    R(d, 22, 18, 5, 2, dark)
+    R(d, 10, 11, 2, 3, dark)
+    R(d, 20, 11, 2, 3, dark)
+    R(d, 12, 12, 8, 11, body)
+    R(d, 13, 14, 6, 2, dark)
+    R(d, 14, 9, 4, 5, dark)
+    R(d, 13, 7, 2, 4, body)
+    R(d, 17, 7, 2, 4, body)
+    eyes(d, 14, 17, 11, eye, 1)
+    R(d, 15, 14, 1, 2, WHITE)
+    R(d, 17, 14, 1, 2, WHITE)
+    R(d, 13, 23, 2, 4, dark)
+    R(d, 17, 23, 2, 4, dark)
+
+
+def centipede(img, body, dark, eye):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    for i in range(7):
+        x = 5 + i * 3
+        y = 16 + (2 if i in (0, 1, 5, 6) else 0)
+        R(d, x, y, 4, 6, body if i % 2 == 0 else dark)
+        R(d, x, y - 1, 4, 1, dark)
+        R(d, x + 1, 25, 1, 4, dark)
+        R(d, x + 2, 25, 1, 4, dark)
+    R(d, 3, 14, 5, 6, dark)
+    R(d, 1, 11, 2, 4, body)
+    R(d, 5, 11, 2, 4, body)
+    eyes(d, 3, 6, 16, eye, 1)
+    R(d, 1, 20, 1, 3, WHITE)
+    R(d, 4, 20, 1, 3, WHITE)
+
+
+def scorpion(img, body, dark, eye):
+    d = ImageDraw.Draw(img)
+    shadow(d, 20)
+    # claws
+    for side, x in ((-1, 3), (1, 24)):
+        R(d, x, 15, 4, 4, body)
+        R(d, x - (1 if side == -1 else 0), 13, 2, 4, dark)
+        R(d, x + 2 if side == -1 else x + 1, 18, 2, 3, dark)
+    # body
+    R(d, 10, 15, 12, 8, body)
+    R(d, 12, 17, 8, 2, dark)
+    R(d, 14, 19, 4, 2, dark)
+    R(d, 13, 23, 2, 4, dark)
+    R(d, 17, 23, 2, 4, dark)
+    # tail
+    R(d, 22, 14, 3, 4, dark)
+    R(d, 24, 10, 3, 5, body)
+    R(d, 22, 7, 4, 4, dark)
+    R(d, 19, 5, 4, 2, dark)
+    R(d, 18, 7, 2, 3, WHITE)
+    eyes(d, 9, 11, 16, eye, 1)
+
+
+def stirge(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 10)
+    R(d, 4, 12, 7, 3, "#5a3b33")
+    R(d, 2, 9, 5, 5, "#7a4f3f")
+    R(d, 21, 12, 7, 3, "#5a3b33")
+    R(d, 25, 9, 5, 5, "#7a4f3f")
+    R(d, 12, 10, 8, 9, "#7c4b4a")
+    R(d, 13, 12, 6, 4, "#472c39")
+    R(d, 14, 19, 4, 5, "#5c3433")
+    R(d, 15, 23, 2, 5, BONE)
+    eyes(d, 13, 17, 11, "#ffd23f", 1)
+    R(d, 14, 7, 2, 3, "#5a3b33")
+    R(d, 17, 7, 2, 3, "#5a3b33")
+    R(d, 10, 20, 2, 4, "#2a1e2a")
+    R(d, 20, 20, 2, 4, "#2a1e2a")
+
+
+def owl(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    R(d, 8, 12, 16, 13, "#6d5a45")
+    R(d, 6, 16, 3, 8, "#4d3c30")
+    R(d, 23, 16, 3, 8, "#4d3c30")
+    R(d, 9, 21, 5, 5, "#8a7455")
+    R(d, 18, 21, 5, 5, "#8a7455")
+    R(d, 9, 8, 14, 9, "#7d6950")
+    R(d, 7, 6, 3, 4, "#4d3c30")
+    R(d, 22, 6, 3, 4, "#4d3c30")
+    R(d, 10, 11, 5, 5, "#e8d79a")
+    R(d, 17, 11, 5, 5, "#e8d79a")
+    R(d, 12, 12, 2, 2, BLACK)
+    R(d, 18, 12, 2, 2, BLACK)
+    R(d, 15, 14, 2, 3, GOLD)
+    R(d, 12, 18, 8, 1, "#4d3c30")
+    R(d, 13, 20, 6, 1, "#4d3c30")
+    R(d, 12, 25, 3, 2, GOLD)
+    R(d, 17, 25, 3, 2, GOLD)
+
+
+def cockatrice(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 16)
+    R(d, 8, 16, 14, 10, "#6b7d45")
+    R(d, 10, 18, 8, 4, "#92a35a")
+    R(d, 20, 14, 6, 4, "#4e5c35")
+    R(d, 24, 12, 4, 2, "#4e5c35")
+    R(d, 27, 10, 2, 2, "#4e5c35")
+    R(d, 14, 9, 8, 8, "#778a4a")
+    R(d, 14, 7, 2, 3, "#c94b3f")
+    R(d, 18, 6, 2, 3, "#c94b3f")
+    R(d, 21, 11, 4, 2, GOLD)
+    eyes(d, 17, 19, 11, "#ffd23f", 1)
+    R(d, 11, 19, 4, 5, "#56633b")
+    R(d, 8, 15, 3, 4, "#56633b")
+    R(d, 12, 26, 2, 3, GOLD)
+    R(d, 18, 26, 2, 3, GOLD)
+    R(d, 12, 29, 4, 1, "#6b7d45")
+
+
+def raven_swarm(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 14)
+    for cx, cy, f in ((10, 12, 1), (19, 16, -1), (14, 22, 1)):
+        R(d, cx - 4, cy, 4, 2, "#191c2c")
+        R(d, cx - 3, cy + 2, 5, 3, "#2b2f42")
+        R(d, cx + 2, cy, 4, 2, "#191c2c")
+        R(d, cx + 1, cy + 2, 4, 2, "#2b2f42")
+        R(d, cx + (4 if f > 0 else -3), cy + 1, 3, 3, "#2b2f42")
+        R(d, cx + (6 if f > 0 else -4), cy + 2, 1, 2, GOLD)
+        R(d, cx - 8, cy + 3, 2, 2, "#2b2f42")
+        R(d, cx + 7, cy + 3, 2, 2, "#2b2f42")
+
+
+def ooze(img, color, dark, eye):
+    d = ImageDraw.Draw(img)
+    shadow(d, 22)
+    R(d, 6, 20, 20, 5, color)
+    R(d, 4, 22, 24, 4, color)
+    R(d, 8, 17, 14, 5, color)
+    R(d, 11, 15, 8, 4, color)
+    R(d, 8, 25, 16, 2, dark)
+    R(d, 12, 21, 5, 2, dark)
+    R(d, 7, 19, 3, 2, WHITE)
+    R(d, 22, 20, 3, 2, WHITE)
+    eyes(d, 11, 17, 20, eye, 2)
+    R(d, 13, 24, 5, 1, dark)
+    R(d, 21, 17, 2, 2, color)
+    R(d, 23, 14, 2, 2, color)
+
+
+def dragon(img, body, belly, wing, eye, horn=BONE):
+    d = ImageDraw.Draw(img)
+    shadow(d, 22)
+    # wings
+    R(d, 4, 8, 9, 4, wing)
+    R(d, 2, 12, 8, 5, wing)
+    R(d, 5, 17, 6, 3, body)
+    R(d, 19, 8, 9, 4, wing)
+    R(d, 22, 12, 8, 5, wing)
+    R(d, 21, 17, 6, 3, body)
+    # tail
+    R(d, 23, 21, 6, 3, body)
+    R(d, 27, 18, 3, 4, body)
+    R(d, 29, 15, 2, 3, wing)
+    # legs/body
+    R(d, 9, 19, 4, 6, body)
+    R(d, 19, 19, 4, 6, body)
+    R(d, 10, 25, 4, 3, belly)
+    R(d, 18, 25, 4, 3, belly)
+    R(d, 9, 13, 15, 12, body)
+    R(d, 12, 19, 9, 5, belly)
+    # neck/head
+    R(d, 13, 7, 6, 8, body)
+    R(d, 10, 6, 12, 6, body)
+    R(d, 8, 8, 4, 4, body)
+    R(d, 7, 10, 2, 2, belly)
+    R(d, 16, 2, 2, 5, horn)
+    R(d, 21, 2, 2, 5, horn)
+    R(d, 12, 4, 1, 3, horn)
+    eyes(d, 12, 17, 8, eye, 2)
+    R(d, 14, 11, 6, 1, BLACK)
+    R(d, 15, 12, 1, 2, WHITE)
+    R(d, 18, 12, 1, 2, WHITE)
+    # back spikes
+    for sx in (10, 14, 18, 22):
+        R(d, sx, 11, 2, 2, horn)
+
+
+def basilisk(img):
+    d = ImageDraw.Draw(img)
+    quadruped(img, "#5a7d5c", "#30483b", "#9aa36b", "#ffcf3f", size="large", ears="none",
+              tail="thin", fangs=True, snout="#3d5a42")
+    dd = ImageDraw.Draw(img)
+    # spines and crest
+    for sx in (8, 12, 16, 20, 24):
+        R(dd, sx, 10 + (sx % 3), 2, 4, "#3d5a42")
+    R(dd, 3, 9, 3, 4, "#8a7d3f")
+    R(dd, 1, 5, 2, 5, "#c7b04c")
+    R(dd, 5, 4, 2, 5, "#c7b04c")
+    R(dd, 14, 18, 2, 2, "#3d5a42")
+    R(dd, 18, 20, 2, 2, "#3d5a42")
+
+
+def centipede_like_ankheg(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 24)
+    for i in range(4):
+        x = 7 + i * 4
+        y = 16 + (1 if i in (0, 3) else 0)
+        R(d, x, y, 5, 7, "#8a6a3c" if i % 2 == 0 else "#6a4e2b")
+        R(d, x, y + 6, 5, 1, "#3d2c1e")
+        R(d, x + 1, 24, 1, 5, "#4a3822")
+        R(d, x + 3, 24, 1, 5, "#4a3822")
+    R(d, 4, 14, 7, 8, "#7a5a30")
+    R(d, 2, 12, 3, 4, "#a9834a")
+    R(d, 8, 11, 3, 4, "#a9834a")
+    R(d, 2, 20, 3, 3, BONE)
+    R(d, 8, 20, 3, 3, BONE)
+    eyes(d, 5, 8, 16, "#ff8b3d", 1)
+
+
+def giant_ant(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    R(d, 5, 17, 7, 7, "#4b2f3d")
+    R(d, 12, 15, 7, 9, "#5d3a45")
+    R(d, 18, 16, 7, 7, "#4b2f3d")
+    R(d, 20, 18, 3, 2, "#7a4f58")
+    for lx in (7, 11, 16, 20):
+        R(d, lx, 24, 2, 5, "#2e1e2b")
+    R(d, 5, 11, 2, 4, "#2e1e2b")
+    R(d, 9, 11, 2, 4, "#2e1e2b")
+    eyes(d, 5, 8, 18, "#ffd23f", 1)
+    R(d, 3, 19, 2, 2, BONE)
+    R(d, 9, 21, 2, 2, BONE)
+
+
+def rust_monster(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    R(d, 8, 14, 16, 10, "#8a6a3c")
+    R(d, 10, 12, 12, 4, "#a9834a")
+    R(d, 11, 17, 10, 4, "#5e4425")
+    R(d, 11, 22, 3, 7, "#4a3520")
+    R(d, 18, 22, 3, 7, "#4a3520")
+    R(d, 5, 16, 4, 4, "#6d5130")
+    R(d, 23, 16, 4, 4, "#6d5130")
+    R(d, 9, 6, 2, 7, "#3f2d1e")
+    R(d, 13, 4, 2, 9, "#3f2d1e")
+    R(d, 17, 5, 2, 8, "#3f2d1e")
+    R(d, 21, 7, 2, 6, "#3f2d1e")
+    R(d, 8, 15, 5, 5, "#c7a25e")
+    R(d, 8, 15, 2, 2, "#4a3520")
+    eyes(d, 17, 20, 17, "#ffd23f", 1)
+    R(d, 16, 20, 5, 1, "#3f2d1e")
+
+
+def statue_construct(img, body, dark, light, eye, *, size="normal", moss=None, cracks=True,
+                     armor=False):
+    d = ImageDraw.Draw(img)
+    if size == "tall":
+        shadow(d, 22)
+        hx, hy, hw, hh = 11, 2, 10, 9
+        tx, ty, tw, th = 8, 11, 16, 14
+        leg_y, leg_h = 25, 4
+        leg_l, leg_r = (9, 5), (18, 5)
+        arm_y, arm_h = 12, 11
+    else:
+        shadow(d, 20)
+        hx, hy, hw, hh = 11, 5, 10, 8
+        tx, ty, tw, th = 8, 13, 16, 11
+        leg_y, leg_h = 24, 5
+        leg_l, leg_r = (9, 5), (18, 5)
+        arm_y, arm_h = 14, 10
+    R(d, leg_l[0], leg_y, leg_l[1], leg_h, dark)
+    R(d, leg_r[0], leg_y, leg_r[1], leg_h, dark)
+    R(d, tx, ty, tw, th, body)
+    R(d, tx + 1, ty + th - 2, tw - 2, 2, dark)
+    R(d, 5, arm_y, 4, arm_h, dark if armor else body)
+    R(d, 23, arm_y, 4, arm_h, dark if armor else body)
+    R(d, 5, arm_y + arm_h - 2, 4, 3, dark)
+    R(d, 23, arm_y + arm_h - 2, 4, 3, dark)
+    R(d, hx, hy, hw, hh, body)
+    R(d, hx - 1, hy + 1, 1, hh - 2, dark)
+    R(d, hx + hw, hy + 1, 1, hh - 2, dark)
+    if armor:
+        R(d, hx, hy + 3, hw, 3, dark)
+        R(d, hx + 2, hy + 4, 2, 1, eye)
+        R(d, hx + hw - 4, hy + 4, 2, 1, eye)
+        R(d, tx + 2, ty + 2, tw - 4, 2, light)
+    else:
+        eyes(d, hx + 2, hx + hw - 4, hy + 3, eye, 2)
+        R(d, hx + 3, hy + 6, hw - 6, 1, dark)
+    if cracks:
+        for cx, cy, ch in ((tx + 4, ty + 3, 4), (tx + 11, ty + 5, 3), (hx + 6, hy + 1, 3)):
+            R(d, cx, cy, 1, ch, dark)
+    if moss is not None:
+        R(d, hx, hy, 3, 2, moss)
+        R(d, tx, ty, 4, 2, moss)
+        R(d, tx + tw - 5, leg_y, 3, 2, moss)
+    if light:
+        R(d, tx + tw // 2 - 1, ty + 4, 2, 4, light)
+
+
+def xorn(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 24)
+    R(d, 8, 11, 16, 15, "#6d6348")
+    R(d, 10, 8, 12, 6, "#8a7d58")
+    R(d, 6, 14, 4, 7, "#514a36")
+    R(d, 22, 14, 4, 7, "#514a36")
+    R(d, 11, 23, 4, 6, "#514a36")
+    R(d, 18, 23, 4, 6, "#514a36")
+    # third arm
+    R(d, 14, 4, 4, 8, "#8a7d58")
+    R(d, 12, 2, 3, 4, "#6d6348")
+    R(d, 17, 2, 3, 4, "#6d6348")
+    eyes(d, 12, 18, 14, "#ffd23f", 2)
+    R(d, 14, 18, 4, 1, "#2e2a21")
+    R(d, 13, 20, 6, 2, "#2e2a21")
+    R(d, 14, 21, 1, 2, WHITE)
+    R(d, 17, 21, 1, 2, WHITE)
+
+
+def animated_object(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 16)
+    # floating stone brazier/idol with little arms
+    R(d, 10, 10, 12, 5, "#7b7f8c")
+    R(d, 8, 14, 16, 9, "#5e6170")
+    R(d, 10, 23, 12, 3, "#464957")
+    R(d, 6, 15, 3, 6, "#7b7f8c")
+    R(d, 23, 15, 3, 6, "#7b7f8c")
+    R(d, 8, 8, 3, 2, "#8f93a0")
+    R(d, 19, 8, 3, 2, "#8f93a0")
+    R(d, 12, 12, 2, 2, "#6bd3ff")
+    R(d, 18, 12, 2, 2, "#6bd3ff")
+    R(d, 13, 16, 6, 1, "#2b2d3a")
+    R(d, 14, 19, 4, 2, "#2b2d3a")
+    R(d, 10, 6, 2, 3, "#9a6a3c")
+    R(d, 20, 6, 2, 3, "#9a6a3c")
+    R(d, 15, 4, 2, 2, "#d9a54a")
+    R(d, 25, 22, 2, 2, "#7b7f8c")
+    R(d, 4, 23, 2, 2, "#7b7f8c")
+
+
+def golem(img, body, dark, eye, *, big=True, glow=None, moss=None):
+    statue_construct(img, body, dark, dark, eye, size="tall" if big else "normal",
+                     moss=moss, cracks=True)
+    if glow:
+        d = ImageDraw.Draw(img)
+        R(d, 12, 14, 8, 3, glow)
+        R(d, 14, 17, 4, 2, glow)
+        R(d, 11, 17, 2, 2, "#2b2d3a")
+        R(d, 19, 17, 2, 2, "#2b2d3a")
+
+
+def earth_elemental(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 24)
+    R(d, 7, 13, 18, 13, "#6f6250")
+    R(d, 5, 16, 4, 8, "#514838")
+    R(d, 23, 16, 4, 8, "#514838")
+    R(d, 9, 25, 5, 4, "#514838")
+    R(d, 18, 25, 5, 4, "#514838")
+    R(d, 10, 7, 12, 8, "#8a7b62")
+    R(d, 8, 10, 3, 4, "#6f6250")
+    R(d, 21, 10, 3, 4, "#6f6250")
+    R(d, 11, 11, 3, 2, "#ffcf3f")
+    R(d, 18, 11, 3, 2, "#ffcf3f")
+    R(d, 13, 15, 6, 2, "#3d362b")
+    for x, y, c in ((9, 9, "#3e7a4c"), (23, 20, "#3e7a4c"), (12, 22, "#9a8a6e"), (20, 17, "#5b5040")):
+        R(d, x, y, 3, 3, c)
+
+
+def gargoyle(img):
+    d = ImageDraw.Draw(img)
+    # wings behind
+    R(d, 2, 9, 8, 4, "#56606e")
+    R(d, 0, 13, 8, 5, "#6a7481")
+    R(d, 4, 18, 5, 3, "#454e5a")
+    R(d, 22, 9, 8, 4, "#56606e")
+    R(d, 24, 13, 8, 5, "#6a7481")
+    R(d, 23, 18, 5, 3, "#454e5a")
+    R(d, 9, 24, 5, 5, "#4b535e")
+    R(d, 18, 24, 5, 5, "#4b535e")
+    R(d, 8, 12, 16, 13, "#6a7481")
+    R(d, 10, 16, 12, 5, "#858f9b")
+    R(d, 10, 5, 12, 9, "#7b8591")
+    R(d, 8, 7, 3, 5, "#56606e")
+    R(d, 21, 7, 3, 5, "#56606e")
+    R(d, 10, 2, 2, 5, BONE)
+    R(d, 20, 2, 2, 5, BONE)
+    R(d, 10, 1, 2, 2, "#9a9fa6")
+    R(d, 20, 1, 2, 2, "#9a9fa6")
+    eyes(d, 12, 18, 8, "#ff6b3d", 2)
+    R(d, 13, 12, 6, 1, "#2b2f3a")
+    R(d, 14, 13, 1, 2, BONE)
+    R(d, 18, 13, 1, 2, BONE)
+    R(d, 6, 14, 3, 9, "#4b535e")
+    R(d, 23, 14, 3, 9, "#4b535e")
+    shadow(d, 22)
+
+
+def draw_monster(img, mid):
+    d = ImageDraw.Draw(img)
+    # Humanoids
+    if mid == "goblin-warrior":
+        biped(img, "#5d9c47", "#7a5a35", "#4c5a3c", "#b8483f", size="small", head="goblin",
+              ears=True, eye="#ffd23f", weapon="scimitar", weapon_color="#c8ccd0", belt=BROWN)
+    elif mid == "hobgoblin":
+        biped(img, "#7d6b4a", "#6b4b52", "#3d3a45", "#c99a4a", size="normal", head="orc",
+              eye="#ffd23f", weapon="sword", armor=True, shield="#7a4d4a", belt=BROWN)
+    elif mid == "hobgoblin-archer":
+        biped(img, "#7d6b4a", "#50604a", "#3d3a45", "#b8873f", size="normal", head="orc",
+              eye="#ffd23f", weapon="bow", weapon_color=LEATHER, belt=BROWN)
+    elif mid == "bandit":
+        biped(img, "#d6a07a", "#4f4558", "#292837", "#9c3f42", size="normal",
+              weapon="sword", hood="#3d3648", belt=LEATHER)
+    elif mid == "duergar":
+        biped(img, "#8c99a8", "#5e4a54", "#34313d", "#b6783f", size="dwarf", head="dwarf",
+              beard="#6f7785", eye="#ffd23f", weapon="sword", armor=True, belt=BROWN)
+    elif mid == "duergar-taskmaster":
+        biped(img, "#8c99a8", "#4e3d4c", "#34313d", "#c48b4b", size="dwarf", head="dwarf",
+              beard="#596273", eye="#ff9d3f", weapon="maul", armor=True, helmet="#6d7886", belt=BROWN)
+    elif mid == "kobold":
+        biped(img, "#9a6b3d", "#6b4a58", "#3d2d35", "#c9a25c", size="small", head="kobold",
+              eye="#ffd23f", weapon="spear", weapon_color="#b7bdc2")
+    elif mid == "kobold-warrior":
+        biped(img, "#9a6b3d", "#5c5a4a", "#3d2d35", "#b8483f", size="small", head="kobold",
+              eye="#ffd23f", weapon="sword", helmet="#8a8f96", shield="#6b4a3d")
+    elif mid == "derro":
+        biped(img, "#b6c0bd", "#473b55", "#2a2638", "#8d4a6a", size="small", head="human",
+              eye="#d7e8e6", weapon="spear", hair="#d8d6cc", belt="#3b2f4c")
+    elif mid == "orc":
+        biped(img, "#5e7a43", "#6a4b38", "#3b2e2a", "#b8483f", size="normal", head="orc",
+              eye="#ffcf3f", weapon="axe", tusks=True, belt=BROWN)
+    elif mid == "orc-brute":
+        biped(img, "#526d3b", "#54402f", "#332a26", "#9c3f42", size="big", head="orc",
+              eye="#ff8f3f", weapon="greataxe", tusks=True, armor=True, belt=BROWN)
+    elif mid == "ogre":
+        biped(img, "#8b7a5a", "#6a553f", "#463d33", "#7a4d3b", size="giant", head="orc",
+              eye="#ffcf3f", weapon="club", tusks=True, belt=BROWN)
+    elif mid == "ogre-mage":
+        biped(img, "#7384a7", "#3b4670", "#242a42", "#e9b94a", size="giant", head="orc",
+              eye="#7de1ff", weapon="club", magic="#5ec8ff", armor=True, helmet="#6b5b8f",
+              tusks=True, belt="#5a4c78")
+    elif mid == "skeleton":
+        biped(img, BONE, "#34313d", BONE, "#817458", size="normal", skull=True, ribs=True,
+              weapon="sword", weapon_color="#8f979f", belt="#3a3442")
+    elif mid == "skeleton-warrior":
+        biped(img, BONE, "#5d6674", BONE, "#9c3f42", size="normal", skull=True, armor=True,
+              weapon="sword", shield="#5b6574", helmet="#7e8794")
+    elif mid == "skeleton-champion":
+        biped(img, BONE, "#6d7286", "#4d5070", "#d6a33f", size="big", skull=True, armor=True,
+              weapon="sword", cape="#5c304f", crown=True, shield="#777b91")
+    elif mid == "zombie":
+        biped(img, "#7d9678", "#5c525f", "#3e3944", "#6f5a5a", size="normal",
+              eye="#d8e6c8", zombie=True, belt="#493d3a")
+    elif mid == "ghoul":
+        biped(img, "#8a9c8a", "#4a4354", "#302c3b", "#841f2d", size="normal", claws=True,
+              eye="#ff5540", zombie=True, hunched=True)
+    elif mid == "wight":
+        biped(img, "#89959e", "#3f4a5c", "#272c3d", "#6d4d75", size="normal", armor=True,
+              eye="#ff4f3f", weapon="sword", weapon_color="#9aa3ad", hood=None, helmet="#506078")
+    elif mid == "animated-armor":
+        biped(img, "#8b93a2", "#6f798a", "#4b5264", "#c7a25c", size="normal", head="human",
+              eye="#6bd3ff", armor=True, helmet="#8b93a2", weapon="sword", shield="#778194", belt=BROWN)
+
+    # Spirits
+    elif mid == "wraith":
+        spirit(img, "#4d7a73", "#7bc6a7", "#b8ffe0", size="normal")
+    elif mid == "dread-wraith":
+        spirit(img, "#273b56", "#4f86a6", "#9ce4ff", size="tall", crown=True, horns=True,
+               crown_color="#6fa8b8")
+    elif mid == "specter":
+        spirit(img, "#38547f", "#6bb9e8", "#d1f3ff", size="small")
+    elif mid == "ghost":
+        spirit(img, "#9fb3bd", "#d9f1f2", "#33495c", size="normal")
+    elif mid == "shadow":
+        spirit(img, "#242435", "#55507d", "#c48bff", size="normal", horns=False)
+    elif mid == "poltergeist":
+        spirit(img, "#5f7382", "#9ec7c7", "#e8ff7d", size="small", objects=True)
+
+    # Dragons
+    elif mid == "young-red-dragon":
+        dragon(img, "#b54132", "#e0a05c", "#7a2a26", "#ffd23f")
+    elif mid == "young-blue-dragon":
+        dragon(img, "#3c6dab", "#9bbbe0", "#28497a", "#d6f6ff")
+
+    # Beasts / animals / vermin
+    elif mid == "wolf":
+        quadruped(img, "#7d8a9a", "#4c5668", "#b8c0ca", "#ffd23f", size="normal",
+                  fangs=True, mane="#5c6676")
+    elif mid == "dire-wolf":
+        quadruped(img, "#5f6e80", "#3b4556", "#9aa8ba", "#ffb03f", size="large",
+                  fangs=True, mane="#323b4b")
+    elif mid == "worg":
+        quadruped(img, "#5a4a52", "#342b36", "#87747c", "#ff7b3f", size="large",
+                  fangs=True, mane="#2b232b")
+    elif mid == "goblin-dog":
+        quadruped(img, "#8c7d4a", "#5c502f", "#b7a567", "#ffd23f", size="small",
+                  fangs=True, ears="point")
+    elif mid == "giant-rat":
+        quadruped(img, "#8a7566", "#56483f", "#b5a090", "#c8483f", size="small",
+                  ears="round", tail="thin", fangs=True)
+    elif mid == "giant-spider":
+        spider(img, "#6d4a3c", "#38282e", "#ff6b3d", size="normal", mark="#a43e3e")
+    elif mid == "hunting-spider":
+        spider(img, "#4f5f52", "#283630", "#ffd23f", size="small", mark="#b9d86a")
+    elif mid == "giant-bat":
+        bat(img, "#5c4a66", "#342b40", "#ffd23f")
+    elif mid == "stirge":
+        stirge(img)
+    elif mid == "giant-centipede":
+        centipede(img, "#8f6b4d", "#533b30", "#ffd23f")
+    elif mid == "cave-scorpion":
+        scorpion(img, "#6f6a78", "#37353f", "#ff8f3f")
+    elif mid == "giant-ant":
+        giant_ant(img)
+    elif mid == "ankheg":
+        centipede_like_ankheg(img)
+    elif mid == "rust-monster":
+        rust_monster(img)
+    elif mid == "gray-ooze":
+        ooze(img, "#7b8794", "#4c5662", "#ffd23f")
+    elif mid == "giant-owl":
+        owl(img)
+    elif mid == "cockatrice":
+        cockatrice(img)
+    elif mid == "raven-swarm":
+        raven_swarm(img)
+    elif mid == "basilisk":
+        basilisk(img)
+
+    # Constructs / elementals / gargoyle
+    elif mid == "animated-statue":
+        statue_construct(img, "#89909e", "#4d5565", "#b9c0cc", "#6bd3ff", size="normal",
+                         moss="#4b7a4b", cracks=True)
+    elif mid == "animated-object":
+        animated_object(img)
+    elif mid == "stone-golem":
+        golem(img, "#858b96", "#4f5560", "#ffcf3f", big=True)
+    elif mid == "clay-golem":
+        golem(img, "#9a7b62", "#5f4a3d", "#ffd23f", big=False)
+    elif mid == "earth-elemental":
+        earth_elemental(img)
+    elif mid == "gargoyle":
+        gargoyle(img)
+    elif mid == "xorn":
+        xorn(img)
+    else:
+        raise ValueError(f"No sprite drawing defined for monster '{mid}'")
+
+
+def main():
+    SRC.mkdir(parents=True, exist_ok=True)
+    monster_ids = [
+        "wolf", "dire-wolf", "goblin-warrior", "goblin-dog", "hobgoblin", "hobgoblin-archer",
+        "bandit", "giant-spider", "hunting-spider", "giant-bat", "stirge", "giant-centipede",
+        "cave-scorpion", "giant-rat", "gray-ooze", "troll", "animated-statue", "skeleton",
+        "skeleton-warrior", "zombie", "ghoul", "shadow", "wraith", "young-red-dragon",
+        "young-blue-dragon", "animated-armor", "animated-object", "gargoyle", "specter",
+        "ghost", "wight", "poltergeist", "skeleton-champion", "dread-wraith", "stone-golem",
+        "giant-owl", "raven-swarm", "duergar", "duergar-taskmaster", "kobold",
+        "kobold-warrior", "derro", "orc", "orc-brute", "ogre", "ogre-mage", "worg",
+        "ankheg", "giant-ant", "earth-elemental", "clay-golem", "basilisk", "cockatrice",
+        "rust-monster", "xorn",
+    ]
+    for mid in monster_ids:
+        img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+        if mid == "troll":
+            # Shared drawing reused for the cave troll.
+            biped(img, "#6f8f52", "#6b563c", "#3e4a32", "#8a3f3f", size="big", head="orc",
+                  eye="#ffb03f", weapon="club", tusks=True, belt=BROWN)
+        else:
+            draw_monster(img, mid)
+        img.save(SRC / f"monster-{mid}.png")
+    print(f"Generated {len(monster_ids)} monster sprites in {SRC}")
+
+
+if __name__ == "__main__":
+    main()

@@ -15,7 +15,10 @@ public sealed class MonsterDataTests
 		"young-blue-dragon",
 		"animated-armor", "animated-object", "gargoyle", "specter", "ghost", "wight",
 		"poltergeist", "skeleton-champion", "dread-wraith", "stone-golem", "giant-owl",
-		"raven-swarm"
+		"raven-swarm",
+		"duergar", "duergar-taskmaster", "kobold", "kobold-warrior", "derro", "orc",
+		"orc-brute", "ogre", "ogre-mage", "worg", "ankheg", "giant-ant",
+		"earth-elemental", "clay-golem", "basilisk", "cockatrice", "rust-monster", "xorn"
 	};
 
 	[Fact]
@@ -27,6 +30,7 @@ public sealed class MonsterDataTests
 		Assert.All(StarterMonsterIds, id => Assert.Contains(data.Monsters, monster => monster.Id == id));
 		Assert.Equal(data.Monsters.Count, data.Monsters.Select(monster => monster.Id).Distinct(StringComparer.Ordinal).Count());
 		Assert.Equal(data.Monsters.Count, data.Monsters.Select(monster => monster.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+		Assert.Equal(data.Monsters.Count, data.Monsters.Select(monster => monster.SpriteId).Distinct(StringComparer.Ordinal).Count());
 
 		var spriteIds = LoadSpriteRegionIds();
 		foreach (var monster in data.Monsters)
@@ -137,7 +141,7 @@ public sealed class MonsterDataTests
 
 		var skeleton = engine.Combatants.First(combatant => combatant.Name == "Skeleton Warrior");
 		var zombie = engine.Combatants.Single(combatant => combatant.Name == "Zombie");
-		Assert.Equal("enemy-bandit", skeleton.SpriteId);
+		Assert.Equal("monster-skeleton-warrior", skeleton.SpriteId);
 		Assert.NotEmpty(skeleton.Resistances);
 		Assert.NotEmpty(skeleton.Weaknesses);
 

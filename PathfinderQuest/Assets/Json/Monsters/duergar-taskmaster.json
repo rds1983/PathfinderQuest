@@ -1,0 +1,59 @@
+{
+	"id": "duergar-taskmaster",
+	"name": "Duergar Taskmaster",
+	"description": "A hard-eyed duergar overseer who drives miners and raiders alike with whip and hammer.",
+	"family": "Deep Dwarf",
+	"type": "humanoid",
+	"level": 3,
+	"maxHitPoints": 28,
+	"armorClass": 17,
+	"fortitude": 5,
+	"reflex": 4,
+	"will": 4,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"dwarf",
+		"deep dweller",
+		"duergar",
+		"commander"
+	],
+	"attacks": [
+		{
+			"name": "Overseer's Maul",
+			"attackBonus": 7,
+			"damageDice": "1d10",
+			"damageBonus": 3,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike",
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 4
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 4
+		}
+	],
+	"gold": 15,
+	"experience": 55,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-duergar-taskmaster",
+	"environment": "Deep mines and lower Ironpeaks tunnels"
+}

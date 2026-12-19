@@ -1,0 +1,55 @@
+{
+	"id": "derro",
+	"name": "Derro",
+	"description": "A pale, unsettling deep-dweller with a hooked spear and a crooked grin.",
+	"family": "Derro",
+	"type": "monstrousHumanoid",
+	"level": 3,
+	"maxHitPoints": 24,
+	"armorClass": 16,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"deep dweller",
+		"derro",
+		"unsettling"
+	],
+	"attacks": [
+		{
+			"name": "Hooked Spear",
+			"attackBonus": 7,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"gold": 6,
+	"experience": 50,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-derro",
+	"environment": "Lower Ironpeaks caverns"
+}

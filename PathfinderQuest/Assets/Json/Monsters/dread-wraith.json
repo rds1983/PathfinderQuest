@@ -58,6 +58,6 @@
 	"experience": 100,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-dread-wraith",
 	"environment": "Seal vaults and the Hollow Deep"
 }

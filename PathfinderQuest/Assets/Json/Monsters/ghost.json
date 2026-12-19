@@ -58,6 +58,6 @@
 	"experience": 50,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-ghost",
 	"environment": "Old watchtower and shrine"
 }

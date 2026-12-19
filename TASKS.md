@@ -89,13 +89,13 @@ Goal: implement the Pathfinder bestiary described in `Documentation/Lore/07-best
 - [x] Monster content pipeline and validator/tests: every monster loads, references resolve, unique ids/names, valid sprites
 - [x] Starting bestiary batch: Priority 1 Eastmarch entries from `07-bestiary-priorities.md`, plus the monsters needed by existing fights (Skeleton Warrior, Zombie, Young Red/Blue Dragon)
 - [x] Priority 2 lore-listed monsters: sacred-site guardians and the waking dead
-- [ ] Priority 3 lore-listed monsters: the Ironpeaks and Ironhold
+- [x] Priority 3 lore-listed monsters: the Ironpeaks and Ironhold
 - [ ] Priority 4 lore-listed monsters: the Sylvanwood and Silvanor
 - [ ] Priority 5 lore-listed monsters: Alden, the Crownlands, and the Hollow Deep
 - [ ] Priority 6 lore-listed monsters: the Blighted North and wider world
 - [ ] Level, environment, and encounter-role spread across the lore-listed monsters (minions, skirmishers, brutes, casters, bosses)
 - [ ] Monster templates and variants listed in the lore doc: elite, young, ancient, blighted, skeletal, swarm
-- [ ] Generated enemy sprites and visual variety (palette swaps/pixel-art variants where sensible)
+- [x] Generated unique enemy sprite for every monster (one visually distinct `monster-<id>` region per bestiary entry; palette/pixel-art variants where sensible)
 - [ ] Encounter builder using Pathfinder level budgets and group compositions
 - [ ] Keep `TASKS.md` and the Lore bestiary priorities synchronized as entries are added
 

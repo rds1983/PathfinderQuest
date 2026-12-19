@@ -1,0 +1,55 @@
+{
+	"id": "duergar",
+	"name": "Duergar",
+	"description": "A grim, grey-skinned deep dwarf from the tunnels beneath the Ironpeaks, wary of surface folk and quick to strike first.",
+	"family": "Deep Dwarf",
+	"type": "humanoid",
+	"level": 2,
+	"maxHitPoints": 20,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"dwarf",
+		"deep dweller",
+		"duergar"
+	],
+	"attacks": [
+		{
+			"name": "Warhammer",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"gold": 8,
+	"experience": 35,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-duergar",
+	"environment": "Deep mines and lower Ironpeaks tunnels"
+}

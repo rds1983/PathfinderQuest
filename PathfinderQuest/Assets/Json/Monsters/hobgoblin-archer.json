@@ -39,6 +39,6 @@
 		"torch"
 	],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-goblin",
+	"spriteId": "monster-hobgoblin-archer",
 	"environment": "Goblin camps and Eastmarch roads"
 }

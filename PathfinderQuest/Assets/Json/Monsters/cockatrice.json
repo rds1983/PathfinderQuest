@@ -1,0 +1,42 @@
+{
+	"id": "cockatrice",
+	"name": "Cockatrice",
+	"description": "A scrawny, bad-tempered bird-lizard whose touch stiffens flesh and scares off sensible miners.",
+	"family": "Cockatrice",
+	"type": "magicalBeast",
+	"level": 2,
+	"maxHitPoints": 16,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"magical beast",
+		"petrifying"
+	],
+	"attacks": [
+		{
+			"name": "Beak",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-cockatrice",
+	"environment": "Mountain rookeries"
+}

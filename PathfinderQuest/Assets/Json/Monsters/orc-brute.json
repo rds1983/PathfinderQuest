@@ -1,0 +1,48 @@
+{
+	"id": "orc-brute",
+	"name": "Orc Brute",
+	"description": "A scarred orc champion who leads the war band through the mountain passes.",
+	"family": "Orc",
+	"type": "humanoid",
+	"level": 3,
+	"maxHitPoints": 32,
+	"armorClass": 15,
+	"fortitude": 5,
+	"reflex": 3,
+	"will": 3,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"orc",
+		"brute",
+		"warrior"
+	],
+	"attacks": [
+		{
+			"name": "Greatsword",
+			"attackBonus": 7,
+			"damageDice": "1d10",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 10,
+	"experience": 55,
+	"lootItemIds": [
+		"torch",
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-orc-brute",
+	"environment": "Ironpeaks passes and war camps"
+}

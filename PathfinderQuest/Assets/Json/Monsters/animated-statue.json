@@ -48,6 +48,6 @@
 	"experience": 90,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-statue",
+	"spriteId": "monster-animated-statue",
 	"environment": "Shrine of the First Vow and old ruins"
 }

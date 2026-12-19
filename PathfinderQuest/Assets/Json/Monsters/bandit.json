@@ -39,6 +39,6 @@
 		"rations"
 	],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-bandit",
 	"environment": "Winding Road and abandoned camps"
 }

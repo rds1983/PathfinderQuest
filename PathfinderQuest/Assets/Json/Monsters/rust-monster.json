@@ -1,0 +1,47 @@
+{
+	"id": "rust-monster",
+	"name": "Rust Monster",
+	"description": "A harmless-looking insect that smells iron in the dark and devours a miner's tools and armor.",
+	"family": "Rust Monster",
+	"type": "aberration",
+	"level": 3,
+	"maxHitPoints": 24,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 6,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 40,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"aberration",
+		"metal-eater"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "acid",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 45,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-rust-monster",
+	"environment": "Forge tunnels and rusted mines"
+}

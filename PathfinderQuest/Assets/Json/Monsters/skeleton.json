@@ -51,6 +51,6 @@
 	"experience": 10,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-skeleton",
 	"environment": "Restless graveyards and ruins"
 }

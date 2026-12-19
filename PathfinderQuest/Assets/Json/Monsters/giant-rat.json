@@ -37,6 +37,6 @@
 	"experience": 8,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-giant-rat",
 	"environment": "Drains, cellars, and granaries"
 }

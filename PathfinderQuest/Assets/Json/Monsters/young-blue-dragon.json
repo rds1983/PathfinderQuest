@@ -46,6 +46,6 @@
 		"healing-potion"
 	],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-troll",
+	"spriteId": "monster-young-blue-dragon",
 	"environment": "Dragon flight over the mountains"
 }

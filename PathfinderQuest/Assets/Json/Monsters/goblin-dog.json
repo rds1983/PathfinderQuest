@@ -37,6 +37,6 @@
 	"experience": 10,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-goblin",
+	"spriteId": "monster-goblin-dog",
 	"environment": "Goblin camps and cave mouths"
 }

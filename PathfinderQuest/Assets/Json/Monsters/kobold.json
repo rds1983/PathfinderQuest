@@ -1,0 +1,44 @@
+{
+	"id": "kobold",
+	"name": "Kobold",
+	"description": "A small, scaly tunnel-dweller with a spear and a talent for scavenging.",
+	"family": "Kobold",
+	"type": "humanoid",
+	"level": 1,
+	"maxHitPoints": 8,
+	"armorClass": 14,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 1,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"kobold",
+		"tunnel dweller"
+	],
+	"attacks": [
+		{
+			"name": "Spear",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 0,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 2,
+	"experience": 10,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-kobold",
+	"environment": "Ironpeaks mine tunnels"
+}

@@ -1,0 +1,57 @@
+{
+	"id": "ogre-mage",
+	"name": "Ogre Mage",
+	"description": "A towering ogre touched by wild magic, wielding a club in one hand and blue fire in the other.",
+	"family": "Ogre",
+	"type": "giant",
+	"level": 5,
+	"maxHitPoints": 44,
+	"armorClass": 16,
+	"fortitude": 6,
+	"reflex": 4,
+	"will": 5,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 17,
+	"traits": [
+		"giant",
+		"spellcaster"
+	],
+	"attacks": [
+		{
+			"name": "Greatclub",
+			"attackBonus": 8,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"fire-bolt",
+		"burning-hands"
+	],
+	"resistances": [
+		{
+			"damageType": "fire",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"gold": 25,
+	"experience": 100,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "caster",
+	"spriteId": "monster-ogre-mage",
+	"environment": "Ironpeaks roads and mountain caves"
+}

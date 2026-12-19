@@ -37,6 +37,6 @@
 	"experience": 35,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-ghoul",
 	"environment": "Cave depths and northern barrows"
 }

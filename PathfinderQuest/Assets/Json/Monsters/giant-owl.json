@@ -38,6 +38,6 @@
 	"experience": 30,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-wolf",
+	"spriteId": "monster-giant-owl",
 	"environment": "Watchtowers and Sylvanwood edge"
 }

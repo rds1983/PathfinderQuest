@@ -41,6 +41,6 @@
 		"rations"
 	],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-goblin",
+	"spriteId": "monster-hobgoblin",
 	"environment": "Goblin camps and Eastmarch roads"
 }

@@ -1,0 +1,51 @@
+{
+	"id": "ogre",
+	"name": "Ogre",
+	"description": "A huge, slow-witted mountain raider with a club as thick as a fence post.",
+	"family": "Ogre",
+	"type": "giant",
+	"level": 3,
+	"maxHitPoints": 35,
+	"armorClass": 14,
+	"fortitude": 5,
+	"reflex": 2,
+	"will": 2,
+	"initiativeModifier": 1,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"giant",
+		"brute"
+	],
+	"attacks": [
+		{
+			"name": "Greatclub",
+			"attackBonus": 7,
+			"damageDice": "1d10",
+			"damageBonus": 3,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "bludgeoning",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 10,
+	"experience": 65,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-ogre",
+	"environment": "Ironpeaks roads and ravines"
+}

@@ -1,0 +1,50 @@
+{
+	"id": "xorn",
+	"name": "Xorn",
+	"description": "A three-armed burrower from the deep rock, drawn by the scent of metal and old vaults.",
+	"family": "Xorn",
+	"type": "outsider",
+	"level": 5,
+	"maxHitPoints": 42,
+	"armorClass": 18,
+	"fortitude": 6,
+	"reflex": 5,
+	"will": 5,
+	"initiativeModifier": 2,
+	"speedFeet": 20,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"outsider",
+		"earth",
+		"burrower"
+	],
+	"attacks": [
+		{
+			"name": "Claw",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		}
+	],
+	"weaknesses": [],
+	"gold": 20,
+	"experience": 100,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-xorn",
+	"environment": "Deep mineral pockets"
+}

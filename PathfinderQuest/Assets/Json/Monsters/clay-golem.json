@@ -1,0 +1,58 @@
+{
+	"id": "clay-golem",
+	"name": "Clay Golem",
+	"description": "An old workshop guardian shaped from river clay and fired hard, still carrying out a forgotten order.",
+	"family": "Golem",
+	"type": "construct",
+	"level": 4,
+	"maxHitPoints": 38,
+	"armorClass": 16,
+	"fortitude": 5,
+	"reflex": 2,
+	"will": 3,
+	"initiativeModifier": -1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"construct",
+		"golem"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 4
+		},
+		{
+			"damageType": "slashing",
+			"value": 4
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "bludgeoning",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-clay-golem",
+	"environment": "Forge vaults and old workshops"
+}

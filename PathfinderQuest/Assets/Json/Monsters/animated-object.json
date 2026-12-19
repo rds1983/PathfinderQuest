@@ -51,6 +51,6 @@
 	"experience": 20,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-statue",
+	"spriteId": "monster-animated-object",
 	"environment": "Shrines and old ruins"
 }

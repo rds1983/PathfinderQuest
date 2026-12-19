@@ -47,6 +47,6 @@
 	"experience": 30,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-raven-swarm",
 	"environment": "Watchtowers and Sylvanwood edge"
 }

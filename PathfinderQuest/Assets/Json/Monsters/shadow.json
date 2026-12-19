@@ -55,6 +55,6 @@
 	"experience": 50,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-shadow",
 	"environment": "Old Ruins and hollow darkness"
 }

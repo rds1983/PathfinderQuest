@@ -37,6 +37,6 @@
 	"experience": 10,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-stirge",
 	"environment": "Cave rookeries and swamps"
 }

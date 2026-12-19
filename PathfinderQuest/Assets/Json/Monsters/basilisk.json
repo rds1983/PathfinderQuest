@@ -1,0 +1,49 @@
+{
+	"id": "basilisk",
+	"name": "Basilisk",
+	"description": "A heavy, eight-legged lizard whose stone-gaze turns the careless to statues.",
+	"family": "Basilisk",
+	"type": "magicalBeast",
+	"level": 5,
+	"maxHitPoints": 36,
+	"armorClass": 17,
+	"fortitude": 6,
+	"reflex": 4,
+	"will": 4,
+	"initiativeModifier": 1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"magical beast",
+		"petrifying"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 4
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 100,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-basilisk",
+	"environment": "Deep hot caverns"
+}

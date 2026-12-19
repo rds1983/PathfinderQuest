@@ -37,6 +37,6 @@
 	"experience": 50,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-hunting-spider",
 	"environment": "Gloomroot Cave lower tunnels"
 }

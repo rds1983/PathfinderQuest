@@ -46,6 +46,6 @@
 	"experience": 35,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-gray-ooze",
 	"environment": "Old drains and mine seepage"
 }

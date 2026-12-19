@@ -39,6 +39,6 @@
 		"torch"
 	],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-goblin",
+	"spriteId": "monster-goblin-warrior",
 	"environment": "Eastmarch roads and Gloomroot Cave"
 }

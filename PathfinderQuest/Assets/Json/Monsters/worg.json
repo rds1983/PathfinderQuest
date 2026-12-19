@@ -1,0 +1,45 @@
+{
+	"id": "worg",
+	"name": "Worg",
+	"description": "A gaunt, intelligent wolf with a voice like gravel that hunts alongside orcs and goblins.",
+	"family": "Worg",
+	"type": "magicalBeast",
+	"level": 2,
+	"maxHitPoints": 20,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 40,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"magical beast",
+		"hunter",
+		"pack ally"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 35,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-worg",
+	"environment": "Ironpeaks passes and orc war camps"
+}

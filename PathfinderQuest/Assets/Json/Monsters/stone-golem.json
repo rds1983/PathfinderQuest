@@ -48,6 +48,6 @@
 	"experience": 120,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-statue",
+	"spriteId": "monster-stone-golem",
 	"environment": "Old sanctums and forge vaults"
 }

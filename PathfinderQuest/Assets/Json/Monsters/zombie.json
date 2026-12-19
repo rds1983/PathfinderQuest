@@ -47,6 +47,6 @@
 	"experience": 20,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-zombie",
 	"environment": "Blighted farms and Gloomroot Cave"
 }

@@ -37,6 +37,6 @@
 	"experience": 30,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-wolf",
+	"spriteId": "monster-dire-wolf",
 	"environment": "Eastmarch woods and hills"
 }

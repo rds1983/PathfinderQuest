@@ -46,6 +46,6 @@
 	"experience": 35,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-statue",
+	"spriteId": "monster-animated-armor",
 	"environment": "Westwatch, old ruins, and sanctums"
 }

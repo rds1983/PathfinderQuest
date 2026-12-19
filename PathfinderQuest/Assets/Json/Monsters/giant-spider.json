@@ -37,6 +37,6 @@
 	"experience": 70,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-giant-spider",
 	"environment": "Gloomroot Cave and deep thickets"
 }

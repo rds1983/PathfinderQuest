@@ -1,0 +1,44 @@
+{
+	"id": "orc",
+	"name": "Orc",
+	"description": "A mountain-pass raider with a notched axe, driven south by the Blight and scarce game.",
+	"family": "Orc",
+	"type": "humanoid",
+	"level": 1,
+	"maxHitPoints": 18,
+	"armorClass": 14,
+	"fortitude": 4,
+	"reflex": 3,
+	"will": 2,
+	"initiativeModifier": 1,
+	"speedFeet": 25,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 0,
+	"spellSaveDc": 10,
+	"traits": [
+		"orc",
+		"raider"
+	],
+	"attacks": [
+		{
+			"name": "Greataxe",
+			"attackBonus": 5,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 5,
+	"experience": 25,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-orc",
+	"environment": "Ironpeaks passes and war camps"
+}

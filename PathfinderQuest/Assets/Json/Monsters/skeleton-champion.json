@@ -54,6 +54,6 @@
 	"experience": 80,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-skeleton-champion",
 	"environment": "Crypts and Westwatch"
 }

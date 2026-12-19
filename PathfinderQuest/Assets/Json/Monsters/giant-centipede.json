@@ -37,6 +37,6 @@
 	"experience": 15,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-spider",
+	"spriteId": "monster-giant-centipede",
 	"environment": "Cave tunnels and old drains"
 }

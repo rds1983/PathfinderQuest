@@ -54,6 +54,6 @@
 	"experience": 55,
 	"lootItemIds": [],
 	"aiProfileId": "brute",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-wight",
 	"environment": "Barrows and Hollow Court"
 }

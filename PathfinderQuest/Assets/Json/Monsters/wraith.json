@@ -56,6 +56,6 @@
 	"experience": 70,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-bandit",
+	"spriteId": "monster-wraith",
 	"environment": "Seal sites and the Hollow Deep"
 }

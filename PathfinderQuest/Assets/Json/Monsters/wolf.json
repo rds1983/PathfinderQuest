@@ -37,6 +37,6 @@
 	"experience": 20,
 	"lootItemIds": [],
 	"aiProfileId": "skirmisher",
-	"spriteId": "enemy-wolf",
+	"spriteId": "monster-wolf",
 	"environment": "Eastmarch woods and hills"
 }
