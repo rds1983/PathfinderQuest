@@ -20,7 +20,7 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(3, data.AiProfiles.Count);
 		Assert.Equal(10, data.Progression.Levels.Length);
 		Assert.Equal(100, data.Progression.Levels[1].Experience);
-		Assert.Equal(12, data.Maps.Count);
+		Assert.Equal(14, data.Maps.Count);
 		var town = data.Maps.Single(m => m.Id == "first-town");
 		Assert.Contains(data.Maps, map => map.Id == "overworld");
 		Assert.Contains(data.Maps, map => map.Id == "first-town-inn");
@@ -33,13 +33,15 @@ public sealed class GameDataLoaderTests
 		Assert.Contains(data.Maps, map => map.Id == "millbrook-temple");
 		Assert.Contains(data.Maps, map => map.Id == "millbrook-house");
 		Assert.Contains(data.Maps, map => map.Id == "gloomroot-cave");
+		Assert.Contains(data.Maps, map => map.Id == "old-watchtower");
+		Assert.Contains(data.Maps, map => map.Id == "forgotten-shrine");
 		var millbrook = data.Maps.Single(m => m.Id == "millbrook");
 		Assert.Equal(MapKind.Town, millbrook.Kind);
 		Assert.Equal(4, millbrook.Doors.Length);
-		Assert.Equal(3, millbrook.Npcs.Length);
+		Assert.Equal(5, millbrook.Npcs.Length);
 		Assert.Single(millbrook.PointsOfInterest);
 		Assert.Single(town.PointsOfInterest);
-		Assert.Equal(8, town.Npcs.Length);
+		Assert.Equal(6, town.Npcs.Length);
 		Assert.Equal(NpcService.Temple, data.Maps.Single(m => m.Id == "millbrook-temple").Npcs[0].Service);
 		Assert.Equal(4, town.Doors.Length);
 		var overworld = data.Maps.Single(m => m.Id == "overworld");
@@ -47,16 +49,16 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(MapKind.Town, town.Kind);
 		Assert.Equal(MapKind.Interior, data.Maps.Single(m => m.Id == "first-town-inn").Kind);
 		Assert.Equal(3, overworld.PointsOfInterest.Length);
-		Assert.Equal(3, overworld.Locations.Length);
+		Assert.Equal(5, overworld.Locations.Length);
 		Assert.Empty(overworld.Exits);
 		Assert.Equal(5, overworld.Enemies.Length);
-		Assert.Equal(6, data.Encounters.Count);
+		Assert.Equal(7, data.Encounters.Count);
 		var brood = data.Encounters.Single(e => e.Id == "gloomroot-brood");
 		Assert.Equal(DangerLevel.Hard, brood.Danger);
 		Assert.Equal(Skill.Nature, brood.LoreSkill);
 		Assert.Equal("Giant Spider", Assert.Single(brood.Enemies).Name);
 		Assert.Equal(2, data.Shops.Count);
-		Assert.Equal(2, data.Quests.Count);
+		Assert.Equal(3, data.Quests.Count);
 		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
 		Assert.True(trouble.StartAutomatically);
 		Assert.Equal(3, trouble.Objectives.Length);
@@ -65,9 +67,9 @@ public sealed class GameDataLoaderTests
 		Assert.Same(data.Maps.Single(map => map.Id == "first-town"), trouble.Objectives[2].TargetMap);
 		var templeQuest = data.Quests.Single(quest => quest.Id == "temple-blessing");
 		Assert.Same(data.Maps.Single(map => map.Id == "millbrook-temple"), templeQuest.Objectives[0].TargetMap);
-		Assert.Equal(3, data.Dialogues.Count);
+		Assert.Equal(6, data.Dialogues.Count);
 		var elderDialogue = data.Dialogues.Single(d => d.Id == "elder-marlow");
-		Assert.Equal(4, elderDialogue.Lines.Length);
+		Assert.Equal(5, elderDialogue.Lines.Length);
 		Assert.Equal("Elder Marlow", elderDialogue.Lines[0].Speaker);
 		Assert.Equal("portrait-elder", elderDialogue.Lines[0].PortraitId);
 		var elderNpc = town.GetNpcAt(10, 6);
@@ -129,9 +131,10 @@ public sealed class GameDataLoaderTests
 		Assert.Equal(3, data.Companions.Count);
 		foreach (var companion in data.Companions)
 			Assert.Equal(companion.Name, companion.Character.Name);
-		Assert.Contains(town.Npcs, npc => npc.CompanionId == "brann-ironfoot");
-		Assert.Contains(town.Npcs, npc => npc.CompanionId == "pip-quickfingers");
 		Assert.Contains(town.Npcs, npc => npc.CompanionId == "elowen-dawnlight");
+		Assert.DoesNotContain(town.Npcs, npc => npc.CompanionId == "brann-ironfoot" || npc.CompanionId == "pip-quickfingers");
+		Assert.Contains(millbrook.Npcs, npc => npc.CompanionId == "brann-ironfoot");
+		Assert.Contains(data.Maps.Single(m => m.Id == "forgotten-shrine").Npcs, npc => npc.CompanionId == "pip-quickfingers");
 
 		var dwarf = data.Ancestries.Single(a => a.Id == "dwarf");
 		Assert.Equal(10, dwarf.HitPoints);

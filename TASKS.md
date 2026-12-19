@@ -111,11 +111,11 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
     - [ ] Scripted scene runtime: full-screen Myra `SceneScreen` widget with narration/portraits, keyboard/click advancing (and skip/continue), returning to exploration
     - [ ] Story state persistence: save/load story flags and one-shot scene/trigger history; support starting/completing quests from scenes
     - [ ] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and First Town hook, then place the party in First Town ready to begin
-    - [ ] Chapter 1 quest flow: clear end-to-end journey through Elder Marlow's opening quest, Millbrook and Temple of the Dawn, Gloomroot Rune, Gloomroot Brood, and return to Elder Marlow with explicit chapter completion
+    - [ ] Chapter 1 quest flow: clear end-to-end journey through Elder Marlow's opening quest, Millbrook and Temple of the Dawn, Gloomroot Rune, Gloomroot Brood, and return to Elder Marlow with explicit chapter completion; companion join beats (Elowen in First Town, Brann in Millbrook) and encounters balanced for the expected party size
     - [ ] Chapter 1 outro scene: play on completing the chapter and unlock/start Chapter 2 instead of auto-starting every chapter from the beginning
     - [ ] Chapter 1 end-to-end verification: character creation → intro → quest chain → outro, plus save/load and visual screenshot smoke test
   - [ ] Chapter 2 — The Dimming Light
-    - [ ] Old Watchtower and Forgotten Shrine maps, Westwatch Vigil encounter, quest chain, and Dame Ysra/Westwatch/Shrine dialogues
+    - [ ] Old Watchtower and Forgotten Shrine maps, Westwatch Vigil encounter, quest chain, and Dame Ysra/Westwatch/Shrine dialogues; Pip joins at the Forgotten Shrine (not First Town)
     - [ ] Dawnwarden confrontation, Ward-Crown reveal, and refugee/Blight beats
     - [ ] Chapter 2 outro and transition to Chapter 3
   - [ ] Chapter 3 — The Ironpeaks: Ironhold, Anvil Vigil/Forge Seal, Dain Ironfoot, deep mines, and the dwarven council choice

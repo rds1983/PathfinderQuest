@@ -1,0 +1,24 @@
+{
+	"id": "westwatch-vigil",
+	"name": "Westwatch Vigil",
+	"description": "Restless dead in the armor of old wardens rise around the drained beacon, still keeping a post their king no longer remembers.",
+	"danger": "hard",
+	"gold": 20,
+	"rewardItemIds": [
+		"torch",
+		"healing-potion"
+	],
+	"loreSkill": "religion",
+	"enemies": [
+		{
+			"name": "Skeleton Warrior",
+			"monsterId": "skeleton-warrior",
+			"count": 2
+		},
+		{
+			"name": "Wight",
+			"monsterId": "wight",
+			"count": 1
+		}
+	]
+}

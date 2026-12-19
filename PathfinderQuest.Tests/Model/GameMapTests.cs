@@ -55,7 +55,7 @@ public sealed class GameMapTests
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		var maps = loader.LoadCategory<GameMap>("Maps");
-		Assert.Equal(12, maps.Count);
+		Assert.Equal(14, maps.Count);
 		var town = maps.Single(map => map.Id == "first-town");
 
 		Assert.Equal("first-town", town.Id);
@@ -86,7 +86,7 @@ public sealed class GameMapTests
 		Assert.False(town.IsSolid(1, 5));
 
 		Assert.Equal(8, town.Objects.Length);
-		Assert.Equal(8, town.Npcs.Length);
+		Assert.Equal(6, town.Npcs.Length);
 		var exit = Assert.Single(town.Exits);
 		Assert.Equal("south-road", exit.Id);
 		Assert.Equal("South Road", exit.Label);
@@ -119,8 +119,8 @@ public sealed class GameMapTests
 		Assert.False(town.IsSolid(9, 11));
 		Assert.False(town.IsSolid(5, 4));
 		Assert.Null(town.GetNpcAt(0, 0));
-		Assert.Equal("brann-ironfoot", town.GetNpcAt(8, 4).CompanionId);
-		Assert.Equal("pip-quickfingers", town.GetNpcAt(12, 8).CompanionId);
+		Assert.Null(town.GetNpcAt(8, 4));
+		Assert.Null(town.GetNpcAt(12, 8));
 		Assert.Equal("elowen-dawnlight", town.GetNpcAt(8, 7).CompanionId);
 		Assert.Equal(string.Empty, town.GetNpcAt(5, 7).CompanionId);
 
@@ -434,7 +434,7 @@ public sealed class GameMapTests
 
 		var overworld = maps.Single(map => map.Id == "overworld");
 		Assert.Equal(3, overworld.PointsOfInterest.Length);
-		Assert.Equal(3, overworld.Locations.Length);
+		Assert.Equal(5, overworld.Locations.Length);
 		Assert.Empty(overworld.Exits);
 		Assert.Equal(5, overworld.Enemies.Length);
 		Assert.Equal(

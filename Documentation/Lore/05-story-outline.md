@@ -26,11 +26,38 @@ A frontier hero and three companions uncover the weakening of the Five Dawnseals
 - **Morvane, the Hollow King** — ancient undead tyrant bound in the Hollow Deep. He speaks in whispers, tempting the desperate with the idea that stolen light can make them safe. He is the final threat, but not the story's moral center; the moral center is Corvin's choice and the party's answer to it.
 - **The Pale Herald** — the Hollow King's chief wraith and voice. It tempts Corvin, haunts the seals, and is the likely penultimate boss of the Hollow Deep.
 
+## Party and Recruitment (FF4-Style)
+
+The Hero does not collect all companions in First Town. Companions join one at a time, when the plot has a reason for them to travel with the Hero, and each introduction is tied to a place, a problem, and a personal stake. The party has a maximum of four members; later companions can join through rotation, temporary guest roles, or replacing a departed ally. Every companion should be introduced through a story beat (a short scene or dialogue) rather than simply standing in the first town.
+
+### Chapter 1
+
+- **Elowen Dawnlight — joins in First Town.** She is the **only recruitable companion in First Town**. She is staying with the village before returning to Millbrook's Temple of the Dawn. After the Hero hears Elder Marlow's warning and agrees to look into the trouble along the road, Elowen asks to travel with the Hero — she knows the road to Millbrook and the temple, and she will not let a stranger face the wilds alone. Her healing and knowledge of the Dawn faith make her the natural first partner. Party size after joining: **Hero + Elowen (2)**.
+- **Brann Ironfoot — joins in Millbrook.** Brann is a dwarven fighter from Ironhold, taking the road west when the party reaches Millbrook. He hears that the Hero is heading into Gloomroot Cave to deal with the spider brood and the strange lights. Brann has little patience for omens and less for leaving a dangerous road unwatched; he offers his axe and his shield-arm, with a blunt promise to see the road through. His joining hints at his estranged brother Dain and the Dawnwardens, which pays off in Chapter 3. Party size after joining: **Hero + Elowen + Brann (3)**.
+
+### Chapter 2
+
+- **Pip Quickfingers — joins at the Forgotten Shrine.** Pip is not in First Town. The party meets the halfling scholar-rogue at the Shrine of the First Vow, where he is copying old carvings and trying to make sense of an ancient Vigil chronicle. Once he sees the rune rubbing from Gloomroot and hears the Echo of the First Vow, he realizes the party is following the same trail as his book; he insists on coming along to read the rest. His chronicle is what identifies the Five Vigils. Party size after joining: **Hero + Elowen + Brann + Pip (4)**.
+- No other companions are introduced in First Town. Additional companions (Chapter 3 onward) should follow the same rule: one story-driven recruitment at a time, each tied to a region's crisis or a companion's personal quest, never a line of recruitables parked in the opening village.
+
+### Party size and encounter balance by story stage
+
+Fights are balanced around the party the story expects at that stage; early encounters should never assume a full four-person party, and later encounters should not be trivialized by recruiting everyone in the first town.
+
+| Story stage | Expected party | Encounter/design notes |
+| --- | --- | --- |
+| Character creation → First Town intro | Hero (1) | No forced combat; the intro scene and Elder Marlow's briefing set the goal. |
+| First Town and early Winding Road (before Millbrook) | Hero + Elowen (2) | Wolves, bandits, and goblin raids on the road are tuned for two adventurers; Elowen provides healing. |
+| Millbrook and Gloomroot Cave (after Brann joins) | Hero + Elowen + Brann (3) | Shrine Sentinel, Gloomroot Brood, and the cave-troll area are tuned for three; the cave troll remains an optional high-danger/impossible trial. |
+| Chapter 2 onward (after Pip joins) | Hero + Elowen + Brann + Pip (4) | Westwatch Vigil and later chapters are tuned for a full four-person party; later companions require rotation or guest slots. |
+
+If the player skips a companion, that companion remains at their recruitment location so the party can pick them up later; mandatory story fights must still be beatable by the expected smaller party.
+
 ## Story Chapters
 
 ### Prologue/Chapter 1 — Trouble in the Wilds
 
-**Current opening content.** The hero arrives in First Town and hears Elder Marlow's warnings: wolves, goblin raiders, and strange lights at Gloomroot Cave. The road leads to Millbrook, where the Temple of the Dawn and Priestess Elara offer a blessing and a rumour about the cave's rune. In Gloomroot Cave the party fights goblins, a dart trap, and the giant-spider brood in the upper chamber. They find the rune tablet: *"Quiet the brood in the upper chamber, and the deep roots will rest."*
+**Current opening content.** The hero arrives in First Town and hears Elder Marlow's warnings: wolves, goblin raiders, and strange lights at Gloomroot Cave. **Elowen Dawnlight**, a young cleric staying with the village, is the only companion in First Town; she asks to travel with the Hero toward Millbrook and its Temple of the Dawn. The road leads to Millbrook, where the Temple of the Dawn and Priestess Elara offer a blessing and a rumour about the cave's rune, and **Brann Ironfoot** joins the party before they head into the hills. In Gloomroot Cave the party fights goblins, a dart trap, and the giant-spider brood in the upper chamber. They find the rune tablet: *"Quiet the brood in the upper chamber, and the deep roots will rest."*
 
 Returning to Elder Marlow, the party sees the first signs that the problem is larger: the rune is written in an old script Marlow recognizes from the Binding, and the blue glow in the cave is not ordinary magic. Elowen recognizes the same script in a fragment of a Vigil hymn. Elara asks them to take a copy of the rune to the Old Ruins and the Shrine of the First Vow, and to warn the wider Church.
 
@@ -42,7 +69,9 @@ The party investigates the **Old Ruins** (Westwatch) and the **Forgotten Shrine*
 
 Dame Ysra and a company of Dawnwardens arrive to "secure" the old seal sites. They are courteous, lawful, and certain that the Regent's orders are necessary. The party clashes or negotiates with Ysra; either way they learn of the **Ward-Crown** project. Refugees from the north begin drifting through Millbrook; Elara turns the temple into a shelter. Blight reaches the frontier more visibly (sick animals, restless dead, failing crops). The party cannot save everyone by simply exposing the truth; they must choose whom to help first.
 
-**Companion beat:** Elowen's trust in the Church's leadership is shaken; Brann bristles at Dawnwardens who use emergency powers; Pip's old chronicle identifies the Five Vigils.
+**Companion beat:** Elowen's trust in the Church's leadership is shaken; Brann bristles at Dawnwardens who use emergency powers; at the Forgotten Shrine the party meets **Pip Quickfingers**, who joins them and uses his old chronicle to identify the Five Vigils.
+
+**Implemented content (Chapter 2 slice):** overworld locations `old-watchtower` and `forgotten-shrine` lead to their own interior maps; the **Westwatch Vigil** encounter (`westwatch-vigil`) guards the drained beacon; the auto-start quest **The Dimming Light** (`the-dimming-light`) tracks visiting the Old Watchtower, confronting the Westwatch Vigil, visiting the Forgotten Shrine, and reporting to Priestess Elara at Millbrook's Temple of the Dawn. Dame Ysra (`dame-ysra`) stands in Millbrook, the Warden-Captain's Shade (`westwatch-ghost`) waits in the Old Watchtower, and the Echo of the First Vow (`shrine-echo`) speaks in the Forgotten Shrine.
 
 ### Chapter 3 — The Ironpeaks
 

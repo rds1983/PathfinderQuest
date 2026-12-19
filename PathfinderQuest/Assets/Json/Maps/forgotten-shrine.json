@@ -1,0 +1,432 @@
+{
+	"id": "forgotten-shrine",
+	"name": "Forgotten Shrine",
+	"kind": "interior",
+	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
+	"tileSize": 32,
+	"width": 9,
+	"height": 9,
+	"tiles": [
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			]
+		]
+	],
+	"objects": [
+		{
+			"regionId": "lamp",
+			"tileX": 2,
+			"tileY": 3,
+			"solid": true
+		},
+		{
+			"regionId": "lamp",
+			"tileX": 6,
+			"tileY": 3,
+			"solid": true
+		},
+		{
+			"regionId": "lamp",
+			"tileX": 2,
+			"tileY": 5,
+			"solid": true
+		},
+		{
+			"regionId": "lamp",
+			"tileX": 6,
+			"tileY": 5,
+			"solid": true
+		}
+	],
+	"npcs": [
+		{
+			"id": "first-vow-echo",
+			"name": "Echo of the First Vow",
+			"regionId": "npc-elder",
+			"tileX": 4,
+			"tileY": 3,
+			"dialogue": "Light is not ours to hoard; it is ours to carry.",
+			"dialogueId": "shrine-echo"
+		},
+		{
+			"id": "pip",
+			"name": "Pip Quickfingers",
+			"regionId": "npc-merchant",
+			"tileX": 6,
+			"tileY": 2,
+			"dialogue": "You look like you could use someone who knows their way around a locked door!",
+			"companionId": "pip-quickfingers"
+		}
+	],
+	"exits": [
+		{
+			"id": "exit",
+			"label": "Exit to Overworld",
+			"tileX": 4,
+			"tileY": 7,
+			"targetMapId": "overworld",
+			"targetTileX": 4,
+			"targetTileY": 5
+		}
+	],
+	"doors": [],
+	"triggers": [
+		{
+			"id": "shrine-entry",
+			"tileX": 4,
+			"tileY": 5,
+			"message": "The shrine is hushed; old warmth lingers in the stone."
+		}
+	],
+	"pointsOfInterest": [
+		{
+			"id": "first-vow-altar",
+			"name": "Altar of the First Vow",
+			"description": "Weathered words ring the altar: 'Light is not ours to hoard; it is ours to carry.' A thin line of blue light still runs deep beneath the stone.",
+			"regionId": "dungeon-rune",
+			"tileX": 4,
+			"tileY": 1,
+			"solid": true
+		}
+	],
+	"locations": [],
+	"enemies": []
+}

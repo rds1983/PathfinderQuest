@@ -1,0 +1,25 @@
+{
+	"id": "westwatch-ghost",
+	"lines": [
+		{
+			"speaker": "Warden-Captain's Shade",
+			"portraitId": "portrait-elder",
+			"text": "Long ago I swore to keep the Westwatch with prayer and patience. Now I am only an echo at the edge of the light."
+		},
+		{
+			"speaker": "Warden-Captain's Shade",
+			"portraitId": "portrait-elder",
+			"text": "The seal was not broken by claws. Look at the stone: clean chisel marks, deep channels cut by careful hands."
+		},
+		{
+			"speaker": "Warden-Captain's Shade",
+			"portraitId": "portrait-rogue",
+			"text": "Someone is draining the Dawn's light from the ward. They believe they can put it to better use. They are wrong."
+		},
+		{
+			"speaker": "Warden-Captain's Shade",
+			"portraitId": "portrait-elder",
+			"text": "Beneath Gloomroot the Hollow Deep stirs when a lock grows thin. Tell the priestess. Tell her before the Blight reaches the river."
+		}
+	]
+}

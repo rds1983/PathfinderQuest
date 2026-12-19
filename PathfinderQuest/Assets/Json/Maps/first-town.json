@@ -7,53 +7,1163 @@
 	"width": 20,
 	"height": 12,
 	"tiles": [
-		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["tree", true]],
-		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["water", true], ["water", true], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["roof", true], ["roof", true], ["roof", true], ["roof", true], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["tree", true]],
-		[["tree", true], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["dirt", false], ["grass", false], ["grass", false], ["grass", false], ["grass", false], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["grass", false], ["tree", true]],
-		[["tree", true], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["dirt", false], ["tree", true]],
-		[["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["dirt", false], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true], ["tree", true]]
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"door",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"door",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"water",
+				true
+			],
+			[
+				"water",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"water",
+				true
+			],
+			[
+				"water",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"roof",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"door",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"door",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"grass",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"tree",
+				true
+			]
+		],
+		[
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			],
+			[
+				"tree",
+				true
+			]
+		]
 	],
 	"objects": [
-		{"regionId": "well", "tileX": 8, "tileY": 6, "solid": true},
-		{"regionId": "sign", "tileX": 10, "tileY": 4, "solid": true},
-		{"regionId": "barrel", "tileX": 13, "tileY": 8, "solid": true},
-		{"regionId": "crate", "tileX": 7, "tileY": 4, "solid": true},
-		{"regionId": "lamp", "tileX": 12, "tileY": 4, "solid": true},
-		{"regionId": "sign-inn", "tileX": 4, "tileY": 4, "solid": false},
-		{"regionId": "sign-shop", "tileX": 15, "tileY": 4, "solid": false},
-		{"regionId": "sign-hall", "tileX": 14, "tileY": 9, "solid": false}
+		{
+			"regionId": "well",
+			"tileX": 8,
+			"tileY": 6,
+			"solid": true
+		},
+		{
+			"regionId": "sign",
+			"tileX": 10,
+			"tileY": 4,
+			"solid": true
+		},
+		{
+			"regionId": "barrel",
+			"tileX": 13,
+			"tileY": 8,
+			"solid": true
+		},
+		{
+			"regionId": "crate",
+			"tileX": 7,
+			"tileY": 4,
+			"solid": true
+		},
+		{
+			"regionId": "lamp",
+			"tileX": 12,
+			"tileY": 4,
+			"solid": true
+		},
+		{
+			"regionId": "sign-inn",
+			"tileX": 4,
+			"tileY": 4,
+			"solid": false
+		},
+		{
+			"regionId": "sign-shop",
+			"tileX": 15,
+			"tileY": 4,
+			"solid": false
+		},
+		{
+			"regionId": "sign-hall",
+			"tileX": 14,
+			"tileY": 9,
+			"solid": false
+		}
 	],
 	"npcs": [
-		{"id": "villager", "name": "Mira the Villager", "regionId": "npc-villager", "tileX": 5, "tileY": 7, "dialogue": "Fresh air from the fields today, isn't it?"},
-		{"id": "guard", "name": "Gate Guard Tomas", "regionId": "npc-guard", "tileX": 8, "tileY": 10, "dialogue": "The south road leads out of town. Stay safe out there."},
-		{"id": "merchant", "name": "Merchant Bree", "regionId": "npc-merchant", "tileX": 12, "tileY": 9, "dialogue": "Welcome! My wares will be on display soon.", "service": "shop", "shopId": "bree-goods"},
-		{"id": "elder", "name": "Elder Marlow", "regionId": "npc-elder", "tileX": 10, "tileY": 6, "dialogue": "First Town has stood for a century. Rest at the inn if you need it.", "dialogueId": "elder-marlow"},
-		{"id": "brann", "name": "Brann Ironfoot", "regionId": "npc-guard", "tileX": 8, "tileY": 4, "dialogue": "A dwarf's axe is yours if you'll have me at your side.", "companionId": "brann-ironfoot"},
-		{"id": "pip", "name": "Pip Quickfingers", "regionId": "npc-merchant", "tileX": 12, "tileY": 8, "dialogue": "You look like you could use someone who knows their way around a locked door!", "companionId": "pip-quickfingers"},
-		{"id": "elowen", "name": "Elowen Dawnlight", "regionId": "npc-villager", "tileX": 8, "tileY": 7, "dialogue": "May the dawn guide us both. I will lend my prayers to your journey.", "companionId": "elowen-dawnlight"},
-		{"id": "fisher", "name": "Fisher Barley", "regionId": "npc-villager", "tileX": 6, "tileY": 8, "dialogue": "The pond's quiet today. If you head east toward Millbrook, mind the goblins along the road.", "dialogueId": "fisher-barley"}
+		{
+			"id": "villager",
+			"name": "Mira the Villager",
+			"regionId": "npc-villager",
+			"tileX": 5,
+			"tileY": 7,
+			"dialogue": "Fresh air from the fields today, isn't it?"
+		},
+		{
+			"id": "guard",
+			"name": "Gate Guard Tomas",
+			"regionId": "npc-guard",
+			"tileX": 8,
+			"tileY": 10,
+			"dialogue": "The south road leads out of town. Stay safe out there."
+		},
+		{
+			"id": "merchant",
+			"name": "Merchant Bree",
+			"regionId": "npc-merchant",
+			"tileX": 12,
+			"tileY": 9,
+			"dialogue": "Welcome! My wares will be on display soon.",
+			"service": "shop",
+			"shopId": "bree-goods"
+		},
+		{
+			"id": "elder",
+			"name": "Elder Marlow",
+			"regionId": "npc-elder",
+			"tileX": 10,
+			"tileY": 6,
+			"dialogue": "First Town has stood for a century. Rest at the inn if you need it.",
+			"dialogueId": "elder-marlow"
+		},
+		{
+			"id": "elowen",
+			"name": "Elowen Dawnlight",
+			"regionId": "npc-villager",
+			"tileX": 8,
+			"tileY": 7,
+			"dialogue": "May the dawn guide us both. I will lend my prayers to your journey.",
+			"companionId": "elowen-dawnlight"
+		},
+		{
+			"id": "fisher",
+			"name": "Fisher Barley",
+			"regionId": "npc-villager",
+			"tileX": 6,
+			"tileY": 8,
+			"dialogue": "The pond's quiet today. If you head east toward Millbrook, mind the goblins along the road.",
+			"dialogueId": "fisher-barley"
+		}
 	],
 	"exits": [
-		{"id": "south-road", "label": "South Road", "tileX": 9, "tileY": 11, "targetMapId": "overworld", "targetTileX": 5, "targetTileY": 11}
+		{
+			"id": "south-road",
+			"label": "South Road",
+			"tileX": 9,
+			"tileY": 11,
+			"targetMapId": "overworld",
+			"targetTileX": 5,
+			"targetTileY": 11
+		}
 	],
 	"doors": [
-		{"id": "inn-door", "label": "The Gilded Hearth Inn", "tileX": 5, "tileY": 4, "targetMapId": "first-town-inn", "targetTileX": 4, "targetTileY": 5},
-		{"id": "shop-door", "label": "Bree's Goods", "tileX": 14, "tileY": 4, "targetMapId": "first-town-shop", "targetTileX": 4, "targetTileY": 5},
-		{"id": "house-door", "label": "Marlow House", "tileX": 3, "tileY": 9, "targetMapId": "first-town-house", "targetTileX": 4, "targetTileY": 5},
-		{"id": "hall-door", "label": "Town Hall", "tileX": 15, "tileY": 9, "targetMapId": "first-town-hall", "targetTileX": 4, "targetTileY": 5}
+		{
+			"id": "inn-door",
+			"label": "The Gilded Hearth Inn",
+			"tileX": 5,
+			"tileY": 4,
+			"targetMapId": "first-town-inn",
+			"targetTileX": 4,
+			"targetTileY": 5
+		},
+		{
+			"id": "shop-door",
+			"label": "Bree's Goods",
+			"tileX": 14,
+			"tileY": 4,
+			"targetMapId": "first-town-shop",
+			"targetTileX": 4,
+			"targetTileY": 5
+		},
+		{
+			"id": "house-door",
+			"label": "Marlow House",
+			"tileX": 3,
+			"tileY": 9,
+			"targetMapId": "first-town-house",
+			"targetTileX": 4,
+			"targetTileY": 5
+		},
+		{
+			"id": "hall-door",
+			"label": "Town Hall",
+			"tileX": 15,
+			"tileY": 9,
+			"targetMapId": "first-town-hall",
+			"targetTileX": 4,
+			"targetTileY": 5
+		}
 	],
 	"triggers": [
-		{"id": "south-milestone", "tileX": 9, "tileY": 9, "message": "The south road leaves First Town and winds into the wilds."}
+		{
+			"id": "south-milestone",
+			"tileX": 9,
+			"tileY": 9,
+			"message": "The south road leaves First Town and winds into the wilds."
+		}
 	],
 	"pointsOfInterest": [
-		{"id": "first-town-notice-board", "name": "Town Notice Board", "description": "Weathered notices call for adventurers: strange lights near Gloomroot Cave, and wolves harrying the eastern road.", "regionId": "sign", "tileX": 11, "tileY": 6, "solid": true}
+		{
+			"id": "first-town-notice-board",
+			"name": "Town Notice Board",
+			"description": "Weathered notices call for adventurers: strange lights near Gloomroot Cave, and wolves harrying the eastern road.",
+			"regionId": "sign",
+			"tileX": 11,
+			"tileY": 6,
+			"solid": true
+		}
 	],
 	"locations": [],
 	"enemies": []

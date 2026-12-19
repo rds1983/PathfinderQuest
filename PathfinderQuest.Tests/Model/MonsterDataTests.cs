@@ -194,7 +194,8 @@ public sealed class MonsterDataTests
 			["gloomroot-brood"] = 140,
 			["shrine-sentinel"] = 90,
 			["cave-troll"] = 150,
-			["road-bandits"] = 40
+			["road-bandits"] = 40,
+			["westwatch-vigil"] = 115
 		};
 
 		foreach (var encounter in data.Encounters)

@@ -1,0 +1,25 @@
+{
+	"id": "dame-ysra",
+	"lines": [
+		{
+			"speaker": "Dame Ysra",
+			"portraitId": "portrait-fighter",
+			"text": "I am Dame Ysra of the Dawnwardens. By order of the Lord Regent, these old seal sites are under our protection."
+		},
+		{
+			"speaker": "Dame Ysra",
+			"portraitId": "portrait-fighter",
+			"text": "Strange lights? Weakening wards? The Blight is at our gates. The Regent has a plan to keep Alden safe, and I will see it done."
+		},
+		{
+			"speaker": "Dame Ysra",
+			"portraitId": "portrait-fighter",
+			"text": "You need not understand the old rites, traveler. Only stay clear of the Old Watchtower and the Forgotten Shrine while my wardens work."
+		},
+		{
+			"speaker": "Dame Ysra",
+			"portraitId": "portrait-fighter",
+			"text": "If you truly mean to help, bring word to the Temple of the Dawn. But do not touch what you cannot keep."
+		}
+	]
+}

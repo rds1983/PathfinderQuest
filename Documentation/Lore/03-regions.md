@@ -13,7 +13,7 @@ A frontier village of about a hundred years, set at the edge of the wilds. It ha
 - **Gilded Hearth Inn** — warm beds and hot meals; innkeeper Rowan.
 - **Bree's Goods** — supplies, tools, and simple equipment; merchant Bree.
 - **Marlow House / Town Hall** — home of **Elder Marlow**, the village's storyteller and keeper of old local lore. He knows that First Town was founded near older places and that the ruins to the south were once a watchtower.
-- **Residents:** guard Tomas, Mira the villager, Fisher Barley (who watches the pond and the east road), **Elowen Dawnlight** (a young cleric staying with the village before returning to Millbrook), **Brann Ironfoot** (a dwarven swordsman taking the road west), and **Pip Quickfingers** (a halfling scholar with quick hands and a curious eye).
+- **Residents:** guard Tomas, Mira the villager, Fisher Barley (who watches the pond and the east road), and **Elowen Dawnlight** (a young cleric staying with the village before returning to Millbrook; the village's only recruitable companion). Brann Ironfoot and Pip Quickfingers are met later on the journey, not in First Town.
 - **Game map:** `first-town`, with the local notice board warning of wolves, goblin raiders, and strange lights near Gloomroot Cave. The `first-town-*` interior maps cover the inn, shop, Marlow house, and town hall.
 
 ### First Town Wilds (Overworld)
@@ -21,7 +21,7 @@ A frontier village of about a hundred years, set at the edge of the wilds. It ha
 The overland route around First Town and Millbrook. It contains the **Forgotten Shrine**, **Old Ruins**, **Abandoned Camp**, the **shrine-awakening** trigger (where the shrine's stone sentinel stirs), wolf packs, bandits, goblin raiders, and a cave troll near the road.
 
 - The **Old Ruins** are the remains of the **Westwatch**, one of the old Vigil watchtowers. Broken columns and an empty beacon circle remain.
-- The **Forgotten Shrine** is the **Shrine of the First Vow**. Its weathered stones still hold a faint warmth. When approached without reverence — or by those carrying a seal's stolen light — its guardian statue may awaken. Travelers speak of the "Shrine Sentinel" as a blessing and a warning.
+- The **Forgotten Shrine** is the **Shrine of the First Vow**. Its weathered stones still hold a faint warmth. When approached without reverence — or by those carrying a seal's stolen light — its guardian statue may awaken. Travelers speak of the "Shrine Sentinel" as a blessing and a warning. In Chapter 2, **Pip Quickfingers** can be found here studying the old carvings; after seeing the Gloomroot rune he joins the party.
 - The **Abandoned Camp** was used by travellers or bandits; a cold fire pit and patched tent remain. Later it becomes a resting point for refugees and a clue to the road's troubles.
 
 ### Millbrook
@@ -32,7 +32,7 @@ A busy river village east of First Town, built around the **Wending River** and 
 - **Millbrook Outfitters** — road supplies, armour, shields, weapons, and healing potions; shopkeeper Bram.
 - **Temple of the Dawn** — a pale-gold stone temple with a Dawn Bell, a pilgrim lamp, and a table for the poor. **Priestess Elara** serves the One there and offers blessings to travellers.
 - **Miller's House** — **Miller Hob**, whose family has kept the river wheel turning for generations.
-- **Residents:** **Marla the Baker** (famous loaves), her child **Wren** (who once saw a huge troll near Gloomroot Cave), and the village watchman.
+- **Residents:** **Marla the Baker** (famous loaves), her child **Wren** (who once saw a huge troll near Gloomroot Cave), **Brann Ironfoot** (a dwarven fighter from Ironhold, found near the Copper Kettle before he joins the party for Gloomroot Cave), and the village watchman.
 - **Game map:** `millbrook` and its interiors (`millbrook-inn`, `millbrook-shop`, `millbrook-temple`, `millbrook-house`).
 
 ### Gloomroot Cave and the Gloomroot Hills

@@ -1,0 +1,25 @@
+{
+	"id": "shrine-echo",
+	"lines": [
+		{
+			"speaker": "Echo of the First Vow",
+			"portraitId": "portrait-cleric",
+			"text": "We did not bind the darkness with steel. We bound it with a vow shared by elf, dwarf, halfling, and human."
+		},
+		{
+			"speaker": "Echo of the First Vow",
+			"portraitId": "portrait-cleric",
+			"text": "Morvane was a mortal king who feared death. He stole the light, and the light burned the man out of him."
+		},
+		{
+			"speaker": "Echo of the First Vow",
+			"portraitId": "portrait-elder",
+			"text": "The seals are lamps, not weapons. A lamp held in trust gives light. A lamp grabbed in fear goes out."
+		},
+		{
+			"speaker": "Echo of the First Vow",
+			"portraitId": "portrait-cleric",
+			"text": "Remember this when the crowned and the desperate tell you that the end is near."
+		}
+	]
+}
