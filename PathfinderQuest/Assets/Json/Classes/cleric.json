@@ -1,7 +1,7 @@
 {
 	"id": "cleric",
 	"name": "Cleric",
-	"description": "A devoted servant of a deity who channels divine magic.",
+	"description": "A devoted servant of the One who channels the light of the Dawn.",
 	"hitPointsPerLevel": 8,
 	"keyAbilities": [
 		"wisdom"

@@ -75,11 +75,11 @@ Goal: launch the game and walk the hero around the first town.
 
 All lore and story documents live in `Documentation/Lore/`. The world uses a standard high-fantasy setting and is **strictly monotheistic** (one Creator/God, in the spirit of LOTR; divine servants are not gods and there is no pantheon). Story tone: simple and classic in the spirit of Final Fantasy IV, with clear stakes, personal drama, and moral ambiguity (duty vs. conscience, redemption, costly loyalty) rather than a convoluted plot.
 
-- [ ] World lore bible: creation/cosmology, the one God and faith, magic, history, calendar, and cosmology
-- [ ] Regions, settlements, factions, and cultures (elves, dwarves, halflings, humans, and other peoples)
-- [ ] Main story arcs, chapters, and key characters
-- [ ] Side quest hooks and regional conflicts
-- [ ] Story-driven bestiary priorities: which monsters and creature types belong in each region/story arc (informs Milestone 5)
+- [x] World lore bible: creation/cosmology, the one God and faith, magic, history, calendar, and cosmology
+- [x] Regions, settlements, factions, and cultures (elves, dwarves, halflings, humans, and other peoples)
+- [x] Main story arcs, chapters, and key characters
+- [x] Side quest hooks and regional conflicts
+- [x] Story-driven bestiary priorities: which monsters and creature types belong in each region/story arc (informs Milestone 5)
 
 ## Milestone 5 — Monster Diversity (Major Pillar: Huge Bestiary)
 

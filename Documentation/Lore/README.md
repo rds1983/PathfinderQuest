@@ -1,0 +1,24 @@
+# Pathfinder Quest — World & Story Bible
+
+This folder holds **all** lore and story documents for Pathfinder Quest.
+
+## Canon Rules
+
+- **Genre and tone:** standard high fantasy — elves, dwarves, halflings, humans, dragons, undead, ancient ruins, magic, and old oaths. Pathfinder rules and Pathfinder monster names govern mechanics and the bestiary.
+- **Religion:** the world is **strictly monotheistic**, in the spirit of Tolkien. There is one God — **the One**, also called **the Creator**, **the Eternal**, and (in worship) **the Dawn**. There is no pantheon, no rival god, and no other object of worship. Created servants of the One are heralds and guardians, not gods.
+- **Story tone:** a simple, classic JRPG adventure in the spirit of *Final Fantasy IV* — clear goals, personal drama, and moral ambiguity (duty versus conscience, faith versus institution, redemption, costly loyalty), not a convoluted plot.
+- **Existing content is canon:** first names, places, and beats already in game data (First Town, Millbrook, Temple of the Dawn, Gloomroot Cave, Elder Marlow, Priestess Elara, Elowen Dawnlight, Brann Ironfoot, Pip Quickfingers, and the existing quests) are used as written.
+
+## Documents
+
+1. [01-world-and-faith.md](01-world-and-faith.md) — creation, the One, the Dawn faith, magic, death, the peoples of the world, calendar.
+2. [02-history.md](02-history.md) — ancient history, the Hollow King, the Binding, the Five Dawnseals, the Kingdom of Alden, and the present crisis.
+3. [03-regions.md](03-regions.md) — the Eastmarch, First Town, Millbrook, Gloomroot Cave, the old ruins and shrine, plus future story regions.
+4. [04-factions.md](04-factions.md) — the Dawn Church, the Crown of Alden, the Dawnwardens, the Hollow Court, and the free peoples.
+5. [05-story-outline.md](05-story-outline.md) — the main story in six chapters, themes, companion arcs, and key characters.
+6. [06-side-quests.md](06-side-quests.md) — regional side-quest hooks with goals, moral angles, and monster suggestions.
+7. [07-bestiary-priorities.md](07-bestiary-priorities.md) — story-driven Pathfinder monster priorities for Milestone 5 and beyond.
+
+## One-Paragraph Pitch
+
+The frontier of the Eastmarch has always been quiet: two river villages, an old road, and a cave the locals avoid. When a giant-spider brood stirs beneath Gloomroot Cave, a wandering hero and three companions uncover a fading ancient seal — one of the Dawnseals that bind the **Hollow King**, a mortal tyrant who became the first undead horror. At the same time, the kingdom's beloved Lord Regent begins drawing light from those same seals to forge a protective ward against the spreading Blight. The Regent is not a monster; he is trying to save his people. But his solution is unravelling the only thing keeping an ancient darkness bound. The hero's party must cross the Eastmarch, the Ironpeaks, the Sylvanwood, and the capital city of Alden, choosing between duty and conscience, restoring what was broken, and finding a way to save the kingdom without sacrificing its soul.
