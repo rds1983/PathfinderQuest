@@ -1,11 +1,11 @@
 # Story-Driven Bestiary Priorities
 
-The bestiary expansion (Milestone 5) exists to serve the story: **first** populate the places and conflicts this lore describes, **then** broaden across all Pathfinder creature types. Every monster should have a region/arc, a clear role, and a place in the world. Standard high fantasy and strictly monotheistic: fiends, dragons, and undead are creatures, never gods; no monster is a rival deity or object of worship.
+The Milestone 5 bestiary serves the story: **first** populate the places and conflicts this lore describes, **then** broaden across the Pathfinder creature types represented below. Every implemented monster has a region/arc, a clear role, and a place in the world. Standard high fantasy and strictly monotheistic: fiends, dragons, and undead are creatures, never gods; no monster is a rival deity or object of worship.
 
 ## How to Use This List
 
 - Use Pathfinder monster names, families, and traits. Where the same name has multiple stat blocks, start with the low-level version and add elite/young/blighted variants later.
-- Build a core pathfinder bestiary set first for the opening Eastmarch, then expand region by region.
+- The implemented bestiary covers all priorities listed below; new monsters should be added to this document before they are added to `Assets/Json/Monsters/`.
 - Target **roles** in every region: minions, skirmishers, brutes, casters/controllers, guardians, and bosses.
 - Use templates and variants (young, elite, blighted, ancient, swarm) from the lists below rather than inventing extra monsters; the bestiary is limited to the story-listed monsters in this document.
 - Monsters introduced early should still make sense when the story later visits the Ironpeaks, Sylvanwood, Alden, and the Blighted North.
@@ -30,7 +30,7 @@ These appear in the current vertical slice and early side quests.
 | Cave Scorpion | Cave crawl / iron mines | Brute vermin with sting; later shared with Ironpeaks. |
 | Giant Rat | First Town drains / Millbrook cellars | Minion vermin; easy early encounters. |
 | Gray Ooze | Old drains / mine seepage | Ooze hazard; ties to blight-tainted water. |
-| Cave Troll | Gloomroot Hills / road | Brute; suffering from the Blight, driven down to the road. |
+| Cave Troll (implemented as `troll`, "Troll") | Gloomroot Hills / road | Brute; suffering from the Blight, driven down to the road. |
 | Animated Statue | Forgotten Shrine (Shrine Sentinel) | Construct guardian of the First Vow; tests the party's intent. |
 | Skeleton / Skeleton Warrior | Restless graveyards / ruins | Basic undead raised by the weakening seals. |
 | Zombie | Blight-affected farms / cave | Slow brute undead; victims of the Blight's restlessness. |
@@ -152,10 +152,14 @@ Future arcs and optional high-fantasy expansion after the first main story.
 | Swarms (bat, rat, spider, insect) | Caves, granaries, ruins | Cheap, readable low-level threat variety and template targets. |
 | Templates: elite, young, ancient, blighted, skeletal, swarm | Every region | Official Pathfinder-style templates for the listed monsters, with meaningful story and mechanical differences. |
 
-## Bestiary Expansion Phases
+## Bestiary Implementation Status
 
-1. **Core opening set:** wolves, goblinoids, bandits, cave monsters, spiders, vermin, low undead, animated statue/armor, cave troll, plus basic variants. Enough to run the entire Eastmarch vertical slice.
-2. **Ironpeaks and Sylvanwood:** constructs, deep dwellers, mountain beasts, fey, plants, forest vermin, undead lieutenants.
-3. **Alden and Hollow Deep:** urban antagonists, crypt undead, Hollow Court elites, unique bosses.
-4. **Blighted North and wider world:** giants, drakes/dragons, elementals, oozes, swarm variants, magical beasts, rare outsiders, and broader creature-type coverage for the listed regions.
-5. **Remaining lore-listed entries:** add the remaining monsters and templated variants from the lists above in regional batches, with distinct roles, levels, traits, actions, resistances/weaknesses, loot, AI profiles, and sprites. Keep lore notes attached so every monster feels like part of the One's world; do not add monsters outside this document.
+All listed priorities are implemented in `PathfinderQuest/Assets/Json/Monsters/`, with one unique generated sprite per monster:
+
+1. **Core opening set:** implemented as the Priority 1 starter batch (25 monsters, including the existing fight monsters).
+2. **Ironpeaks and Sylvanwood:** implemented as the Priority 3 (18) and Priority 4 (19) batches, including constructs, deep dwellers, fey, plants, forest vermin, and undead lieutenants.
+3. **Alden and Hollow Deep:** implemented as the Priority 5 batch (12), including the Pale Herald and Morvane, the Hollow King.
+4. **Blighted North and wider world:** implemented as the Priority 2 (12) and Priority 6 (27) batches, including giants, drakes and older dragons, elementals, oozes, swarms, magical beasts, and rare outsiders.
+5. **Templates and variants:** `Assets/Json/MonsterTemplates/` implements `elite`, `young`, `ancient`, `blighted`, `skeletal`, and `swarm`; `Assets/Json/MonsterVariants/` contains 12 concrete variants (`elite-goblin-warrior`, `elite-orc-brute`, `young-dire-wolf`, `young-forest-drake`, `ancient-treant`, `ancient-mummy`, `blighted-wolf`, `blighted-giant-spider`, `skeletal-bandit`, `skeletal-dawnwarden-knight`, `stirge-swarm`, `giant-centipede-swarm`). Together with the 113 base monsters, `GameData.Monsters` holds 125 entries, all with distinct names, roles, levels 1–9, regional environments, and unique sprites. `EncounterBuilder` composes them by level budget and role composition.
+
+Keep this document as the canon list: if future content adds another monster, add its row here first and keep `TASKS.md`, `Documentation/Data.md`, and `Licenses/Assets.md` synchronized.

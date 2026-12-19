@@ -97,7 +97,7 @@ Goal: implement the Pathfinder bestiary described in `Documentation/Lore/07-best
 - [x] Monster templates and variants listed in the lore doc: elite, young, ancient, blighted, skeletal, swarm
 - [x] Generated unique enemy sprite for every monster (one visually distinct `monster-<id>` region per bestiary entry; palette/pixel-art variants where sensible)
 - [x] Encounter builder using Pathfinder level budgets and group compositions
-- [ ] Keep `TASKS.md` and the Lore bestiary priorities synchronized as entries are added
+- [x] Keep `TASKS.md` and the Lore bestiary priorities synchronized as entries are added
 
 ## Milestone 6 — Content & World Building (30–40 Hour Target)
 
