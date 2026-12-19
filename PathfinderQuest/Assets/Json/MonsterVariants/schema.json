@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Monster Variant",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "baseMonsterId": { "type": "string", "minLength": 1 },
+    "templateId": { "type": "string", "minLength": 1 },
+    "spriteId": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "environment": { "type": "string", "minLength": 1 }
+  },
+  "required": ["id", "baseMonsterId", "templateId", "spriteId"],
+  "additionalProperties": false
+}

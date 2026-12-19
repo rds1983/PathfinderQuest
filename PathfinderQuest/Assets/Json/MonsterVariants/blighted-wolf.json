@@ -1,0 +1,6 @@
+{
+	"id": "blighted-wolf",
+	"baseMonsterId": "wolf",
+	"templateId": "blighted",
+	"spriteId": "monster-blighted-wolf"
+}

@@ -1732,25 +1732,104 @@ def draw_monster(img, mid):
         raise ValueError(f"No sprite drawing defined for monster '{mid}'")
 
 
+def apply_variant_template(base, template_id):
+    if template_id == "young":
+        img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+        small = base.resize((22, 22), Image.Resampling.NEAREST)
+        img.alpha_composite(small, (5, 7))
+        return img
+    if template_id == "swarm":
+        img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+        small = base.resize((13, 13), Image.Resampling.NEAREST)
+        for ox, oy in ((2, 3), (17, 2), (3, 17), (17, 17)):
+            img.alpha_composite(small, (ox, oy))
+        return img
+
+    img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    source = base.load()
+    target = img.load()
+    for y in range(32):
+        for x in range(32):
+            r, g, b, a = source[x, y]
+            if a == 0:
+                continue
+            if template_id == "elite":
+                target[x, y] = (min(255, int(r * 1.15) + 25), min(255, int(g * 1.05) + 15), min(255, int(b * 0.8) + 5), a)
+            elif template_id == "ancient":
+                target[x, y] = (min(255, int(r * 0.85)), min(255, int(g * 0.8)), min(255, int(b * 0.65)), a)
+            elif template_id == "blighted":
+                target[x, y] = (min(255, int(r * 0.75) + 25), min(255, int(g * 0.7) + 15), min(255, int(b * 0.85) + 45), a)
+            elif template_id == "skeletal":
+                lum = int(0.3 * r + 0.59 * g + 0.11 * b)
+                if lum > 160:
+                    color = (232, 228, 208)
+                elif lum > 85:
+                    color = (184, 176, 150)
+                elif lum > 38:
+                    color = (112, 104, 88)
+                else:
+                    color = (38, 36, 46)
+                target[x, y] = (*color, a)
+            else:
+                target[x, y] = (r, g, b, a)
+
+    d = ImageDraw.Draw(img)
+    if template_id == "elite":
+        R(d, 11, 2, 10, 2, "#f2c94c")
+        for cx in (10, 14, 18, 21):
+            R(d, cx, 0, 2, 3, "#f2c94c")
+        R(d, 15, 3, 2, 2, "#c94b3f")
+        R(d, 13, 6, 6, 1, "#ffe68a")
+    elif template_id == "ancient":
+        R(d, 9, 1, 14, 3, "#d6b854")
+        for cx in (8, 12, 16, 20, 23):
+            R(d, cx, 0, 2, 4, "#d6b854")
+        R(d, 15, 4, 2, 2, "#e08a3a")
+        R(d, 14, 6, 4, 1, "#ffe68a")
+    elif template_id == "blighted":
+        for px, py in ((7, 13), (22, 11), (18, 22), (10, 24), (24, 18), (13, 6)):
+            R(d, px, py, 2, 2, "#c48bff")
+            R(d, px, py, 1, 1, "#8b5ec9")
+    elif template_id == "skeletal":
+        R(d, 13, 10, 2, 2, "#171425")
+        R(d, 18, 10, 2, 2, "#171425")
+        R(d, 15, 14, 4, 1, "#4a4338")
+    return img
+
+
 def main():
     import json
     SRC.mkdir(parents=True, exist_ok=True)
     monsters_dir = ROOT / "PathfinderQuest" / "Assets" / "Json" / "Monsters"
+    variants_dir = ROOT / "PathfinderQuest" / "Assets" / "Json" / "MonsterVariants"
+
+    def render_base(mid):
+        img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+        if mid == "troll":
+            biped(img, "#6f8f52", "#6b563c", "#3e4a32", "#8a3f3f", size="big", head="orc",
+                  eye="#ffb03f", weapon="club", tusks=True, belt=BROWN)
+        else:
+            draw_monster(img, mid)
+        return img
+
     monster_ids = sorted(
         json.loads(path.read_text(encoding="utf-8"))["id"]
         for path in monsters_dir.glob("*.json")
         if path.name != "schema.json"
     )
     for mid in monster_ids:
-        img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-        if mid == "troll":
-            # Shared drawing reused for the cave troll.
-            biped(img, "#6f8f52", "#6b563c", "#3e4a32", "#8a3f3f", size="big", head="orc",
-                  eye="#ffb03f", weapon="club", tusks=True, belt=BROWN)
-        else:
-            draw_monster(img, mid)
-        img.save(SRC / f"monster-{mid}.png")
-    print(f"Generated {len(monster_ids)} monster sprites in {SRC}")
+        render_base(mid).save(SRC / f"monster-{mid}.png")
+
+    variants = sorted(
+        (json.loads(path.read_text(encoding="utf-8")) for path in variants_dir.glob("*.json") if path.name != "schema.json"),
+        key=lambda variant: variant["id"],
+    ) if variants_dir.exists() else []
+    for variant in variants:
+        base_img = render_base(variant["baseMonsterId"])
+        img = apply_variant_template(base_img, variant["templateId"])
+        img.save(SRC / f"monster-{variant['id']}.png")
+
+    print(f"Generated {len(monster_ids)} base monster sprites and {len(variants)} variant sprites in {SRC}")
 
 
 if __name__ == "__main__":

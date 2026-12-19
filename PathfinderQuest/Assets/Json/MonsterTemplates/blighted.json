@@ -1,0 +1,29 @@
+{
+	"id": "blighted",
+	"name": "Blighted",
+	"description": "This Blighted creature is twisted by corruption and glows with sick violet growths.",
+	"nameFormat": "Blighted {name}",
+	"levelDelta": 1,
+	"hitPointMultiplier": 1.25,
+	"armorClassDelta": 0,
+	"attackBonusDelta": 1,
+	"damageBonusDelta": 1,
+	"experienceMultiplier": 1.5,
+	"goldMultiplier": 0.0,
+	"traitsAdd": [
+		"blighted"
+	],
+	"abilityIdsAdd": [],
+	"resistancesAdd": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknessesAdd": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	]
+}

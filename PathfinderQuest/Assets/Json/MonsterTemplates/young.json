@@ -1,0 +1,19 @@
+{
+	"id": "young",
+	"name": "Young",
+	"description": "This young creature is smaller, weaker, and less experienced.",
+	"nameFormat": "Young {name}",
+	"levelDelta": -1,
+	"hitPointMultiplier": 0.6,
+	"armorClassDelta": -1,
+	"attackBonusDelta": -1,
+	"damageBonusDelta": -2,
+	"experienceMultiplier": 0.5,
+	"goldMultiplier": 0.5,
+	"traitsAdd": [
+		"young"
+	],
+	"abilityIdsAdd": [],
+	"resistancesAdd": [],
+	"weaknessesAdd": []
+}

@@ -1,0 +1,28 @@
+{
+	"id": "swarm",
+	"name": "Swarm",
+	"description": "This swarm variant is a writhing mass of many small creatures.",
+	"nameFormat": "{name} Swarm",
+	"levelDelta": 0,
+	"hitPointMultiplier": 1.25,
+	"armorClassDelta": 1,
+	"attackBonusDelta": 0,
+	"damageBonusDelta": 0,
+	"experienceMultiplier": 1.5,
+	"goldMultiplier": 0.0,
+	"traitsAdd": [
+		"swarm"
+	],
+	"abilityIdsAdd": [],
+	"resistancesAdd": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		},
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknessesAdd": []
+}

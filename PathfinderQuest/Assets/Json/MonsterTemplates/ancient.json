@@ -1,0 +1,22 @@
+{
+	"id": "ancient",
+	"name": "Ancient",
+	"description": "This ancient creature has grown vast and terrible over long years.",
+	"nameFormat": "Ancient {name}",
+	"levelDelta": 2,
+	"hitPointMultiplier": 1.8,
+	"armorClassDelta": 2,
+	"attackBonusDelta": 2,
+	"damageBonusDelta": 2,
+	"experienceMultiplier": 3.0,
+	"goldMultiplier": 3.0,
+	"traitsAdd": [
+		"ancient"
+	],
+	"abilityIdsAdd": [
+		"power-strike"
+	],
+	"resistancesAdd": [],
+	"weaknessesAdd": [],
+	"roleOverride": "boss"
+}

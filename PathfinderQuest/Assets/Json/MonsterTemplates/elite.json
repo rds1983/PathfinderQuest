@@ -1,0 +1,21 @@
+{
+	"id": "elite",
+	"name": "Elite",
+	"description": "This elite variant is tougher, better trained, and more dangerous.",
+	"nameFormat": "Elite {name}",
+	"levelDelta": 1,
+	"hitPointMultiplier": 1.5,
+	"armorClassDelta": 2,
+	"attackBonusDelta": 1,
+	"damageBonusDelta": 1,
+	"experienceMultiplier": 2.0,
+	"goldMultiplier": 2.0,
+	"traitsAdd": [
+		"elite"
+	],
+	"abilityIdsAdd": [
+		"power-strike"
+	],
+	"resistancesAdd": [],
+	"weaknessesAdd": []
+}

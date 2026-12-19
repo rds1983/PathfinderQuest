@@ -1,0 +1,6 @@
+{
+	"id": "ancient-treant",
+	"baseMonsterId": "treant",
+	"templateId": "ancient",
+	"spriteId": "monster-ancient-treant"
+}

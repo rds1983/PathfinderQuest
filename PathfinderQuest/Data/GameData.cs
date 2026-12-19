@@ -17,6 +17,8 @@ public sealed record GameData
 	public required IReadOnlyList<SkillDefinition> Skills { get; init; }
 	public required IReadOnlyList<CompanionDefinition> Companions { get; init; }
 	public required IReadOnlyList<MonsterDefinition> Monsters { get; init; }
+	public required IReadOnlyList<MonsterTemplateDefinition> MonsterTemplates { get; init; }
+	public required IReadOnlyList<MonsterVariantDefinition> MonsterVariants { get; init; }
 	public required IReadOnlyList<EncounterDefinition> Encounters { get; init; }
 	public required IReadOnlyList<ItemDefinition> Items { get; init; }
 	public required IReadOnlyList<ShopDefinition> Shops { get; init; }
@@ -53,6 +55,8 @@ public static class GameDataLoader
 		var skills = loader.LoadCategory<SkillDefinition>("Skills");
 		var companions = loader.LoadCategory<CompanionDefinition>("Companions");
 		var monsters = loader.LoadCategory<MonsterDefinition>("Monsters");
+		var monsterTemplates = loader.LoadCategory<MonsterTemplateDefinition>("MonsterTemplates");
+		var monsterVariants = loader.LoadCategory<MonsterVariantDefinition>("MonsterVariants");
 		var encounters = loader.LoadCategory<EncounterDefinition>("Encounters");
 		var items = loader.LoadCategory<ItemDefinition>("Items");
 		var shops = loader.LoadCategory<ShopDefinition>("Shops");
@@ -94,6 +98,7 @@ public static class GameDataLoader
 
 		var monsterIds = new HashSet<string>(StringComparer.Ordinal);
 		var monsterNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		var monstersById = new Dictionary<string, MonsterDefinition>(StringComparer.Ordinal);
 		foreach (var monster in monsters)
 		{
 			monster.EnsureValid();
@@ -101,6 +106,7 @@ public static class GameDataLoader
 				throw new InvalidDataException($"Duplicate monster id '{monster.Id}'.");
 			if (!monsterNames.Add(monster.Name))
 				throw new InvalidDataException($"Duplicate monster name '{monster.Name}'.");
+			monstersById[monster.Id] = monster;
 		}
 
 		foreach (var characterClass in classes)
@@ -132,29 +138,55 @@ public static class GameDataLoader
 			}
 		}
 
-		foreach (var monster in monsters)
+		var templateIds = new HashSet<string>(StringComparer.Ordinal);
+		var templatesById = new Dictionary<string, MonsterTemplateDefinition>(StringComparer.Ordinal);
+		foreach (var template in monsterTemplates)
 		{
-			var monsterAbilities = new List<CombatAbilityDefinition>();
-			foreach (var abilityId in monster.AbilityIds)
+			template.EnsureValid();
+			if (!templateIds.Add(template.Id))
+				throw new InvalidDataException($"Duplicate monster template id '{template.Id}'.");
+			var addedAbilities = new List<CombatAbilityDefinition>();
+			foreach (var abilityId in template.AbilityIdsAdd)
 			{
 				if (!abilitiesById.TryGetValue(abilityId, out var ability))
-					throw new InvalidDataException($"Monster '{monster.Id}' references unknown ability '{abilityId}'.");
-				monsterAbilities.Add(ability);
+					throw new InvalidDataException($"Monster template '{template.Id}' references unknown ability '{abilityId}'.");
+				addedAbilities.Add(ability);
 			}
-			monster.Abilities = monsterAbilities.ToArray();
+			template.AbilitiesAdded = addedAbilities.ToArray();
+			if (!string.IsNullOrWhiteSpace(template.AiProfileOverride) && !aiProfilesById.ContainsKey(template.AiProfileOverride))
+				throw new InvalidDataException($"Monster template '{template.Id}' references unknown AI profile '{template.AiProfileOverride}'.");
+			templatesById[template.Id] = template;
+		}
 
-			if (!aiProfilesById.TryGetValue(monster.AiProfileId, out var aiProfile))
-				throw new InvalidDataException($"Monster '{monster.Id}' references unknown AI profile '{monster.AiProfileId}'.");
-			monster.AiProfile = aiProfile;
+		var variantIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var variant in monsterVariants)
+		{
+			variant.EnsureValid();
+			if (!variantIds.Add(variant.Id) || monsterIds.Contains(variant.Id))
+				throw new InvalidDataException($"Duplicate monster/variant id '{variant.Id}'.");
+			if (!monstersById.ContainsKey(variant.BaseMonsterId))
+				throw new InvalidDataException($"Monster variant '{variant.Id}' references unknown base monster '{variant.BaseMonsterId}'.");
+			if (!templatesById.ContainsKey(variant.TemplateId))
+				throw new InvalidDataException($"Monster variant '{variant.Id}' references unknown template '{variant.TemplateId}'.");
+		}
 
-			var lootItems = new List<ItemDefinition>();
-			foreach (var itemId in monster.LootItemIds)
-			{
-				if (!itemsById.TryGetValue(itemId, out var lootItem))
-					throw new InvalidDataException($"Monster '{monster.Id}' references unknown loot item '{itemId}'.");
-				lootItems.Add(lootItem);
-			}
-			monster.LootItems = lootItems.ToArray();
+		foreach (var monster in monsters)
+			ResolveMonsterReferences(monster, abilitiesById, aiProfilesById, itemsById);
+
+		var allMonsters = monsters.ToList();
+		foreach (var variant in monsterVariants)
+		{
+			var baseMonster = monstersById[variant.BaseMonsterId];
+			var template = templatesById[variant.TemplateId];
+			var variantMonster = BuildVariantMonster(variant, baseMonster, template);
+			variantMonster.EnsureValid();
+			if (!monsterIds.Add(variantMonster.Id))
+				throw new InvalidDataException($"Duplicate monster variant id '{variantMonster.Id}'.");
+			if (!monsterNames.Add(variantMonster.Name))
+				throw new InvalidDataException($"Duplicate monster name '{variantMonster.Name}'.");
+			ResolveMonsterReferences(variantMonster, abilitiesById, aiProfilesById, itemsById);
+			monstersById[variantMonster.Id] = variantMonster;
+			allMonsters.Add(variantMonster);
 		}
 
 		foreach (var encounter in encounters)
@@ -173,13 +205,13 @@ public static class GameDataLoader
 				MonsterDefinition monster = null;
 				if (!string.IsNullOrWhiteSpace(enemyGroup.MonsterId))
 				{
-					if (!monsterIds.Contains(enemyGroup.MonsterId))
+					if (!allMonsters.Any(candidate => string.Equals(candidate.Id, enemyGroup.MonsterId, StringComparison.Ordinal)))
 						throw new InvalidDataException($"Encounter '{encounter.Id}' references unknown monster '{enemyGroup.MonsterId}'.");
-					monster = monsters.Single(candidate => string.Equals(candidate.Id, enemyGroup.MonsterId, StringComparison.Ordinal));
+					monster = allMonsters.Single(candidate => string.Equals(candidate.Id, enemyGroup.MonsterId, StringComparison.Ordinal));
 				}
 				else
 				{
-					monster = monsters.FirstOrDefault(candidate => string.Equals(candidate.Name, enemyGroup.Name, StringComparison.OrdinalIgnoreCase));
+					monster = allMonsters.FirstOrDefault(candidate => string.Equals(candidate.Name, enemyGroup.Name, StringComparison.OrdinalIgnoreCase));
 				}
 
 				if (monster is null)
@@ -226,7 +258,9 @@ public static class GameDataLoader
 			AiProfiles = aiProfiles,
 			Skills = skills,
 			Companions = companions,
-			Monsters = monsters,
+			Monsters = allMonsters,
+			MonsterTemplates = monsterTemplates,
+			MonsterVariants = monsterVariants,
 			Encounters = encounters,
 			Items = items,
 			Shops = shops,
@@ -271,5 +305,119 @@ public static class GameDataLoader
 		}
 
 		return result;
+	}
+
+	private static void ResolveMonsterReferences(
+		MonsterDefinition monster,
+		Dictionary<string, CombatAbilityDefinition> abilitiesById,
+		Dictionary<string, EnemyAiProfileDefinition> aiProfilesById,
+		Dictionary<string, ItemDefinition> itemsById)
+	{
+		var monsterAbilities = new List<CombatAbilityDefinition>();
+		foreach (var abilityId in monster.AbilityIds)
+		{
+			if (!abilitiesById.TryGetValue(abilityId, out var ability))
+				throw new InvalidDataException($"Monster '{monster.Id}' references unknown ability '{abilityId}'.");
+			monsterAbilities.Add(ability);
+		}
+		monster.Abilities = monsterAbilities.ToArray();
+
+		if (!aiProfilesById.TryGetValue(monster.AiProfileId, out var aiProfile))
+			throw new InvalidDataException($"Monster '{monster.Id}' references unknown AI profile '{monster.AiProfileId}'.");
+		monster.AiProfile = aiProfile;
+
+		var lootItems = new List<ItemDefinition>();
+		foreach (var itemId in monster.LootItemIds)
+		{
+			if (!itemsById.TryGetValue(itemId, out var lootItem))
+				throw new InvalidDataException($"Monster '{monster.Id}' references unknown loot item '{itemId}'.");
+			lootItems.Add(lootItem);
+		}
+		monster.LootItems = lootItems.ToArray();
+	}
+
+	private static MonsterDefinition BuildVariantMonster(
+		MonsterVariantDefinition variant,
+		MonsterDefinition baseMonster,
+		MonsterTemplateDefinition template)
+	{
+		return new MonsterDefinition
+		{
+			Id = variant.Id,
+			Name = string.IsNullOrWhiteSpace(variant.Name)
+				? template.NameFormat.Replace("{name}", baseMonster.Name, StringComparison.Ordinal)
+				: variant.Name,
+			Description = string.IsNullOrWhiteSpace(variant.Description)
+				? $"{baseMonster.Description} {template.Description}"
+				: variant.Description,
+			Family = baseMonster.Family,
+			Type = template.TypeOverride ?? baseMonster.Type,
+			Role = template.RoleOverride ?? baseMonster.Role,
+			Level = Math.Clamp(baseMonster.Level + template.LevelDelta, 1, 25),
+			MaxHitPoints = Math.Max(1, (int)Math.Round(baseMonster.MaxHitPoints * template.HitPointMultiplier, MidpointRounding.AwayFromZero)),
+			ArmorClass = Math.Max(1, baseMonster.ArmorClass + template.ArmorClassDelta),
+			Fortitude = baseMonster.Fortitude,
+			Reflex = baseMonster.Reflex,
+			Will = baseMonster.Will,
+			InitiativeModifier = baseMonster.InitiativeModifier,
+			SpeedFeet = baseMonster.SpeedFeet,
+			MeleeAttackBonus = Math.Max(0, baseMonster.MeleeAttackBonus + template.AttackBonusDelta),
+			RangedAttackBonus = Math.Max(0, baseMonster.RangedAttackBonus + template.AttackBonusDelta),
+			SpellAttackBonus = Math.Max(0, baseMonster.SpellAttackBonus + template.AttackBonusDelta),
+			SpellSaveDC = baseMonster.SpellSaveDC,
+			Traits = baseMonster.Traits
+				.Concat(template.TraitsAdd)
+				.Where(trait => !string.IsNullOrWhiteSpace(trait))
+				.Distinct(StringComparer.Ordinal)
+				.ToArray(),
+			Attacks = baseMonster.Attacks
+				.Select(attack => new MonsterAttackDefinition
+				{
+					Name = attack.Name,
+					AttackBonus = Math.Max(0, attack.AttackBonus + template.AttackBonusDelta),
+					DamageDice = attack.DamageDice,
+					DamageBonus = Math.Max(0, attack.DamageBonus + template.DamageBonusDelta),
+					DamageType = attack.DamageType,
+					ReachTiles = attack.ReachTiles
+				})
+				.ToArray(),
+			AbilityIds = baseMonster.AbilityIds
+				.Concat(template.AbilityIdsAdd)
+				.Where(abilityId => !string.IsNullOrWhiteSpace(abilityId))
+				.Distinct(StringComparer.Ordinal)
+				.ToArray(),
+			Resistances = MergeDamageAdjustments(baseMonster.Resistances, template.ResistancesAdd),
+			Weaknesses = MergeDamageAdjustments(baseMonster.Weaknesses, template.WeaknessesAdd),
+			Gold = Math.Max(0, (int)Math.Round(baseMonster.Gold * template.GoldMultiplier, MidpointRounding.AwayFromZero)),
+			Experience = Math.Max(1, (int)Math.Round(baseMonster.Experience * template.ExperienceMultiplier, MidpointRounding.AwayFromZero)),
+			LootItemIds = baseMonster.LootItemIds.ToArray(),
+			AiProfileId = string.IsNullOrWhiteSpace(template.AiProfileOverride) ? baseMonster.AiProfileId : template.AiProfileOverride,
+			SpriteId = variant.SpriteId,
+			Environment = string.IsNullOrWhiteSpace(variant.Environment) ? baseMonster.Environment : variant.Environment
+		};
+	}
+
+	private static MonsterDamageAdjustment[] MergeDamageAdjustments(
+		IReadOnlyList<MonsterDamageAdjustment> baseAdjustments,
+		IReadOnlyList<MonsterDamageAdjustment> additions)
+	{
+		var merged = baseAdjustments.ToList();
+		foreach (var addition in additions)
+		{
+			var index = merged.FindIndex(existing => string.Equals(existing.DamageType, addition.DamageType, StringComparison.OrdinalIgnoreCase));
+			if (index < 0)
+			{
+				merged.Add(new MonsterDamageAdjustment { DamageType = addition.DamageType, Value = addition.Value });
+			}
+			else
+			{
+				merged[index] = new MonsterDamageAdjustment
+				{
+					DamageType = merged[index].DamageType,
+					Value = merged[index].Value + addition.Value
+				};
+			}
+		}
+		return merged.ToArray();
 	}
 }

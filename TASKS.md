@@ -94,7 +94,7 @@ Goal: implement the Pathfinder bestiary described in `Documentation/Lore/07-best
 - [x] Priority 5 lore-listed monsters: Alden, the Crownlands, and the Hollow Deep
 - [x] Priority 6 lore-listed monsters: the Blighted North and wider world
 - [x] Level, environment, and encounter-role spread across the lore-listed monsters (minions, skirmishers, brutes, casters, bosses)
-- [ ] Monster templates and variants listed in the lore doc: elite, young, ancient, blighted, skeletal, swarm
+- [x] Monster templates and variants listed in the lore doc: elite, young, ancient, blighted, skeletal, swarm
 - [x] Generated unique enemy sprite for every monster (one visually distinct `monster-<id>` region per bestiary entry; palette/pixel-art variants where sensible)
 - [ ] Encounter builder using Pathfinder level budgets and group compositions
 - [ ] Keep `TASKS.md` and the Lore bestiary priorities synchronized as entries are added

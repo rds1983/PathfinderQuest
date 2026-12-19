@@ -1,0 +1,6 @@
+{
+	"id": "elite-goblin-warrior",
+	"baseMonsterId": "goblin-warrior",
+	"templateId": "elite",
+	"spriteId": "monster-elite-goblin-warrior"
+}

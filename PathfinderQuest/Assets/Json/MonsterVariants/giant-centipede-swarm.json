@@ -1,0 +1,6 @@
+{
+	"id": "giant-centipede-swarm",
+	"baseMonsterId": "giant-centipede",
+	"templateId": "swarm",
+	"spriteId": "monster-giant-centipede-swarm"
+}

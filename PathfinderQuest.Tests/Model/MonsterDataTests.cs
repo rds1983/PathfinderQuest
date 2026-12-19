@@ -29,7 +29,10 @@ public sealed class MonsterDataTests
 		"shadow-drake", "wyvern", "dragon-turtle", "adult-red-dragon", "adult-blue-dragon",
 		"winter-witch", "ice-troll", "fire-elemental", "water-elemental", "air-elemental",
 		"imp", "quasit", "dretch", "couatl", "barghest", "gelatinous-cube",
-		"ochre-jelly", "black-pudding", "rat-swarm", "spider-swarm", "insect-swarm"
+		"ochre-jelly", "black-pudding", "rat-swarm", "spider-swarm", "insect-swarm",
+		"elite-goblin-warrior", "elite-orc-brute", "young-dire-wolf", "young-forest-drake",
+		"ancient-treant", "ancient-mummy", "blighted-wolf", "blighted-giant-spider",
+		"skeletal-bandit", "skeletal-dawnwarden-knight", "stirge-swarm", "giant-centipede-swarm"
 	};
 
 	[Fact]
@@ -117,6 +120,52 @@ public sealed class MonsterDataTests
 			File.WriteAllText(path, File.ReadAllText(path).Replace("\"name\": \"Wolf\"", "\"name\": \"Dire Wolf\""));
 		});
 		Assert.Contains("Duplicate monster name", nameError.Message);
+	}
+
+	[Fact]
+	public void Load_MonsterTemplatesAndVariantsBuildFullMonsters()
+	{
+		var data = LoadData();
+
+		Assert.Equal(6, data.MonsterTemplates.Count);
+		Assert.Equal(12, data.MonsterVariants.Count);
+		Assert.All(data.MonsterVariants, variant => Assert.Contains(data.Monsters, monster => monster.Id == variant.Id));
+
+		var goblin = data.Monsters.Single(monster => monster.Id == "goblin-warrior");
+		var elite = data.Monsters.Single(monster => monster.Id == "elite-goblin-warrior");
+		Assert.Equal("Elite Goblin Warrior", elite.Name);
+		Assert.Equal(goblin.Level + 1, elite.Level);
+		Assert.Equal(23, elite.MaxHitPoints);
+		Assert.Equal(goblin.ArmorClass + 2, elite.ArmorClass);
+		Assert.Equal(goblin.Experience * 2, elite.Experience);
+		Assert.Contains(elite.Abilities, ability => ability.Id == "power-strike");
+		Assert.Contains("elite", elite.Traits);
+
+		var direWolf = data.Monsters.Single(monster => monster.Id == "dire-wolf");
+		var young = data.Monsters.Single(monster => monster.Id == "young-dire-wolf");
+		Assert.Equal("Young Dire Wolf", young.Name);
+		Assert.True(young.MaxHitPoints < direWolf.MaxHitPoints);
+		Assert.True(young.Level < direWolf.Level);
+		Assert.Contains("young", young.Traits);
+
+		var ancient = data.Monsters.Single(monster => monster.Id == "ancient-treant");
+		Assert.Equal(MonsterRole.Boss, ancient.Role);
+		Assert.True(ancient.Level > data.Monsters.Single(monster => monster.Id == "treant").Level);
+
+		var blighted = data.Monsters.Single(monster => monster.Id == "blighted-wolf");
+		Assert.Contains(blighted.Resistances, entry => entry.DamageType == "poison" && entry.Value == 3);
+		Assert.Contains(blighted.Weaknesses, entry => entry.DamageType == "radiant" && entry.Value == 5);
+
+		var skeletal = data.Monsters.Single(monster => monster.Id == "skeletal-bandit");
+		Assert.Equal(MonsterType.Undead, skeletal.Type);
+		Assert.Contains("undead", skeletal.Traits);
+		Assert.Contains(skeletal.Resistances, entry => entry.DamageType == "piercing" && entry.Value == 5);
+		Assert.Contains(skeletal.Weaknesses, entry => entry.DamageType == "bludgeoning" && entry.Value == 5);
+
+		var swarm = data.Monsters.Single(monster => monster.Id == "stirge-swarm");
+		Assert.Equal("Stirge Swarm", swarm.Name);
+		Assert.Contains("swarm", swarm.Traits);
+		Assert.Equal("monster-stirge-swarm", swarm.SpriteId);
 	}
 
 	[Fact]

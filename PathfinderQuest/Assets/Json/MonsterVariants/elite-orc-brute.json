@@ -1,0 +1,6 @@
+{
+	"id": "elite-orc-brute",
+	"baseMonsterId": "orc-brute",
+	"templateId": "elite",
+	"spriteId": "monster-elite-orc-brute"
+}

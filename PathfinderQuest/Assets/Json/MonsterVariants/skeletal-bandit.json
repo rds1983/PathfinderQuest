@@ -1,0 +1,6 @@
+{
+	"id": "skeletal-bandit",
+	"baseMonsterId": "bandit",
+	"templateId": "skeletal",
+	"spriteId": "monster-skeletal-bandit"
+}

@@ -1,0 +1,35 @@
+{
+	"id": "skeletal",
+	"name": "Skeletal",
+	"description": "This skeletal creature has been stripped of flesh and bound to a restless imitation of life.",
+	"nameFormat": "Skeletal {name}",
+	"levelDelta": 0,
+	"hitPointMultiplier": 0.8,
+	"armorClassDelta": 1,
+	"attackBonusDelta": 0,
+	"damageBonusDelta": 0,
+	"experienceMultiplier": 1.0,
+	"goldMultiplier": 0.0,
+	"traitsAdd": [
+		"undead",
+		"skeletal"
+	],
+	"abilityIdsAdd": [],
+	"resistancesAdd": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"weaknessesAdd": [
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"typeOverride": "undead"
+}

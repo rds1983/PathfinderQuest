@@ -1,0 +1,6 @@
+{
+	"id": "stirge-swarm",
+	"baseMonsterId": "stirge",
+	"templateId": "swarm",
+	"spriteId": "monster-stirge-swarm"
+}

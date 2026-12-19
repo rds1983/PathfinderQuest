@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Monster Template",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "nameFormat": { "type": "string", "minLength": 1 },
+    "levelDelta": { "type": "integer", "minimum": -5, "maximum": 5 },
+    "hitPointMultiplier": { "type": "number", "exclusiveMinimum": 0 },
+    "armorClassDelta": { "type": "integer", "minimum": -10, "maximum": 10 },
+    "attackBonusDelta": { "type": "integer", "minimum": -10, "maximum": 10 },
+    "damageBonusDelta": { "type": "integer", "minimum": -10, "maximum": 10 },
+    "experienceMultiplier": { "type": "number", "exclusiveMinimum": 0 },
+    "goldMultiplier": { "type": "number", "minimum": 0 },
+    "traitsAdd": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "abilityIdsAdd": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "resistancesAdd": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/damageAdjustment" }
+    },
+    "weaknessesAdd": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/damageAdjustment" }
+    },
+    "roleOverride": {
+      "type": "string",
+      "enum": ["minion", "skirmisher", "brute", "caster", "controller", "guardian", "boss"]
+    },
+    "typeOverride": {
+      "type": "string",
+      "enum": [
+        "aberration", "animal", "construct", "dragon", "elemental", "fey", "fiend",
+        "giant", "humanoid", "magicalBeast", "monstrousHumanoid", "ooze", "outsider",
+        "plant", "undead", "vermin"
+      ]
+    },
+    "aiProfileOverride": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "damageAdjustment": {
+      "type": "object",
+      "properties": {
+        "damageType": { "type": "string", "minLength": 1 },
+        "value": { "type": "integer", "minimum": 1 }
+      },
+      "required": ["damageType", "value"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id", "name", "description", "nameFormat", "levelDelta", "hitPointMultiplier",
+    "armorClassDelta", "attackBonusDelta", "damageBonusDelta", "experienceMultiplier",
+    "goldMultiplier", "traitsAdd", "abilityIdsAdd", "resistancesAdd", "weaknessesAdd"
+  ],
+  "additionalProperties": false
+}
