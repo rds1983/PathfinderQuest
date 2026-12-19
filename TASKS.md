@@ -68,7 +68,7 @@ Goal: launch the game and walk the hero around the first town.
 - [x] Enemy AI profiles and action selection
 - [x] Combat UI (Myra): turn order, action bar, target selection, combat log
 - [x] XP, leveling, and feat/spell selection
-- [ ] Victory/defeat, rewards, retreat, and party defeat handling
+- [x] Victory/defeat, rewards, retreat, and party defeat handling
 - [x] Unit tests for combat rules
 
 ## Lore & Story (After Milestone 4, Before Bestiary)

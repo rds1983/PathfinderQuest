@@ -4,6 +4,8 @@
 	"description": "Cackling goblin warriors burst from the brush, scimitars raised.",
 	"danger": "moderate",
 	"experience": 75,
+	"gold": 35,
+	"rewardItemIds": ["torch"],
 	"loreSkill": "society",
 	"enemies": [
 		{"name": "Goblin Warrior", "count": 3}

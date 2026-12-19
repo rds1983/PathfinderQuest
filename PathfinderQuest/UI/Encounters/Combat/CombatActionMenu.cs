@@ -27,6 +27,7 @@ namespace PathfinderQuest.UI
 			SpellsPage,
 			ItemsPage,
 			EndTurn,
+			Retreat,
 			Back,
 			Cancel,
 			Ability,
@@ -174,6 +175,7 @@ namespace PathfinderQuest.UI
 				RowCommand.ItemsPage,
 				Keys.I);
 			AddCommand("End Turn", 0, true, RowCommand.EndTurn, Keys.E);
+			AddCommand("Retreat", 0, true, RowCommand.Retreat, Keys.R);
 		}
 
 		private void AddAbilityMenu(Combatant active, CombatAbilityKind kind, string title)
@@ -241,6 +243,9 @@ namespace PathfinderQuest.UI
 					break;
 				case RowCommand.EndTurn:
 					_screen.EndPlayerTurn();
+					break;
+				case RowCommand.Retreat:
+					_screen.RetreatFromCombat();
 					break;
 				case RowCommand.Back:
 					SetPage(MenuPage.Root);

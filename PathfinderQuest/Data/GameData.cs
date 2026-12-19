@@ -102,17 +102,31 @@ public static class GameDataLoader
 		}
 
 		var itemIds = new HashSet<string>(StringComparer.Ordinal);
+		var itemsById = new Dictionary<string, ItemDefinition>(StringComparer.Ordinal);
 		foreach (var item in items)
 		{
 			item.EnsureValid();
 			if (!itemIds.Add(item.Id))
 				throw new InvalidDataException($"Duplicate item id '{item.Id}'.");
+			itemsById[item.Id] = item;
 			if (item.Kind == ItemKind.Consumable)
 			{
 				if (!abilitiesById.TryGetValue(item.AbilityId, out var ability))
 					throw new InvalidDataException($"Consumable item '{item.Id}' references unknown ability '{item.AbilityId}'.");
 				item.Ability = ability;
 			}
+		}
+
+		foreach (var encounter in encounters)
+		{
+			var rewardItems = new List<ItemDefinition>();
+			foreach (var itemId in encounter.RewardItemIds)
+			{
+				if (!itemsById.TryGetValue(itemId, out var rewardItem))
+					throw new InvalidDataException($"Encounter '{encounter.Id}' references unknown reward item '{itemId}'.");
+				rewardItems.Add(rewardItem);
+			}
+			encounter.RewardItems = rewardItems.ToArray();
 		}
 
 		var shopIds = new HashSet<string>(StringComparer.Ordinal);

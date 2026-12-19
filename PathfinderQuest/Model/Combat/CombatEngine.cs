@@ -186,6 +186,14 @@ public sealed class CombatEngine
 		target.SetCondition(condition, value);
 	}
 
+	public bool Retreat()
+	{
+		if (IsOver)
+			return false;
+		Outcome = CombatOutcome.Retreated;
+		return true;
+	}
+
 	public int GetAttackModifier(Combatant attacker, CombatAttack attack)
 	{
 		ArgumentNullException.ThrowIfNull(attacker);

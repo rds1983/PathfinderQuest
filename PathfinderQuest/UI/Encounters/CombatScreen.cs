@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Myra.Graphics2D;
@@ -68,6 +70,8 @@ namespace PathfinderQuest.UI
 			VerticalAlignment = VerticalAlignment.Stretch;
 			_labelHeader.Top = 14;
 			_buttonContinue.Click += (_, _) => FinishCombat();
+			_buttonLoadSave.Click += (_, _) => LoadLastSaveAfterDefeat();
+			_buttonMainMenu.Click += (_, _) => PQ.ShowScreen(new MainMenu());
 
 			_ribbon = new InitiativeRibbon(_engine);
 			_log = new CombatLog { Left = InitiativeRibbon.RibbonWidth + 10 };
@@ -275,6 +279,19 @@ namespace PathfinderQuest.UI
 			BeginTargeting(UiActionMode.Consumable, null, item, item.Name);
 		}
 
+		internal void RetreatFromCombat()
+		{
+			if (_phase != FlowPhase.None || _engine.IsOver)
+				return;
+
+			ResetSelection();
+			_actionMenu.Hide();
+			if (!_engine.Retreat())
+				return;
+			LogOutcomeIfNeeded();
+			Refresh();
+		}
+
 		internal void CancelTargeting()
 		{
 			if (_phase != FlowPhase.None)
@@ -287,7 +304,6 @@ namespace PathfinderQuest.UI
 		{
 			if (_phase != FlowPhase.None || _engine.IsOver)
 				return;
-
 			var active = _engine.ActiveCombatant;
 			if (active is null)
 				return;
@@ -537,7 +553,12 @@ namespace PathfinderQuest.UI
 			var active = _engine.ActiveCombatant;
 			if (_engine.IsOver)
 			{
-				_labelHeader.Text = $"{_encounter.Name} — {(_engine.Outcome == CombatOutcome.Victory ? "Victory" : "Defeat")}";
+				_labelHeader.Text = $"{_encounter.Name} — {_engine.Outcome switch
+				{
+					CombatOutcome.Victory => "Victory",
+					CombatOutcome.Retreated => "Retreated",
+					_ => "Defeat"
+				}}";
 				return;
 			}
 
@@ -556,13 +577,38 @@ namespace PathfinderQuest.UI
 			if (!_engine.IsOver)
 				return;
 
-			_labelResult.Text = _engine.Outcome == CombatOutcome.Victory
-				? "Victory! The enemies are defeated."
-				: "Defeat... The party has fallen.";
-			_buttonContinue.Content = new Label
+			var defeat = _engine.Outcome == CombatOutcome.Defeat;
+			_buttonContinue.Visible = !defeat;
+			_buttonLoadSave.Visible = defeat;
+			_buttonMainMenu.Visible = defeat;
+
+			if (_engine.Outcome == CombatOutcome.Victory)
 			{
-				Text = _engine.Outcome == CombatOutcome.Victory ? "Victory — Continue" : "Defeat — Continue"
-			};
+				var summary = new List<string>();
+				if (_awardRewards)
+				{
+					if (_encounter.Experience > 0)
+						summary.Add($"+{_encounter.Experience} XP");
+					if (_encounter.Gold > 0)
+						summary.Add($"+{_encounter.Gold} sp");
+					if (_encounter.RewardItems.Length > 0)
+						summary.Add(string.Join(", ", _encounter.RewardItems.Select(item => item.Name)));
+				}
+
+				_labelResult.Text = summary.Count == 0
+					? "Victory! The enemies are defeated."
+					: $"Victory! The enemies are defeated.\nRewards: {string.Join(", ", summary)}.";
+				_buttonContinue.Content = new Label { Text = "Victory — Continue" };
+			}
+			else if (_engine.Outcome == CombatOutcome.Retreated)
+			{
+				_labelResult.Text = "Retreat... The party withdraws safely.";
+				_buttonContinue.Content = new Label { Text = "Retreated — Continue" };
+			}
+			else
+			{
+				_labelResult.Text = "Defeat... The party has fallen.";
+			}
 		}
 
 		private void AddLog(string line)
@@ -575,18 +621,35 @@ namespace PathfinderQuest.UI
 			if (_outcomeLogged || !_engine.IsOver)
 				return;
 			_outcomeLogged = true;
-			_log.AddLine(_engine.Outcome == CombatOutcome.Victory
-				? "Victory! The enemies are defeated."
-				: "Defeat... The party has fallen.");
-			AwardExperienceIfNeeded();
+			_log.AddLine(_engine.Outcome switch
+			{
+				CombatOutcome.Victory => "Victory! The enemies are defeated.",
+				CombatOutcome.Retreated => "The party retreats from battle.",
+				_ => "Defeat... The party has fallen."
+			});
+			AwardVictoryRewardsIfNeeded();
 		}
 
-		private void AwardExperienceIfNeeded()
+		private void AwardVictoryRewardsIfNeeded()
 		{
 			if (!_awardRewards || _rewardsProcessed || _engine.Outcome != CombatOutcome.Victory)
 				return;
 
 			_rewardsProcessed = true;
+			if (PQ.Inventory is not null)
+			{
+				if (_encounter.Gold > 0)
+				{
+					PQ.Inventory.AddGold(_encounter.Gold);
+					_log.AddLine($"The party finds {_encounter.Gold} silver.");
+				}
+
+				foreach (var item in _encounter.RewardItems)
+					PQ.Inventory.AddItem(item);
+				if (_encounter.RewardItems.Length > 0)
+					_log.AddLine($"The party finds: {string.Join(", ", _encounter.RewardItems.Select(item => item.Name))}.");
+			}
+
 			var experience = _encounter.Experience;
 			if (experience <= 0)
 				return;
@@ -609,6 +672,18 @@ namespace PathfinderQuest.UI
 			if (_awardRewards && _engine.Outcome == CombatOutcome.Victory)
 				PQ.SaveGameState();
 			_returnTo.ResumeAfterCombat();
+		}
+
+		private void LoadLastSaveAfterDefeat()
+		{
+			var saveName = PQ.CurrentSaveName;
+			if (string.IsNullOrWhiteSpace(saveName) || PQ.Saves is null || !PQ.Saves.Exists(saveName))
+			{
+				PQ.ShowScreen(new MainMenu());
+				return;
+			}
+
+			PQ.PlaySave(saveName);
 		}
 	}
 }

@@ -10,7 +10,8 @@ public enum CombatOutcome
 {
 	Ongoing,
 	Victory,
-	Defeat
+	Defeat,
+	Retreated
 }
 
 public enum CombatCondition

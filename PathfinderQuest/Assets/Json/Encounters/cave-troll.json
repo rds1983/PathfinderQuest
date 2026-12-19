@@ -4,6 +4,8 @@
 	"description": "A hulking troll lumbers out of the brush, dragging a heavy club. It looks far beyond your party.",
 	"danger": "impossible",
 	"experience": 150,
+	"gold": 80,
+	"rewardItemIds": ["healing-potion", "rations"],
 	"loreSkill": "nature",
 	"enemies": [
 		{"name": "Troll", "count": 1}

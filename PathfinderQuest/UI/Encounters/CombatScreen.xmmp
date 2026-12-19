@@ -4,9 +4,15 @@
     <Label Id="_labelHeader" HorizontalAlignment="Center" VerticalAlignment="Top" TextColor="Gold" />
     <Panel Id="_panelResult" HorizontalAlignment="Center" VerticalAlignment="Center" Width="560" Background="#1E2235" Padding="24" Visible="False">
       <VerticalStackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
-        <Label Id="_labelResult" HorizontalAlignment="Center" TextColor="Gold" />
+        <Label Id="_labelResult" HorizontalAlignment="Center" TextColor="Gold" Wrap="True" Width="500" />
         <Button Id="_buttonContinue" HorizontalAlignment="Center">
           <Label Text="Continue" />
+        </Button>
+        <Button Id="_buttonLoadSave" HorizontalAlignment="Center" Visible="False">
+          <Label Text="Load Last Save" />
+        </Button>
+        <Button Id="_buttonMainMenu" HorizontalAlignment="Center" Visible="False">
+          <Label Text="Main Menu" />
         </Button>
       </VerticalStackPanel>
     </Panel>

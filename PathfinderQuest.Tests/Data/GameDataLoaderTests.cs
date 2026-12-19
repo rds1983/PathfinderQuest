@@ -77,6 +77,8 @@ public sealed class GameDataLoaderTests
 		var wolves = data.Encounters.Single(e => e.Id == "wilds-wolves");
 		Assert.Equal("Hungry Wolves", wolves.Name);
 		Assert.Equal(70, wolves.Experience);
+		Assert.Equal(15, wolves.Gold);
+		Assert.Same(data.Items.Single(item => item.Id == "rations"), Assert.Single(wolves.RewardItems));
 		Assert.Equal(DangerLevel.Moderate, wolves.Danger);
 		Assert.Equal(Skill.Nature, wolves.LoreSkill);
 		Assert.Equal(2, wolves.Enemies.Length);

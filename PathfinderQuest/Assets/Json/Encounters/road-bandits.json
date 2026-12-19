@@ -4,6 +4,7 @@
 	"description": "Two bandits step onto the road with blades drawn.",
 	"danger": "easy",
 	"experience": 40,
+	"gold": 30,
 	"loreSkill": "society",
 	"enemies": [
 		{"name": "Bandit", "count": 2}

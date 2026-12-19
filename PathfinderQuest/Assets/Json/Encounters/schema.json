@@ -23,6 +23,17 @@
 			"type": "integer",
 			"minimum": 0
 		},
+		"gold": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"rewardItemIds": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"minLength": 1
+			}
+		},
 		"loreSkill": {
 			"type": "string",
 			"enum": [

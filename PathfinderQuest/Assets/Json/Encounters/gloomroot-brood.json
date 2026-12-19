@@ -4,6 +4,8 @@
 	"description": "Giant spiders descend from the ceiling of the upper chamber, mandibles clicking in the dark.",
 	"danger": "hard",
 	"experience": 140,
+	"gold": 75,
+	"rewardItemIds": ["healing-potion", "hemp-rope"],
 	"loreSkill": "nature",
 	"enemies": [
 		{

@@ -11,6 +11,12 @@ public sealed class EncounterDefinition
 	public DangerLevel Danger { get; init; } = DangerLevel.Moderate;
 	public Skill LoreSkill { get; init; } = Skill.Society;
 	public int Experience { get; init; }
+	public int Gold { get; init; }
+	public string[] RewardItemIds { get; init; } = Array.Empty<string>();
+
+	[JsonIgnore]
+	public ItemDefinition[] RewardItems { get; internal set; } = Array.Empty<ItemDefinition>();
+
 	public EncounterEnemy[] Enemies { get; init; } = Array.Empty<EncounterEnemy>();
 
 	public void EnsureValid()
@@ -28,6 +34,18 @@ public sealed class EncounterDefinition
 			errors.Add("loreSkill must be a valid skill.");
 		if (Experience < 0)
 			errors.Add("experience cannot be negative.");
+		if (Gold < 0)
+			errors.Add("gold cannot be negative.");
+		if (RewardItemIds is null)
+			errors.Add("rewardItemIds cannot be null.");
+		else
+		{
+			foreach (var itemId in RewardItemIds)
+			{
+				if (string.IsNullOrWhiteSpace(itemId))
+					errors.Add("rewardItemIds cannot contain an empty item id.");
+			}
+		}
 		if (Enemies is null || Enemies.Length == 0)
 			errors.Add("enemies must contain at least one enemy.");
 		else

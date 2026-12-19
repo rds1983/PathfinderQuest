@@ -4,6 +4,8 @@
 	"description": "A pair of wolves emerges from the treeline, a dire wolf prowling behind them.",
 	"danger": "moderate",
 	"experience": 70,
+	"gold": 15,
+	"rewardItemIds": ["rations"],
 	"loreSkill": "nature",
 	"enemies": [
 		{"name": "Wolf", "count": 2},

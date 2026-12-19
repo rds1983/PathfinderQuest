@@ -94,6 +94,12 @@ Level progression lives in `Assets/Json/Progression/progression.json` (`LevelPro
 - Progression is persisted in saves: the hero's level, XP, pending choices, selected feats, and selected abilities live in the `character` object; companion progression is stored in `companionProgress` entries keyed by companion id and restored on load. Legacy saves default to level 1, 0 XP, no pending choices, and no selected extras.
 - After returning from a victorious battle (or loading a save with pending choices), the Level Up screen prompts each party member with pending choices to select feats and abilities/spells before continuing.
 
+## Victory, Rewards, Retreat, and Defeat
+
+- **Victory:** when all enemies are defeated, a normal encounter awards its `experience` XP to every party member, adds its `gold` to the shared inventory, and adds its `rewardItemIds` items to the shared inventory. Rewards and progression are saved when leaving the victory results screen. Debug `--fightWith` fight sets do not award rewards.
+- **Retreat:** the player can choose **Retreat** (`R`) during their turn; the combat ends with `CombatOutcome.Retreated`, awards no XP/gold/items, and returns to the world with the party intact.
+- **Defeat:** when all party members fall, no rewards are granted and the results screen offers **Load Last Save** (reloads the current named save from disk, restoring the pre-encounter state) or **Main Menu**. Esc cannot dismiss combat result screens.
+
 ## Combat Rules (Core)
 
 The turn-based combat core lives under `PathfinderQuest/Model/Combat/`. It is rules-only so far: combat abilities/spells, enemy AI, combat UI, and monster stat blocks are separate roadmap tasks. The combat UI is positionless: grid cells/movement are not shown in battle, and encounter fights use `CombatEngine` with `isPositionless: true`, where attack/ability range checks are ignored and movement is disabled. The grid movement core remains available for rules tests and future battlefield gameplay.

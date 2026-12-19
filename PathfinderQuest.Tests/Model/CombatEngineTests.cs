@@ -203,6 +203,20 @@ public sealed class CombatEngineTests
 	}
 
 	[Fact]
+	public void Retreat_SetsRetreatedOutcome()
+	{
+		var attacker = CreateAttacker("hero", attackBonus: 6, damageBonus: 2, damageDice: "1d8");
+		var target = CreateTarget("goblin", armorClass: 14, maxHitPoints: 20);
+		var engine = new CombatEngine(new[] { attacker, target }, new SequenceRandom(15, 5), 10, 8);
+
+		Assert.True(engine.Retreat());
+		Assert.Equal(CombatOutcome.Retreated, engine.Outcome);
+		Assert.True(engine.IsOver);
+		Assert.False(engine.Retreat());
+		Assert.Null(engine.TryStrike(target));
+	}
+
+	[Fact]
 	public void PositionlessCombat_IgnoresRangeAndDisallowsMovement()
 	{
 		var attacker = CreateAttacker("hero", attackBonus: 6, damageBonus: 2, damageDice: "1d8");
