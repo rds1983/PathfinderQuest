@@ -13,6 +13,7 @@ namespace PathfinderQuest.UI
 		private const float LifetimeSeconds = 7f;
 		private const float FadeInSeconds = 1f;
 		private const float FadeSeconds = 3f;
+		private const float MoveDurationSeconds = 0.8f;
 		private const int MaxEntries = 5;
 		private const int WidgetWidth = 1400;
 		private const int EntryWidth = 1300;
@@ -24,10 +25,14 @@ namespace PathfinderQuest.UI
 		private sealed class Entry
 		{
 			public Panel Panel { get; init; }
-			public float Age { get; set; }
+			public bool Revealed { get; set; }
+			public float FadeInElapsed { get; set; }
 			public float TimeRemaining { get; set; }
+			public float StartY { get; set; }
 			public float CurrentY { get; set; }
 			public float TargetY { get; set; }
+			public float MoveElapsed { get; set; }
+			public bool Moving { get; set; }
 		}
 
 		private readonly List<Entry> _entries = new();
@@ -72,8 +77,9 @@ namespace PathfinderQuest.UI
 			var entry = new Entry
 			{
 				Panel = panel,
-				TimeRemaining = LifetimeSeconds,
-				Age = 0f
+				Revealed = false,
+				FadeInElapsed = 0f,
+				TimeRemaining = LifetimeSeconds
 			};
 			_entries.Add(entry);
 			while (_entries.Count > MaxEntries)
@@ -82,10 +88,8 @@ namespace PathfinderQuest.UI
 				_entries.RemoveAt(0);
 			}
 
-			UpdateTargetPositions();
-			entry.CurrentY = entry.TargetY;
-			entry.Panel.Top = (int)MathF.Round(entry.CurrentY);
-			entry.Panel.Opacity = 0f;
+			panel.Opacity = 0f;
+			UpdateTargetPositions(entry);
 		}
 
 		public void Update(float deltaSeconds)
@@ -93,12 +97,22 @@ namespace PathfinderQuest.UI
 			if (deltaSeconds <= 0f)
 				return;
 
+			UpdateMovement(deltaSeconds);
+			RevealNextEntry();
+
 			var removed = false;
 			for (var i = _entries.Count - 1; i >= 0; i--)
 			{
 				var entry = _entries[i];
-				entry.Age += deltaSeconds;
-				entry.TimeRemaining -= deltaSeconds;
+				if (!entry.Revealed)
+				{
+					entry.Panel.Opacity = 0f;
+					continue;
+				}
+
+				entry.FadeInElapsed += deltaSeconds;
+				if (!entry.Moving)
+					entry.TimeRemaining -= deltaSeconds;
 				if (entry.TimeRemaining <= 0f)
 				{
 					Widgets.Remove(entry.Panel);
@@ -107,22 +121,62 @@ namespace PathfinderQuest.UI
 					continue;
 				}
 
-				var fadeIn = SmoothStep(Math.Clamp(entry.Age / FadeInSeconds, 0f, 1f));
+				var fadeIn = SmoothStep(Math.Clamp(entry.FadeInElapsed / FadeInSeconds, 0f, 1f));
 				var fadeOut = SmoothStep(Math.Clamp(entry.TimeRemaining / FadeSeconds, 0f, 1f));
 				entry.Panel.Opacity = Math.Min(fadeIn, fadeOut);
-
-				var factor = 1f - MathF.Exp(-14f * deltaSeconds);
-				entry.CurrentY += (entry.TargetY - entry.CurrentY) * factor;
-				if (Math.Abs(entry.TargetY - entry.CurrentY) < 0.5f)
-					entry.CurrentY = entry.TargetY;
-				entry.Panel.Top = (int)MathF.Round(entry.CurrentY);
 			}
 
 			if (removed)
 				UpdateTargetPositions();
 		}
 
-		private void UpdateTargetPositions()
+		private void UpdateMovement(float deltaSeconds)
+		{
+			foreach (var entry in _entries)
+			{
+				if (!entry.Moving)
+					continue;
+
+				entry.MoveElapsed += deltaSeconds;
+				var progress = Math.Clamp(entry.MoveElapsed / MoveDurationSeconds, 0f, 1f);
+				entry.CurrentY = entry.StartY + (entry.TargetY - entry.StartY) * SmoothStep(progress);
+				if (progress >= 1f)
+				{
+					entry.CurrentY = entry.TargetY;
+					entry.Moving = false;
+				}
+
+				entry.Panel.Top = (int)MathF.Round(entry.CurrentY);
+			}
+		}
+
+		private void RevealNextEntry()
+		{
+			for (var i = 0; i < _entries.Count; i++)
+			{
+				var entry = _entries[i];
+				if (entry.Revealed)
+					continue;
+
+				for (var j = 0; j < i; j++)
+				{
+					var previous = _entries[j];
+					if (!previous.Revealed
+						|| previous.Moving
+						|| previous.FadeInElapsed < FadeInSeconds)
+					{
+						return;
+					}
+				}
+
+				entry.Revealed = true;
+				entry.FadeInElapsed = 0f;
+				entry.TimeRemaining = LifetimeSeconds;
+				return;
+			}
+		}
+
+		private void UpdateTargetPositions(Entry newEntry = null)
 		{
 			if (_entries.Count == 0)
 				return;
@@ -130,7 +184,31 @@ namespace PathfinderQuest.UI
 			var totalHeight = _entries.Count * EntryHeight + (_entries.Count - 1) * (VerticalStep - EntryHeight);
 			var startY = (WidgetHeight - totalHeight) * 0.5f;
 			for (var i = 0; i < _entries.Count; i++)
-				_entries[i].TargetY = startY + i * VerticalStep;
+			{
+				var entry = _entries[i];
+				var targetY = startY + i * VerticalStep;
+				if (ReferenceEquals(entry, newEntry) || !entry.Revealed)
+				{
+					entry.StartY = targetY;
+					entry.CurrentY = targetY;
+					entry.TargetY = targetY;
+					entry.MoveElapsed = 0f;
+					entry.Moving = false;
+					entry.Panel.Top = (int)MathF.Round(entry.CurrentY);
+					continue;
+				}
+
+				if (Math.Abs(entry.TargetY - targetY) < 0.01f)
+					continue;
+
+				entry.StartY = entry.CurrentY;
+				entry.TargetY = targetY;
+				entry.MoveElapsed = 0f;
+				entry.Moving = Math.Abs(entry.TargetY - entry.CurrentY) >= 0.5f;
+				if (!entry.Moving)
+					entry.CurrentY = entry.TargetY;
+				entry.Panel.Top = (int)MathF.Round(entry.CurrentY);
+			}
 		}
 
 		private static float SmoothStep(float value)
