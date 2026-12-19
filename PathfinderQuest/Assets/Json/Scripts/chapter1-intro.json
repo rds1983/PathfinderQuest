@@ -1,0 +1,35 @@
+{
+	"id": "chapter1-intro",
+	"name": "Chapter 1 — Trouble in the Wilds",
+	"description": "Opening scene for Chapter 1, played when a new journey begins.",
+	"oneShot": true,
+	"trigger": {
+		"kind": "newGame"
+	},
+	"conditions": [],
+	"steps": [
+		{
+			"kind": "narration",
+			"text": "The road to First Town winds beneath grey pines. The Eastmarch has been quiet for a generation — quiet enough to forget what sleeps beneath its hills."
+		},
+		{
+			"kind": "narration",
+			"text": "A hundred years ago, settlers raised First Town beside the old watchtowers. Now wolves prowl the fields, goblin raiders haunt the east road, and strange blue lights burn in Gloomroot Cave."
+		},
+		{
+			"kind": "dialogue",
+			"speaker": "Elder Marlow",
+			"portraitId": "portrait-elder",
+			"text": "Welcome to First Town, traveler. Rest at the Gilded Hearth if you need shelter — and when you're ready, come speak with me. The wilds have grown restless."
+		},
+		{
+			"kind": "narration",
+			"text": "Your journey begins in First Town."
+		},
+		{
+			"kind": "setFlag",
+			"flagId": "chapter1-intro-seen",
+			"flagValue": true
+		}
+	]
+}

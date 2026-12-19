@@ -5,7 +5,8 @@
       <Label Text="Pathfinder Quest" HorizontalAlignment="Center" TextColor="Gold" />
       <Label Text="Turn-based 2D RPG powered by Pathfinder" HorizontalAlignment="Center" />
       <VerticalMenu HorizontalAlignment="Center" LabelHorizontalAlignment="Center">
-        <MenuItem Text="Play" Id="_menuItemPlay" />
+        <MenuItem Text="Start New Game" Id="_menuItemNewGame" />
+        <MenuItem Text="Load" Id="_menuItemLoad" />
         <MenuItem Text="Options" Id="_menuItemOptions" />
         <MenuItem Text="Quit" Id="_menuItemQuit" />
       </VerticalMenu>

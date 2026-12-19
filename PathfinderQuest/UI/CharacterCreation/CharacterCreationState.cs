@@ -30,7 +30,8 @@ public sealed class CharacterCreationState
 		ArgumentNullException.ThrowIfNull(data);
 		Data = data;
 
-		Ancestry = data.Ancestries.FirstOrDefault()
+		Ancestry = data.Ancestries.FirstOrDefault(ancestry => string.Equals(ancestry.Id, "human", StringComparison.Ordinal))
+			?? data.Ancestries.FirstOrDefault()
 			?? throw new InvalidOperationException("No ancestries are defined.");
 		Heritage = AvailableHeritages.FirstOrDefault()
 			?? throw new InvalidOperationException($"No heritages are defined for ancestry '{Ancestry.Id}'.");

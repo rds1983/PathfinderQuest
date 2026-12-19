@@ -85,7 +85,7 @@ namespace PathfinderQuest.UI
 		{
 			if (_stepIndex == 0)
 			{
-				PQ.ShowScreen(new SaveSelectScreen());
+				PQ.ShowScreen(new MainMenu());
 				return;
 			}
 

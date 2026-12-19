@@ -13,7 +13,7 @@ public sealed class CharacterCreationStateTests
 
 		var state = new CharacterCreationState(data);
 
-		Assert.Equal(data.Ancestries[0], state.Ancestry);
+		Assert.Equal("human", state.Ancestry.Id);
 		Assert.Equal(state.AvailableHeritages[0], state.Heritage);
 		Assert.Equal(data.Backgrounds[0], state.Background);
 		Assert.Equal(data.Classes[0], state.Class);

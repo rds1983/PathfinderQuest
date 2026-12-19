@@ -24,6 +24,7 @@ public sealed record GameData
 	public required IReadOnlyList<ShopDefinition> Shops { get; init; }
 	public required IReadOnlyList<DialogueDefinition> Dialogues { get; init; }
 	public required IReadOnlyList<QuestDefinition> Quests { get; init; }
+	public required IReadOnlyList<ScriptedSceneDefinition> Scripts { get; init; }
 }
 
 public static class GameDataLoader
@@ -62,6 +63,7 @@ public static class GameDataLoader
 		var shops = loader.LoadCategory<ShopDefinition>("Shops");
 		var dialogues = loader.LoadCategory<DialogueDefinition>("Dialogues");
 		var quests = loader.LoadCategory<QuestDefinition>("Quests");
+		var scripts = loader.LoadCategory<ScriptedSceneDefinition>("Scripts");
 
 		var encounterIds = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var encounter in encounters)
@@ -244,6 +246,43 @@ public static class GameDataLoader
 			quest.EnsureValid(maps, encounters);
 		}
 
+		var scriptIds = new HashSet<string>(StringComparer.Ordinal);
+		foreach (var script in scripts)
+		{
+			script.EnsureValid();
+			if (!scriptIds.Add(script.Id))
+				throw new InvalidDataException($"Duplicate scripted scene id '{script.Id}'.");
+
+			if (script.Trigger.Kind == SceneTriggerKind.MapEntered)
+			{
+				script.Trigger.Map = maps.FirstOrDefault(map => string.Equals(map.Id, script.Trigger.MapId, StringComparison.Ordinal))
+					?? throw new InvalidDataException($"Scripted scene '{script.Id}' references unknown trigger map '{script.Trigger.MapId}'.");
+			}
+			else if (script.Trigger.Kind == SceneTriggerKind.QuestCompleted)
+			{
+				script.Trigger.Quest = quests.FirstOrDefault(quest => string.Equals(quest.Id, script.Trigger.QuestId, StringComparison.Ordinal))
+					?? throw new InvalidDataException($"Scripted scene '{script.Id}' references unknown trigger quest '{script.Trigger.QuestId}'.");
+			}
+
+			foreach (var condition in script.Conditions)
+			{
+				if (condition.Kind == SceneConditionKind.QuestCompleted || condition.Kind == SceneConditionKind.QuestActive)
+				{
+					condition.Quest = quests.FirstOrDefault(quest => string.Equals(quest.Id, condition.QuestId, StringComparison.Ordinal))
+						?? throw new InvalidDataException($"Scripted scene '{script.Id}' condition references unknown quest '{condition.QuestId}'.");
+				}
+			}
+
+			foreach (var step in script.Steps)
+			{
+				if (step.Kind == SceneStepKind.StartQuest || step.Kind == SceneStepKind.CompleteQuest)
+				{
+					step.Quest = quests.FirstOrDefault(quest => string.Equals(quest.Id, step.QuestId, StringComparison.Ordinal))
+						?? throw new InvalidDataException($"Scripted scene '{script.Id}' step references unknown quest '{step.QuestId}'.");
+				}
+			}
+		}
+
 		var result = new GameData
 		{
 			Settings = settings[0],
@@ -265,7 +304,8 @@ public static class GameDataLoader
 			Items = items,
 			Shops = shops,
 			Dialogues = dialogues,
-			Quests = quests
+			Quests = quests,
+			Scripts = scripts
 		};
 
 		foreach (var companion in companions)
