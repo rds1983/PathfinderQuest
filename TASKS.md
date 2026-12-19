@@ -111,7 +111,11 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
     - [x] Scripted scene runtime: full-screen Myra `SceneScreen` widget with narration/portraits, keyboard/click advancing (and skip/continue), returning to exploration
     - [x] Story state persistence: save/load story flags and one-shot scene/trigger history; support starting/completing quests from scenes
     - [x] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and First Town hook, then place the party in First Town ready to begin
-    - [ ] Chapter 1 quest flow: clear end-to-end journey through Elder Marlow's opening quest, Millbrook and Temple of the Dawn, Gloomroot Rune, Gloomroot Brood, and return to Elder Marlow with explicit chapter completion; companion join beats (Elowen in First Town, Brann in Millbrook) and encounters balanced for the expected party size
+    - [ ] Chapter 1 quest flow:
+      - [x] Gloomroot Rune objective support: `inspectPointOfInterest` objective type, target map/POI resolution, `QuestLog.NotifyPointOfInterestInspected`, GameView hook, validator/tests
+      - [ ] Rework Trouble in the Wilds chain: Millbrook → Temple of the Dawn → Gloomroot Brood → Gloomroot Rune → report to Elder Marlow with explicit completion; add Millbrook arrival scene starting The Temple's Blessing
+      - [ ] Companion join beats: Elowen in First Town and Brann in Millbrook tied to story dialogue/messages, with placement/recruitment tests
+      - [ ] Balance Chapter 1 encounters for expected party sizes (Hero+Elowen early road; Hero+Elowen+Brann for Millbrook/Gloomroot) and verify with EncounterBuilder/tests
     - [ ] Chapter 1 outro scene: play on completing the chapter and unlock/start Chapter 2 instead of auto-starting every chapter from the beginning
     - [ ] Chapter 1 end-to-end verification: character creation → intro → quest chain → outro, plus save/load and visual screenshot smoke test
   - [ ] Chapter 2 — The Dimming Light

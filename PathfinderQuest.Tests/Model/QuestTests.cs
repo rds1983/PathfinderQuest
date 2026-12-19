@@ -190,6 +190,96 @@ public sealed class QuestTests
 		Assert.Empty(log.DrainNotifications());
 	}
 
+	[Fact]
+	public void QuestDefinition_EnsureValid_ResolvesPointOfInterestTargetAndRejectsUnknown()
+	{
+		var data = LoadData();
+		var cave = data.Maps.Single(map => map.Id == "gloomroot-cave");
+		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
+
+		var valid = new QuestDefinition
+		{
+			Id = "inspect-rune",
+			Name = "Inspect the Rune",
+			Description = "Read the rune in Gloomroot Cave.",
+			Objectives = new[]
+			{
+				new QuestObjective
+				{
+					Id = "inspect",
+					Description = "Inspect the Gloomroot Rune.",
+					Type = QuestObjectiveType.InspectPointOfInterest,
+					TargetMap = new GameMap { Id = "gloomroot-cave" },
+					TargetPointOfInterestId = "gloomroot-rune"
+				}
+			}
+		};
+		valid.EnsureValid(data.Maps, data.Encounters);
+		Assert.Same(cave, valid.Objectives[0].TargetMap);
+		Assert.Same(rune, valid.Objectives[0].TargetPointOfInterest);
+
+		var invalid = new QuestDefinition
+		{
+			Id = "inspect-missing",
+			Name = "Inspect Missing",
+			Description = "Read a missing POI.",
+			Objectives = new[]
+			{
+				new QuestObjective
+				{
+					Id = "inspect",
+					Description = "Inspect a missing POI.",
+					Type = QuestObjectiveType.InspectPointOfInterest,
+					TargetMap = new GameMap { Id = "gloomroot-cave" },
+					TargetPointOfInterestId = "missing-poi"
+				}
+			}
+		};
+		var ex = Assert.Throws<InvalidDataException>(() => invalid.EnsureValid(data.Maps, data.Encounters));
+		Assert.Contains("unknown point of interest 'missing-poi'", ex.Message, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void QuestLog_NotifyPointOfInterestInspected_AdvancesOnlyMatchingObjective()
+	{
+		var data = LoadData();
+		var cave = data.Maps.Single(map => map.Id == "gloomroot-cave");
+		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
+		var otherPoi = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-west-chest");
+		var firstTown = data.Maps.Single(map => map.Id == "first-town");
+		var noticeBoard = firstTown.PointsOfInterest.Single();
+		var quest = new QuestDefinition
+		{
+			Id = "inspect-rune",
+			Name = "Inspect the Rune",
+			Description = "Read the rune in Gloomroot Cave.",
+			Objectives = new[]
+			{
+				new QuestObjective
+				{
+					Id = "inspect",
+					Description = "Inspect the Gloomroot Rune.",
+					Type = QuestObjectiveType.InspectPointOfInterest,
+					TargetMap = cave,
+					TargetPointOfInterestId = rune.Id,
+					TargetPointOfInterest = rune
+				}
+			}
+		};
+		var log = new QuestLog();
+		Assert.True(log.StartQuest(quest));
+		log.DrainNotifications();
+
+		Assert.Empty(log.NotifyPointOfInterestInspected(cave, otherPoi));
+		Assert.Empty(log.NotifyPointOfInterestInspected(firstTown, noticeBoard));
+		Assert.True(log.IsActive(quest));
+
+		var updates = log.NotifyPointOfInterestInspected(cave, rune);
+		Assert.Contains(updates, update => update.Contains("Quest complete", StringComparison.Ordinal));
+		Assert.True(log.IsCompleted(quest));
+		Assert.Contains("'Inspect the Rune' finished", log.DrainNotifications());
+	}
+
 	private static GameData LoadData()
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));

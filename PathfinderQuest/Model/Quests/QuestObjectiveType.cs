@@ -4,5 +4,6 @@ public enum QuestObjectiveType
 {
 	VisitMap,
 	ConfrontEncounter,
-	TalkToNpc
+	TalkToNpc,
+	InspectPointOfInterest
 }

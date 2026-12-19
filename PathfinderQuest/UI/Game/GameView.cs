@@ -536,6 +536,13 @@ namespace PathfinderQuest.UI
 
 		private void InspectPointOfInterest(MapPointOfInterest poi)
 		{
+			var questUpdates = PQ.QuestLog?.NotifyPointOfInterestInspected(_map, poi);
+			if (questUpdates is not null)
+			{
+				foreach (var update in questUpdates)
+					PQ.LogInfo("{0}", update);
+			}
+
 			if (poi.Gold <= 0 && (poi.LootItems is null || poi.LootItems.Length == 0))
 			{
 				ShowMessage($"{poi.Name}: {poi.Description}");

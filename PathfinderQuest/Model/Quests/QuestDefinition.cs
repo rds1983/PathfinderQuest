@@ -101,6 +101,28 @@ public sealed class QuestDefinition
 						}
 					}
 				}
+				else if (objective.Type == QuestObjectiveType.InspectPointOfInterest)
+				{
+					var targetMap = maps.FirstOrDefault(map => map.Id == objective.TargetMap?.Id);
+					if (targetMap is null)
+					{
+						errors.Add($"objective '{objective.Id}' references unknown map '{objective.TargetMap?.Id}'.");
+					}
+					else
+					{
+						objective.TargetMap = targetMap;
+						if (string.IsNullOrWhiteSpace(objective.TargetPointOfInterestId))
+							errors.Add($"objective '{objective.Id}' requires targetPointOfInterestId.");
+						else
+						{
+							var targetPoi = targetMap.PointsOfInterest.FirstOrDefault(poi => poi.Id == objective.TargetPointOfInterestId);
+							if (targetPoi is null)
+								errors.Add($"objective '{objective.Id}' references unknown point of interest '{objective.TargetPointOfInterestId}' on map '{targetMap.Id}'.");
+							else
+								objective.TargetPointOfInterest = targetPoi;
+						}
+					}
+				}
 			}
 		}
 
@@ -128,4 +150,10 @@ public sealed class QuestObjective
 
 	[JsonIgnore]
 	public MapNpc TargetNpc { get; set; }
+
+	[JsonPropertyName("targetPointOfInterestId")]
+	public string TargetPointOfInterestId { get; init; } = string.Empty;
+
+	[JsonIgnore]
+	public MapPointOfInterest TargetPointOfInterest { get; set; }
 }

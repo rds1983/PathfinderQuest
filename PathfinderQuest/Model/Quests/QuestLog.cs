@@ -149,6 +149,27 @@ public sealed class QuestLog
 		return updates;
 	}
 
+	public IReadOnlyList<string> NotifyPointOfInterestInspected(GameMap map, MapPointOfInterest poi)
+	{
+		var updates = new List<string>();
+		if (map is null || poi is null)
+			return updates;
+
+		foreach (var quest in _active.ToArray())
+		{
+			var objective = GetCurrentObjective(quest);
+			if (objective is not null
+				&& objective.Type == QuestObjectiveType.InspectPointOfInterest
+				&& ReferenceEquals(objective.TargetMap, map)
+				&& ReferenceEquals(objective.TargetPointOfInterest, poi))
+			{
+				Advance(quest, objective, updates);
+			}
+		}
+
+		return updates;
+	}
+
 	private void Advance(QuestDefinition quest, QuestObjective objective, List<string> updates)
 	{
 		var completedCount = GetCompletedObjectiveCount(quest) + 1;
