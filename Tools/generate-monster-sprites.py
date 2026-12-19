@@ -814,6 +814,311 @@ def gargoyle(img):
     shadow(d, 22)
 
 
+def wasp(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 14)
+    R(d, 4, 10, 8, 5, "#b8d4e0")
+    R(d, 2, 13, 8, 4, "#7fa6bb")
+    R(d, 20, 10, 8, 5, "#b8d4e0")
+    R(d, 22, 13, 8, 4, "#7fa6bb")
+    R(d, 13, 15, 6, 11, "#e8b83a")
+    for y in (17, 20, 23):
+        R(d, 13, y, 6, 2, "#2b2520")
+    R(d, 12, 10, 8, 6, "#3b3024")
+    R(d, 11, 7, 2, 4, "#2b2520")
+    R(d, 19, 7, 2, 4, "#2b2520")
+    eyes(d, 13, 17, 11, "#c94b3f", 2)
+    R(d, 15, 26, 2, 4, "#2b2520")
+    for lx in (11, 14, 18, 21):
+        R(d, lx, 20, 1, 5, "#3b3024")
+
+
+def mantis(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    R(d, 14, 6, 6, 6, "#6ea34f")
+    R(d, 12, 4, 2, 5, "#4d7a39")
+    R(d, 20, 4, 2, 5, "#4d7a39")
+    eyes(d, 13, 18, 8, "#ffd23f", 2)
+    R(d, 15, 12, 4, 10, "#8fbe63")
+    R(d, 20, 13, 4, 9, "#7aa852")
+    R(d, 13, 14, 4, 8, "#6a9248")
+    R(d, 11, 13, 4, 8, "#8fbe63")
+    R(d, 8, 10, 4, 3, "#6ea34f")
+    R(d, 5, 8, 4, 3, "#4d7a39")
+    R(d, 4, 10, 4, 3, "#8fbe63")
+    R(d, 22, 10, 4, 3, "#6ea34f")
+    R(d, 25, 8, 4, 3, "#4d7a39")
+    R(d, 24, 10, 4, 3, "#8fbe63")
+    R(d, 12, 22, 3, 7, "#5d8742")
+    R(d, 19, 22, 3, 7, "#5d8742")
+    R(d, 14, 21, 4, 3, "#7a5a35")
+
+
+def leech(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 22)
+    R(d, 7, 18, 18, 8, "#4e6b45")
+    R(d, 10, 16, 12, 5, "#6a8a57")
+    R(d, 6, 20, 4, 5, "#3f533b")
+    R(d, 25, 20, 3, 4, "#3f533b")
+    R(d, 4, 20, 4, 5, "#809761")
+    R(d, 5, 22, 2, 2, "#2a3424")
+    R(d, 11, 19, 4, 1, "#a4b985")
+    R(d, 16, 21, 4, 1, "#a4b985")
+    R(d, 21, 22, 3, 1, "#a4b985")
+    for x in (9, 13, 17, 21, 24):
+        R(d, x, 26, 2, 2, "#2e3d2b")
+
+
+def bat_swarm(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 12)
+    for cx, cy, s in ((8, 11, 1), (20, 14, -1), (13, 21, 1), (23, 23, -1)):
+        R(d, cx - 5 * (1 if s > 0 else -1), cy, 5, 2, "#2a2438")
+        R(d, cx - 4, cy + 2, 8, 4, "#463e5e")
+        R(d, cx - 2, cy - 2, 2, 3, "#2a2438")
+        R(d, cx + 1, cy - 2, 2, 3, "#2a2438")
+        R(d, cx - 1, cy + 1, 2, 4, "#332b46")
+        R(d, cx - 2, cy + 2, 1, 1, "#ffd23f")
+        R(d, cx + 2, cy + 2, 1, 1, "#ffd23f")
+        R(d, cx + 5 * (1 if s > 0 else -1), cy + 2, 4, 2, "#2a2438")
+        R(d, cx - 3, cy + 5, 1, 2, "#2a2438")
+        R(d, cx + 2, cy + 5, 1, 2, "#2a2438")
+
+
+def dryad(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 16)
+    R(d, 12, 16, 8, 11, "#6b8f4d")
+    R(d, 9, 21, 14, 7, "#5a7a41")
+    R(d, 7, 26, 18, 3, "#4a6537")
+    R(d, 14, 15, 2, 12, "#3e552f")
+    R(d, 10, 20, 2, 5, "#88a860")
+    R(d, 20, 22, 2, 4, "#88a860")
+    R(d, 10, 7, 12, 9, "#c7a47f")
+    R(d, 9, 4, 14, 4, "#4f7a3e")
+    R(d, 7, 6, 3, 5, "#3f6332")
+    R(d, 22, 6, 3, 5, "#3f6332")
+    R(d, 15, 2, 2, 3, "#4f7a3e")
+    R(d, 10, 9, 3, 2, "#ffd23f")
+    R(d, 19, 9, 3, 2, "#ffd23f")
+    R(d, 14, 12, 4, 1, "#6b4a3d")
+    R(d, 9, 15, 3, 8, "#7a6a4a")
+    R(d, 20, 15, 3, 8, "#7a6a4a")
+    R(d, 15, 18, 3, 3, "#e8a8c0")
+    R(d, 12, 24, 3, 3, "#8a5a35")
+    R(d, 18, 24, 3, 3, "#8a5a35")
+
+
+def nymph(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 14)
+    R(d, 10, 7, 12, 9, "#b8d8dd")
+    R(d, 8, 5, 16, 5, "#6fb5c2")
+    R(d, 6, 9, 3, 8, "#4f94a6")
+    R(d, 23, 9, 3, 8, "#4f94a6")
+    R(d, 12, 9, 3, 2, "#24495c")
+    R(d, 18, 9, 3, 2, "#24495c")
+    R(d, 15, 12, 2, 1, "#8fa8b8")
+    R(d, 11, 16, 10, 10, "#7fc4cf")
+    R(d, 8, 19, 16, 8, "#5fa9b8")
+    R(d, 6, 24, 20, 4, "#4b8e9e")
+    R(d, 9, 16, 3, 7, "#b8d8dd")
+    R(d, 20, 16, 3, 7, "#b8d8dd")
+    R(d, 12, 18, 8, 4, "#a5dbe2")
+    R(d, 13, 24, 2, 3, "#d8f6f4")
+    R(d, 17, 24, 2, 3, "#d8f6f4")
+    R(d, 4, 12, 2, 2, "#c5f6ff")
+    R(d, 26, 16, 2, 2, "#c5f6ff")
+    R(d, 16, 3, 2, 2, "#c5f6ff")
+
+
+def tiny_fey(img, skin, hair, cloth, wing, accent, tool):
+    d = ImageDraw.Draw(img)
+    shadow(d, 10)
+    R(d, 4, 9, 5, 4, wing)
+    R(d, 2, 12, 5, 3, wing)
+    R(d, 23, 9, 5, 4, wing)
+    R(d, 25, 12, 5, 3, wing)
+    R(d, 11, 8, 10, 8, skin)
+    R(d, 10, 5, 12, 4, hair)
+    R(d, 9, 9, 2, 5, hair)
+    R(d, 21, 9, 2, 5, hair)
+    eyes(d, 13, 17, 11, "#26303a", 1)
+    R(d, 11, 16, 10, 7, cloth)
+    R(d, 13, 16, 6, 2, accent)
+    R(d, 9, 17, 2, 5, skin)
+    R(d, 21, 17, 2, 5, skin)
+    R(d, 12, 23, 3, 5, skin)
+    R(d, 17, 23, 3, 5, skin)
+    if tool == "fiddle":
+        R(d, 3, 16, 4, 5, "#8a5a35")
+        R(d, 4, 16, 2, 2, "#d8cfae")
+        R(d, 1, 15, 8, 1, "#c7b084")
+    elif tool == "dart":
+        R(d, 24, 14, 5, 1, "#c7b084")
+        R(d, 28, 13, 2, 3, "#d8cfae")
+    elif tool == "spark":
+        R(d, 3, 14, 2, 2, "#f6e58a")
+        R(d, 27, 18, 2, 2, "#f6e58a")
+        R(d, 8, 4, 2, 2, "#f6e58a")
+
+
+def satyr(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 18)
+    R(d, 9, 17, 14, 8, "#b58558")
+    R(d, 11, 19, 10, 3, "#8a5e3c")
+    R(d, 10, 14, 12, 5, "#cc9a68")
+    R(d, 11, 6, 10, 8, "#cc9a68")
+    R(d, 10, 4, 12, 3, "#7a5638")
+    R(d, 10, 5, 2, 4, "#d8cfae")
+    R(d, 20, 5, 2, 4, "#d8cfae")
+    R(d, 8, 2, 3, 3, "#d8cfae")
+    R(d, 21, 2, 3, 3, "#d8cfae")
+    eyes(d, 13, 17, 9, "#ffd23f", 2)
+    R(d, 13, 12, 5, 3, "#8a5e3c")
+    R(d, 7, 15, 3, 7, "#cc9a68")
+    R(d, 22, 15, 3, 7, "#cc9a68")
+    # goat legs
+    R(d, 10, 24, 4, 4, "#8a5e3c")
+    R(d, 17, 24, 4, 4, "#8a5e3c")
+    R(d, 9, 27, 4, 2, "#3e2c20")
+    R(d, 18, 27, 4, 2, "#3e2c20")
+    R(d, 23, 8, 2, 16, "#6b4a30")
+    R(d, 21, 6, 5, 3, "#d8cfae")
+    R(d, 24, 24, 2, 2, "#d8cfae")
+
+
+def treant(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 24)
+    R(d, 10, 11, 13, 15, "#7a5e3e")
+    R(d, 8, 24, 6, 5, "#5e472f")
+    R(d, 19, 24, 6, 5, "#5e472f")
+    R(d, 5, 15, 5, 9, "#5e472f")
+    R(d, 23, 14, 5, 10, "#5e472f")
+    R(d, 3, 20, 4, 4, "#6b5137")
+    R(d, 26, 18, 4, 4, "#6b5137")
+    R(d, 6, 4, 20, 9, "#4f7a3e")
+    R(d, 4, 8, 6, 5, "#3f6332")
+    R(d, 23, 8, 6, 5, "#3f6332")
+    R(d, 10, 2, 6, 4, "#6a9a4b")
+    R(d, 18, 2, 6, 4, "#6a9a4b")
+    R(d, 11, 13, 3, 3, "#ffcf3f")
+    R(d, 19, 13, 3, 3, "#ffcf3f")
+    R(d, 13, 18, 7, 2, "#302318")
+    R(d, 12, 22, 3, 2, "#4d3a26")
+    R(d, 18, 22, 3, 2, "#4d3a26")
+    R(d, 14, 15, 2, 3, "#9a7c52")
+    R(d, 22, 6, 2, 2, "#c94b3f")
+
+
+def assassin_vine(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 20)
+    for pts in ([(6, 28), (8, 20), (13, 15), (11, 9), (6, 6)],
+                [(26, 28), (24, 21), (18, 16), (21, 9), (26, 5)],
+                [(16, 27), (14, 22), (18, 18), (16, 12)]):
+        d.line(pts, fill="#3f6b3a", width=3)
+    R(d, 4, 4, 6, 5, "#4f8a4a")
+    R(d, 24, 3, 6, 5, "#4f8a4a")
+    R(d, 14, 9, 6, 6, "#6aa85a")
+    R(d, 13, 14, 8, 5, "#4f8a4a")
+    R(d, 15, 15, 2, 2, "#a43e3e")
+    R(d, 19, 15, 2, 2, "#a43e3e")
+    R(d, 15, 17, 4, 1, "#d8cfae")
+    for x, y in ((9, 17), (22, 18), (12, 24), (20, 23), (9, 7), (25, 8)):
+        R(d, x, y, 2, 2, "#b7d68a")
+    R(d, 15, 3, 4, 4, "#e8a8c0")
+    R(d, 16, 2, 2, 2, "#d8cfae")
+
+
+def shambling_mound(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 24)
+    R(d, 6, 17, 20, 11, "#4e6b3f")
+    R(d, 4, 20, 24, 7, "#3e5734")
+    R(d, 8, 14, 16, 6, "#62854c")
+    R(d, 11, 11, 10, 5, "#4e6b3f")
+    R(d, 9, 24, 3, 5, "#3e5734")
+    R(d, 16, 25, 4, 4, "#3e5734")
+    R(d, 21, 24, 3, 5, "#3e5734")
+    R(d, 13, 15, 3, 2, "#ffb03f")
+    R(d, 18, 15, 3, 2, "#ffb03f")
+    R(d, 14, 20, 5, 2, "#26301e")
+    R(d, 11, 22, 11, 1, "#26301e")
+    for x, y, c in ((8, 16, "#8a6a3c"), (23, 18, "#8a6a3c"), (12, 9, "#6a9a4b"), (20, 8, "#6a9a4b")):
+        R(d, x, y, 3, 3, c)
+
+
+def will_o_wisp(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 8)
+    R(d, 12, 11, 8, 9, "#4f9ec2")
+    R(d, 10, 13, 12, 5, "#6fc7dc")
+    R(d, 13, 9, 6, 13, "#6fc7dc")
+    R(d, 14, 12, 4, 7, "#e8fbff")
+    R(d, 15, 14, 2, 3, "#ffffff")
+    R(d, 11, 22, 3, 4, "#4f9ec2")
+    R(d, 18, 21, 2, 5, "#3f84a6")
+    R(d, 9, 16, 2, 3, "#5cb3cc")
+    R(d, 21, 15, 2, 3, "#5cb3cc")
+
+
+def boar(img, body, dark, belly, eye, tusk=BONE, blighted=False):
+    d = ImageDraw.Draw(img)
+    shadow(d, 22 if not blighted else 22)
+    R(d, 9, 16, 17, 9, body)
+    R(d, 10, 23, 15, 2, dark)
+    R(d, 5, 15, 9, 9, body)
+    R(d, 2, 18, 5, 5, dark)
+    R(d, 4, 20, 3, 2, "#d8a8a8")
+    R(d, 3, 22, 3, 2, tusk)
+    R(d, 8, 22, 2, 2, tusk)
+    R(d, 5, 10, 3, 6, dark)
+    R(d, 8, 11, 3, 5, dark)
+    eyes(d, 6, 9, 16, eye, 2)
+    for lx in (8, 13, 18, 22):
+        R(d, lx, 25, 4, 4, dark)
+    R(d, 26, 15, 2, 4, dark)
+    if blighted:
+        for x, y in ((13, 18), (18, 21), (22, 17), (15, 22)):
+            R(d, x, y, 2, 2, "#8b5ec9")
+        R(d, 7, 12, 2, 2, "#8b5ec9")
+
+
+def banshee(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 12)
+    R(d, 11, 5, 10, 9, "#c6d8e4")
+    R(d, 8, 7, 4, 14, "#7a9bb0")
+    R(d, 20, 7, 4, 14, "#7a9bb0")
+    R(d, 9, 12, 14, 13, "#9fbfd0")
+    R(d, 6, 16, 20, 9, "#b9d3df")
+    for i, x in enumerate(range(5, 27, 2)):
+        R(d, x, 25, 2, 4 if i % 2 == 0 else 2, "#9fbfd0" if i % 2 == 0 else "#6f8fa4")
+    R(d, 4, 15, 3, 8, "#7a9bb0")
+    R(d, 25, 14, 3, 9, "#7a9bb0")
+    R(d, 12, 9, 3, 2, "#1b2740")
+    R(d, 17, 9, 3, 2, "#1b2740")
+    R(d, 14, 13, 4, 3, "#1b2740")
+    R(d, 15, 15, 2, 2, "#1b2740")
+    R(d, 13, 6, 2, 2, "#e8fbff")
+    R(d, 18, 6, 2, 2, "#e8fbff")
+
+
+def giant_bear(img, body, dark, belly, eye, blighted=False):
+    quadruped(img, body, dark, belly, eye, size="large", ears="round", tail="none",
+              fangs=True, snout=dark, mane=dark)
+    d = ImageDraw.Draw(img)
+    if blighted:
+        for x, y in ((10, 16), (16, 14), (20, 19), (8, 20), (23, 17)):
+            R(d, x, y, 3, 2, "#8b5ec9")
+        R(d, 5, 12, 2, 2, "#8b5ec9")
+
+
 def draw_monster(img, mid):
     d = ImageDraw.Draw(img)
     # Humanoids
@@ -945,6 +1250,46 @@ def draw_monster(img, mid):
     elif mid == "basilisk":
         basilisk(img)
 
+    # Sylvanwood / Silvanor
+    elif mid == "giant-wasp":
+        wasp(img)
+    elif mid == "giant-mantis":
+        mantis(img)
+    elif mid == "giant-leech":
+        leech(img)
+    elif mid == "bat-swarm":
+        bat_swarm(img)
+    elif mid == "dryad":
+        dryad(img)
+    elif mid == "nymph":
+        nymph(img)
+    elif mid == "grig":
+        tiny_fey(img, "#88b06a", "#3e5a36", "#6b8f4d", "#b8d4e0", "#e8b83a", "fiddle")
+    elif mid == "pixie":
+        tiny_fey(img, "#f0c8d8", "#e86a9a", "#7fc4cf", "#d8f6f4", "#ffe36b", "spark")
+    elif mid == "sprite":
+        tiny_fey(img, "#a6c48a", "#4f7a3e", "#5d8f4b", "#d8ecc7", "#c7a25c", "dart")
+    elif mid == "satyr":
+        satyr(img)
+    elif mid == "treant":
+        treant(img)
+    elif mid == "assassin-vine":
+        assassin_vine(img)
+    elif mid == "shambling-mound":
+        shambling_mound(img)
+    elif mid == "will-o-wisp":
+        will_o_wisp(img)
+    elif mid == "giant-bear":
+        giant_bear(img, "#6b4b34", "#3e2c20", "#9a7757", "#ffd23f", False)
+    elif mid == "giant-boar":
+        boar(img, "#5c4636", "#33251d", "#826650", "#ffd23f")
+    elif mid == "blighted-bear":
+        giant_bear(img, "#566b58", "#2e3a35", "#8aa38c", "#d08bff", True)
+    elif mid == "blighted-boar":
+        boar(img, "#64546b", "#372e3f", "#8f8198", "#d08bff", blighted=True)
+    elif mid == "banshee":
+        banshee(img)
+
     # Constructs / elementals / gargoyle
     elif mid == "animated-statue":
         statue_construct(img, "#89909e", "#4d5565", "#b9c0cc", "#6bd3ff", size="normal",
@@ -966,19 +1311,14 @@ def draw_monster(img, mid):
 
 
 def main():
+    import json
     SRC.mkdir(parents=True, exist_ok=True)
-    monster_ids = [
-        "wolf", "dire-wolf", "goblin-warrior", "goblin-dog", "hobgoblin", "hobgoblin-archer",
-        "bandit", "giant-spider", "hunting-spider", "giant-bat", "stirge", "giant-centipede",
-        "cave-scorpion", "giant-rat", "gray-ooze", "troll", "animated-statue", "skeleton",
-        "skeleton-warrior", "zombie", "ghoul", "shadow", "wraith", "young-red-dragon",
-        "young-blue-dragon", "animated-armor", "animated-object", "gargoyle", "specter",
-        "ghost", "wight", "poltergeist", "skeleton-champion", "dread-wraith", "stone-golem",
-        "giant-owl", "raven-swarm", "duergar", "duergar-taskmaster", "kobold",
-        "kobold-warrior", "derro", "orc", "orc-brute", "ogre", "ogre-mage", "worg",
-        "ankheg", "giant-ant", "earth-elemental", "clay-golem", "basilisk", "cockatrice",
-        "rust-monster", "xorn",
-    ]
+    monsters_dir = ROOT / "PathfinderQuest" / "Assets" / "Json" / "Monsters"
+    monster_ids = sorted(
+        json.loads(path.read_text(encoding="utf-8"))["id"]
+        for path in monsters_dir.glob("*.json")
+        if path.name != "schema.json"
+    )
     for mid in monster_ids:
         img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
         if mid == "troll":

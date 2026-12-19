@@ -1,0 +1,48 @@
+{
+	"id": "will-o-wisp",
+	"name": "Will-o'-Wisp",
+	"description": "A cold, bobbing light that lures travellers off the path near barrows and blighted groves; its glow mocks the Dawnseals.",
+	"family": "Will-o'-Wisp",
+	"type": "aberration",
+	"level": 3,
+	"maxHitPoints": 20,
+	"armorClass": 17,
+	"fortitude": 2,
+	"reflex": 7,
+	"will": 4,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"aberration",
+		"lure",
+		"glow"
+	],
+	"attacks": [
+		{
+			"name": "Shock",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "lightning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 50,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-will-o-wisp",
+	"environment": "Barrow-edge and blighted grove"
+}

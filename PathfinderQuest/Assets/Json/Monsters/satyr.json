@@ -1,0 +1,44 @@
+{
+	"id": "satyr",
+	"name": "Satyr",
+	"description": "A goat-legged woodland fey who loves music and mischief in equal measure; he is no friend of the Hollow Court.",
+	"family": "Satyr",
+	"type": "fey",
+	"level": 2,
+	"maxHitPoints": 18,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"fey",
+		"playful"
+	],
+	"attacks": [
+		{
+			"name": "Oak Staff",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-satyr",
+	"environment": "Forest feasts and wild glades"
+}

@@ -1,0 +1,59 @@
+{
+	"id": "treant",
+	"name": "Treant",
+	"description": "An ancient tree guardian whose bark face has watched Silvanor for centuries; it can be a steadfast ally or a terrible foe.",
+	"family": "Treant",
+	"type": "plant",
+	"level": 6,
+	"maxHitPoints": 65,
+	"armorClass": 17,
+	"fortitude": 7,
+	"reflex": 4,
+	"will": 5,
+	"initiativeModifier": 0,
+	"speedFeet": 20,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 10,
+	"traits": [
+		"plant",
+		"guardian",
+		"ancient"
+	],
+	"attacks": [
+		{
+			"name": "Branch Slam",
+			"attackBonus": 9,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 140,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-treant",
+	"environment": "Ancient groves"
+}

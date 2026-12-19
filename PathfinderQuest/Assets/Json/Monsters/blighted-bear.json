@@ -1,0 +1,54 @@
+{
+	"id": "blighted-bear",
+	"name": "Blighted Bear",
+	"description": "A bear warped by Blight-sickness: grey-green fur, glowing purple growths, and a ceaseless, pained hunger.",
+	"family": "Blighted Bear",
+	"type": "animal",
+	"level": 4,
+	"maxHitPoints": 44,
+	"armorClass": 15,
+	"fortitude": 6,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 1,
+	"speedFeet": 40,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"blighted"
+	],
+	"attacks": [
+		{
+			"name": "Blighted Claw",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 85,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-blighted-bear",
+	"environment": "Blighted forest"
+}

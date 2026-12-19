@@ -1,0 +1,42 @@
+{
+	"id": "sprite",
+	"name": "Sprite",
+	"description": "A small leaf-cloaked fey who defends the old paths with darts and a high, clear laugh.",
+	"family": "Sprite",
+	"type": "fey",
+	"level": 1,
+	"maxHitPoints": 9,
+	"armorClass": 14,
+	"fortitude": 1,
+	"reflex": 6,
+	"will": 2,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"fey",
+		"trickster"
+	],
+	"attacks": [
+		{
+			"name": "Thorn Dart",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 4
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-sprite",
+	"environment": "Sylvanwood thickets"
+}

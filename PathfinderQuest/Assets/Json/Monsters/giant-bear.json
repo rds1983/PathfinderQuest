@@ -1,0 +1,44 @@
+{
+	"id": "giant-bear",
+	"name": "Giant Bear",
+	"description": "A huge forest bear foraging the deep woods; hungry and dangerous, but no creature of the Blight.",
+	"family": "Bear",
+	"type": "animal",
+	"level": 4,
+	"maxHitPoints": 42,
+	"armorClass": 15,
+	"fortitude": 6,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 1,
+	"speedFeet": 40,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"brute"
+	],
+	"attacks": [
+		{
+			"name": "Claw",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-giant-bear",
+	"environment": "Deep forest"
+}

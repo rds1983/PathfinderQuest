@@ -1,0 +1,48 @@
+{
+	"id": "giant-wasp",
+	"name": "Giant Wasp",
+	"description": "A hand-sized wasp grown to the size of a hound, nesting in the blighted flowers along Sylvanwood clearings.",
+	"family": "Wasp",
+	"type": "vermin",
+	"level": 2,
+	"maxHitPoints": 14,
+	"armorClass": 15,
+	"fortitude": 2,
+	"reflex": 6,
+	"will": 1,
+	"initiativeModifier": 4,
+	"speedFeet": 40,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"flyer",
+		"stinging"
+	],
+	"attacks": [
+		{
+			"name": "Sting",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 35,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-giant-wasp",
+	"environment": "Sylvanwood clearings"
+}

@@ -18,7 +18,11 @@ public sealed class MonsterDataTests
 		"raven-swarm",
 		"duergar", "duergar-taskmaster", "kobold", "kobold-warrior", "derro", "orc",
 		"orc-brute", "ogre", "ogre-mage", "worg", "ankheg", "giant-ant",
-		"earth-elemental", "clay-golem", "basilisk", "cockatrice", "rust-monster", "xorn"
+		"earth-elemental", "clay-golem", "basilisk", "cockatrice", "rust-monster", "xorn",
+		"giant-wasp", "giant-mantis", "giant-leech", "bat-swarm", "dryad", "nymph",
+		"grig", "pixie", "sprite", "satyr", "treant", "assassin-vine",
+		"shambling-mound", "will-o-wisp", "giant-bear", "giant-boar", "blighted-bear",
+		"blighted-boar", "banshee"
 	};
 
 	[Fact]

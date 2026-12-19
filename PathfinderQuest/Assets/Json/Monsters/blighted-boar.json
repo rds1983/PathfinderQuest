@@ -1,0 +1,52 @@
+{
+	"id": "blighted-boar",
+	"name": "Blighted Boar",
+	"description": "A Blight-touched boar driven mad by growths of violet fungus and a burning fever.",
+	"family": "Blighted Boar",
+	"type": "animal",
+	"level": 3,
+	"maxHitPoints": 34,
+	"armorClass": 14,
+	"fortitude": 5,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 1,
+	"speedFeet": 40,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"blighted"
+	],
+	"attacks": [
+		{
+			"name": "Blighted Gore",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 65,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-blighted-boar",
+	"environment": "Blighted forest"
+}

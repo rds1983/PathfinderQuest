@@ -1,0 +1,54 @@
+{
+	"id": "shambling-mound",
+	"name": "Shambling Mound",
+	"description": "A heaped horror of swamp grass, mud, and pale roots animated by the forest's sickened magic.",
+	"family": "Mound",
+	"type": "plant",
+	"level": 5,
+	"maxHitPoints": 50,
+	"armorClass": 15,
+	"fortitude": 6,
+	"reflex": 3,
+	"will": 3,
+	"initiativeModifier": 0,
+	"speedFeet": 20,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"plant",
+		"brute"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 8,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "lightning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 110,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-shambling-mound",
+	"environment": "Swampy forest edge"
+}

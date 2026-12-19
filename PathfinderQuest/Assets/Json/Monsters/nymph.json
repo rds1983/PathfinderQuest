@@ -1,0 +1,44 @@
+{
+	"id": "nymph",
+	"name": "Nymph",
+	"description": "A radiant river fey of Silvanor's glades whose beauty and presence test the hearts of visitors.",
+	"family": "Nymph",
+	"type": "fey",
+	"level": 4,
+	"maxHitPoints": 26,
+	"armorClass": 15,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 6,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"fey",
+		"riverborn"
+	],
+	"attacks": [
+		{
+			"name": "Glamour Touch",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "psychic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 65,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-nymph",
+	"environment": "Silvanor river glades"
+}

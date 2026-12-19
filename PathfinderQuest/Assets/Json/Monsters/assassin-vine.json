@@ -1,0 +1,49 @@
+{
+	"id": "assassin-vine",
+	"name": "Assassin Vine",
+	"description": "A creeping mass of flowering vines that strangles first and blooms later.",
+	"family": "Vine",
+	"type": "plant",
+	"level": 4,
+	"maxHitPoints": 32,
+	"armorClass": 16,
+	"fortitude": 5,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 1,
+	"speedFeet": 10,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"plant",
+		"ambusher"
+	],
+	"attacks": [
+		{
+			"name": "Constricting Tendril",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 75,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-assassin-vine",
+	"environment": "Choked trails"
+}

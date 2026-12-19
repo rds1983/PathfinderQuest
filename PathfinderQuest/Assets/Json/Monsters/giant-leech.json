@@ -1,0 +1,42 @@
+{
+	"id": "giant-leech",
+	"name": "Giant Leech",
+	"description": "A bloated river leech that waits in still water for a careless ankle or wagon wheel.",
+	"family": "Leech",
+	"type": "vermin",
+	"level": 1,
+	"maxHitPoints": 15,
+	"armorClass": 12,
+	"fortitude": 3,
+	"reflex": 2,
+	"will": 1,
+	"initiativeModifier": 0,
+	"speedFeet": 15,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"aquatic"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-giant-leech",
+	"environment": "Riverbank and millrace"
+}

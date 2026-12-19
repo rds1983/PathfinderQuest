@@ -1,0 +1,44 @@
+{
+	"id": "giant-boar",
+	"name": "Giant Boar",
+	"description": "A bristled boar the size of a cart, quick to charge anything that crosses its wallow.",
+	"family": "Boar",
+	"type": "animal",
+	"level": 3,
+	"maxHitPoints": 32,
+	"armorClass": 14,
+	"fortitude": 5,
+	"reflex": 4,
+	"will": 2,
+	"initiativeModifier": 1,
+	"speedFeet": 40,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"charger"
+	],
+	"attacks": [
+		{
+			"name": "Gore",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 60,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-giant-boar",
+	"environment": "Deep forest"
+}

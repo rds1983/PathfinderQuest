@@ -1,0 +1,42 @@
+{
+	"id": "grig",
+	"name": "Grig",
+	"description": "A tiny cricket-bodied fey with a fiddle and a wicked grin, always eager to lead travellers in circles.",
+	"family": "Grig",
+	"type": "fey",
+	"level": 1,
+	"maxHitPoints": 10,
+	"armorClass": 14,
+	"fortitude": 1,
+	"reflex": 6,
+	"will": 2,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"fey",
+		"trickster"
+	],
+	"attacks": [
+		{
+			"name": "Fiddle Bow",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 4
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-grig",
+	"environment": "Sylvanwood thickets"
+}

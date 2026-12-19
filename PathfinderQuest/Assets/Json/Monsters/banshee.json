@@ -1,0 +1,63 @@
+{
+	"id": "banshee",
+	"name": "Banshee",
+	"description": "A mourning shade of Silvanor's ruins whose wail carries the grief of a broken oath.",
+	"family": "Banshee",
+	"type": "undead",
+	"level": 5,
+	"maxHitPoints": 40,
+	"armorClass": 17,
+	"fortitude": 4,
+	"reflex": 7,
+	"will": 6,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"mourner"
+	],
+	"attacks": [
+		{
+			"name": "Withering Wail",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 10
+		}
+	],
+	"gold": 0,
+	"experience": 120,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-banshee",
+	"environment": "Sylvanor ruins"
+}

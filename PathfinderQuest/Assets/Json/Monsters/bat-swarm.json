@@ -1,0 +1,52 @@
+{
+	"id": "bat-swarm",
+	"name": "Bat Swarm",
+	"description": "A churning cloud of twilight bats that pours out of a hollow tree or ruined belfry.",
+	"family": "Bat",
+	"type": "animal",
+	"level": 2,
+	"maxHitPoints": 18,
+	"armorClass": 14,
+	"fortitude": 2,
+	"reflex": 6,
+	"will": 2,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"swarm",
+		"flyer"
+	],
+	"attacks": [
+		{
+			"name": "Bites",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		},
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-bat-swarm",
+	"environment": "Twilight woods and old roofs"
+}

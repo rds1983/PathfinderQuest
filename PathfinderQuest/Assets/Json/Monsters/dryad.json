@@ -1,0 +1,54 @@
+{
+	"id": "dryad",
+	"name": "Dryad",
+	"description": "A gentle fey bound to a grove tree that is now sick with the Blight; her sorrow and fury are both real.",
+	"family": "Dryad",
+	"type": "fey",
+	"level": 3,
+	"maxHitPoints": 24,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 5,
+	"initiativeModifier": 3,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"fey",
+		"grove guardian"
+	],
+	"attacks": [
+		{
+			"name": "Bramble Slam",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 55,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-dryad",
+	"environment": "Blighted groves"
+}

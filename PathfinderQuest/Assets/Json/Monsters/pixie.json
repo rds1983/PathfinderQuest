@@ -1,0 +1,43 @@
+{
+	"id": "pixie",
+	"name": "Pixie",
+	"description": "A thumb-sized winged fey sparkling with harmless mischief until her arrows start to sting.",
+	"family": "Pixie",
+	"type": "fey",
+	"level": 2,
+	"maxHitPoints": 12,
+	"armorClass": 15,
+	"fortitude": 1,
+	"reflex": 7,
+	"will": 3,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"fey",
+		"trickster",
+		"flyer"
+	],
+	"attacks": [
+		{
+			"name": "Tiny Shortbow",
+			"attackBonus": 5,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 5
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 25,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-pixie",
+	"environment": "Sylvanwood thickets"
+}
