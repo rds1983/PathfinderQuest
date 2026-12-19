@@ -43,6 +43,7 @@ namespace PathfinderQuest.UI
 
 		private readonly CombatScreen _screen;
 		private readonly CombatEngine _engine;
+		private readonly CombatActionPointsWidget _actionPoints;
 		private readonly List<Shortcut> _shortcuts = new();
 		private MenuPage _page;
 
@@ -50,6 +51,7 @@ namespace PathfinderQuest.UI
 		{
 			_screen = screen ?? throw new ArgumentNullException(nameof(screen));
 			_engine = screen.Engine;
+			_actionPoints = new CombatActionPointsWidget(_engine);
 
 			Background = new SolidBrush("#1B2030");
 			Border = new SolidBrush("#3C435A");
@@ -120,24 +122,28 @@ namespace PathfinderQuest.UI
 			{
 				Widgets.Add(CreateTitle($"Target: {targetPrompt}"));
 				AddCommand("Cancel", 0, true, RowCommand.Cancel, Keys.C);
-				return;
+			}
+			else
+			{
+				switch (_page)
+				{
+					case MenuPage.Root:
+						AddRootMenu(active);
+						break;
+					case MenuPage.Abilities:
+						AddAbilityMenu(active, CombatAbilityKind.Ability, "Ability");
+						break;
+					case MenuPage.Spells:
+						AddAbilityMenu(active, CombatAbilityKind.Spell, "Spell");
+						break;
+					case MenuPage.Items:
+						AddItemMenu();
+						break;
+				}
 			}
 
-			switch (_page)
-			{
-				case MenuPage.Root:
-					AddRootMenu(active);
-					break;
-				case MenuPage.Abilities:
-					AddAbilityMenu(active, CombatAbilityKind.Ability, "Ability");
-					break;
-				case MenuPage.Spells:
-					AddAbilityMenu(active, CombatAbilityKind.Spell, "Spell");
-					break;
-				case MenuPage.Items:
-					AddItemMenu();
-					break;
-			}
+			_actionPoints.Refresh();
+			Widgets.Add(_actionPoints);
 		}
 
 		private void AddRootMenu(Combatant active)
