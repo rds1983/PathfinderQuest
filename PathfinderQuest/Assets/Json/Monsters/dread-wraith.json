@@ -1,0 +1,63 @@
+{
+	"id": "dread-wraith",
+	"name": "Dread Wraith",
+	"description": "A tall, ancient wraith whose cold presence snuffs candles and makes the air taste of old graves.",
+	"family": "Wraith",
+	"type": "undead",
+	"level": 5,
+	"maxHitPoints": 38,
+	"armorClass": 17,
+	"fortitude": 5,
+	"reflex": 7,
+	"will": 5,
+	"initiativeModifier": 5,
+	"speedFeet": 30,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"hollow court"
+	],
+	"attacks": [
+		{
+			"name": "Draining Touch",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 10
+		}
+	],
+	"gold": 20,
+	"experience": 100,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Seal vaults and the Hollow Deep"
+}

@@ -1,0 +1,56 @@
+{
+	"id": "animated-object",
+	"name": "Animated Object",
+	"description": "A shrine brazier, door, or broken furnishing that stirs to life when old light leaks into the stones.",
+	"family": "Construct",
+	"type": "construct",
+	"level": 1,
+	"maxHitPoints": 18,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 1,
+	"will": 2,
+	"initiativeModifier": -1,
+	"speedFeet": 15,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"construct",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		},
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "bludgeoning",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 20,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-statue",
+	"environment": "Shrines and old ruins"
+}

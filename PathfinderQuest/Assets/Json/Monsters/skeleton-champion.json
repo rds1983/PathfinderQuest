@@ -1,0 +1,59 @@
+{
+	"id": "skeleton-champion",
+	"name": "Skeleton Champion",
+	"description": "The armored remains of an old Vigil guardian, still gripping a blade as it rises from its crypt.",
+	"family": "Skeleton",
+	"type": "undead",
+	"level": 4,
+	"maxHitPoints": 32,
+	"armorClass": 17,
+	"fortitude": 5,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"champion",
+		"guardian"
+	],
+	"attacks": [
+		{
+			"name": "Crowned Blade",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"gold": 25,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-bandit",
+	"environment": "Crypts and Westwatch"
+}

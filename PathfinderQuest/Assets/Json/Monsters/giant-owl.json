@@ -1,0 +1,43 @@
+{
+	"id": "giant-owl",
+	"name": "Giant Owl",
+	"description": "A silent, watchful owl with a wingspan to rival a doorway; it is usually a guardian of quiet places rather than a foe.",
+	"family": "Owl",
+	"type": "animal",
+	"level": 2,
+	"maxHitPoints": 18,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 2,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"flyer",
+		"watchful"
+	],
+	"attacks": [
+		{
+			"name": "Talons",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-wolf",
+	"environment": "Watchtowers and Sylvanwood edge"
+}

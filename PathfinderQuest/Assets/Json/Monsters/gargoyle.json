@@ -1,0 +1,53 @@
+{
+	"id": "gargoyle",
+	"name": "Gargoyle",
+	"description": "A stone-skinned predator that perches motionless on broken roofs until prey passes beneath it.",
+	"family": "Gargoyle",
+	"type": "monstrousHumanoid",
+	"level": 3,
+	"maxHitPoints": 30,
+	"armorClass": 16,
+	"fortitude": 5,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 1,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"monstrous humanoid",
+		"stone-skinned"
+	],
+	"attacks": [
+		{
+			"name": "Claw",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 10,
+	"experience": 60,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-statue",
+	"environment": "Old roofs, ruins, Ironpeaks, and sanctums"
+}

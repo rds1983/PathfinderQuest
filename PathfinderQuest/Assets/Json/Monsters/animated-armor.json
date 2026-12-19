@@ -1,0 +1,51 @@
+{
+	"id": "animated-armor",
+	"name": "Animated Armor",
+	"description": "An empty suit of ancient armor that still keeps its post, powered by the old wards of the Westwatch.",
+	"family": "Construct",
+	"type": "construct",
+	"level": 2,
+	"maxHitPoints": 24,
+	"armorClass": 16,
+	"fortitude": 4,
+	"reflex": 2,
+	"will": 3,
+	"initiativeModifier": 0,
+	"speedFeet": 25,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"construct",
+		"guardian"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 6,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 10,
+	"experience": 35,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-statue",
+	"environment": "Westwatch, old ruins, and sanctums"
+}

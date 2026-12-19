@@ -1,0 +1,63 @@
+{
+	"id": "ghost",
+	"name": "Ghost",
+	"description": "A lingering soul with an unfinished task, bound to an old watchtower or shrine by grief rather than malice.",
+	"family": "Ghost",
+	"type": "undead",
+	"level": 3,
+	"maxHitPoints": 22,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"lingering soul"
+	],
+	"attacks": [
+		{
+			"name": "Sorrowful Touch",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 50,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Old watchtower and shrine"
+}

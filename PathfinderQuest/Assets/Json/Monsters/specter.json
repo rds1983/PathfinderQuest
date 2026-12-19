@@ -1,0 +1,60 @@
+{
+	"id": "specter",
+	"name": "Specter",
+	"description": "A cold, translucent shade left behind where the weakened seals let the dead slip free.",
+	"family": "Specter",
+	"type": "undead",
+	"level": 3,
+	"maxHitPoints": 20,
+	"armorClass": 15,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 3,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal"
+	],
+	"attacks": [
+		{
+			"name": "Spectral Touch",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "necrotic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 50,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Old battlefields and ruins"
+}

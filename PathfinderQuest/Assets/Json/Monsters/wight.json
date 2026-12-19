@@ -1,0 +1,59 @@
+{
+	"id": "wight",
+	"name": "Wight",
+	"description": "A grave-bound warrior whose cold will animates old armor and drags the living toward the dark.",
+	"family": "Wight",
+	"type": "undead",
+	"level": 3,
+	"maxHitPoints": 28,
+	"armorClass": 17,
+	"fortitude": 5,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 2,
+	"speedFeet": 25,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"hollow court",
+		"grave-bound"
+	],
+	"attacks": [
+		{
+			"name": "Grave Blade",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 15,
+	"experience": 55,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-bandit",
+	"environment": "Barrows and Hollow Court"
+}

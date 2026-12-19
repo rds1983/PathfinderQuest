@@ -1,0 +1,53 @@
+{
+	"id": "stone-golem",
+	"name": "Stone Golem",
+	"description": "A towering guardian carved from grey mountain stone, slow to wake and terrible when it moves.",
+	"family": "Golem",
+	"type": "construct",
+	"level": 5,
+	"maxHitPoints": 50,
+	"armorClass": 18,
+	"fortitude": 6,
+	"reflex": 2,
+	"will": 4,
+	"initiativeModifier": -1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"construct",
+		"golem"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 8,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 5
+		},
+		{
+			"damageType": "slashing",
+			"value": 5
+		}
+	],
+	"weaknesses": [],
+	"gold": 20,
+	"experience": 120,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "enemy-statue",
+	"environment": "Old sanctums and forge vaults"
+}

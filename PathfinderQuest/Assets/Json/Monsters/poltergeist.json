@@ -1,0 +1,61 @@
+{
+	"id": "poltergeist",
+	"name": "Poltergeist",
+	"description": "A restless spirit that hurls small objects and slams doors to drive the living from a haunted place.",
+	"family": "Poltergeist",
+	"type": "undead",
+	"level": 1,
+	"maxHitPoints": 10,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 4,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 20,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"haunt"
+	],
+	"attacks": [
+		{
+			"name": "Telekinetic Slam",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 15,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-bandit",
+	"environment": "Haunted houses and abandoned camps"
+}

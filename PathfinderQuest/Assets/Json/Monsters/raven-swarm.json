@@ -1,0 +1,52 @@
+{
+	"id": "raven-swarm",
+	"name": "Raven Swarm",
+	"description": "A black cloud of ravens that gathers around old towers and disturbed barrows, wheeling and diving as one.",
+	"family": "Raven",
+	"type": "animal",
+	"level": 2,
+	"maxHitPoints": 16,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 6,
+	"will": 2,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"swarm",
+		"flyer"
+	],
+	"attacks": [
+		{
+			"name": "Beaks",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 0,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		},
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "enemy-spider",
+	"environment": "Watchtowers and Sylvanwood edge"
+}

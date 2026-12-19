@@ -12,7 +12,10 @@ public sealed class MonsterDataTests
 		"bandit", "giant-spider", "hunting-spider", "giant-bat", "stirge", "giant-centipede",
 		"cave-scorpion", "giant-rat", "gray-ooze", "troll", "animated-statue", "skeleton",
 		"skeleton-warrior", "zombie", "ghoul", "shadow", "wraith", "young-red-dragon",
-		"young-blue-dragon"
+		"young-blue-dragon",
+		"animated-armor", "animated-object", "gargoyle", "specter", "ghost", "wight",
+		"poltergeist", "skeleton-champion", "dread-wraith", "stone-golem", "giant-owl",
+		"raven-swarm"
 	};
 
 	[Fact]
