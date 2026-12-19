@@ -1,0 +1,57 @@
+{
+	"id": "imp",
+	"name": "Imp",
+	"description": "A small, sly outsider from an old breach; it is a creature, never a god, and it trades in whispers and cruel bargains.",
+	"family": "Fiend",
+	"type": "fiend",
+	"level": 2,
+	"maxHitPoints": 10,
+	"armorClass": 14,
+	"fortitude": 2,
+	"reflex": 6,
+	"will": 3,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"fiend",
+		"outsider",
+		"small"
+	],
+	"attacks": [
+		{
+			"name": "Sting",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "fire",
+			"value": 3
+		},
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 20,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-imp",
+	"environment": "Rare old breaches and corrupted sites"
+}

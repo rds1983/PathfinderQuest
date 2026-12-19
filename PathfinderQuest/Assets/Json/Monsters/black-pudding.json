@@ -1,0 +1,51 @@
+{
+	"id": "black-pudding",
+	"name": "Black Pudding",
+	"description": "A pool of tar-black jelly that eats stone, wood, and steel with awful patience.",
+	"family": "Ooze",
+	"type": "ooze",
+	"level": 6,
+	"maxHitPoints": 55,
+	"armorClass": 12,
+	"fortitude": 7,
+	"reflex": 1,
+	"will": 1,
+	"initiativeModifier": -1,
+	"speedFeet": 15,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"ooze",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "acid",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 140,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-black-pudding",
+	"environment": "Deep sewers and old vaults"
+}

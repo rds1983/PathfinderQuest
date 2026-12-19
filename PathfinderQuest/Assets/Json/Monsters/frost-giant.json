@@ -1,0 +1,57 @@
+{
+	"id": "frost-giant",
+	"name": "Frost Giant",
+	"description": "A towering blue-skinned frost giant in rime-crusted mail, carrying an axe of ancient ice.",
+	"family": "Frost Giant",
+	"type": "giant",
+	"level": 8,
+	"maxHitPoints": 85,
+	"armorClass": 19,
+	"fortitude": 8,
+	"reflex": 4,
+	"will": 5,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 11,
+	"rangedAttackBonus": 11,
+	"spellAttackBonus": 11,
+	"spellSaveDc": 10,
+	"traits": [
+		"giant",
+		"frost",
+		"warrior"
+	],
+	"attacks": [
+		{
+			"name": "Ice Axe",
+			"attackBonus": 11,
+			"damageDice": "1d10",
+			"damageBonus": 5,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 10
+		}
+	],
+	"gold": 35,
+	"experience": 220,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-frost-giant",
+	"environment": "Frozen north and future travel"
+}

@@ -1,0 +1,63 @@
+{
+	"id": "allip",
+	"name": "Allip",
+	"description": "A whispering, formless undead born of a broken mind; its touch unravels sanity and memory.",
+	"family": "Allip",
+	"type": "undead",
+	"level": 4,
+	"maxHitPoints": 30,
+	"armorClass": 15,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 6,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"undead",
+		"incorporeal",
+		"whispering"
+	],
+	"attacks": [
+		{
+			"name": "Touch of Madness",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "psychic",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 3
+		},
+		{
+			"damageType": "slashing",
+			"value": 3
+		},
+		{
+			"damageType": "bludgeoning",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-allip",
+	"environment": "Abandoned villages"
+}

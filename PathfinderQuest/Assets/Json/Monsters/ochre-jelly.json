@@ -1,0 +1,47 @@
+{
+	"id": "ochre-jelly",
+	"name": "Ochre Jelly",
+	"description": "A quivering yellow-brown mass of hungry ooze that splits when struck and creeps through cracks in the old vaults.",
+	"family": "Ooze",
+	"type": "ooze",
+	"level": 4,
+	"maxHitPoints": 36,
+	"armorClass": 11,
+	"fortitude": 5,
+	"reflex": 1,
+	"will": 1,
+	"initiativeModifier": -1,
+	"speedFeet": 15,
+	"meleeAttackBonus": 6,
+	"rangedAttackBonus": 6,
+	"spellAttackBonus": 6,
+	"spellSaveDc": 10,
+	"traits": [
+		"ooze",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 6,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "acid",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-ochre-jelly",
+	"environment": "Deep sewers and old vaults"
+}

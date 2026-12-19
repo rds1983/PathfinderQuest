@@ -1,0 +1,53 @@
+{
+	"id": "quasit",
+	"name": "Quasit",
+	"description": "A tiny, shapeshifting outsider that delights in mischief and fear; not a deity or a servant of one.",
+	"family": "Fiend",
+	"type": "fiend",
+	"level": 2,
+	"maxHitPoints": 11,
+	"armorClass": 15,
+	"fortitude": 2,
+	"reflex": 6,
+	"will": 2,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"fiend",
+		"outsider",
+		"shapeshifter"
+	],
+	"attacks": [
+		{
+			"name": "Claw",
+			"attackBonus": 4,
+			"damageDice": "1d4",
+			"damageBonus": 1,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 20,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-quasit",
+	"environment": "Rare old breaches and corrupted sites"
+}

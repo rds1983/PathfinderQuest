@@ -1,0 +1,53 @@
+{
+	"id": "gelatinous-cube",
+	"name": "Gelatinous Cube",
+	"description": "A nearly invisible block of digestive jelly that slowly scours old vaults clean of anything it can dissolve.",
+	"family": "Ooze",
+	"type": "ooze",
+	"level": 3,
+	"maxHitPoints": 40,
+	"armorClass": 10,
+	"fortitude": 6,
+	"reflex": 1,
+	"will": 1,
+	"initiativeModifier": -1,
+	"speedFeet": 15,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"ooze",
+		"mindless"
+	],
+	"attacks": [
+		{
+			"name": "Slam",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "acid",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "slashing",
+			"value": 2
+		},
+		{
+			"damageType": "piercing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 5,
+	"experience": 75,
+	"lootItemIds": [
+		"torch"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-gelatinous-cube",
+	"environment": "Deep sewers and old vaults"
+}

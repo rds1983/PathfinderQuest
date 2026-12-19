@@ -1,0 +1,57 @@
+{
+	"id": "winter-witch",
+	"name": "Winter Witch",
+	"description": "A cold-hearted spellcaster of the frozen north, wrapped in blue-grey furs and carrying a staff of ice.",
+	"family": "Winter Witch",
+	"type": "humanoid",
+	"level": 6,
+	"maxHitPoints": 40,
+	"armorClass": 16,
+	"fortitude": 5,
+	"reflex": 5,
+	"will": 6,
+	"initiativeModifier": 3,
+	"speedFeet": 25,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"human",
+		"winter",
+		"spellcaster"
+	],
+	"attacks": [
+		{
+			"name": "Frost Ray",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "cold",
+			"reachTiles": 4
+		}
+	],
+	"abilityIds": [
+		"demoralize"
+	],
+	"resistances": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 25,
+	"experience": 130,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-winter-witch",
+	"environment": "Blighted North"
+}

@@ -1,0 +1,54 @@
+{
+	"id": "water-elemental",
+	"name": "Water Elemental",
+	"description": "A surging shape of river and spring water that answers an old ward or a broken oath.",
+	"family": "Elemental",
+	"type": "elemental",
+	"level": 4,
+	"maxHitPoints": 36,
+	"armorClass": 14,
+	"fortitude": 5,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 2,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"elemental",
+		"water"
+	],
+	"attacks": [
+		{
+			"name": "Wave Slam",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "cold",
+			"value": 2
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "lightning",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-water-elemental",
+	"environment": "Old shrines and elemental sites"
+}

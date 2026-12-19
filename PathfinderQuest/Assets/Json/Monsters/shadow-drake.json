@@ -1,0 +1,55 @@
+{
+	"id": "shadow-drake",
+	"name": "Shadow Drake",
+	"description": "A dark-scaled drake that hunts by twilight and carries the Hollow Court's cold shadow in its wake.",
+	"family": "Drake",
+	"type": "dragon",
+	"level": 5,
+	"maxHitPoints": 44,
+	"armorClass": 17,
+	"fortitude": 5,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"dragon",
+		"drake",
+		"shadowed"
+	],
+	"attacks": [
+		{
+			"name": "Shadow Bite",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "necrotic",
+			"value": 3
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 5
+		}
+	],
+	"gold": 15,
+	"experience": 120,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-shadow-drake",
+	"environment": "Wild mountains and dark places"
+}

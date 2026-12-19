@@ -1,0 +1,51 @@
+{
+	"id": "hill-giant",
+	"name": "Hill Giant",
+	"description": "A broad, slow giant of the northern hills, wrapped in stitched furs and carrying a tree-limb club.",
+	"family": "Hill Giant",
+	"type": "giant",
+	"level": 6,
+	"maxHitPoints": 70,
+	"armorClass": 17,
+	"fortitude": 7,
+	"reflex": 3,
+	"will": 3,
+	"initiativeModifier": 1,
+	"speedFeet": 30,
+	"meleeAttackBonus": 10,
+	"rangedAttackBonus": 10,
+	"spellAttackBonus": 10,
+	"spellSaveDc": 10,
+	"traits": [
+		"giant",
+		"brute"
+	],
+	"attacks": [
+		{
+			"name": "Greatclub",
+			"attackBonus": 10,
+			"damageDice": "1d10",
+			"damageBonus": 5,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "bludgeoning",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 30,
+	"experience": 150,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-hill-giant",
+	"environment": "Northern hills and future travel"
+}

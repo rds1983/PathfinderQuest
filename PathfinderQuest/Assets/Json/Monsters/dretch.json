@@ -1,0 +1,52 @@
+{
+	"id": "dretch",
+	"name": "Dretch",
+	"description": "A sullen, shambling low outsider driven by hunger; a creature of an old breach, never an object of worship.",
+	"family": "Fiend",
+	"type": "fiend",
+	"level": 2,
+	"maxHitPoints": 18,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 3,
+	"will": 2,
+	"initiativeModifier": 1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"fiend",
+		"outsider"
+	],
+	"attacks": [
+		{
+			"name": "Claw",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 2
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-dretch",
+	"environment": "Rare old breaches and corrupted sites"
+}

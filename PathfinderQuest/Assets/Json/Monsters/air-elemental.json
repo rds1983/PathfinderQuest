@@ -1,0 +1,48 @@
+{
+	"id": "air-elemental",
+	"name": "Air Elemental",
+	"description": "A whistling column of pale wind with eyes like summer lightning, quick and hard to pin down.",
+	"family": "Elemental",
+	"type": "elemental",
+	"level": 4,
+	"maxHitPoints": 26,
+	"armorClass": 17,
+	"fortitude": 3,
+	"reflex": 8,
+	"will": 4,
+	"initiativeModifier": 3,
+	"speedFeet": 40,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"elemental",
+		"air",
+		"flyer"
+	],
+	"attacks": [
+		{
+			"name": "Wind Slam",
+			"attackBonus": 7,
+			"damageDice": "1d6",
+			"damageBonus": 2,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "lightning",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-air-elemental",
+	"environment": "Old shrines and elemental sites"
+}

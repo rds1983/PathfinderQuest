@@ -1,0 +1,55 @@
+{
+	"id": "winter-wolf",
+	"name": "Winter Wolf",
+	"description": "A great white wolf with frost on its breath and a hunter's patience on the frozen roads.",
+	"family": "Winter Wolf",
+	"type": "magicalBeast",
+	"level": 5,
+	"maxHitPoints": 42,
+	"armorClass": 16,
+	"fortitude": 6,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 3,
+	"speedFeet": 40,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"magical beast",
+		"pack",
+		"winter"
+	],
+	"attacks": [
+		{
+			"name": "Frozen Bite",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 110,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-winter-wolf",
+	"environment": "Frozen roads and winter woods"
+}

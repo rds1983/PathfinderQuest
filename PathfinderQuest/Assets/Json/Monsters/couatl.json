@@ -1,0 +1,48 @@
+{
+	"id": "couatl",
+	"name": "Couatl",
+	"description": "A feathered serpent of the wider wilderness, wise and watchful, neither god nor servant of a pantheon.",
+	"family": "Couatl",
+	"type": "magicalBeast",
+	"level": 6,
+	"maxHitPoints": 48,
+	"armorClass": 18,
+	"fortitude": 6,
+	"reflex": 7,
+	"will": 6,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 10,
+	"traits": [
+		"magical beast",
+		"winged serpent",
+		"guardian"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 9,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "radiant",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 140,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-couatl",
+	"environment": "Wider world wilderness"
+}

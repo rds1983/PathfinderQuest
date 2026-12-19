@@ -1,0 +1,56 @@
+{
+	"id": "dragon-turtle",
+	"name": "Dragon Turtle",
+	"description": "A colossal sea-and-river turtle with a dragon's head and a shell like an island; a creature of ancient legend.",
+	"family": "Dragon Turtle",
+	"type": "dragon",
+	"level": 9,
+	"maxHitPoints": 100,
+	"armorClass": 22,
+	"fortitude": 9,
+	"reflex": 5,
+	"will": 7,
+	"initiativeModifier": 1,
+	"speedFeet": 20,
+	"meleeAttackBonus": 12,
+	"rangedAttackBonus": 12,
+	"spellAttackBonus": 12,
+	"spellSaveDc": 10,
+	"traits": [
+		"dragon",
+		"aquatic",
+		"shell"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 12,
+			"damageDice": "1d10",
+			"damageBonus": 6,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "fire",
+			"value": 5
+		},
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"weaknesses": [],
+	"gold": 50,
+	"experience": 300,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-dragon-turtle",
+	"environment": "Sea and coastal waters"
+}

@@ -1,0 +1,45 @@
+{
+	"id": "barghest",
+	"name": "Barghest",
+	"description": "A huge, black, clever beast that hunts the wild paths and enjoys frightening travellers out of their wits.",
+	"family": "Barghest",
+	"type": "magicalBeast",
+	"level": 4,
+	"maxHitPoints": 35,
+	"armorClass": 16,
+	"fortitude": 5,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 3,
+	"speedFeet": 40,
+	"meleeAttackBonus": 8,
+	"rangedAttackBonus": 8,
+	"spellAttackBonus": 8,
+	"spellSaveDc": 10,
+	"traits": [
+		"magical beast",
+		"hunter",
+		"shapeshifter"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 8,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 5,
+	"experience": 95,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-barghest",
+	"environment": "Wider world wilderness"
+}

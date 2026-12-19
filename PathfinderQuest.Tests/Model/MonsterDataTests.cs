@@ -24,7 +24,12 @@ public sealed class MonsterDataTests
 		"shambling-mound", "will-o-wisp", "giant-bear", "giant-boar", "blighted-bear",
 		"blighted-boar", "banshee",
 		"brigand", "highwayman", "cultist", "zealot", "dawnwarden-knight", "ghast",
-		"vampire-spawn", "revenant", "mummy", "graveknight", "pale-herald", "morvane"
+		"vampire-spawn", "revenant", "mummy", "graveknight", "pale-herald", "morvane",
+		"allip", "mohrg", "hill-giant", "frost-giant", "winter-wolf", "forest-drake",
+		"shadow-drake", "wyvern", "dragon-turtle", "adult-red-dragon", "adult-blue-dragon",
+		"winter-witch", "ice-troll", "fire-elemental", "water-elemental", "air-elemental",
+		"imp", "quasit", "dretch", "couatl", "barghest", "gelatinous-cube",
+		"ochre-jelly", "black-pudding", "rat-swarm", "spider-swarm", "insect-swarm"
 	};
 
 	[Fact]

@@ -1,0 +1,51 @@
+{
+	"id": "rat-swarm",
+	"name": "Rat Swarm",
+	"description": "A squeaking carpet of rats that pours from granary cracks and ruin walls, gnawing everything in reach.",
+	"family": "Rat",
+	"type": "animal",
+	"level": 2,
+	"maxHitPoints": 18,
+	"armorClass": 13,
+	"fortitude": 2,
+	"reflex": 5,
+	"will": 2,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 4,
+	"rangedAttackBonus": 4,
+	"spellAttackBonus": 4,
+	"spellSaveDc": 10,
+	"traits": [
+		"animal",
+		"swarm"
+	],
+	"attacks": [
+		{
+			"name": "Bites",
+			"attackBonus": 4,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		},
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 30,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-rat-swarm",
+	"environment": "Granaries, drains, and ruins"
+}

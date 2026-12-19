@@ -1,0 +1,48 @@
+{
+	"id": "wyvern",
+	"name": "Wyvern",
+	"description": "A two-legged flying dragon-kin with a scorpion sting in its tail and a temper that suits the high passes.",
+	"family": "Wyvern",
+	"type": "dragon",
+	"level": 6,
+	"maxHitPoints": 55,
+	"armorClass": 18,
+	"fortitude": 7,
+	"reflex": 6,
+	"will": 4,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 10,
+	"traits": [
+		"dragon",
+		"flyer",
+		"venomous"
+	],
+	"attacks": [
+		{
+			"name": "Poison Sting",
+			"attackBonus": 9,
+			"damageDice": "1d8",
+			"damageBonus": 4,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "poison",
+			"value": 3
+		}
+	],
+	"weaknesses": [],
+	"gold": 20,
+	"experience": 150,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-wyvern",
+	"environment": "Mountain passes and wild heights"
+}

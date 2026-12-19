@@ -149,7 +149,7 @@ def head_basics(d, hx, hy, hw, skin, eye_color, head, beard=None, helmet=None, h
         if beard is not None:
             R(d, hx + 1, hy + 5, hw - 2, 5, beard)
             R(d, hx + 3, hy + 9, hw - 6, 3, beard)
-            R(d, hx + 5, hy + 11, hw - 10, 2, beard)
+            R(d, hx + 5, hy + 11, max(2, hw - 8), 2, beard)
     if helmet is not None:
         R(d, hx - 1, hy - 2, hw + 2, 4, helmet)
         R(d, hx - 1, hy - 2, hw + 2, 1, WHITE)
@@ -1191,6 +1191,239 @@ def pale_herald(img):
     R(d, 2, 24, 4, 2, "#7f93a5")
 
 
+def allip(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 10)
+    R(d, 12, 6, 8, 8, "#3d3556")
+    R(d, 8, 10, 16, 9, "#4a4164")
+    R(d, 6, 16, 20, 7, "#362e4c")
+    R(d, 9, 22, 14, 4, "#2b2540")
+    R(d, 13, 4, 6, 3, "#5d5378")
+    R(d, 11, 3, 4, 3, "#3d3556")
+    R(d, 17, 3, 4, 3, "#3d3556")
+    R(d, 12, 9, 3, 2, "#fff4b8")
+    R(d, 18, 9, 3, 2, "#fff4b8")
+    R(d, 14, 13, 4, 3, "#1b1729")
+    R(d, 15, 14, 2, 2, "#d8b8ff")
+    R(d, 4, 15, 2, 4, "#5d5378")
+    R(d, 26, 13, 2, 4, "#5d5378")
+    R(d, 11, 25, 4, 3, "#2b2540")
+    R(d, 17, 24, 4, 4, "#3d3556")
+
+
+def wyvern(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 22)
+    R(d, 4, 8, 9, 4, "#5c4a34")
+    R(d, 2, 12, 8, 5, "#7a6244")
+    R(d, 5, 17, 6, 3, "#4b3c2b")
+    R(d, 19, 8, 9, 4, "#5c4a34")
+    R(d, 22, 12, 8, 5, "#7a6244")
+    R(d, 21, 17, 6, 3, "#4b3c2b")
+    R(d, 12, 14, 12, 9, "#7a6244")
+    R(d, 14, 18, 8, 4, "#a58a62")
+    R(d, 11, 21, 4, 7, "#5c4a34")
+    R(d, 21, 21, 4, 7, "#5c4a34")
+    R(d, 11, 24, 4, 3, "#4b3c2b")
+    R(d, 21, 24, 4, 3, "#4b3c2b")
+    R(d, 14, 7, 6, 8, "#7a6244")
+    R(d, 10, 5, 12, 6, "#8a704e")
+    R(d, 8, 8, 4, 4, "#a58a62")
+    R(d, 14, 2, 2, 5, "#d8cfae")
+    R(d, 20, 2, 2, 5, "#d8cfae")
+    eyes(d, 11, 16, 8, "#ffd23f", 2)
+    R(d, 14, 11, 6, 1, "#2b241c")
+    # tail with stinger
+    R(d, 23, 22, 3, 3, "#5c4a34")
+    R(d, 25, 20, 3, 3, "#7a6244")
+    R(d, 27, 16, 2, 5, "#4b3c2b")
+    R(d, 26, 14, 3, 2, "#d8cfae")
+
+
+def dragon_turtle(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 26)
+    R(d, 6, 12, 20, 14, "#3f6b57")
+    R(d, 8, 9, 16, 5, "#5c8f72")
+    R(d, 4, 16, 24, 8, "#4f8066")
+    R(d, 9, 12, 5, 4, "#2f5143")
+    R(d, 16, 12, 5, 4, "#2f5143")
+    R(d, 13, 17, 6, 4, "#2f5143")
+    R(d, 7, 21, 4, 4, "#2f5143")
+    R(d, 21, 21, 4, 4, "#2f5143")
+    R(d, 9, 3, 8, 7, "#5c8f72")
+    R(d, 4, 5, 7, 5, "#6a9e80")
+    R(d, 14, 2, 2, 6, "#d8cfae")
+    R(d, 19, 2, 2, 6, "#d8cfae")
+    eyes(d, 8, 12, 4, "#ffd23f", 2)
+    R(d, 5, 7, 5, 1, "#26382f")
+    R(d, 3, 8, 2, 3, "#d8cfae")
+    R(d, 4, 22, 4, 6, "#3b6a58")
+    R(d, 14, 24, 4, 4, "#3b6a58")
+    R(d, 24, 22, 4, 6, "#3b6a58")
+    R(d, 26, 14, 5, 4, "#5c8f72")
+    R(d, 29, 16, 2, 3, "#4f8066")
+
+
+def fire_elemental(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 16)
+    R(d, 10, 15, 12, 11, "#d65a2a")
+    R(d, 7, 18, 18, 7, "#b84223")
+    R(d, 12, 10, 8, 8, "#e88332")
+    R(d, 13, 6, 4, 6, "#f2b83d")
+    R(d, 15, 3, 2, 5, "#ffe66b")
+    R(d, 9, 7, 3, 6, "#e88332")
+    R(d, 21, 8, 3, 6, "#d65a2a")
+    R(d, 6, 20, 4, 4, "#e88332")
+    R(d, 22, 20, 4, 4, "#e88332")
+    R(d, 13, 15, 3, 2, "#fff4b8")
+    R(d, 18, 15, 3, 2, "#fff4b8")
+    R(d, 14, 20, 5, 2, "#6e2a1a")
+
+
+def water_elemental(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 22)
+    R(d, 7, 15, 18, 10, "#3e8ab5")
+    R(d, 5, 19, 22, 7, "#2f6f94")
+    R(d, 12, 10, 9, 8, "#5faed6")
+    R(d, 15, 6, 4, 6, "#8bd6ef")
+    R(d, 18, 9, 4, 5, "#5faed6")
+    R(d, 5, 13, 4, 8, "#5faed6")
+    R(d, 23, 13, 4, 8, "#5faed6")
+    R(d, 11, 16, 3, 2, "#e8fbff")
+    R(d, 18, 16, 3, 2, "#e8fbff")
+    R(d, 12, 22, 8, 2, "#1e4e6b")
+    R(d, 8, 26, 3, 2, "#8bd6ef")
+    R(d, 16, 26, 3, 2, "#8bd6ef")
+    R(d, 11, 4, 2, 3, "#8bd6ef")
+    R(d, 20, 3, 2, 3, "#8bd6ef")
+
+
+def air_elemental(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 12)
+    R(d, 11, 8, 10, 10, "#a7d8df")
+    R(d, 8, 11, 16, 7, "#c7edf0")
+    R(d, 6, 15, 20, 6, "#8bc4cd")
+    R(d, 13, 5, 6, 5, "#d8f6f4")
+    R(d, 10, 25, 5, 3, "#6faab5")
+    R(d, 18, 24, 5, 4, "#8bc4cd")
+    R(d, 12, 12, 3, 2, "#2d5e6a")
+    R(d, 18, 12, 3, 2, "#2d5e6a")
+    R(d, 15, 16, 2, 1, "#4f8792")
+    R(d, 3, 13, 4, 3, "#8bc4cd")
+    R(d, 25, 11, 4, 3, "#c7edf0")
+    R(d, 4, 22, 3, 3, "#c7edf0")
+    R(d, 26, 20, 3, 3, "#8bc4cd")
+
+
+def imp(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 10)
+    R(d, 4, 10, 7, 4, "#5c2a3a")
+    R(d, 2, 13, 7, 4, "#7a3448")
+    R(d, 21, 10, 7, 4, "#5c2a3a")
+    R(d, 23, 13, 7, 4, "#7a3448")
+    R(d, 11, 9, 10, 9, "#b8423a")
+    R(d, 10, 7, 2, 4, "#d8cfae")
+    R(d, 20, 7, 2, 4, "#d8cfae")
+    eyes(d, 13, 17, 11, "#ffe66b", 2)
+    R(d, 13, 14, 6, 1, "#3a1c1f")
+    R(d, 12, 18, 8, 7, "#9c3430")
+    R(d, 14, 21, 4, 4, "#3a1c1f")
+    R(d, 9, 20, 2, 3, "#b8423a")
+    R(d, 21, 20, 2, 3, "#b8423a")
+    R(d, 15, 25, 2, 4, "#7a2830")
+    R(d, 17, 27, 4, 2, "#7a2830")
+    R(d, 20, 26, 2, 2, "#d8cfae")
+
+
+def quasit(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 10)
+    R(d, 4, 11, 7, 4, "#3f5a5a")
+    R(d, 2, 14, 7, 4, "#527878")
+    R(d, 21, 11, 7, 4, "#3f5a5a")
+    R(d, 23, 14, 7, 4, "#527878")
+    R(d, 12, 10, 8, 8, "#7da36a")
+    R(d, 9, 6, 2, 5, "#d8cfae")
+    R(d, 21, 6, 2, 5, "#d8cfae")
+    eyes(d, 13, 17, 12, "#c48bff", 2)
+    R(d, 14, 15, 4, 2, "#2e3d2a")
+    R(d, 11, 18, 10, 7, "#658a56")
+    R(d, 8, 18, 3, 5, "#7da36a")
+    R(d, 21, 18, 3, 5, "#7da36a")
+    R(d, 12, 24, 3, 3, "#658a56")
+    R(d, 17, 24, 3, 3, "#658a56")
+    R(d, 15, 25, 3, 3, "#527878")
+    R(d, 19, 27, 2, 2, "#d8cfae")
+
+
+def couatl(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 20)
+    R(d, 4, 8, 9, 4, "#3e8f9c")
+    R(d, 2, 12, 8, 5, "#6fc7cf")
+    R(d, 5, 17, 5, 3, "#3e8f9c")
+    R(d, 19, 8, 9, 4, "#3e8f9c")
+    R(d, 22, 12, 8, 5, "#6fc7cf")
+    R(d, 22, 17, 5, 3, "#3e8f9c")
+    R(d, 7, 22, 16, 4, "#5fb3b8")
+    R(d, 5, 24, 7, 3, "#8fd8d2")
+    R(d, 20, 24, 7, 3, "#8fd8d2")
+    R(d, 3, 25, 6, 2, "#d6b854")
+    R(d, 24, 25, 6, 2, "#d6b854")
+    R(d, 11, 12, 10, 11, "#4fa6b0")
+    R(d, 13, 17, 6, 4, "#c9e8b0")
+    R(d, 13, 3, 7, 10, "#6fc7cf")
+    R(d, 10, 3, 12, 6, "#4fa6b0")
+    R(d, 8, 5, 4, 4, "#8fd8d2")
+    R(d, 14, 0, 2, 4, "#d6b854")
+    R(d, 19, 0, 2, 4, "#d6b854")
+    eyes(d, 12, 17, 5, "#ffe66b", 2)
+    R(d, 13, 8, 6, 1, "#244c50")
+
+
+def rat_swarm(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 14)
+    for cx, cy, flip in ((8, 13, 1), (19, 16, -1), (12, 22, 1), (22, 24, -1)):
+        R(d, cx - 3, cy, 7, 4, "#7d6a60")
+        R(d, cx + (4 if flip > 0 else -5), cy - 1, 4, 4, "#8d7a6f")
+        R(d, cx + (6 if flip > 0 else -7), cy, 2, 2, "#d8b8b8")
+        R(d, cx + (4 if flip > 0 else -4), cy + 3, 2, 3, "#55463f")
+        R(d, cx - 2, cy + 4, 2, 3, "#55463f")
+        R(d, cx + (6 if flip > 0 else -6), cy - 2, 1, 2, "#ffd23f")
+        R(d, cx + (3 if flip > 0 else -9), cy + 1, 3, 1, "#55463f")
+
+
+def spider_swarm(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 14)
+    for cx, cy, c in ((8, 12, "#5c4038"), (20, 15, "#4f5f4f"), (12, 22, "#5c4038"), (23, 24, "#4f5f4f")):
+        R(d, cx - 2, cy, 5, 4, c)
+        R(d, cx - 4, cy + 1, 2, 1, "#2e2626")
+        R(d, cx + 4, cy + 1, 2, 1, "#2e2626")
+        R(d, cx - 3, cy + 4, 2, 2, "#2e2626")
+        R(d, cx + 2, cy + 4, 2, 2, "#2e2626")
+        R(d, cx, cy + 2, 1, 1, "#ff6b3d")
+        R(d, cx + 2, cy + 2, 1, 1, "#ff6b3d")
+
+
+def insect_swarm(img):
+    d = ImageDraw.Draw(img)
+    shadow(d, 12)
+    for cx, cy, c in ((8, 11, "#6b5a36"), (21, 14, "#7a603a"), (12, 21, "#4e6038"), (22, 23, "#6b5a36")):
+        R(d, cx - 3, cy, 6, 4, c)
+        R(d, cx - 2, cy - 2, 5, 2, "#b8d4e0")
+        R(d, cx - 3, cy + 4, 2, 2, "#2e2620")
+        R(d, cx + 2, cy + 4, 2, 2, "#2e2620")
+        R(d, cx - 1, cy + 1, 2, 1, "#2e2620")
+        R(d, cx + 2, cy + 1, 2, 1, "#2e2620")
+
+
 def draw_monster(img, mid):
     d = ImageDraw.Draw(img)
     # Humanoids
@@ -1399,6 +1632,85 @@ def draw_monster(img, mid):
         pale_herald(img)
     elif mid == "morvane":
         morvane(img)
+
+    # Blighted North / wider world
+    elif mid == "allip":
+        allip(img)
+    elif mid == "mohrg":
+        biped(img, "#b6b09a", "#3f3a4d", "#282533", "#7a2a3a", size="normal",
+              skull=True, claws=True, zombie=True, hunched=True, belt="#3a2d33")
+        R(ImageDraw.Draw(img), 15, 14, 2, 7, "#b84a5a")
+    elif mid == "hill-giant":
+        biped(img, "#7a7d5a", "#6b5137", "#40392e", "#8f4a35", size="giant", head="orc",
+              eye="#ffd23f", weapon="club", tusks=True, hair="#3e3a28", belt=BROWN)
+    elif mid == "frost-giant":
+        biped(img, "#8ba9c7", "#4a5d82", "#2d3852", "#d8e6f0", size="giant", head="orc",
+              eye="#9ce4ff", weapon="axe", weapon_color="#c7e8f2", armor=True, helmet="#6c86a8",
+              beard="#e8f0f4", cape="#d8e6f0", belt="#3a4a66")
+    elif mid == "winter-wolf":
+        quadruped(img, "#d8e8f0", "#7f9bb0", "#eef6fa", "#7de1ff", size="large",
+                  fangs=True, mane="#b7cfdd")
+    elif mid == "forest-drake":
+        dragon(img, "#4f7a3e", "#a8c27a", "#33502a", "#ffd23f", horn="#d8cfae")
+    elif mid == "shadow-drake":
+        dragon(img, "#3b2d55", "#6f5c8f", "#241b38", "#c48bff", horn="#9c8ab8")
+    elif mid == "wyvern":
+        wyvern(img)
+    elif mid == "dragon-turtle":
+        dragon_turtle(img)
+    elif mid == "adult-red-dragon":
+        dragon(img, "#8f2a25", "#e0a05c", "#5e1c1c", "#ffe66b", horn="#d6b854")
+    elif mid == "adult-blue-dragon":
+        dragon(img, "#244f8a", "#9bbbe0", "#18335e", "#d6f6ff", horn="#e8ecf0")
+    elif mid == "winter-witch":
+        biped(img, "#d8dce8", "#4a6484", "#2c3448", "#a7d8df", size="normal",
+              head="human", weapon="staff", weapon_color="#8bd6ef", magic="#8bd6ef",
+              hood="#3b4f6b", cape="#6b8fae", eye="#7de1ff", belt="#2f3b52")
+    elif mid == "ice-troll":
+        biped(img, "#8fb5c4", "#5a6f82", "#34414f", "#a7d8df", size="big", head="orc",
+              eye="#9ce4ff", weapon="club", weapon_color="#c7e8f2", tusks=True,
+              magic="#8bd6ef", belt="#3a4a5c")
+    elif mid == "fire-elemental":
+        fire_elemental(img)
+    elif mid == "water-elemental":
+        water_elemental(img)
+    elif mid == "air-elemental":
+        air_elemental(img)
+    elif mid == "imp":
+        imp(img)
+    elif mid == "quasit":
+        quasit(img)
+    elif mid == "dretch":
+        biped(img, "#8a8a52", "#5c4436", "#3a3028", "#7a3a4a", size="normal",
+              head="orc", claws=True, hunched=True, eye="#ffcf3f", belt=BROWN)
+    elif mid == "couatl":
+        couatl(img)
+    elif mid == "barghest":
+        quadruped(img, "#3a3440", "#1f1b27", "#5e5668", "#ff6b3d", size="large",
+                  fangs=True, mane="#191620")
+    elif mid == "gelatinous-cube":
+        d = ImageDraw.Draw(img)
+        shadow(d, 22)
+        R(d, 7, 13, 18, 16, "#4fa6b0")
+        R(d, 9, 11, 14, 4, "#7fc4cf")
+        R(d, 7, 13, 18, 2, "#a5dbe2")
+        R(d, 9, 18, 14, 8, "#3e8a96")
+        R(d, 12, 15, 5, 4, "#8fd8d2")
+        R(d, 18, 20, 3, 3, "#2d6f7c")
+        R(d, 11, 22, 4, 3, "#d8cfae")
+        R(d, 17, 24, 2, 2, "#8fd8d2")
+        eyes(d, 12, 18, 18, "#ffe66b", 2)
+        R(d, 14, 22, 5, 1, "#2d5e66")
+    elif mid == "ochre-jelly":
+        ooze(img, "#b9963f", "#75602b", "#ffe66b")
+    elif mid == "black-pudding":
+        ooze(img, "#2a2a3a", "#171824", "#c48bff")
+    elif mid == "rat-swarm":
+        rat_swarm(img)
+    elif mid == "spider-swarm":
+        spider_swarm(img)
+    elif mid == "insect-swarm":
+        insect_swarm(img)
 
     # Constructs / elementals / gargoyle
     elif mid == "animated-statue":

@@ -1,0 +1,44 @@
+{
+	"id": "forest-drake",
+	"name": "Forest Drake",
+	"description": "A lithe, moss-green drake of the wild mountains, curious and territorial rather than truly evil.",
+	"family": "Drake",
+	"type": "dragon",
+	"level": 4,
+	"maxHitPoints": 38,
+	"armorClass": 16,
+	"fortitude": 5,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"dragon",
+		"drake"
+	],
+	"attacks": [
+		{
+			"name": "Claw",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 3,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [],
+	"weaknesses": [],
+	"gold": 10,
+	"experience": 90,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-forest-drake",
+	"environment": "Wild mountains and later arcs"
+}

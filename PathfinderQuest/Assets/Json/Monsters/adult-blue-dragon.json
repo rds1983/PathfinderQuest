@@ -1,0 +1,52 @@
+{
+	"id": "adult-blue-dragon",
+	"name": "Adult Blue Dragon",
+	"description": "An older blue dragon with lightning-crackled horns and a hoard of desert glass and old coins.",
+	"family": "Dragon",
+	"type": "dragon",
+	"level": 8,
+	"maxHitPoints": 80,
+	"armorClass": 20,
+	"fortitude": 8,
+	"reflex": 7,
+	"will": 6,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 11,
+	"rangedAttackBonus": 11,
+	"spellAttackBonus": 11,
+	"spellSaveDc": 10,
+	"traits": [
+		"dragon",
+		"lightning",
+		"older dragon"
+	],
+	"attacks": [
+		{
+			"name": "Bite",
+			"attackBonus": 11,
+			"damageDice": "1d10",
+			"damageBonus": 5,
+			"damageType": "slashing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "lightning",
+			"value": 10
+		}
+	],
+	"weaknesses": [],
+	"gold": 60,
+	"experience": 230,
+	"lootItemIds": [
+		"healing-potion"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-adult-blue-dragon",
+	"environment": "Dragon flight and far mountains"
+}

@@ -1,0 +1,54 @@
+{
+	"id": "fire-elemental",
+	"name": "Fire Elemental",
+	"description": "A living tongue of flame raised from an old shrine's fire; creation's fire, not a god.",
+	"family": "Elemental",
+	"type": "elemental",
+	"level": 4,
+	"maxHitPoints": 32,
+	"armorClass": 15,
+	"fortitude": 4,
+	"reflex": 5,
+	"will": 3,
+	"initiativeModifier": 3,
+	"speedFeet": 30,
+	"meleeAttackBonus": 7,
+	"rangedAttackBonus": 7,
+	"spellAttackBonus": 7,
+	"spellSaveDc": 10,
+	"traits": [
+		"elemental",
+		"fire"
+	],
+	"attacks": [
+		{
+			"name": "Flame Slam",
+			"attackBonus": 7,
+			"damageDice": "1d8",
+			"damageBonus": 2,
+			"damageType": "fire",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "fire",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"gold": 0,
+	"experience": 80,
+	"lootItemIds": [],
+	"aiProfileId": "brute",
+	"spriteId": "monster-fire-elemental",
+	"environment": "Old shrines and elemental sites"
+}

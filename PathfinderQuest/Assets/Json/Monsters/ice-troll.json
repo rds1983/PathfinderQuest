@@ -1,0 +1,57 @@
+{
+	"id": "ice-troll",
+	"name": "Ice Troll",
+	"description": "A frost-covered troll whose skin steams in the cold and whose wounds knit unless burned with fire.",
+	"family": "Ice Troll",
+	"type": "giant",
+	"level": 6,
+	"maxHitPoints": 70,
+	"armorClass": 17,
+	"fortitude": 7,
+	"reflex": 3,
+	"will": 3,
+	"initiativeModifier": 1,
+	"speedFeet": 30,
+	"meleeAttackBonus": 9,
+	"rangedAttackBonus": 9,
+	"spellAttackBonus": 9,
+	"spellSaveDc": 10,
+	"traits": [
+		"giant",
+		"troll",
+		"frost"
+	],
+	"attacks": [
+		{
+			"name": "Ice Club",
+			"attackBonus": 9,
+			"damageDice": "1d10",
+			"damageBonus": 4,
+			"damageType": "bludgeoning",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [
+		"power-strike"
+	],
+	"resistances": [
+		{
+			"damageType": "cold",
+			"value": 5
+		}
+	],
+	"weaknesses": [
+		{
+			"damageType": "fire",
+			"value": 10
+		}
+	],
+	"gold": 20,
+	"experience": 150,
+	"lootItemIds": [
+		"rations"
+	],
+	"aiProfileId": "brute",
+	"spriteId": "monster-ice-troll",
+	"environment": "Blighted North"
+}

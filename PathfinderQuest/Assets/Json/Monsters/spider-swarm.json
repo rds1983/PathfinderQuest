@@ -1,0 +1,52 @@
+{
+	"id": "spider-swarm",
+	"name": "Spider Swarm",
+	"description": "A crawling mass of small spiders that boils out of webs and fissures in old stone.",
+	"family": "Spider",
+	"type": "vermin",
+	"level": 3,
+	"maxHitPoints": 22,
+	"armorClass": 14,
+	"fortitude": 3,
+	"reflex": 6,
+	"will": 1,
+	"initiativeModifier": 4,
+	"speedFeet": 30,
+	"meleeAttackBonus": 5,
+	"rangedAttackBonus": 5,
+	"spellAttackBonus": 5,
+	"spellSaveDc": 10,
+	"traits": [
+		"vermin",
+		"swarm",
+		"spider"
+	],
+	"attacks": [
+		{
+			"name": "Bites",
+			"attackBonus": 5,
+			"damageDice": "1d6",
+			"damageBonus": 1,
+			"damageType": "piercing",
+			"reachTiles": 1
+		}
+	],
+	"abilityIds": [],
+	"resistances": [
+		{
+			"damageType": "piercing",
+			"value": 2
+		},
+		{
+			"damageType": "slashing",
+			"value": 2
+		}
+	],
+	"weaknesses": [],
+	"gold": 0,
+	"experience": 45,
+	"lootItemIds": [],
+	"aiProfileId": "skirmisher",
+	"spriteId": "monster-spider-swarm",
+	"environment": "Caves, granaries, and ruins"
+}
