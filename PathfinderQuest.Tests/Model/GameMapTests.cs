@@ -19,10 +19,10 @@ public sealed class GameMapTests
 		(-1, 0)
 	};
 
-	private static GameMap LoadFirstTown()
+	private static GameMap LoadHearthglen()
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
-		return loader.LoadCategory<GameMap>("Maps").Single(map => map.Id == "first-town");
+		return loader.LoadCategory<GameMap>("Maps").Single(map => map.Id == "hearthglen");
 	}
 
 	private static HashSet<(int X, int Y)> FindReachable(GameMap map, int startX, int startY)
@@ -51,15 +51,15 @@ public sealed class GameMapTests
 	}
 
 	[Fact]
-	public void ShippedFirstTownMap_LoadsAndValidates()
+	public void ShippedHearthglenMap_LoadsAndValidates()
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		var maps = loader.LoadCategory<GameMap>("Maps");
 		Assert.Equal(14, maps.Count);
-		var town = maps.Single(map => map.Id == "first-town");
+		var town = maps.Single(map => map.Id == "hearthglen");
 
-		Assert.Equal("first-town", town.Id);
-		Assert.Equal("First Town", town.Name);
+		Assert.Equal("hearthglen", town.Id);
+		Assert.Equal("Hearthglen", town.Name);
 		Assert.Equal("Atlases/Tiles/placeholder-tiles.xmat", town.Tileset);
 		Assert.Equal(20, town.Width);
 		Assert.Equal(12, town.Height);
@@ -86,7 +86,7 @@ public sealed class GameMapTests
 		Assert.False(town.IsSolid(1, 5));
 
 		Assert.Equal(8, town.Objects.Length);
-		Assert.Equal(6, town.Npcs.Length);
+		Assert.Equal(5, town.Npcs.Length);
 		var exit = Assert.Single(town.Exits);
 		Assert.Equal("south-road", exit.Id);
 		Assert.Equal("South Road", exit.Label);
@@ -99,13 +99,13 @@ public sealed class GameMapTests
 		var innDoor = town.GetDoorAt(5, 4);
 		Assert.NotNull(innDoor);
 		Assert.Equal("inn-door", innDoor.Id);
-		Assert.Equal("first-town-inn", innDoor.TargetMap.Id);
+		Assert.Equal("hearthglen-inn", innDoor.TargetMap.Id);
 		Assert.Equal(4, innDoor.TargetTileX);
 		Assert.Equal(5, innDoor.TargetTileY);
 		Assert.False(town.GetTile(5, 4).Solid);
-		Assert.Equal("first-town-shop", town.GetDoorAt(14, 4).TargetMap.Id);
-		Assert.Equal("first-town-house", town.GetDoorAt(3, 9).TargetMap.Id);
-		Assert.Equal("first-town-hall", town.GetDoorAt(15, 9).TargetMap.Id);
+		Assert.Equal("hearthglen-shop", town.GetDoorAt(14, 4).TargetMap.Id);
+		Assert.Equal("hearthglen-house", town.GetDoorAt(3, 9).TargetMap.Id);
+		Assert.Equal("hearthglen-hall", town.GetDoorAt(15, 9).TargetMap.Id);
 		Assert.Null(town.GetDoorAt(0, 0));
 		var trigger = Assert.Single(town.Triggers);
 		Assert.Equal("south-milestone", trigger.Id);
@@ -121,6 +121,7 @@ public sealed class GameMapTests
 		Assert.Null(town.GetNpcAt(0, 0));
 		Assert.Null(town.GetNpcAt(8, 4));
 		Assert.Null(town.GetNpcAt(12, 8));
+		Assert.Null(town.GetNpcAt(12, 9));
 		Assert.Equal("elowen-dawnlight", town.GetNpcAt(8, 7).CompanionId);
 		Assert.Equal(string.Empty, town.GetNpcAt(5, 7).CompanionId);
 
@@ -128,9 +129,9 @@ public sealed class GameMapTests
 	}
 
 	[Fact]
-	public void ShippedFirstTownMap_HeroCanReachExitAndEveryNpc()
+	public void ShippedHearthglenMap_HeroCanReachExitAndEveryNpc()
 	{
-		var town = LoadFirstTown();
+		var town = LoadHearthglen();
 		const int heroStartX = 9;
 		const int heroStartY = 5;
 
@@ -349,7 +350,7 @@ public sealed class GameMapTests
 		var maps = LoadMaps();
 		var starts = new Dictionary<string, (int X, int Y)>
 		{
-			["first-town"] = (9, 5),
+			["hearthglen"] = (9, 5),
 			["overworld"] = (5, 11),
 			["millbrook"] = (9, 10),
 			["gloomroot-cave"] = (12, 13)
@@ -445,10 +446,10 @@ public sealed class GameMapTests
 		Assert.Equal("enemy-troll", overworld.GetEnemyAt(13, 3).RegionId);
 		Assert.Equal("cave-troll", overworld.GetEnemyAt(13, 3).Encounter.Id);
 
-		var firstTownLocation = overworld.GetLocationAt(5, 11);
-		Assert.NotNull(firstTownLocation);
-		Assert.Equal("First Town", firstTownLocation.Label);
-		Assert.Same(maps.Single(m => m.Id == "first-town"), firstTownLocation.TargetMap);
+		var hearthglenLocation = overworld.GetLocationAt(5, 11);
+		Assert.NotNull(hearthglenLocation);
+		Assert.Equal("Hearthglen", hearthglenLocation.Label);
+		Assert.Same(maps.Single(m => m.Id == "hearthglen"), hearthglenLocation.TargetMap);
 		var millbrookLocation = overworld.GetLocationAt(20, 3);
 		Assert.NotNull(millbrookLocation);
 		Assert.Same(maps.Single(m => m.Id == "millbrook"), millbrookLocation.TargetMap);
@@ -457,8 +458,8 @@ public sealed class GameMapTests
 		Assert.Same(maps.Single(m => m.Id == "gloomroot-cave"), caveLocation.TargetMap);
 		Assert.Equal("poi-cave", caveLocation.RegionId);
 		Assert.True(
-			Math.Abs(firstTownLocation.TileX - millbrookLocation.TileX) + Math.Abs(firstTownLocation.TileY - millbrookLocation.TileY) >= 20,
-			"First Town and Millbrook should be far apart on the overworld.");
+			Math.Abs(hearthglenLocation.TileX - millbrookLocation.TileX) + Math.Abs(hearthglenLocation.TileY - millbrookLocation.TileY) >= 20,
+			"Hearthglen and Millbrook should be far apart on the overworld.");
 
 		var trigger = overworld.GetTriggerAt(3, 5);
 		Assert.NotNull(trigger);

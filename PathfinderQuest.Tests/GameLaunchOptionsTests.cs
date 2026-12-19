@@ -63,6 +63,37 @@ public sealed class GameLaunchOptionsTests
 	}
 
 	[Theory]
+	[InlineData("--restart", "My Hero", "My Hero")]
+	[InlineData("--restart", "  Trimmed Save  ", "Trimmed Save")]
+	public void Parse_RestartArguments_SetRestartSaveName(string first, string second, string expected)
+	{
+		var options = GameLaunchOptions.Parse(new[] { first, second });
+
+		Assert.Equal(expected, options.RestartSaveName);
+		Assert.Equal(string.Empty, options.SaveName);
+	}
+
+	[Fact]
+	public void Parse_RestartEqualsSyntax_SetsRestartSaveName()
+	{
+		var options = GameLaunchOptions.Parse(new[] { "--restart=My Hero" });
+
+		Assert.Equal("My Hero", options.RestartSaveName);
+		Assert.Equal(string.Empty, options.SaveName);
+	}
+
+	[Theory]
+	[InlineData("--restart")]
+	[InlineData("--restart", "   ")]
+	[InlineData("--restart=bad/name")]
+	public void Parse_InvalidRestartArguments_LeaveRestartSaveNameUnset(params string[] args)
+	{
+		var options = GameLaunchOptions.Parse(args);
+
+		Assert.Equal(string.Empty, options.RestartSaveName);
+	}
+
+	[Theory]
 	[InlineData("--save")]
 	[InlineData("--save", "   ")]
 	[InlineData("--save=bad/name")]
@@ -72,6 +103,7 @@ public sealed class GameLaunchOptionsTests
 		var options = GameLaunchOptions.Parse(args);
 
 		Assert.Equal(string.Empty, options.SaveName);
+		Assert.Equal(string.Empty, options.RestartSaveName);
 	}
 
 	[Fact]
@@ -80,5 +112,6 @@ public sealed class GameLaunchOptionsTests
 		var options = GameLaunchOptions.Parse(null);
 
 		Assert.Equal(string.Empty, options.SaveName);
+		Assert.Equal(string.Empty, options.RestartSaveName);
 	}
 }

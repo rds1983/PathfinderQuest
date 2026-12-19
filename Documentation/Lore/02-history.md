@@ -21,8 +21,8 @@ The Vigil was completed in year 0 and the years after were counted anew as **Daw
 The five seals and their sites:
 
 1. **Root Seal** — in **Gloomroot Cave**, nearest the Hollow Deep. The cave and its roots are the most important anchor; the first wardens called it the Root Vigil.
-2. **Watch Seal** — at the **Westwatch** tower (today's **Old Ruins**) southwest of First Town, a beacon for the roads.
-3. **Vow Seal** — at the **Shrine of the First Vow** (today's **Forgotten Shrine**) where the first wardens swore the Binding oath.
+2. **Watch Seal** — at the **Westwatch** tower (today's **Westwatch Ruins**) southwest of Hearthglen, a beacon for the roads.
+3. **Vow Seal** — at the **Shrine of the First Vow** near Hearthglen, where the first wardens swore the Binding oath.
 4. **Forge Seal** — at **the Anvil Vigil** in the dwarven hold of **Ironhold**.
 5. **Grove Seal** — at **the Green Vigil** in the elven seat of **Silvanor**.
 
@@ -32,7 +32,7 @@ The **Dawnwardens** were founded as a joint order of crown and church to tend th
 
 The Kingdom of **Alden** grew up east of the Ironpeaks, with its capital at the city of **Alden** (also called **the Crown City**). Its kings were not overlords of the whole world; they were first among the river lords, sworn to protect the roads and the church's independence. The **Temple of the Dawn** in Alden became the seat of the **High Priestess**.
 
-Over the centuries the kingdom became larger, richer, and more complicated. Noble houses quarrelled; the Dawnwardens grew into a small army of knights and engineers; and the frontier of the **Eastmarch** — First Town, Millbrook, and the Gloomroot Hills — became the kingdom's watch line against the wild lands.
+Over the centuries the kingdom became larger, richer, and more complicated. Noble houses quarrelled; the Dawnwardens grew into a small army of knights and engineers; and the frontier of the **Eastmarch** — Hearthglen, Millbrook, and the Gloomroot Hills — became the kingdom's watch line against the wild lands.
 
 The royal line is now **House Alden**, represented in the story by the ailing **King Osric IV**. The king's cousin, **Lord Corvin Vael**, serves as **Lord Regent** while the king is ill.
 
@@ -52,6 +52,6 @@ Around the same time, Lord Regent Corvin Vael began a secret project. Fearing th
 
 ## The Present Day — 112 D.R.
 
-The story opens on an ordinary road in the Eastmarch. First Town is a century old, and Millbrook wakes each morning to its mill wheel. Strange blue lights have been seen in **Gloomroot Cave**. Goblins raid the eastern road, wolves are bold, a cave troll has come down from the hills, and a forgotten shrine's stone guardian has awakened. The frontier's problems look small. They are the first visible cracks in a very old door.
+The story opens on an ordinary road in the Eastmarch. Hearthglen is a century old, and Millbrook wakes each morning to its mill wheel. Strange blue lights have been seen in **Gloomroot Cave**. Goblins raid the eastern road, wolves are bold, a cave troll has come down from the hills, and the Shrine of the First Vow's stone guardian has awakened. The frontier's problems look small. They are the first visible cracks in a very old door.
 
 The events of **Trouble in the Wilds** and **The Temple's Blessing** take place in this opening moment, before the wider story names its stakes.

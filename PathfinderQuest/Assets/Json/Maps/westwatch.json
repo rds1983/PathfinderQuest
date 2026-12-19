@@ -1,6 +1,6 @@
 {
-	"id": "old-watchtower",
-	"name": "Old Watchtower",
+	"id": "westwatch",
+	"name": "Westwatch",
 	"kind": "interior",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,

@@ -13,7 +13,7 @@ namespace PathfinderQuest.UI
 {
 	public partial class GameView
 	{
-		private const string FirstTownMapId = "first-town";
+		private const string HearthglenMapId = "hearthglen";
 		private const int HeroStartTileX = 9;
 		private const int HeroStartTileY = 5;
 
@@ -29,6 +29,7 @@ namespace PathfinderQuest.UI
 		private MapEnemyActor _hoveredEnemy;
 		private Label _enemyTooltipAnchor;
 		private Widget _overlay;
+		private MapNpc _pendingCompanionRecruit;
 		private string _message = string.Empty;
 		private float _messageTimeRemaining;
 		private bool _interactWasPressed;
@@ -55,12 +56,12 @@ namespace PathfinderQuest.UI
 			AcceptsKeyboardFocus = true;
 
 			_map = PQ.Data.Maps.FirstOrDefault(map => map.Id == PQ.PendingMapId)
-				?? PQ.Data.Maps.Single(map => map.Id == FirstTownMapId);
+				?? PQ.Data.Maps.Single(map => map.Id == HearthglenMapId);
 			var startX = PQ.PendingTileX;
 			var startY = PQ.PendingTileY;
 			if (!IsWalkable(_map, startX, startY))
 			{
-				if (_map.Id == FirstTownMapId && IsWalkable(_map, HeroStartTileX, HeroStartTileY))
+				if (_map.Id == HearthglenMapId && IsWalkable(_map, HeroStartTileX, HeroStartTileY))
 				{
 					startX = HeroStartTileX;
 					startY = HeroStartTileY;
@@ -89,7 +90,10 @@ namespace PathfinderQuest.UI
 				Map = _map,
 				HeroMovement = _heroMovement,
 				HeroAtlas = PQ.HeroAtlas,
-				Enemies = _enemyController.Actors
+				Enemies = _enemyController.Actors,
+				QuestMarkerRegion = PQ.BattleAtlas is not null && PQ.BattleAtlas.Regions.TryGetValue("quest-marker", out var markerRegion)
+					? markerRegion
+					: null
 			};
 			_worldHost.Widgets.Add(_gameScreen);
 
@@ -655,18 +659,55 @@ namespace PathfinderQuest.UI
 				return;
 			}
 
-			if (party.TryRecruit(companion, definition.Id))
+			if (npc.DialogueScript is not null)
 			{
-				ShowMessage($"{companion.Name} joins the party! \"{definition.RecruitDialogue}\"");
-				PQ.SavePartyState();
-				PQ.LogInfo(
-					"Recruited companion '{0}' ({1} {2}); party {3}/{4}",
-					companion.Name,
-					companion.Ancestry.Name,
-					companion.Class.Name,
-					party.Members.Count,
-					party.MaxSize);
+				_pendingCompanionRecruit = npc;
+				ShowNpcDialogue(npc);
+				return;
 			}
+
+			RecruitCompanion(definition);
+		}
+
+		private void RecruitPendingCompanion()
+		{
+			var npc = _pendingCompanionRecruit;
+			_pendingCompanionRecruit = null;
+			if (npc is null)
+				return;
+
+			var definition = PQ.Data.Companions.FirstOrDefault(companion => companion.Id == npc.CompanionId);
+			if (definition is null || PQ.Party is null || PQ.Party.HasCompanion(definition.Id))
+				return;
+
+			if (PQ.Party.IsFull)
+			{
+				ShowMessage($"The party is full ({PQ.Party.MaxSize} members) — {npc.Name} cannot join.");
+				return;
+			}
+
+			RecruitCompanion(definition);
+		}
+
+		private void RecruitCompanion(CompanionDefinition definition)
+		{
+			var party = PQ.Party;
+			var companion = definition.Character;
+			if (party is null || companion is null)
+				return;
+
+			if (!party.TryRecruit(companion, definition.Id))
+				return;
+
+			ShowMessage($"{companion.Name} ({definition.Title}) joins the party!");
+			PQ.SavePartyState();
+			PQ.LogInfo(
+				"Recruited companion '{0}' ({1} {2}); party {3}/{4}",
+				companion.Name,
+				companion.Ancestry.Name,
+				companion.Class.Name,
+				party.Members.Count,
+				party.MaxSize);
 		}
 
 		private void AdvanceTalkQuests(MapNpc npc)
@@ -770,6 +811,7 @@ namespace PathfinderQuest.UI
 			PQ.Desktop.Widgets.Remove(_overlay);
 			_overlay = null;
 			ClearEnemyHover();
+			RecruitPendingCompanion();
 			UpdateStatusLabel();
 		}
 

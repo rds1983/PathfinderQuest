@@ -10,33 +10,15 @@
 	"steps": [
 		{
 			"kind": "narration",
-			"text": "You are an adventurer. Word reached you of trouble in the Eastmarch: wolves grown bold, goblin raiders on the roads, and strange blue lights in Gloomroot Cave. You came east to see what help you could offer."
+			"text": "You are an adventurer. Word has reached you that the frontier of the Eastmarch is in need of help, and you have come east to answer it."
 		},
 		{
 			"kind": "narration",
-			"text": "At last the road opens onto First Town, a frontier village that has stood at the edge of the wilds for a hundred years. Elder Marlow, the village leader, waits by the notice board."
-		},
-		{
-			"kind": "dialogue",
-			"speaker": "Elder Marlow",
-			"portraitId": "portrait-elder",
-			"text": "So the rumors reached you too. Good — we need every willing blade and prayer we can get."
-		},
-		{
-			"kind": "dialogue",
-			"speaker": "Elder Marlow",
-			"portraitId": "portrait-elder",
-			"text": "Wolves prowl the fields, goblin raiders have been seen near Millbrook, and strange lights glow in Gloomroot Cave to the northeast. A brood of giant spiders guards the upper chamber."
-		},
-		{
-			"kind": "dialogue",
-			"speaker": "Elder Marlow",
-			"portraitId": "portrait-elder",
-			"text": "Come speak with me when you're ready. I'll tell you what we're facing, and what needs doing."
+			"text": "The road leads you at last to Hearthglen, a small village standing at the edge of the wilds. Its people watch the treeline in silence, and Elder Marlow waits by the notice board."
 		},
 		{
 			"kind": "narration",
-			"text": "Your journey begins in First Town. Find Elder Marlow when you're ready."
+			"text": "Your journey begins in Hearthglen. Speak with Elder Marlow to hear what trouble has come to the Eastmarch."
 		},
 		{
 			"kind": "setFlag",

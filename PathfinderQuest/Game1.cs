@@ -90,7 +90,12 @@ public class Game1 : Game
 		Desktop = new Desktop();
 		Logger.Info("Myra UI initialized");
 
-		if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.SaveName))
+		if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.RestartSaveName))
+		{
+			Logger.Info("Restarting game from save '{0}' with only the main character", PQ.LaunchOptions.RestartSaveName);
+			PQ.RestartFromSave(PQ.LaunchOptions.RestartSaveName);
+		}
+		else if (!string.IsNullOrWhiteSpace(PQ.LaunchOptions.SaveName))
 		{
 			Logger.Info("Launching directly into save '{0}'", PQ.LaunchOptions.SaveName);
 			PQ.PlaySave(PQ.LaunchOptions.SaveName);

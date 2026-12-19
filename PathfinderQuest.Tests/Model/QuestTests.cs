@@ -14,8 +14,8 @@ public sealed class QuestTests
 		var temple = data.Maps.Single(m => m.Id == "millbrook-temple");
 		var cave = data.Maps.Single(m => m.Id == "gloomroot-cave");
 		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
-		var firstTown = data.Maps.Single(m => m.Id == "first-town");
-		var elder = firstTown.GetNpcAt(10, 6);
+		var hearthglen = data.Maps.Single(m => m.Id == "hearthglen");
+		var elder = hearthglen.GetNpcAt(10, 6);
 		var brood = data.Encounters.Single(e => e.Id == "gloomroot-brood");
 		var log = new QuestLog();
 
@@ -25,7 +25,7 @@ public sealed class QuestTests
 		Assert.Equal(0, log.GetCompletedObjectiveCount(quest));
 		Assert.Equal("reach-millbrook", log.GetCurrentObjective(quest).Id);
 
-		Assert.Empty(log.NotifyMapEntered(firstTown));
+		Assert.Empty(log.NotifyMapEntered(hearthglen));
 		Assert.Equal(0, log.GetCompletedObjectiveCount(quest));
 
 		var reachUpdates = log.NotifyMapEntered(millbrook);
@@ -39,7 +39,7 @@ public sealed class QuestTests
 		Assert.Equal(2, log.GetCompletedObjectiveCount(quest));
 		Assert.Equal("confront-brood", log.GetCurrentObjective(quest).Id);
 
-		Assert.Empty(log.NotifyMapEntered(firstTown));
+		Assert.Empty(log.NotifyMapEntered(hearthglen));
 		var broodUpdates = log.NotifyEncounterConfronted(brood);
 		Assert.Single(broodUpdates);
 		Assert.Equal(3, log.GetCompletedObjectiveCount(quest));
@@ -49,7 +49,7 @@ public sealed class QuestTests
 		Assert.Equal(4, log.GetCompletedObjectiveCount(quest));
 		Assert.Equal("report-marlow", log.GetCurrentObjective(quest).Id);
 
-		var finalUpdates = log.NotifyNpcTalked(firstTown, elder);
+		var finalUpdates = log.NotifyNpcTalked(hearthglen, elder);
 		Assert.Contains(finalUpdates, update => update.Contains("Quest complete", StringComparison.Ordinal));
 		Assert.True(log.IsCompleted(quest));
 		Assert.False(log.IsActive(quest));
@@ -167,11 +167,11 @@ public sealed class QuestTests
 		Assert.Equal("Talk with Elder Marlow", autoQuest.Name);
 		Assert.Equal("trouble-in-the-wilds", Assert.Single(autoQuest.Unlocks).Id);
 
-		var firstTown = data.Maps.Single(map => map.Id == "first-town");
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
 		var objective = Assert.Single(autoQuest.Objectives);
 		Assert.Equal(QuestObjectiveType.TalkToNpc, objective.Type);
-		Assert.Same(firstTown, objective.TargetMap);
-		Assert.Same(firstTown.GetNpcAt(10, 6), objective.TargetNpc);
+		Assert.Same(hearthglen, objective.TargetMap);
+		Assert.Same(hearthglen.GetNpcAt(10, 6), objective.TargetNpc);
 	}
 
 	[Fact]
@@ -180,19 +180,19 @@ public sealed class QuestTests
 		var data = LoadData();
 		var talk = data.Quests.Single(quest => quest.Id == "talk-to-elder-marlow");
 		var trouble = data.Quests.Single(quest => quest.Id == "trouble-in-the-wilds");
-		var firstTown = data.Maps.Single(map => map.Id == "first-town");
-		var elder = firstTown.GetNpcAt(10, 6);
-		var stranger = firstTown.GetNpcAt(6, 8);
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
+		var elder = hearthglen.GetNpcAt(10, 6);
+		var stranger = hearthglen.GetNpcAt(6, 8);
 		var log = new QuestLog();
 
 		Assert.True(log.StartQuest(talk));
 		var started = log.DrainNotifications();
 		Assert.Equal(new[] { "'Talk with Elder Marlow' started" }, started);
 
-		Assert.Empty(log.NotifyNpcTalked(firstTown, stranger));
+		Assert.Empty(log.NotifyNpcTalked(hearthglen, stranger));
 		Assert.True(log.IsActive(talk));
 
-		var updates = log.NotifyNpcTalked(firstTown, elder);
+		var updates = log.NotifyNpcTalked(hearthglen, elder);
 		Assert.Contains(updates, update => update.Contains("Quest complete", StringComparison.Ordinal));
 		Assert.True(log.IsCompleted(talk));
 		Assert.True(log.IsActive(trouble));
@@ -201,6 +201,58 @@ public sealed class QuestTests
 		Assert.Contains("'Talk with Elder Marlow' finished", notifications);
 		Assert.Contains("'Trouble in the Wilds' started", notifications);
 		Assert.Empty(log.DrainNotifications());
+	}
+
+	[Fact]
+	public void QuestMarkers_GuideToCurrentObjectiveTargetsAcrossMaps()
+	{
+		var data = LoadData();
+		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues, data.Items);
+		var talk = data.Quests.Single(quest => quest.Id == "talk-to-elder-marlow");
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
+		var millbrook = data.Maps.Single(map => map.Id == "millbrook");
+		var temple = data.Maps.Single(map => map.Id == "millbrook-temple");
+		var cave = data.Maps.Single(map => map.Id == "gloomroot-cave");
+		var overworld = data.Maps.Single(map => map.Id == "overworld");
+		var elder = hearthglen.GetNpcAt(10, 6);
+		var brood = data.Encounters.Single(encounter => encounter.Id == "gloomroot-brood");
+		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
+		var log = new QuestLog();
+
+		Assert.True(log.StartQuest(talk));
+		var marker = Assert.Single(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps));
+		Assert.Equal(QuestMarkerKind.Npc, marker.Kind);
+		Assert.Equal("elder", marker.TargetId);
+		Assert.Equal((10, 6), (marker.TileX, marker.TileY));
+
+		log.NotifyNpcTalked(hearthglen, elder);
+		Assert.Contains(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps), m => m.Kind == QuestMarkerKind.Exit && m.TargetId == "south-road");
+		Assert.Contains(QuestMarkerResolver.Resolve(overworld, log, data.Maps), m => m.Kind == QuestMarkerKind.Location && m.TargetId == "millbrook");
+
+		log.NotifyMapEntered(millbrook);
+		Assert.Contains(QuestMarkerResolver.Resolve(overworld, log, data.Maps), m => m.Kind == QuestMarkerKind.Location && m.TargetId == "millbrook");
+		var templeDoor = QuestMarkerResolver.Resolve(millbrook, log, data.Maps);
+		Assert.Contains(templeDoor, m => m.Kind == QuestMarkerKind.Door && m.TargetId == "millbrook-temple-door");
+
+		log.NotifyMapEntered(temple);
+		Assert.Contains(QuestMarkerResolver.Resolve(temple, log, data.Maps), m => m.Kind == QuestMarkerKind.Exit);
+		var broodMarker = QuestMarkerResolver.Resolve(cave, log, data.Maps);
+		Assert.Contains(broodMarker, m => m.Kind == QuestMarkerKind.Enemy && m.TargetId == "gloomroot-brood");
+
+		log.NotifyEncounterConfronted(brood);
+		var runeMarker = Assert.Single(QuestMarkerResolver.Resolve(cave, log, data.Maps));
+		Assert.Equal(QuestMarkerKind.PointOfInterest, runeMarker.Kind);
+		Assert.Equal("gloomroot-rune", runeMarker.TargetId);
+		Assert.Equal((10, 2), (runeMarker.TileX, runeMarker.TileY));
+
+		log.NotifyPointOfInterestInspected(cave, rune);
+		Assert.Contains(QuestMarkerResolver.Resolve(cave, log, data.Maps), m => m.Kind == QuestMarkerKind.Exit);
+		var elderMarker = Assert.Single(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps));
+		Assert.Equal(QuestMarkerKind.Npc, elderMarker.Kind);
+		Assert.Equal("elder", elderMarker.TargetId);
+
+		log.NotifyNpcTalked(hearthglen, elder);
+		Assert.Empty(QuestMarkerResolver.Resolve(hearthglen, log, data.Maps));
 	}
 
 	[Fact]
@@ -259,8 +311,8 @@ public sealed class QuestTests
 		var cave = data.Maps.Single(map => map.Id == "gloomroot-cave");
 		var rune = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-rune");
 		var otherPoi = cave.PointsOfInterest.Single(poi => poi.Id == "gloomroot-west-chest");
-		var firstTown = data.Maps.Single(map => map.Id == "first-town");
-		var noticeBoard = firstTown.PointsOfInterest.Single();
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
+		var noticeBoard = hearthglen.PointsOfInterest.Single();
 		var quest = new QuestDefinition
 		{
 			Id = "inspect-rune",
@@ -284,7 +336,7 @@ public sealed class QuestTests
 		log.DrainNotifications();
 
 		Assert.Empty(log.NotifyPointOfInterestInspected(cave, otherPoi));
-		Assert.Empty(log.NotifyPointOfInterestInspected(firstTown, noticeBoard));
+		Assert.Empty(log.NotifyPointOfInterestInspected(hearthglen, noticeBoard));
 		Assert.True(log.IsActive(quest));
 
 		var updates = log.NotifyPointOfInterestInspected(cave, rune);

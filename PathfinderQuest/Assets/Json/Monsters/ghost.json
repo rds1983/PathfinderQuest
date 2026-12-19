@@ -1,7 +1,7 @@
 {
 	"id": "ghost",
 	"name": "Ghost",
-	"description": "A lingering soul with an unfinished task, bound to an old watchtower or shrine by grief rather than malice.",
+	"description": "A lingering soul with an unfinished task, bound to an Westwatch or shrine by grief rather than malice.",
 	"family": "Ghost",
 	"type": "undead",
 	"role": "controller",

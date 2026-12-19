@@ -7,23 +7,307 @@
 	"width": 9,
 	"height": 7,
 	"tiles": [
-		[["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true]],
-		[["stone-wall", true], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["stone-wall", true]],
-		[["stone-wall", true], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["stone-wall", true]],
-		[["stone-wall", true], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["stone-wall", true]],
-		[["stone-wall", true], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["stone-wall", true]],
-		[["stone-wall", true], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["wood-floor", false], ["stone-wall", true]],
-		[["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["door", false], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true], ["stone-wall", true]]
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"wood-floor",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"door",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			]
+		]
 	],
 	"objects": [
-		{"regionId": "crate", "tileX": 2, "tileY": 1, "solid": true},
-		{"regionId": "lamp", "tileX": 6, "tileY": 1, "solid": true}
+		{
+			"regionId": "crate",
+			"tileX": 2,
+			"tileY": 1,
+			"solid": true
+		},
+		{
+			"regionId": "lamp",
+			"tileX": 6,
+			"tileY": 1,
+			"solid": true
+		}
 	],
 	"npcs": [
-		{"id": "millbrook-miller", "name": "Miller Hob", "regionId": "npc-villager", "tileX": 4, "tileY": 2, "dialogue": "The river keeps the wheel turning and the town fed. Can't ask for much more."}
+		{
+			"id": "millbrook-miller",
+			"name": "Miller Hob",
+			"regionId": "npc-villager",
+			"tileX": 4,
+			"tileY": 2,
+			"dialogue": "The river keeps the wheel turning and the town fed. Can't ask for much more."
+		}
 	],
 	"exits": [
-		{"id": "exit", "label": "Exit to Millbrook", "tileX": 4, "tileY": 6, "targetMapId": "millbrook", "targetTileX": 4, "targetTileY": 8}
+		{
+			"id": "exit",
+			"label": "Exit to Millbrook",
+			"tileX": 4,
+			"tileY": 6,
+			"targetMapId": "millbrook",
+			"targetTileX": 4,
+			"targetTileY": 8
+		}
 	],
 	"doors": [],
 	"triggers": [],

@@ -1,6 +1,6 @@
 {
 	"id": "overworld",
-	"name": "First Town Wilds",
+	"name": "Hearthglen Wilds",
 	"kind": "overworld",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
@@ -1461,7 +1461,7 @@
 			"id": "wilds-milestone",
 			"tileX": 7,
 			"tileY": 5,
-			"message": "A weathered milestone reads: First Town \u2014 south. Millbrook \u2014 east."
+			"message": "A weathered milestone reads: Hearthglen — south. Millbrook — east."
 		},
 		{
 			"id": "wilds-breeze",
@@ -1473,33 +1473,33 @@
 			"id": "shrine-awakening",
 			"tileX": 3,
 			"tileY": 5,
-			"message": "The stones around the forgotten shrine begin to hum...",
+			"message": "The stones around the Shrine of the First Vow begin to hum...",
 			"encounterId": "shrine-sentinel"
 		}
 	],
 	"pointsOfInterest": [
 		{
-			"id": "forgotten-shrine",
-			"name": "Forgotten Shrine",
-			"description": "Moss-covered stones surround a weathered shrine. A faint warmth lingers in the air.",
+			"id": "first-vow-shrine",
+			"name": "Shrine of the First Vow",
+			"description": "Moss-covered stones surround the Shrine of the First Vow. A faint warmth lingers in the air.",
 			"regionId": "poi-shrine",
 			"tileX": 3,
 			"tileY": 4,
 			"solid": true
 		},
 		{
-			"id": "old-ruins",
-			"name": "Old Ruins",
-			"description": "Broken columns jut from the grass, remnants of a watchtower long forgotten.",
+			"id": "westwatch-ruins",
+			"name": "Westwatch Ruins",
+			"description": "Broken columns jut from the grass, remnants of the Westwatch watchtower.",
 			"regionId": "poi-ruins",
 			"tileX": 16,
 			"tileY": 9,
 			"solid": true
 		},
 		{
-			"id": "abandoned-camp",
-			"name": "Abandoned Camp",
-			"description": "A patched tent and a cold fire pit mark where travelers once rested.",
+			"id": "wayfarers-rest",
+			"name": "Wayfarer's Rest",
+			"description": "A patched tent and a cold fire pit mark Wayfarer's Rest, where travelers once rested.",
 			"regionId": "poi-camp",
 			"tileX": 8,
 			"tileY": 9,
@@ -1508,12 +1508,12 @@
 	],
 	"locations": [
 		{
-			"id": "first-town",
-			"label": "First Town",
+			"id": "hearthglen",
+			"label": "Hearthglen",
 			"regionId": "location-town",
 			"tileX": 5,
 			"tileY": 11,
-			"targetMapId": "first-town",
+			"targetMapId": "hearthglen",
 			"targetTileX": 9,
 			"targetTileY": 10
 		},
@@ -1538,22 +1538,22 @@
 			"targetTileY": 13
 		},
 		{
-			"id": "old-watchtower",
-			"label": "Old Watchtower",
+			"id": "westwatch",
+			"label": "Westwatch",
 			"regionId": "poi-ruins",
 			"tileX": 15,
 			"tileY": 9,
-			"targetMapId": "old-watchtower",
+			"targetMapId": "westwatch",
 			"targetTileX": 7,
 			"targetTileY": 8
 		},
 		{
-			"id": "forgotten-shrine",
-			"label": "Forgotten Shrine",
+			"id": "shrine-of-the-first-vow",
+			"label": "Shrine of the First Vow",
 			"regionId": "poi-shrine",
 			"tileX": 4,
 			"tileY": 5,
-			"targetMapId": "forgotten-shrine",
+			"targetMapId": "shrine-of-the-first-vow",
 			"targetTileX": 4,
 			"targetTileY": 6
 		}

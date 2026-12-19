@@ -15,15 +15,15 @@ Work top to bottom unless priorities change. After a task is confirmed finished,
 - [x] Create `Licenses/` conventions and record dependency licenses (MonoGame, Myra, XNAssets, NLog, JsonSchema.Net); document asset folder conventions in `Documentation/`
 - [x] Produce first placeholder/generated art and audio assets and record their licenses/attribution in `Licenses/`
 
-## Milestone 1 — First Playable: Hero Moves in the First Town (Early Priority)
+## Milestone 1 — First Playable: Hero Moves in Hearthglen (Early Priority)
 
-Goal: launch the game and walk the hero around the first town.
+Goal: launch the game and walk the hero around the starting village.
 
 - [x] Game window, fixed-timestep loop, 2D camera
 - [x] Tile-based town map loaded from JSON data
 - [x] Hero sprite with 4-direction idle/walk animation
 - [x] Keyboard/gamepad movement with tile/object collision
-- [x] First town layout: buildings, props, NPCs, exits, boundaries
+- [x] Hearthglen layout: buildings, props, NPCs, exits, boundaries
 - [x] Final Milestone 1 check: review movement/collision test coverage and build/run docs
 
 ## Milestone 2 — Pathfinder Character Creation & Party
@@ -49,7 +49,7 @@ Goal: launch the game and walk the hero around the first town.
   - [x] Distinct overworld presentation (zoomed-out camera and Overworld HUD label)
 - [x] Overworld location icons: towns/locations entered by standing + E, leaving returns to the icon, HUD hint
 - [x] Multiple towns and cities with enterable interiors
-  - [x] Additional town/city maps and building interiors (Millbrook with four interiors and town NPCs)
+  - [x] Additional town/city maps and building interiors (Millbrook with inn and temple interiors and town NPCs)
   - [x] Shops and inns with service UI
   - [x] Town-specific services and additional flavor
 - [x] Dungeons
@@ -110,16 +110,16 @@ Setting/tone: standard high fantasy (elves, dwarves, dragons, undead, ancient ru
     - [x] Scripted scene engine data schema/loader: data-driven scenes (`Scripts/`), validator/tests covering narration, dialogue/portraits, conditions, flags, and one-shot triggers
     - [x] Scripted scene runtime: full-screen Myra `SceneScreen` widget with narration/portraits, keyboard/click advancing (and skip/continue), returning to exploration
     - [x] Story state persistence: save/load story flags and one-shot scene/trigger history; support starting/completing quests from scenes
-    - [x] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and First Town hook, then place the party in First Town ready to begin
+    - [x] Chapter 1 intro scene: play automatically after character creation/new game, establish the Eastmarch and Hearthglen hook, then place the party in Hearthglen ready to begin
     - [ ] Chapter 1 quest flow:
       - [x] Gloomroot Rune objective support: `inspectPointOfInterest` objective type, target map/POI resolution, `QuestLog.NotifyPointOfInterestInspected`, GameView hook, validator/tests
       - [x] Rework Trouble in the Wilds chain: Millbrook → Temple of the Dawn → Gloomroot Brood → Gloomroot Rune → report to Elder Marlow with explicit completion; add Millbrook arrival scene starting The Temple's Blessing
-      - [ ] Companion join beats: Elowen in First Town and Brann in Millbrook tied to story dialogue/messages, with placement/recruitment tests
+      - [x] Companion join beats: Elowen in Hearthglen and Brann in Millbrook tied to story dialogue/messages, with placement/recruitment tests
       - [ ] Balance Chapter 1 encounters for expected party sizes (Hero+Elowen early road; Hero+Elowen+Brann for Millbrook/Gloomroot) and verify with EncounterBuilder/tests
     - [ ] Chapter 1 outro scene: play on completing the chapter and unlock/start Chapter 2 instead of auto-starting every chapter from the beginning
     - [ ] Chapter 1 end-to-end verification: character creation → intro → quest chain → outro, plus save/load and visual screenshot smoke test
   - [ ] Chapter 2 — The Dimming Light
-    - [ ] Old Watchtower and Forgotten Shrine maps, Westwatch Vigil encounter, quest chain, and Dame Ysra/Westwatch/Shrine dialogues; Pip joins at the Forgotten Shrine (not First Town)
+    - [ ] Westwatch and Shrine of the First Vow maps, Westwatch Vigil encounter, quest chain, and Dame Ysra/Westwatch/Shrine dialogues; Pip joins at the Shrine of the First Vow (not Hearthglen)
     - [ ] Dawnwarden confrontation, Ward-Crown reveal, and refugee/Blight beats
     - [ ] Chapter 2 outro and transition to Chapter 3
   - [ ] Chapter 3 — The Ironpeaks: Ironhold, Anvil Vigil/Forge Seal, Dain Ironfoot, deep mines, and the dwarven council choice

@@ -6,34 +6,36 @@ The **Eastmarch** is the kingdom's western frontier: rolling fields, thick pine 
 
 The Eastmarch is where the current game begins:
 
-### First Town
+### Hearthglen
 
-A frontier village of about a hundred years, set at the edge of the wilds. It has fields, a pond, a town hall, an inn, a shop, and a handful of families who remember when the road was safer.
+A frontier village of about a hundred years, set at the edge of the wilds. It has fields, a pond, an inn, a small shop, and a handful of families who remember when the road was safer.
 
 - **Gilded Hearth Inn** — warm beds and hot meals; innkeeper Rowan.
 - **Bree's Goods** — supplies, tools, and simple equipment; merchant Bree.
-- **Marlow House / Town Hall** — home of **Elder Marlow**, the village's storyteller and keeper of old local lore. He knows that First Town was founded near older places and that the ruins to the south were once a watchtower.
-- **Residents:** guard Tomas, Mira the villager, Fisher Barley (who watches the pond and the east road), and **Elowen Dawnlight** (a young cleric staying with the village before returning to Millbrook; the village's only recruitable companion). Brann Ironfoot and Pip Quickfingers are met later on the journey, not in First Town.
-- **Game map:** `first-town`, with the local notice board warning of wolves, goblin raiders, and strange lights near Gloomroot Cave. The `first-town-*` interior maps cover the inn, shop, Marlow house, and town hall.
+- **Marlow House** — Elder Marlow's home; he is usually found outside by the notice board.
+- **Town Hall** — Hearthglen's small civic hall, staffed by Clerk Aldric.
+- **Elder Marlow** — Hearthglen's storyteller and keeper of old local lore. He knows that Hearthglen was founded near older places and that the Westwatch Ruins to the south were once a watchtower.
+- **Residents:** guard Tomas, Mira the villager, Fisher Barley (who watches the pond and the east road), and **Elowen Dawnlight** (a young cleric staying with the village before returning to Millbrook; the village's only recruitable companion). Brann Ironfoot and Pip Quickfingers are met later on the journey, not in Hearthglen.
+- **Game map:** `hearthglen`, with the local notice board warning of wolves, goblin raiders, and strange lights near Gloomroot Cave. The interior maps `hearthglen-inn`, `hearthglen-shop`, `hearthglen-house`, and `hearthglen-hall` cover the inn, Bree's Goods, Marlow House, and the Town Hall.
 
-### First Town Wilds (Overworld)
+### Hearthglen Wilds (Overworld)
 
-The overland route around First Town and Millbrook. It contains the **Forgotten Shrine**, **Old Ruins**, **Abandoned Camp**, the **shrine-awakening** trigger (where the shrine's stone sentinel stirs), wolf packs, bandits, goblin raiders, and a cave troll near the road.
+The overland route around Hearthglen and Millbrook. It contains the **Shrine of the First Vow**, **Westwatch Ruins**, **Wayfarer's Rest**, the **shrine-awakening** trigger (where the shrine's stone sentinel stirs), wolf packs, bandits, goblin raiders, and a cave troll near the road.
 
-- The **Old Ruins** are the remains of the **Westwatch**, one of the old Vigil watchtowers. Broken columns and an empty beacon circle remain.
-- The **Forgotten Shrine** is the **Shrine of the First Vow**. Its weathered stones still hold a faint warmth. When approached without reverence — or by those carrying a seal's stolen light — its guardian statue may awaken. Travelers speak of the "Shrine Sentinel" as a blessing and a warning. In Chapter 2, **Pip Quickfingers** can be found here studying the old carvings; after seeing the Gloomroot rune he joins the party.
-- The **Abandoned Camp** was used by travellers or bandits; a cold fire pit and patched tent remain. Later it becomes a resting point for refugees and a clue to the road's troubles.
+- The **Westwatch Ruins** are what remains of the old watchtower called the Westwatch, one of the Vigil towers. Broken columns and an empty beacon circle remain; the tower interior is the `westwatch` map.
+- The **Shrine of the First Vow** still holds a faint warmth in its weathered stones. When approached without reverence — or by those carrying a seal's stolen light — its guardian statue may awaken. Travelers speak of the "Shrine Sentinel" as a blessing and a warning. In Chapter 2, **Pip Quickfingers** can be found here studying the old carvings; after seeing the Gloomroot rune he joins the party.
+- **Wayfarer's Rest** is a patched tent and cold fire pit near the road, once used by travellers or bandits. Later it becomes a resting point for refugees and a clue to the road's troubles.
 
 ### Millbrook
 
-A busy river village east of First Town, built around the **Wending River** and its mill wheel. Millbrook is larger and older than First Town and feels more connected to the wider kingdom.
+A busy river village east of Hearthglen, built around the **Wending River** and its mill wheel. Millbrook is larger and older than Hearthglen and feels more connected to the wider kingdom.
 
 - **The Copper Kettle Inn** — warm beds, hotter stew, and local gossip; innkeeper Tessa.
-- **Millbrook Outfitters** — road supplies, armour, shields, weapons, and healing potions; shopkeeper Bram.
 - **Temple of the Dawn** — a pale-gold stone temple with a Dawn Bell, a pilgrim lamp, and a table for the poor. **Priestess Elara** serves the One there and offers blessings to travellers.
 - **Miller's House** — **Miller Hob**, whose family has kept the river wheel turning for generations.
+- **Millbrook Storehouse** — a plain stone storehouse near the temple; crates and barrels of grain fill its shelves.
 - **Residents:** **Marla the Baker** (famous loaves), her child **Wren** (who once saw a huge troll near Gloomroot Cave), **Brann Ironfoot** (a dwarven fighter from Ironhold, found near the Copper Kettle before he joins the party for Gloomroot Cave), and the village watchman.
-- **Game map:** `millbrook` and its interiors (`millbrook-inn`, `millbrook-shop`, `millbrook-temple`, `millbrook-house`).
+- **Game map:** `millbrook` and its interiors (`millbrook-inn`, `millbrook-temple`, `millbrook-house`, `millbrook-storehouse`).
 
 ### Gloomroot Cave and the Gloomroot Hills
 
@@ -46,7 +48,7 @@ Northeast of Millbrook, the Gloomroot Hills are low, dark, and honeycombed with 
 
 ### The Winding Road
 
-The road between First Town and Millbrook, passing the old watchtower, the abandoned camp, and the edge of the Gloomroot Hills. Goblins and bandits raid it; later, refugees flee along it, and Dawnwardens march in the opposite direction. It is the story's recurring image of ordinary people trying to live while powerful people argue over the light.
+The road between Hearthglen and Millbrook, passing the Westwatch Ruins, Wayfarer's Rest, and the edge of the Gloomroot Hills. Goblins and bandits raid it; later, refugees flee along it, and Dawnwardens march in the opposite direction. It is the story's recurring image of ordinary people trying to live while powerful people argue over the light.
 
 ## Future Story Regions
 
@@ -78,8 +80,8 @@ A cold, marshy frontier beyond the kingdom's north road, where the Blight is old
 
 Distances are flexible for gameplay, but the intended journey is:
 
-1. First Town → Millbrook → Gloomroot Cave (opening).
-2. Return toward the Old Ruins / Forgotten Shrine / Millbrook for the first true evidence of seal-draining.
+1. Hearthglen → Millbrook → Gloomroot Cave (opening).
+2. Return toward the Westwatch Ruins, the Shrine of the First Vow, and Millbrook for the first true evidence of seal-draining.
 3. Cross the Ironpeaks to Ironhold.
 4. Pass south to the Sylvanwood and Silvanor.
 5. Take the river road east to Alden.

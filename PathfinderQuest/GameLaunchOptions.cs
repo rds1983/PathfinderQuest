@@ -5,6 +5,7 @@ namespace PathfinderQuest;
 public sealed class GameLaunchOptions
 {
 	public string SaveName { get; private set; } = string.Empty;
+	public string RestartSaveName { get; private set; } = string.Empty;
 	public bool OpenParty { get; private set; }
 	public bool OpenJournal { get; private set; }
 	public string EncounterId { get; private set; } = string.Empty;
@@ -81,6 +82,26 @@ public sealed class GameLaunchOptions
 			if (args[i].StartsWith("--fightWith=", StringComparison.OrdinalIgnoreCase))
 			{
 				options.FightWith = args[i].Substring("--fightWith=".Length).Trim();
+				continue;
+			}
+
+			if (args[i] == "--restart")
+			{
+				if (i + 1 < args.Length)
+				{
+					var restartValue = args[i + 1];
+					i++;
+					if (SaveStore.TryValidateName(restartValue, out _))
+						options.RestartSaveName = SaveStore.NormalizeName(restartValue);
+				}
+				continue;
+			}
+
+			if (args[i].StartsWith("--restart=", StringComparison.Ordinal))
+			{
+				var restartValue = args[i].Substring("--restart=".Length);
+				if (SaveStore.TryValidateName(restartValue, out _))
+					options.RestartSaveName = SaveStore.NormalizeName(restartValue);
 				continue;
 			}
 

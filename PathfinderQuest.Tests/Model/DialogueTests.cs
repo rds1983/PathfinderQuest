@@ -32,7 +32,7 @@ public sealed class DialogueTests
 	{
 		var data = LoadData();
 
-		Assert.Equal(6, data.Dialogues.Count);
+		Assert.Equal(8, data.Dialogues.Count);
 		foreach (var dialogue in data.Dialogues)
 		{
 			Assert.NotEmpty(dialogue.Lines);

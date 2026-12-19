@@ -18,12 +18,12 @@ public sealed class StoryChapterTests
 		var overworld = data.Maps.Single(map => map.Id == "overworld");
 		var towerLocation = overworld.GetLocationAt(15, 9);
 		Assert.NotNull(towerLocation);
-		Assert.Equal("old-watchtower", towerLocation.TargetMap.Id);
+		Assert.Equal("westwatch", towerLocation.TargetMap.Id);
 		var shrineLocation = overworld.GetLocationAt(4, 5);
 		Assert.NotNull(shrineLocation);
-		Assert.Equal("forgotten-shrine", shrineLocation.TargetMap.Id);
+		Assert.Equal("shrine-of-the-first-vow", shrineLocation.TargetMap.Id);
 
-		var tower = data.Maps.Single(map => map.Id == "old-watchtower");
+		var tower = data.Maps.Single(map => map.Id == "westwatch");
 		var towerExit = Assert.Single(tower.Exits);
 		Assert.Same(overworld, towerExit.TargetMap);
 		var towerEnemy = Assert.Single(tower.Enemies);
@@ -34,7 +34,7 @@ public sealed class StoryChapterTests
 		Assert.NotNull(towerShade);
 		Assert.Equal("westwatch-ghost", towerShade.DialogueScript.Id);
 
-		var shrine = data.Maps.Single(map => map.Id == "forgotten-shrine");
+		var shrine = data.Maps.Single(map => map.Id == "shrine-of-the-first-vow");
 		var shrineExit = Assert.Single(shrine.Exits);
 		Assert.Same(overworld, shrineExit.TargetMap);
 		Assert.NotNull(shrine.GetPointOfInterestAt(4, 1));
@@ -82,16 +82,60 @@ public sealed class StoryChapterTests
 	}
 
 	[Fact]
-	public void Companions_AreIntroducedAcrossTheJourneyNotAllInFirstTown()
+	public void Chapter1_CompanionJoinBeats_TieStoryDialogueToPlacementAndRecruitment()
 	{
 		var data = LoadData();
-		var firstTown = data.Maps.Single(map => map.Id == "first-town");
+		MapResolver.ResolveLinks(data.Maps, data.Encounters, data.Shops, data.Dialogues, data.Items);
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
 		var millbrook = data.Maps.Single(map => map.Id == "millbrook");
-		var shrine = data.Maps.Single(map => map.Id == "forgotten-shrine");
+		var elowenNpc = Assert.Single(hearthglen.Npcs, npc => npc.CompanionId == "elowen-dawnlight");
+		var brannNpc = Assert.Single(millbrook.Npcs, npc => npc.CompanionId == "brann-ironfoot");
+		var elowen = data.Companions.Single(companion => companion.Id == "elowen-dawnlight");
+		var brann = data.Companions.Single(companion => companion.Id == "brann-ironfoot");
 
-		var firstTownCompanion = Assert.Single(firstTown.Npcs, npc => !string.IsNullOrWhiteSpace(npc.CompanionId));
-		Assert.Equal("elowen-dawnlight", firstTownCompanion.CompanionId);
-		Assert.DoesNotContain(firstTown.Npcs, npc => npc.CompanionId == "brann-ironfoot" || npc.CompanionId == "pip-quickfingers");
+		Assert.NotNull(elowenNpc.DialogueScript);
+		Assert.Equal("elowen-dawnlight", elowenNpc.DialogueScript.Id);
+		Assert.All(elowenNpc.DialogueScript.Lines, line =>
+		{
+			Assert.Equal("Elowen Dawnlight", line.Speaker);
+			Assert.Equal("portrait-cleric", line.PortraitId);
+		});
+		Assert.Contains(elowenNpc.DialogueScript.Lines, line => line.Text.Contains("Millbrook", StringComparison.Ordinal));
+		Assert.Contains(elowenNpc.DialogueScript.Lines, line => line.Text.Contains("Gloomroot Cave", StringComparison.Ordinal));
+		Assert.Equal(elowen.RecruitDialogue, elowenNpc.DialogueScript.Lines[^1].Text);
+
+		Assert.NotNull(brannNpc.DialogueScript);
+		Assert.Equal("brann-ironfoot", brannNpc.DialogueScript.Id);
+		Assert.All(brannNpc.DialogueScript.Lines, line =>
+		{
+			Assert.Equal("Brann Ironfoot", line.Speaker);
+			Assert.Equal("portrait-fighter", line.PortraitId);
+		});
+		Assert.Contains(brannNpc.DialogueScript.Lines, line => line.Text.Contains("Ironhold", StringComparison.Ordinal));
+		Assert.Contains(brannNpc.DialogueScript.Lines, line => line.Text.Contains("Gloomroot Cave", StringComparison.Ordinal));
+		Assert.Equal(brann.RecruitDialogue, brannNpc.DialogueScript.Lines[^1].Text);
+
+		var party = new Party(data.Settings.MaxPartySize);
+		party.AddHero(CreateCharacter(data, data.Companions[0].Name));
+		Assert.True(party.TryRecruit(elowen.Character, elowen.Id));
+		Assert.True(party.TryRecruit(brann.Character, brann.Id));
+		Assert.Equal(new[] { "elowen-dawnlight", "brann-ironfoot" }, party.CompanionIds);
+		Assert.Equal(3, party.Members.Count);
+		Assert.False(party.IsFull);
+		Assert.False(party.TryRecruit(elowen.Character, elowen.Id));
+	}
+
+	[Fact]
+	public void Companions_AreIntroducedAcrossTheJourneyNotAllInHearthglen()
+	{
+		var data = LoadData();
+		var hearthglen = data.Maps.Single(map => map.Id == "hearthglen");
+		var millbrook = data.Maps.Single(map => map.Id == "millbrook");
+		var shrine = data.Maps.Single(map => map.Id == "shrine-of-the-first-vow");
+
+		var hearthglenCompanion = Assert.Single(hearthglen.Npcs, npc => !string.IsNullOrWhiteSpace(npc.CompanionId));
+		Assert.Equal("elowen-dawnlight", hearthglenCompanion.CompanionId);
+		Assert.DoesNotContain(hearthglen.Npcs, npc => npc.CompanionId == "brann-ironfoot" || npc.CompanionId == "pip-quickfingers");
 
 		Assert.Contains(millbrook.Npcs, npc => npc.CompanionId == "brann-ironfoot");
 		Assert.Contains(shrine.Npcs, npc => npc.CompanionId == "pip-quickfingers");
@@ -110,19 +154,19 @@ public sealed class StoryChapterTests
 	{
 		var data = LoadData();
 		var quest = data.Quests.Single(candidate => candidate.Id == "the-dimming-light");
-		var tower = data.Maps.Single(map => map.Id == "old-watchtower");
-		var shrine = data.Maps.Single(map => map.Id == "forgotten-shrine");
+		var tower = data.Maps.Single(map => map.Id == "westwatch");
+		var shrine = data.Maps.Single(map => map.Id == "shrine-of-the-first-vow");
 		var temple = data.Maps.Single(map => map.Id == "millbrook-temple");
 		var encounter = data.Encounters.Single(candidate => candidate.Id == "westwatch-vigil");
 		var log = new QuestLog();
 
 		Assert.True(log.StartQuest(quest));
-		Assert.Equal("visit-old-watchtower", log.GetCurrentObjective(quest).Id);
+		Assert.Equal("visit-westwatch", log.GetCurrentObjective(quest).Id);
 
 		Assert.NotEmpty(log.NotifyMapEntered(tower));
 		var afterTower = log.NotifyEncounterConfronted(encounter);
 		Assert.Contains(afterTower, update => update.Contains("Objective complete", StringComparison.Ordinal));
-		Assert.Equal("visit-forgotten-shrine", log.GetCurrentObjective(quest).Id);
+		Assert.Equal("visit-shrine-of-the-first-vow", log.GetCurrentObjective(quest).Id);
 
 		Assert.NotEmpty(log.NotifyMapEntered(shrine));
 		var finalUpdates = log.NotifyMapEntered(temple);
@@ -134,5 +178,25 @@ public sealed class StoryChapterTests
 	{
 		var loader = new JsonDataLoader(Path.Combine(AppContext.BaseDirectory, "Assets", "Json"));
 		return GameDataLoader.Load(loader);
+	}
+
+	private static PathfinderCharacter CreateCharacter(GameData data, string name)
+	{
+		return CharacterBuilder.Create(
+			data,
+			name,
+			"human",
+			"human-skilled",
+			"acolyte",
+			"wizard",
+			Ability.Intelligence,
+			new Dictionary<Ability, int>
+			{
+				[Ability.Strength] = 2,
+				[Ability.Dexterity] = 2,
+				[Ability.Constitution] = 1,
+				[Ability.Charisma] = 1
+			},
+			new[] { Skill.Arcana, Skill.Crafting });
 	}
 }

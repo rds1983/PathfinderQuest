@@ -1,0 +1,317 @@
+{
+	"id": "hearthglen-hall",
+	"name": "Hearthglen Town Hall",
+	"kind": "interior",
+	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
+	"tileSize": 32,
+	"width": 9,
+	"height": 7,
+	"tiles": [
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"dirt",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			]
+		],
+		[
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"door",
+				false
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			],
+			[
+				"stone-wall",
+				true
+			]
+		]
+	],
+	"objects": [
+		{
+			"regionId": "sign",
+			"tileX": 2,
+			"tileY": 1,
+			"solid": true
+		},
+		{
+			"regionId": "lamp",
+			"tileX": 6,
+			"tileY": 1,
+			"solid": true
+		}
+	],
+	"npcs": [
+		{
+			"id": "clerk",
+			"name": "Clerk Aldric",
+			"regionId": "npc-guard",
+			"tileX": 4,
+			"tileY": 2,
+			"dialogue": "The town ledger is closed for now, but Hearthglen welcomes honest travelers."
+		}
+	],
+	"exits": [
+		{
+			"id": "exit",
+			"label": "Exit to Hearthglen",
+			"tileX": 4,
+			"tileY": 6,
+			"targetMapId": "hearthglen",
+			"targetTileX": 15,
+			"targetTileY": 10
+		}
+	],
+	"doors": [],
+	"triggers": [],
+	"pointsOfInterest": [],
+	"locations": [],
+	"enemies": []
+}

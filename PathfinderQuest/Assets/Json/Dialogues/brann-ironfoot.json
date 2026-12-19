@@ -1,0 +1,20 @@
+{
+	"id": "brann-ironfoot",
+	"lines": [
+		{
+			"speaker": "Brann Ironfoot",
+			"portraitId": "portrait-fighter",
+			"text": "Name's Brann Ironfoot, from Ironhold. I came down the old road looking for the source of the trouble out here."
+		},
+		{
+			"speaker": "Brann Ironfoot",
+			"portraitId": "portrait-fighter",
+			"text": "If you're heading into Gloomroot Cave, you'll need someone holding the front line. I know the hills and I don't scare easily."
+		},
+		{
+			"speaker": "Brann Ironfoot",
+			"portraitId": "portrait-fighter",
+			"text": "A dwarf's axe is yours if you'll have me at your side."
+		}
+	]
+}

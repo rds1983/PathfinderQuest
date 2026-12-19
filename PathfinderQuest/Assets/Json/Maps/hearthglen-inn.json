@@ -1,11 +1,11 @@
 {
-	"id": "forgotten-shrine",
-	"name": "Forgotten Shrine",
+	"id": "hearthglen-inn",
+	"name": "The Gilded Hearth Inn",
 	"kind": "interior",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
 	"width": 9,
-	"height": 9,
+	"height": 7,
 	"tiles": [
 		[
 			[
@@ -241,78 +241,6 @@
 				true
 			],
 			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"stone-wall",
-				true
-			]
-		],
-		[
-			[
-				"stone-wall",
-				true
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"dirt",
-				false
-			],
-			[
-				"stone-wall",
-				true
-			]
-		],
-		[
-			[
 				"stone-wall",
 				true
 			],
@@ -325,12 +253,8 @@
 				true
 			],
 			[
-				"stone-wall",
-				true
-			],
-			[
-				"stone-wall",
-				true
+				"door",
+				false
 			],
 			[
 				"stone-wall",
@@ -352,81 +276,43 @@
 	],
 	"objects": [
 		{
-			"regionId": "lamp",
+			"regionId": "barrel",
 			"tileX": 2,
-			"tileY": 3,
+			"tileY": 1,
 			"solid": true
 		},
 		{
 			"regionId": "lamp",
 			"tileX": 6,
-			"tileY": 3,
-			"solid": true
-		},
-		{
-			"regionId": "lamp",
-			"tileX": 2,
-			"tileY": 5,
-			"solid": true
-		},
-		{
-			"regionId": "lamp",
-			"tileX": 6,
-			"tileY": 5,
+			"tileY": 1,
 			"solid": true
 		}
 	],
 	"npcs": [
 		{
-			"id": "first-vow-echo",
-			"name": "Echo of the First Vow",
-			"regionId": "npc-elder",
+			"id": "innkeeper",
+			"name": "Innkeeper Rowan",
+			"regionId": "npc-villager",
 			"tileX": 4,
-			"tileY": 3,
-			"dialogue": "Light is not ours to hoard; it is ours to carry.",
-			"dialogueId": "shrine-echo"
-		},
-		{
-			"id": "pip",
-			"name": "Pip Quickfingers",
-			"regionId": "npc-merchant",
-			"tileX": 6,
 			"tileY": 2,
-			"dialogue": "You look like you could use someone who knows their way around a locked door!",
-			"companionId": "pip-quickfingers"
+			"dialogue": "Welcome to the Gilded Hearth! A warm bed and a hot meal await when the roads grow dark.",
+			"service": "inn"
 		}
 	],
 	"exits": [
 		{
 			"id": "exit",
-			"label": "Exit to Overworld",
+			"label": "Exit to Hearthglen",
 			"tileX": 4,
-			"tileY": 7,
-			"targetMapId": "overworld",
-			"targetTileX": 4,
+			"tileY": 6,
+			"targetMapId": "hearthglen",
+			"targetTileX": 5,
 			"targetTileY": 5
 		}
 	],
 	"doors": [],
-	"triggers": [
-		{
-			"id": "shrine-entry",
-			"tileX": 4,
-			"tileY": 5,
-			"message": "The shrine is hushed; old warmth lingers in the stone."
-		}
-	],
-	"pointsOfInterest": [
-		{
-			"id": "first-vow-altar",
-			"name": "Altar of the First Vow",
-			"description": "Weathered words ring the altar: 'Light is not ours to hoard; it is ours to carry.' A thin line of blue light still runs deep beneath the stone.",
-			"regionId": "dungeon-rune",
-			"tileX": 4,
-			"tileY": 1,
-			"solid": true
-		}
-	],
+	"triggers": [],
+	"pointsOfInterest": [],
 	"locations": [],
 	"enemies": []
 }

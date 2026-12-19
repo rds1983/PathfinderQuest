@@ -37,7 +37,7 @@ The prison realm of **Morvane, the Hollow King**, beneath the Gloomroot Hills. I
 
 ## The Free Peoples
 
-- **First Town and Millbrook:** farmers, millers, fishers, bakers, shopkeepers, and innfolk. They bear the first costs of the Blight and give the story its human texture. Elder Marlow and Priestess Elara are their local voices.
+- **Hearthglen and Millbrook:** farmers, millers, fishers, bakers, shopkeepers, and innfolk. They bear the first costs of the Blight and give the story its human texture. Elder Marlow and Priestess Elara are their local voices.
 - **Ironhold (dwarves):** proud, oath-bound, and practical. The Anvil Vigil is their sacred trust; the dwarven council is divided between keeping the old oath and accepting the Regent's engineers and their promises of security.
 - **Silvanor (elves):** long-memory keepers of the Binding. Their lorekeepers hold the **Vigil Hymn** and know what the Hollow King truly is. They distrust the human Crown and are slow to aid outsiders, but they will not let the Grove Seal fall.
 - **The River Halflings:** the halfling communities around the Wending, including Pip's home village of **Riverbend**. They keep the mills and taverns supplied, care for their neighbours, and often see what grand lords overlook.

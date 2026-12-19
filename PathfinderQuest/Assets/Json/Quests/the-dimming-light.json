@@ -1,14 +1,14 @@
 {
 	"id": "the-dimming-light",
 	"name": "The Dimming Light",
-	"description": "Elder Marlow's old stories and the blue light in Gloomroot Cave point to older vigils. Investigate the Old Watchtower and the Forgotten Shrine, and bring word of what is happening to the seals to Priestess Elara.",
+	"description": "Elder Marlow's old stories and the blue light in Gloomroot Cave point to older vigils. Investigate Westwatch and the Shrine of the First Vow, and bring word of what is happening to the seals to Priestess Elara.",
 	"startAutomatically": false,
 	"objectives": [
 		{
-			"id": "visit-old-watchtower",
-			"description": "Investigate the Old Watchtower ruins.",
+			"id": "visit-westwatch",
+			"description": "Investigate the Westwatch ruins.",
 			"type": "visitMap",
-			"targetMapId": "old-watchtower"
+			"targetMapId": "westwatch"
 		},
 		{
 			"id": "confront-westwatch-vigil",
@@ -17,10 +17,10 @@
 			"targetEncounterId": "westwatch-vigil"
 		},
 		{
-			"id": "visit-forgotten-shrine",
-			"description": "Visit the Forgotten Shrine and listen for the First Vow.",
+			"id": "visit-shrine-of-the-first-vow",
+			"description": "Visit the Shrine of the First Vow and listen for the First Vow.",
 			"type": "visitMap",
-			"targetMapId": "forgotten-shrine"
+			"targetMapId": "shrine-of-the-first-vow"
 		},
 		{
 			"id": "consult-elara",

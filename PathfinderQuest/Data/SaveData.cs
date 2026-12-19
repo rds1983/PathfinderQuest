@@ -20,7 +20,7 @@ public sealed record SaveData
 	public string[] Companions { get; init; } = Array.Empty<string>();
 	public int Gold { get; init; }
 	public ItemEntry[] Items { get; init; } = Array.Empty<ItemEntry>();
-	public string MapId { get; init; } = "first-town";
+	public string MapId { get; init; } = "hearthglen";
 	public int TileX { get; init; } = 9;
 	public int TileY { get; init; } = 5;
 	public FacingDirection Facing { get; init; } = FacingDirection.Down;

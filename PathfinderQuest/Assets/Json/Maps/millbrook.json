@@ -1030,12 +1030,6 @@
 			"solid": false
 		},
 		{
-			"regionId": "sign-shop",
-			"tileX": 13,
-			"tileY": 3,
-			"solid": false
-		},
-		{
 			"regionId": "sign-temple",
 			"tileX": 17,
 			"tileY": 3,
@@ -1084,6 +1078,7 @@
 			"tileX": 6,
 			"tileY": 4,
 			"dialogue": "A dwarf's axe is yours if you'll have me at your side.",
+			"dialogueId": "brann-ironfoot",
 			"companionId": "brann-ironfoot"
 		}
 	],
@@ -1109,11 +1104,11 @@
 			"targetTileY": 5
 		},
 		{
-			"id": "millbrook-shop-door",
-			"label": "Millbrook Outfitters",
+			"id": "millbrook-storehouse-door",
+			"label": "Millbrook Storehouse",
 			"tileX": 12,
 			"tileY": 3,
-			"targetMapId": "millbrook-shop",
+			"targetMapId": "millbrook-storehouse",
 			"targetTileX": 4,
 			"targetTileY": 5
 		},

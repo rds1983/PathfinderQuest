@@ -8,13 +8,13 @@ This folder holds **all** lore and story documents for Pathfinder Quest.
 - **Religion:** the world is **strictly monotheistic**, in the spirit of Tolkien. There is one God — **the One**, also called **the Creator**, **the Eternal**, and (in worship) **the Dawn**. There is no pantheon, no rival god, and no other object of worship. Created servants of the One are heralds and guardians, not gods.
 - **Story tone:** a simple, classic JRPG adventure in the spirit of *Final Fantasy IV* — clear goals, personal drama, and moral ambiguity (duty versus conscience, faith versus institution, redemption, costly loyalty), not a convoluted plot.
 - **Story coherence:** story text, scripted scenes, dialogue, and quest sequences must be coherent, consistent, and easy to understand — never an incoherent sequence of events or disconnected lines. Establish who the hero is and why they are involved, explain the conflict before sending them to act, keep dialogue consistent with established lore and prior scenes, and make each scene's cause and effect clear.
-- **Existing content is canon:** first names, places, and beats already in game data (First Town, Millbrook, Temple of the Dawn, Gloomroot Cave, Elder Marlow, Priestess Elara, Elowen Dawnlight, Brann Ironfoot, Pip Quickfingers, and the existing quests) are used as written.
+- **Existing content is canon:** first names, places, and beats already in game data (Hearthglen, Millbrook, Temple of the Dawn, Gloomroot Cave, Elder Marlow, Priestess Elara, Elowen Dawnlight, Brann Ironfoot, Pip Quickfingers, and the existing quests) are used as written.
 
 ## Documents
 
 1. [01-world-and-faith.md](01-world-and-faith.md) — creation, the One, the Dawn faith, magic, death, the peoples of the world, calendar.
 2. [02-history.md](02-history.md) — ancient history, the Hollow King, the Binding, the Five Dawnseals, the Kingdom of Alden, and the present crisis.
-3. [03-regions.md](03-regions.md) — the Eastmarch, First Town, Millbrook, Gloomroot Cave, the old ruins and shrine, plus future story regions.
+3. [03-regions.md](03-regions.md) — the Eastmarch, Hearthglen, Millbrook, Gloomroot Cave, Westwatch Ruins, the Shrine of the First Vow, plus future story regions.
 4. [04-factions.md](04-factions.md) — the Dawn Church, the Crown of Alden, the Dawnwardens, the Hollow Court, and the free peoples.
 5. [05-story-outline.md](05-story-outline.md) — the main story in six chapters, themes, companion arcs, and key characters.
 6. [06-side-quests.md](06-side-quests.md) — regional side-quest hooks with goals, moral angles, and monster suggestions.

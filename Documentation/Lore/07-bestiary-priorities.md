@@ -16,7 +16,7 @@ These appear in the current vertical slice and early side quests.
 
 | Pathfinder monster | Region / encounter | Role and story note |
 | --- | --- | --- |
-| Wolf | First Town Wilds / road | Skirmisher pack hunters, driven bold by failing game. |
+| Wolf | Hearthglen Wilds / road | Skirmisher pack hunters, driven bold by failing game. |
 | Dire Wolf | Wilds wolves / rare packs | Brute pack leader; already in the opening encounter. |
 | Goblin Warrior | East road, Gloomroot Cave | Minion raider; hungry and displaced, can be negotiated with in side quests. |
 | Goblin Dog | Goblin camps | Pursuer/skirmisher that hunts with goblin bands. |
@@ -28,14 +28,14 @@ These appear in the current vertical slice and early side quests.
 | Stirge | Cave rookery | Low-level bloodsucker; good cave swarm pressure. |
 | Giant Centipede | Cave tunnels | Vermin ambusher; introduces poison/condition pressure. |
 | Cave Scorpion | Cave crawl / iron mines | Brute vermin with sting; later shared with Ironpeaks. |
-| Giant Rat | First Town drains / Millbrook cellars | Minion vermin; easy early encounters. |
+| Giant Rat | Hearthglen drains / Millbrook cellars | Minion vermin; easy early encounters. |
 | Gray Ooze | Old drains / mine seepage | Ooze hazard; ties to blight-tainted water. |
 | Cave Troll (implemented as `troll`, "Troll") | Gloomroot Hills / road | Brute; suffering from the Blight, driven down to the road. |
-| Animated Statue | Forgotten Shrine (Shrine Sentinel) | Construct guardian of the First Vow; tests the party's intent. |
+| Animated Statue | Shrine of the First Vow (Shrine Sentinel) | Construct guardian of the First Vow; tests the party's intent. |
 | Skeleton / Skeleton Warrior | Restless graveyards / ruins | Basic undead raised by the weakening seals. |
 | Zombie | Blight-affected farms / cave | Slow brute undead; victims of the Blight's restlessness. |
 | Ghoul | Gloomroot deeper tunnels / barrows | Feral undead skirmisher; foreshadows Hollow Court. |
-| Shadow | Old Ruins / shrine darkness | Incorporeal undead that stretches from the Hollow Deep. |
+| Shadow | Westwatch Ruins / shrine darkness | Incorporeal undead that stretches from the Hollow Deep. |
 | Wraith | Seal sites / Hollow Court scouts | Mid-level incorporeal threat; later Palace/Hollow Deep regular. |
 
 ## Priority 2 — First Vow, Westwatch, and the Waking Dead
@@ -48,7 +48,7 @@ Sacred-site guardians and the first hints of the Hollow Court.
 | Animated Object (various) | Shrines / ruins | Low-level construct variants; statues, braziers, doors. |
 | Gargoyle | Old roofs, Ironpeaks, sanctums | Stone ambusher/guardian; not an object lesson. |
 | Specter | Old battlefields / ruins | Incorporeal undead after seal weakening. |
-| Ghost | Old watchtower / shrine | Tragic lingering soul; a non-evil undead with unfinished business. |
+| Ghost | Westwatch / Shrine of the First Vow | Tragic lingering soul; a non-evil undead with unfinished business. |
 | Wight | Barrows / Hollow Court | Grave-bound warrior; creates spawn as a mini-boss. |
 | Poltergeist | Haunted house / camp | Minor haunting; good side-quest monster. |
 | Skeleton Champion | Crypt / Westwatch boss | Elite undead guardian; upgrade of skeleton warrior. |

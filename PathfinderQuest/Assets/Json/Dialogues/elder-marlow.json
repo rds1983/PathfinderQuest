@@ -4,27 +4,27 @@
 		{
 			"speaker": "Elder Marlow",
 			"portraitId": "portrait-elder",
-			"text": "You're the adventurer who answered our call? Welcome to First Town — our village has stood at the edge of the wilds for a hundred years."
+			"text": "You must be the adventurer who came east. Welcome to Hearthglen — our village has stood at the edge of the wilds for a hundred years."
 		},
 		{
 			"speaker": "Elder Marlow",
 			"portraitId": "portrait-elder",
-			"text": "The roads grow more dangerous each season. Wolves prowl the fields, goblin raiders have been seen near Millbrook, and strange blue lights glow inside Gloomroot Cave."
+			"text": "The frontier has grown dangerous. Wolves prowl the fields, goblin raiders have been seen near Millbrook, and strange blue lights glow inside Gloomroot Cave. A brood of giant spiders guards the cave's upper chamber."
 		},
 		{
 			"speaker": "Elder Marlow",
 			"portraitId": "portrait-elder",
-			"text": "Gloomroot Cave lies northeast of Millbrook. A brood of giant spiders guards its upper chamber, and I fear that's not all that's stirring out there."
+			"text": "Travel east to Millbrook and seek the blessing of the Dawn at its temple. Then clear the brood from Gloomroot Cave, look for anything strange, and come back to tell me what you found."
 		},
 		{
 			"speaker": "Elder Marlow",
 			"portraitId": "portrait-elder",
-			"text": "Travel east to Millbrook and seek the blessing of the Dawn at its temple. Clear the brood from Gloomroot Cave, look for anything strange, then come back and tell me what you found."
+			"text": "Rest at the Gilded Hearth if you need shelter. Keep your eyes open on the road."
 		},
 		{
 			"speaker": "Elder Marlow",
 			"portraitId": "portrait-elder",
-			"text": "Rest at the Gilded Hearth if you need shelter, and keep your eyes open on the road. Safe roads, friend."
+			"text": "Safe roads, friend."
 		}
 	]
 }

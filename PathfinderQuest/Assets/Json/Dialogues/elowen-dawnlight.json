@@ -1,0 +1,20 @@
+{
+	"id": "elowen-dawnlight",
+	"lines": [
+		{
+			"speaker": "Elowen Dawnlight",
+			"portraitId": "portrait-cleric",
+			"text": "You must be the adventurer Elder Marlow spoke of. I am Elowen, a cleric of the Dawn. I was raised at Millbrook's temple and am staying here before I return."
+		},
+		{
+			"speaker": "Elowen Dawnlight",
+			"portraitId": "portrait-cleric",
+			"text": "The east road is no place to walk alone. If you're heading for Gloomroot Cave, I can tend your wounds and lend the Dawn's light."
+		},
+		{
+			"speaker": "Elowen Dawnlight",
+			"portraitId": "portrait-cleric",
+			"text": "May the dawn guide us both. I will lend my prayers to your journey."
+		}
+	]
+}

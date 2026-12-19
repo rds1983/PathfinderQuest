@@ -13,7 +13,7 @@ public sealed class ScriptedSceneRunnerTests
 		var state = new StoryState();
 		var runner = new ScriptedSceneRunner(intro, state);
 
-		Assert.Equal(6, runner.VisualStepCount);
+		Assert.Equal(3, runner.VisualStepCount);
 		Assert.Equal(1, runner.CurrentVisualNumber);
 		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
 		Assert.False(state.GetFlag("chapter1-intro-seen"));
@@ -21,16 +21,10 @@ public sealed class ScriptedSceneRunnerTests
 
 		Assert.True(runner.Advance());
 		Assert.Equal(2, runner.CurrentVisualNumber);
+		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
 		Assert.True(runner.Advance());
 		Assert.Equal(3, runner.CurrentVisualNumber);
-		Assert.Equal(SceneStepKind.Dialogue, runner.CurrentVisualStep.Kind);
-		Assert.Equal("Elder Marlow", runner.CurrentVisualStep.Speaker);
-		Assert.True(runner.Advance());
-		Assert.Equal(4, runner.CurrentVisualNumber);
-		Assert.True(runner.Advance());
-		Assert.Equal(5, runner.CurrentVisualNumber);
-		Assert.True(runner.Advance());
-		Assert.Equal(6, runner.CurrentVisualNumber);
+		Assert.Equal(SceneStepKind.Narration, runner.CurrentVisualStep.Kind);
 		Assert.False(runner.IsComplete);
 		Assert.True(runner.Advance());
 
@@ -149,7 +143,7 @@ public sealed class ScriptedSceneRunnerTests
 		Assert.Null(SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, map));
 		state.SetFlag("ready", true);
 		Assert.Same(scene, SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, map));
-		Assert.Null(SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, data.Maps.Single(candidate => candidate.Id == "first-town")));
+		Assert.Null(SceneTriggerMatcher.FindNextScene(scenes, state, log, SceneTriggerKind.MapEntered, data.Maps.Single(candidate => candidate.Id == "hearthglen")));
 
 		var questScene = new ScriptedSceneDefinition
 		{

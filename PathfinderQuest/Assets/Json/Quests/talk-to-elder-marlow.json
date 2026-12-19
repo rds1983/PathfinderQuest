@@ -1,15 +1,15 @@
 {
 	"id": "talk-to-elder-marlow",
 	"name": "Talk with Elder Marlow",
-	"description": "First Town's elder has asked to see you. Speak with Elder Marlow before you head out into the wilds.",
+	"description": "You have only just arrived in Hearthglen. Speak with Elder Marlow, the village leader, to learn why the Eastmarch is troubled.",
 	"startAutomatically": true,
 	"unlocksQuestIds": ["trouble-in-the-wilds"],
 	"objectives": [
 		{
 			"id": "talk-marlow",
-			"description": "Talk with Elder Marlow in First Town.",
+			"description": "Talk with Elder Marlow in Hearthglen.",
 			"type": "talkToNpc",
-			"targetMapId": "first-town",
+			"targetMapId": "hearthglen",
 			"targetNpcId": "elder"
 		}
 	]

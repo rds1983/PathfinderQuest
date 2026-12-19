@@ -29,7 +29,7 @@ public static class PQ
 	public static StoryState StoryState { get; set; } = new();
 	public static Inventory Inventory { get; set; }
 	public static EncounterDefinition LaunchFight { get; set; }
-	public static string PendingMapId { get; set; } = "first-town";
+	public static string PendingMapId { get; set; } = "hearthglen";
 	public static int PendingTileX { get; set; } = 9;
 	public static int PendingTileY { get; set; } = 5;
 	public static FacingDirection PendingFacing { get; set; } = FacingDirection.Down;
@@ -68,6 +68,42 @@ public static class PQ
 			Logger.Error(ex, "Failed to load save '{0}'", saveName);
 			ShowScreen(new SaveSelectScreen());
 		}
+	}
+
+	public static void RestartFromSave(string saveName)
+	{
+		if (string.IsNullOrWhiteSpace(saveName))
+		{
+			ShowScreen(new SaveSelectScreen());
+			return;
+		}
+
+		try
+		{
+			var normalizedName = SaveStore.NormalizeName(saveName);
+			var original = Saves.LoadData(normalizedName, Data);
+			var fresh = BuildRestartData(original, Data.Settings.StartingGold);
+			Saves.Save(normalizedName, fresh);
+			StartSession(normalizedName, fresh);
+		}
+		catch (Exception ex)
+		{
+			Logger.Error(ex, "Failed to restart from save '{0}'", saveName);
+			ShowScreen(new SaveSelectScreen());
+		}
+	}
+
+	public static SaveData BuildRestartData(SaveData original, int startingGold)
+	{
+		ArgumentNullException.ThrowIfNull(original);
+		if (original.Character is null)
+			throw new ArgumentException("Save data must contain a character.", nameof(original));
+		original.Character.ClearEquipment();
+		return new SaveData
+		{
+			Character = original.Character,
+			Gold = startingGold
+		};
 	}
 
 	public static void StartSession(string saveName, SaveData data)

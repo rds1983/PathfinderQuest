@@ -397,7 +397,7 @@ public sealed class SaveStore
 	private static (string MapId, int TileX, int TileY, FacingDirection Facing) ReadWorld(JsonElement root, GameData data)
 	{
 		if (!TryGetProperty(root, "world", out var element) || element.ValueKind == JsonValueKind.Null)
-			return ("first-town", 9, 5, FacingDirection.Down);
+			return ("hearthglen", 9, 5, FacingDirection.Down);
 		if (element.ValueKind != JsonValueKind.Object)
 			throw new JsonException("Save file world position must be an object.");
 

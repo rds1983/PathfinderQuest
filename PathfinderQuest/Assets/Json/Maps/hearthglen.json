@@ -1,6 +1,6 @@
 {
-	"id": "first-town",
-	"name": "First Town",
+	"id": "hearthglen",
+	"name": "Hearthglen",
 	"kind": "town",
 	"tileset": "Atlases/Tiles/placeholder-tiles.xmat",
 	"tileSize": 32,
@@ -1060,22 +1060,12 @@
 			"dialogue": "The south road leads out of town. Stay safe out there."
 		},
 		{
-			"id": "merchant",
-			"name": "Merchant Bree",
-			"regionId": "npc-merchant",
-			"tileX": 12,
-			"tileY": 9,
-			"dialogue": "Welcome! My wares will be on display soon.",
-			"service": "shop",
-			"shopId": "bree-goods"
-		},
-		{
 			"id": "elder",
 			"name": "Elder Marlow",
 			"regionId": "npc-elder",
 			"tileX": 10,
 			"tileY": 6,
-			"dialogue": "First Town has stood for a century. Rest at the inn if you need it.",
+			"dialogue": "Hearthglen has stood for a century. Rest at the inn if you need it.",
 			"dialogueId": "elder-marlow"
 		},
 		{
@@ -1085,6 +1075,7 @@
 			"tileX": 8,
 			"tileY": 7,
 			"dialogue": "May the dawn guide us both. I will lend my prayers to your journey.",
+			"dialogueId": "elowen-dawnlight",
 			"companionId": "elowen-dawnlight"
 		},
 		{
@@ -1114,7 +1105,7 @@
 			"label": "The Gilded Hearth Inn",
 			"tileX": 5,
 			"tileY": 4,
-			"targetMapId": "first-town-inn",
+			"targetMapId": "hearthglen-inn",
 			"targetTileX": 4,
 			"targetTileY": 5
 		},
@@ -1123,7 +1114,7 @@
 			"label": "Bree's Goods",
 			"tileX": 14,
 			"tileY": 4,
-			"targetMapId": "first-town-shop",
+			"targetMapId": "hearthglen-shop",
 			"targetTileX": 4,
 			"targetTileY": 5
 		},
@@ -1132,7 +1123,7 @@
 			"label": "Marlow House",
 			"tileX": 3,
 			"tileY": 9,
-			"targetMapId": "first-town-house",
+			"targetMapId": "hearthglen-house",
 			"targetTileX": 4,
 			"targetTileY": 5
 		},
@@ -1141,7 +1132,7 @@
 			"label": "Town Hall",
 			"tileX": 15,
 			"tileY": 9,
-			"targetMapId": "first-town-hall",
+			"targetMapId": "hearthglen-hall",
 			"targetTileX": 4,
 			"targetTileY": 5
 		}
@@ -1151,13 +1142,13 @@
 			"id": "south-milestone",
 			"tileX": 9,
 			"tileY": 9,
-			"message": "The south road leaves First Town and winds into the wilds."
+			"message": "The south road leaves Hearthglen and winds into the wilds."
 		}
 	],
 	"pointsOfInterest": [
 		{
-			"id": "first-town-notice-board",
-			"name": "Town Notice Board",
+			"id": "hearthglen-notice-board",
+			"name": "Hearthglen Notice Board",
 			"description": "Weathered notices call for adventurers: strange lights near Gloomroot Cave, and wolves harrying the eastern road.",
 			"regionId": "sign",
 			"tileX": 11,

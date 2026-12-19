@@ -6,7 +6,7 @@ namespace PathfinderQuest.Tests.Model;
 public sealed class ScriptedSceneDataTests
 {
 	[Fact]
-	public void Load_ShippedChapter1IntroScene_LoadsWithNarrationDialogueAndFlagStep()
+	public void Load_ShippedChapter1IntroScene_LoadsWithNarrationAndFlagStep()
 	{
 		var data = LoadData();
 
@@ -18,18 +18,12 @@ public sealed class ScriptedSceneDataTests
 		{
 			SceneStepKind.Narration,
 			SceneStepKind.Narration,
-			SceneStepKind.Dialogue,
-			SceneStepKind.Dialogue,
-			SceneStepKind.Dialogue,
 			SceneStepKind.Narration,
 			SceneStepKind.SetFlag
 		}, intro.Steps.Select(step => step.Kind));
-		var dialogue = intro.Steps[2];
-		Assert.Equal("Elder Marlow", dialogue.Speaker);
-		Assert.Equal("portrait-elder", dialogue.PortraitId);
-		Assert.False(string.IsNullOrWhiteSpace(dialogue.Text));
 		Assert.Contains("adventurer", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
 		Assert.Contains("Eastmarch", intro.Steps[0].Text, StringComparison.OrdinalIgnoreCase);
+		Assert.Contains("Elder Marlow", intro.Steps[2].Text, StringComparison.Ordinal);
 		Assert.Equal("chapter1-intro-seen", intro.Steps[^1].FlagId);
 		Assert.True(intro.Steps[^1].FlagValue);
 	}

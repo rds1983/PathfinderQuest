@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Myra.Graphics2D;
 using Myra.Graphics2D.TextureAtlases;
@@ -16,6 +17,7 @@ public sealed class GameScreen : Widget
 	public GameMap Map { get; set; }
 	public HeroMovement HeroMovement { get; set; }
 	public IReadOnlyList<MapEnemyActor> Enemies { get; set; } = Array.Empty<MapEnemyActor>();
+	public TextureRegion QuestMarkerRegion { get; set; }
 
 	public TextureRegionAtlas HeroAtlas
 	{
@@ -66,6 +68,43 @@ public sealed class GameScreen : Widget
 
 		var heroRegion = _heroAtlas[HeroMovement.Animation.GetRegionId()];
 		DrawRegion(context, heroRegion, HeroMovement.Position, tileSize);
+
+		if (QuestMarkerRegion is not null)
+			DrawQuestMarkers(context, tileSize);
+	}
+
+	private void DrawQuestMarkers(RenderContext context, int tileSize)
+	{
+		foreach (var marker in QuestMarkerResolver.Resolve(Map, PQ.QuestLog, PQ.Data.Maps))
+		{
+			Vector2 worldPosition;
+			if (marker.Kind == QuestMarkerKind.Enemy)
+			{
+				var actor = Enemies.FirstOrDefault(enemy => enemy.Definition is not null && enemy.Definition.Id == marker.TargetId);
+				if (actor is null)
+					continue;
+				worldPosition = actor.Position;
+			}
+			else
+			{
+				worldPosition = new Vector2(marker.TileX * tileSize, marker.TileY * tileSize);
+			}
+
+			DrawQuestMarker(context, worldPosition, tileSize);
+		}
+	}
+
+	private void DrawQuestMarker(RenderContext context, Vector2 targetWorldPosition, int tileSize)
+	{
+		var markerWorldPosition = targetWorldPosition + new Vector2(tileSize * 0.18f, -tileSize * 0.7f);
+		var screen = Camera.WorldToScreen(markerWorldPosition);
+		var size = (int)MathF.Ceiling(tileSize * 0.64f * Camera.Zoom);
+		var destination = new Rectangle(
+			(int)MathF.Round(screen.X),
+			(int)MathF.Round(screen.Y),
+			size,
+			size);
+		context.Draw(QuestMarkerRegion.Texture, destination, QuestMarkerRegion.Bounds, Color.White, textureFiltering: TextureFiltering.Nearest);
 	}
 
 	private void DrawRegion(RenderContext context, TextureRegion region, Vector2 worldPosition, int tileSize)

@@ -1,7 +1,7 @@
 {
 	"id": "trouble-in-the-wilds",
 	"name": "Trouble in the Wilds",
-	"description": "Elder Marlow warned of wolves, goblin raiders, and strange lights near Gloomroot Cave. Travel to Millbrook, seek the blessing of the Dawn at its temple, clear the brood in Gloomroot Cave, examine the rune, and report back to Elder Marlow.",
+	"description": "Elder Marlow has asked for your help. Travel to Millbrook, seek the blessing of the Dawn at its temple, clear the Gloomroot Brood from the cave, examine the rune, and report back to Elder Marlow in Hearthglen.",
 	"startAutomatically": false,
 	"objectives": [
 		{
@@ -31,9 +31,9 @@
 		},
 		{
 			"id": "report-marlow",
-			"description": "Return to Elder Marlow in First Town and report what you found.",
+			"description": "Return to Elder Marlow in Hearthglen and report what you found.",
 			"type": "talkToNpc",
-			"targetMapId": "first-town",
+			"targetMapId": "hearthglen",
 			"targetNpcId": "elder"
 		}
 	]

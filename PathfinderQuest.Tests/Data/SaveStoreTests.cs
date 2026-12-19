@@ -211,6 +211,58 @@ public sealed class SaveStoreTests : IDisposable
 	}
 
 	[Fact]
+	public void BuildRestartData_KeepsOnlyHeroWithFreshStartState()
+	{
+		var data = LoadData();
+		var hero = CreateCharacter(data, "Aria");
+		var armor = data.Items.First(item => item.Slot == EquipmentSlot.Armor);
+		hero.Equip(armor);
+		ProgressionRules.AwardExperience(hero, data.Progression, 120);
+		var quest = data.Quests[0];
+		var original = new SaveData
+		{
+			Character = hero,
+			Companions = new[] { "brann-ironfoot" },
+			Gold = 999,
+			Items = new[] { new ItemEntry(armor, 1) },
+			MapId = "millbrook",
+			TileX = 7,
+			TileY = 8,
+			Facing = FacingDirection.Left,
+			OpenedLootPoints = new[] { "gloomroot-cave:gloomroot-west-chest" },
+			StoryFlags = new[] { "chapter1-intro-seen" },
+			PlayedScenes = new[] { "chapter1-intro" },
+			TriggeredTriggers = new[] { "overworld:shrine-awakening" },
+			Equipment = new[] { new EquipmentEntry(SaveData.HeroOwnerId, EquipmentSlot.Armor, armor) },
+			Quests = new[] { new QuestEntry(quest, 1, false) },
+			CompanionProgress = new[]
+			{
+				new CompanionProgressEntry("brann-ironfoot", 2, 110, 0, 0, Array.Empty<FeatDefinition>(), Array.Empty<CombatAbilityDefinition>())
+			}
+		};
+
+		var fresh = PQ.BuildRestartData(original, data.Settings.StartingGold);
+
+		Assert.Same(hero, fresh.Character);
+		Assert.Equal(2, fresh.Character.Level);
+		Assert.Empty(fresh.Character.Equipment);
+		Assert.Equal(data.Settings.StartingGold, fresh.Gold);
+		Assert.Equal("hearthglen", fresh.MapId);
+		Assert.Equal(9, fresh.TileX);
+		Assert.Equal(5, fresh.TileY);
+		Assert.Equal(FacingDirection.Down, fresh.Facing);
+		Assert.Empty(fresh.Companions);
+		Assert.Empty(fresh.Items);
+		Assert.Empty(fresh.OpenedLootPoints);
+		Assert.Empty(fresh.StoryFlags);
+		Assert.Empty(fresh.PlayedScenes);
+		Assert.Empty(fresh.TriggeredTriggers);
+		Assert.Empty(fresh.Equipment);
+		Assert.Empty(fresh.Quests);
+		Assert.Empty(fresh.CompanionProgress);
+	}
+
+	[Fact]
 	public void LoadData_LegacyCharacterOnlyFormat_ReturnsDefaults()
 	{
 		var data = LoadData();
@@ -237,7 +289,7 @@ public sealed class SaveStoreTests : IDisposable
 		Assert.Empty(loaded.Companions);
 		Assert.Equal(data.Settings.StartingGold, loaded.Gold);
 		Assert.Empty(loaded.Items);
-		Assert.Equal("first-town", loaded.MapId);
+		Assert.Equal("hearthglen", loaded.MapId);
 		Assert.Equal(9, loaded.TileX);
 		Assert.Equal(5, loaded.TileY);
 		Assert.Equal(FacingDirection.Down, loaded.Facing);
